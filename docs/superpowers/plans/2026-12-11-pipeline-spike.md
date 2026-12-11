@@ -169,6 +169,7 @@
   - `read_glb(path: Path) -> tuple[dict, bytes]` (JSON chunk, BIN chunk).
   - `PARTS: dict[str, list[str]]`: required part names per kind, from the design doc's part table.
     The hero gets the 15 humanoid parts, `hornet kestrel breaker lance`, and `hat hat_t0..hat_t5`.
+    `PARTS['rin']` is the hero list minus `hat*`, for the sanity check against the original.
   - `check_glb(path: Path, kind: str, *, height: float | None = None, tol: float = 0.1) -> list[str]`
     checks:
     - the root node is named `kind`, and every other node is `kind_*`;
@@ -381,6 +382,8 @@
   - Set the `PRICE` entries from the real deltas.
   - In the devlog, write the per-image costs, the credits per SFX-second and per music-minute, and
     the Gemini verdicts.
+  - Set the quality tier per asset type: low or medium for tiling textures and 512² props, high
+    only for concept art, title and hero.
   - Re-estimate the full-game totals in the design doc's spend section. Flag it if fal goes over
     $50 or ElevenLabs over the available credits.
 - [ ] **Step 7: Check in the game.**
@@ -402,4 +405,6 @@
   - Restart the terminal afterwards.
 - **Phone check:** play kevintngo.github.io/hollowcore on your phone in landscape and portrait.
   Report the phone model and how smooth each orientation feels.
+- **GitHub:** do you have GitHub Pro or the Student Developer Pack? That decides whether we can
+  test on a private Pages site over HTTPS or need a tunnel.
 - **Code:** write `make_half` in `tools/tex/half.py` until `test_make_half` passes (Task 2, Step 4).
