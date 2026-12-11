@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# Hollowcore's original assets: local placeholders only, never committed.
+.placeholder/
+
+# Secrets
+.env
+.env.*
+
+# Generator scratch (raw takes before they are picked and processed)
+tools/_cache/
+tools/**/__pycache__/
+*.blend1
+
+# Playwright MCP screenshots/snapshots
+.playwright-mcp/

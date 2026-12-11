@@ -1,0 +1,2 @@
+# Original Hollowcore asset paths (from asset-manifest.txt) that the game no longer needs.
+# One path per line; a trailing * matches a prefix. Only add a path once the code stops loading it.
