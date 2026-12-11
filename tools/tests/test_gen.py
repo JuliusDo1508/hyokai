@@ -1,0 +1,246 @@
+import base64
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import requests
+from PIL import Image
+
+from tools.lib import provenance
+
+KEY = "secret-key-123"
+
+
+def png_bytes() -> bytes:
+    buf = io.BytesIO()
+    Image.new("RGB", (8, 8), (240, 122, 41)).save(buf, "PNG")
+    return buf.getvalue()
+
+
+def fake_response(status=200, json_body=None, content=b""):
+    r = mock.Mock()
+    r.status_code = status
+    r.ok = 200 <= status < 300
+    r.json.return_value = json_body if json_body is not None else {}
+    r.content = content
+    r.text = json.dumps(json_body) if json_body is not None else ""
+    return r
+
+
+def image_reply(data: bytes) -> dict:
+    return {"status": "completed", "steps": [{"type": "thought"}, {"type": "model_output", "content": [{"type": "image", "mime_type": "image/png", "data": base64.b64encode(data).decode()}]}]}
+
+
+class TempRoot(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "tools").mkdir()
+        (self.root / "public").mkdir()
+        p = mock.patch("tools.gen.net.env_key", side_effect=lambda name: KEY)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def assertNoTrace(self, out: Path):
+        self.assertFalse(out.exists(), "no output file after a failure")
+        self.assertFalse(list(out.parent.glob("*.part*")), "no partial file after a failure")
+        self.assertEqual(provenance.load(root=self.root), {})
+        prov_file = self.root / "tools" / "provenance.json"
+        if prov_file.exists():
+            self.assertNotIn(KEY, prov_file.read_text(encoding="utf8"))
+
+
+class GeminiImageTest(TempRoot):
+    def test_image_request_shape_and_output(self):
+        from tools.gen import gemini_image
+        out = self.root / "public" / "c.png"
+        data = png_bytes()
+        with mock.patch("tools.gen.gemini.requests.post", return_value=fake_response(200, image_reply(data))) as post:
+            res = gemini_image.generate("an icy floor", out, aspect="1:1", size="1K", root=self.root)
+        url = post.call_args.args[0]
+        kw = post.call_args.kwargs
+        self.assertTrue(url.endswith("/v1beta/interactions"))
+        self.assertEqual(kw["headers"]["x-goog-api-key"], KEY)
+        self.assertIn("Api-Revision", kw["headers"])
+        body = kw["json"]
+        self.assertEqual(body["model"], gemini_image.IMAGE_MODEL)
+        self.assertEqual(body["input"], [{"type": "text", "text": "an icy floor"}])
+        self.assertEqual(body["response_format"]["type"], "image")
+        self.assertEqual(body["response_format"]["aspect_ratio"], "1:1")
+        self.assertEqual(body["response_format"]["image_size"], "1K")
+        self.assertEqual(out.read_bytes(), data)
+        self.assertEqual(res.path, out)
+        entry = provenance.load(root=self.root)["public/c.png"]
+        self.assertEqual(entry["model"], gemini_image.IMAGE_MODEL)
+        self.assertEqual(entry["prompt"], "an icy floor")
+        self.assertAlmostEqual(entry["cost_usd"], gemini_image.PRICE[(gemini_image.IMAGE_MODEL, "1K")])
+
+    def test_refs_are_sent_inline(self):
+        from tools.gen import gemini_image
+        ref = self.root / "ref.png"
+        ref.write_bytes(png_bytes())
+        out = self.root / "public" / "c.png"
+        with mock.patch("tools.gen.gemini.requests.post", return_value=fake_response(200, image_reply(png_bytes()))) as post:
+            gemini_image.generate("same hat", out, refs=[ref], root=self.root)
+        blocks = post.call_args.kwargs["json"]["input"]
+        self.assertEqual(blocks[0], {"type": "image", "mime_type": "image/png", "data": base64.b64encode(ref.read_bytes()).decode()})
+        self.assertEqual(blocks[-1], {"type": "text", "text": "same hat"})
+        self.assertEqual(provenance.load(root=self.root)["public/c.png"]["refs"], [str(ref)])
+
+    def test_record_false_skips_provenance(self):
+        from tools.gen import gemini_image
+        out = self.root / "raw.png"
+        with mock.patch("tools.gen.gemini.requests.post", return_value=fake_response(200, image_reply(png_bytes()))):
+            res = gemini_image.generate("x", out, record=False, root=self.root)
+        self.assertTrue(out.exists())
+        self.assertEqual(provenance.load(root=self.root), {})
+        self.assertEqual(res.prompt, "x")
+
+    def test_api_error_leaves_nothing(self):
+        from tools.gen import gemini_image
+        from tools.gen.gemini import ApiError
+        out = self.root / "public" / "c.png"
+        err = {"error": {"message": "Rate limit exceeded (limit: 0 on Free Tier)", "code": "too_many_requests"}}
+        with mock.patch("tools.gen.gemini.requests.post", return_value=fake_response(429, err)):
+            with self.assertRaises(ApiError) as cm:
+                gemini_image.generate("x", out, root=self.root)
+        self.assertIn("Free Tier", str(cm.exception))
+        self.assertNotIn(KEY, str(cm.exception))
+        self.assertNoTrace(out)
+
+    def test_reply_without_image_leaves_nothing(self):
+        from tools.gen import gemini_image
+        from tools.gen.gemini import ApiError
+        out = self.root / "public" / "c.png"
+        reply = {"status": "completed", "steps": [{"type": "model_output", "content": [{"type": "text", "text": "I can't draw that."}]}]}
+        with mock.patch("tools.gen.gemini.requests.post", return_value=fake_response(200, reply)):
+            with self.assertRaises(ApiError) as cm:
+                gemini_image.generate("x", out, root=self.root)
+        self.assertIn("I can't draw that.", str(cm.exception))
+        self.assertNoTrace(out)
+
+    def test_timeout_leaves_nothing(self):
+        from tools.gen import gemini_image
+        out = self.root / "public" / "c.png"
+        with mock.patch("tools.gen.gemini.requests.post", side_effect=requests.Timeout("timed out")):
+            with self.assertRaises(requests.Timeout):
+                gemini_image.generate("x", out, timeout_s=1, root=self.root)
+        self.assertNoTrace(out)
+
+
+class ListenTest(TempRoot):
+    def test_listen_parses_verdict(self):
+        from tools.gen import listen
+        clip = self.root / "a.mp3"
+        clip.write_bytes(b"ID3fake")
+        verdict = {"ok": False, "heard": "a short click, then silence", "issues": ["too quiet", "no metallic twang"]}
+        reply = {"status": "completed", "steps": [{"type": "model_output", "content": [{"type": "text", "text": json.dumps(verdict)}]}]}
+        with mock.patch("tools.gen.gemini.requests.post", return_value=fake_response(200, reply)) as post:
+            v = listen.listen(clip, "harpoon pistol shot")
+        body = post.call_args.kwargs["json"]
+        self.assertEqual(body["model"], listen.LISTEN_MODEL)
+        audio = [b for b in body["input"] if b["type"] == "audio"][0]
+        self.assertEqual(audio["mime_type"], "audio/mp3")
+        self.assertEqual(base64.b64decode(audio["data"]), b"ID3fake")
+        self.assertIn("harpoon pistol shot", [b for b in body["input"] if b["type"] == "text"][0]["text"])
+        self.assertEqual(body["response_format"]["mime_type"], "application/json")
+        self.assertEqual(v, listen.Verdict(ok=False, heard="a short click, then silence", issues=["too quiet", "no metallic twang"]))
+
+
+class ElevenTest(TempRoot):
+    def _normalize_stub(self, src, out, kind):
+        Path(out).parent.mkdir(parents=True, exist_ok=True)  # like the real normalize
+        Path(out).write_bytes(b"normalized:" + Path(src).read_bytes())
+        return Path(out)
+
+    def test_sfx_request_shape_and_credits(self):
+        from tools.gen import eleven
+        out = self.root / "public" / "assets" / "audio" / "sfx" / "hornet_1.mp3"
+        subs = [fake_response(200, {"character_count": 1000, "character_limit": 55000}), fake_response(200, {"character_count": 1040, "character_limit": 55000})]
+        with mock.patch("tools.gen.eleven.requests.get", side_effect=subs), \
+             mock.patch("tools.gen.eleven.requests.post", return_value=fake_response(200, content=b"MP3DATA")) as post, \
+             mock.patch("tools.gen.eleven.audio_post.normalize", side_effect=self._normalize_stub) as norm:
+            eleven.sfx("harpoon pistol shot", out, seconds=0.8, root=self.root)
+        url = post.call_args.args[0]
+        kw = post.call_args.kwargs
+        self.assertTrue(url.startswith("https://api.elevenlabs.io/v1/sound-generation"))
+        self.assertEqual(kw["params"]["output_format"], "mp3_44100_128")
+        self.assertEqual(kw["headers"]["xi-api-key"], KEY)
+        self.assertEqual(kw["json"], {"text": "harpoon pistol shot", "duration_seconds": 0.8, "prompt_influence": 0.5, "loop": False, "model_id": eleven.SFX_MODEL})
+        self.assertEqual(norm.call_args.args[2], "sfx")
+        self.assertEqual(out.read_bytes(), b"normalized:MP3DATA")
+        entry = provenance.load(root=self.root)["public/assets/audio/sfx/hornet_1.mp3"]
+        self.assertEqual(entry["credits"], 40)
+        self.assertEqual(entry["model"], eleven.SFX_MODEL)
+
+    def test_music_request_shape(self):
+        from tools.gen import eleven
+        out = self.root / "m.mp3"
+        subs = [fake_response(200, {"character_count": 0, "character_limit": 1}), fake_response(200, {"character_count": 450, "character_limit": 1})]
+        with mock.patch("tools.gen.eleven.requests.get", side_effect=subs), \
+             mock.patch("tools.gen.eleven.requests.post", return_value=fake_response(200, content=b"M")) as post, \
+             mock.patch("tools.gen.eleven.audio_post.normalize", side_effect=self._normalize_stub) as norm:
+            eleven.music("icy koto over synth pads", out, ms=30000, root=self.root, record=False)
+        self.assertTrue(post.call_args.args[0].endswith("/v1/music"))
+        self.assertEqual(post.call_args.kwargs["json"], {"prompt": "icy koto over synth pads", "music_length_ms": 30000, "model_id": eleven.MUSIC_MODEL, "force_instrumental": True})
+        self.assertEqual(norm.call_args.args[2], "music")
+
+    def test_speech_request_shape(self):
+        from tools.gen import eleven
+        out = self.root / "v.mp3"
+        subs = [fake_response(200, {"character_count": 0, "character_limit": 1}), fake_response(200, {"character_count": 20, "character_limit": 1})]
+        with mock.patch("tools.gen.eleven.requests.get", side_effect=subs), \
+             mock.patch("tools.gen.eleven.requests.post", return_value=fake_response(200, content=b"V")) as post, \
+             mock.patch("tools.gen.eleven.audio_post.normalize", side_effect=self._normalize_stub) as norm:
+            eleven.speech("Signal's clean.", out, voice_id="abc", root=self.root, record=False)
+        self.assertTrue(post.call_args.args[0].endswith("/v1/text-to-speech/abc"))
+        self.assertEqual(post.call_args.kwargs["json"]["text"], "Signal's clean.")
+        self.assertEqual(post.call_args.kwargs["json"]["model_id"], eleven.TTS_MODEL)
+        self.assertEqual(norm.call_args.args[2], "voice")
+
+    def test_eleven_error_leaves_nothing(self):
+        from tools.gen import eleven
+        from tools.gen.net import ApiError
+        out = self.root / "public" / "s.mp3"
+        with mock.patch("tools.gen.eleven.requests.get", return_value=fake_response(200, {"character_count": 0, "character_limit": 1})), \
+             mock.patch("tools.gen.eleven.requests.post", return_value=fake_response(401, {"detail": {"message": "invalid api key"}})):
+            with self.assertRaises(ApiError) as cm:
+                eleven.sfx("x", out, root=self.root)
+        self.assertNotIn(KEY, str(cm.exception))
+        self.assertNoTrace(out)
+
+
+class EnvKeyTest(unittest.TestCase):
+    def test_missing_key_names_the_variable(self):
+        from tools.gen import net
+        with mock.patch.dict("os.environ", {}, clear=True), mock.patch("tools.gen.net._user_env", return_value=None):
+            with self.assertRaises(net.MissingKey) as cm:
+                net.env_key("GEMINI_API_KEY")
+        self.assertIn("GEMINI_API_KEY", str(cm.exception))
+
+    def test_reads_user_scope_when_process_env_is_stale(self):
+        from tools.gen import net
+        with mock.patch.dict("os.environ", {}, clear=True), mock.patch("tools.gen.net._user_env", return_value="from-registry"):
+            self.assertEqual(net.env_key("GEMINI_API_KEY"), "from-registry")
+
+
+class RunTest(TempRoot):
+    def test_run_skips_existing(self):
+        from tools.gen import run
+        out = self.root / "public" / "exists.mp3"
+        out.write_bytes(b"x")
+        jobs = self.root / "jobs.json"
+        jobs.write_text(json.dumps([{"type": "sfx", "out": str(out), "prompt": "x"}]), encoding="utf8")
+        with mock.patch("tools.gen.eleven.sfx") as sfx:
+            run.run_jobs(jobs, force=False)
+        sfx.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -57,6 +57,6 @@ def record(
     data[key(path, root)] = entry
     f = _file(root)
     tmp = f.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf8")
+    tmp.write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf8", newline="\n")
     tmp.replace(f)
     return entry
