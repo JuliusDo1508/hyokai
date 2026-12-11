@@ -9,6 +9,7 @@ reply:   steps[] -> the step with type "model_output" -> content[] blocks (text 
 from __future__ import annotations
 
 import base64
+import time
 from pathlib import Path
 
 import requests
@@ -18,6 +19,9 @@ from tools.gen.net import ApiError
 
 URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 API_REVISION = "2026-05-20"
+# "High demand" (503) and server errors pass; quota errors (429) do not, so they are not retried.
+TRANSIENT = {500, 502, 503, 504}
+ATTEMPTS = 4
 MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".mp3": "audio/mp3", ".wav": "audio/wav"}
 
 
@@ -34,7 +38,11 @@ def interact(model: str, blocks: list[dict], response_format: dict | None = None
     if response_format:
         body["response_format"] = response_format
     headers = {"x-goog-api-key": net.env_key("GEMINI_API_KEY"), "Content-Type": "application/json", "Api-Revision": API_REVISION}
-    resp = requests.post(URL, headers=headers, json=body, timeout=timeout_s)
+    for attempt in range(ATTEMPTS):
+        resp = requests.post(URL, headers=headers, json=body, timeout=timeout_s)
+        if resp.status_code not in TRANSIENT or attempt == ATTEMPTS - 1:
+            break
+        time.sleep(5 * 2**attempt)
     if not resp.ok:
         raise ApiError(f"Gemini {model} {resp.status_code}: {net.reason(resp)}")
     data = resp.json()

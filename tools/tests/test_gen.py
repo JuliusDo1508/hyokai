@@ -27,6 +27,7 @@ def fake_response(status=200, json_body=None, content=b""):
     r.json.return_value = json_body if json_body is not None else {}
     r.content = content
     r.text = json.dumps(json_body) if json_body is not None else ""
+    r.headers = {}
     return r
 
 
@@ -134,6 +135,36 @@ class GeminiImageTest(TempRoot):
         self.assertNoTrace(out)
 
 
+class RetryTest(TempRoot):
+    def test_interact_retries_transient_errors(self):
+        from tools.gen import gemini
+        busy = fake_response(503, {"error": {"message": "high demand"}})
+        good = fake_response(200, {"steps": [{"type": "model_output", "content": [{"type": "text", "text": "hi"}]}]})
+        with mock.patch("tools.gen.gemini.requests.post", side_effect=[busy, good]) as post, mock.patch("tools.gen.gemini.time.sleep") as sleep:
+            out = gemini.interact("m", [{"type": "text", "text": "x"}])
+        self.assertEqual(out, [{"type": "text", "text": "hi"}])
+        self.assertEqual(post.call_count, 2)
+        sleep.assert_called()
+
+    def test_interact_gives_up_after_retries(self):
+        from tools.gen import gemini
+        from tools.gen.net import ApiError
+        busy = fake_response(503, {"error": {"message": "high demand"}})
+        with mock.patch("tools.gen.gemini.requests.post", return_value=busy) as post, mock.patch("tools.gen.gemini.time.sleep"):
+            with self.assertRaises(ApiError):
+                gemini.interact("m", [{"type": "text", "text": "x"}])
+        self.assertEqual(post.call_count, gemini.ATTEMPTS)
+
+    def test_interact_does_not_retry_quota_errors(self):
+        from tools.gen import gemini
+        from tools.gen.net import ApiError
+        quota = fake_response(429, {"error": {"message": "limit: 0 on Free Tier"}})
+        with mock.patch("tools.gen.gemini.requests.post", return_value=quota) as post, mock.patch("tools.gen.gemini.time.sleep"):
+            with self.assertRaises(ApiError):
+                gemini.interact("m", [{"type": "text", "text": "x"}])
+        self.assertEqual(post.call_count, 1)
+
+
 class ListenTest(TempRoot):
     def test_listen_parses_verdict(self):
         from tools.gen import listen
@@ -179,6 +210,25 @@ class ElevenTest(TempRoot):
         self.assertEqual(entry["credits"], 40)
         self.assertEqual(entry["model"], eleven.SFX_MODEL)
 
+    def test_credits_wait_for_the_lagging_counter(self):
+        from tools.gen import eleven
+        out = self.root / "public" / "s.mp3"
+        sub = lambda n: fake_response(200, {"character_count": n, "character_limit": 1})
+        with mock.patch("tools.gen.eleven.requests.get", side_effect=[sub(100), sub(100), sub(100), sub(130)]),              mock.patch("tools.gen.eleven.requests.post", return_value=fake_response(200, content=b"A")),              mock.patch("tools.gen.eleven.audio_post.normalize", side_effect=self._normalize_stub),              mock.patch("tools.gen.eleven.time.sleep") as sleep:
+            eleven.sfx("x", out, root=self.root)
+        self.assertEqual(provenance.load(root=self.root)["public/s.mp3"]["credits"], 30)
+        self.assertEqual(sleep.call_count, 2)
+
+    def test_credits_from_cost_header_when_present(self):
+        from tools.gen import eleven
+        out = self.root / "public" / "s.mp3"
+        resp = fake_response(200, content=b"A")
+        resp.headers = {"character-cost": "42"}
+        with mock.patch("tools.gen.eleven.requests.get", return_value=fake_response(200, {"character_count": 5, "character_limit": 1})),              mock.patch("tools.gen.eleven.requests.post", return_value=resp),              mock.patch("tools.gen.eleven.audio_post.normalize", side_effect=self._normalize_stub),              mock.patch("tools.gen.eleven.time.sleep") as sleep:
+            eleven.sfx("x", out, root=self.root)
+        self.assertEqual(provenance.load(root=self.root)["public/s.mp3"]["credits"], 42)
+        sleep.assert_not_called()
+
     def test_music_request_shape(self):
         from tools.gen import eleven
         out = self.root / "m.mp3"
@@ -214,6 +264,18 @@ class ElevenTest(TempRoot):
                 eleven.sfx("x", out, root=self.root)
         self.assertNotIn(KEY, str(cm.exception))
         self.assertNoTrace(out)
+
+
+class RunListenTest(TempRoot):
+    def test_listen_failure_does_not_stop_later_jobs(self):
+        from tools.gen import run
+        from tools.gen.net import ApiError
+        jobs = self.root / "jobs.json"
+        outs = [self.root / "public" / f"s{i}.mp3" for i in range(2)]
+        jobs.write_text(json.dumps([{"type": "sfx", "out": str(o), "prompt": "x", "listen": "y"} for o in outs]), encoding="utf8")
+        with mock.patch("tools.gen.eleven.sfx") as sfx, mock.patch("tools.gen.listen.listen", side_effect=ApiError("busy")):
+            run.run_jobs(jobs)
+        self.assertEqual(sfx.call_count, 2)
 
 
 class EnvKeyTest(unittest.TestCase):

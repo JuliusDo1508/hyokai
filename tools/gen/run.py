@@ -18,6 +18,7 @@ from pathlib import Path
 from PIL import Image
 
 from tools.gen import eleven, gemini_image, listen
+from tools.gen.net import ApiError
 from tools.lib import provenance
 from tools.tex.encode import save_webp_pair
 from tools.tex.preview import tile_preview
@@ -66,7 +67,11 @@ def run_jobs(jobs_file: Path, force: bool = False) -> None:
             raise ValueError(f"unknown job type {t!r}")
         print(f"made   {job['out']}")
         if job.get("listen") and t != "image":
-            v = listen.listen(out, job["listen"])
+            try:
+                v = listen.listen(out, job["listen"])
+            except ApiError as e:
+                print(f"  listen failed, check it later: {e}")
+                continue
             print(f"  heard: {v.heard}\n  {'OK' if v.ok else 'RETAKE'}: {'; '.join(v.issues) or 'no issues'}")
 
 

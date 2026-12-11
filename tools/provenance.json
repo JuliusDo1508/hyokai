@@ -1,4 +1,13 @@
 {
+ "public/assets/audio/sfx/hornet_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 8,
+  "model": "eleven_text_to_sound_v3",
+  "notes": "credits read from the subscription counter after it caught up (980 -> 988)",
+  "prompt": "Compact harpoon pistol firing once: a sharp pressurised-gas thump with a bright metallic twang, then a short muffled underwater tail. Single shot, close up, no music, no voice.",
+  "sha": "138e7568cb7638f3fc20ef3c448de3bb9c01e942",
+  "source": "elevenlabs-sfx"
+ },
  "public/assets/models/hero.glb": {
   "created": "2026-12-11",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",

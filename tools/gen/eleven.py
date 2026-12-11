@@ -4,11 +4,13 @@ Endpoints (ElevenLabs API reference, Dec 2026), all with header xi-api-key and ?
   POST /v1/sound-generation      {text, duration_seconds (0.5-30 or null), prompt_influence, loop, model_id}
   POST /v1/music                 {prompt, music_length_ms (3000-600000), model_id, force_instrumental}
   POST /v1/text-to-speech/{voice} {text, model_id, voice_settings?}
-The Starter plan has no paid overage, so credits are a hard limit: every call records the credits it used
-(the subscription counter before and after).
+The Starter plan has no paid overage, so credits are a hard limit: every call records the credits it used,
+from the response's character-cost header when present, else from the subscription counter, which
+updates some seconds after a generation (so it is polled until it moves; None if it never does).
 """
 from __future__ import annotations
 
+import time
 from pathlib import Path
 
 import requests
@@ -22,6 +24,8 @@ SFX_MODEL = "eleven_text_to_sound_v3"
 MUSIC_MODEL = "music_v2_5"
 TTS_MODEL = "eleven_v3"
 FORMAT = {"output_format": "mp3_44100_128"}
+POLLS = 10          # counter checks after a generation
+POLL_GAP_S = 3.0
 
 
 def _headers() -> dict:
@@ -37,6 +41,19 @@ def credits() -> tuple[int, int]:
     return int(d["character_count"]), int(d["character_limit"])
 
 
+def _charged(resp, before: int) -> int | None:
+    header = (getattr(resp, "headers", None) or {}).get("character-cost")
+    if header is not None:
+        return int(header)
+    for i in range(POLLS):
+        now = credits()[0]
+        if now != before:
+            return now - before
+        if i < POLLS - 1:
+            time.sleep(POLL_GAP_S)
+    return None
+
+
 def _make(path: str, body: dict, out: Path, kind: str, *, model: str, prompt: str, record: bool, root: Path, timeout_s: float) -> Path:
     out = Path(out)
     before = credits()[0]
@@ -45,7 +62,7 @@ def _make(path: str, body: dict, out: Path, kind: str, *, model: str, prompt: st
         raise ApiError(f"ElevenLabs {path} {r.status_code}: {net.reason(r)}")
     raw = net.write_atomic(root / "tools" / "_cache" / f"{out.stem}.raw.mp3", r.content)
     audio_post.normalize(raw, out, kind)
-    used = credits()[0] - before
+    used = _charged(r, before)
     if record:
         provenance.record(out, source=f"elevenlabs-{kind}", model=model, prompt=prompt, credits=used, root=root)
     return out
