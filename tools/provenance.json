@@ -1,4 +1,16 @@
 {
+ "art/concept/hero_squidhat_v1.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept\nAsset type: hero character concept art for HYOKAI, a three.js browser bullet-hell set in a sunken half-frozen Japanese research city under polar ice.\nInput image: attached squid-stickman-youtube-avatar.png is a reference ONLY for the orange squid hat, not the character anatomy or the background. Preserve its vivid orange color, tall tapered squid mantle with small triangular side fins, two enormous round white cartoon eyes with dark pupils, and several short soft rounded orange tentacles hanging around the face and down to the shoulders like hair.\nCreate one portrait 2:3 image. Full-body turnaround-style FRONT VIEW of MIO, a young adult female diver/operative. One front view only, neutral readable standing pose with complete hat, boots, hands and equipment inside the frame and modest clear margins. She wears a dark navy insulated cold-water dive suit with teal glowing trim, chunky boots and gloves, and a small air pack visible at the sides behind her shoulders. She holds a compact harpoon pistol pointed safely downward. On her head is the orange squid hat from the attached reference, with big cartoon eyes and soft orange tentacles framing her face and shoulders. Her face is visible and expressive, suitable for a 1990s sci-fi anime OVA heroine.\nStyle: 1990s Japanese anime OVA production character sheet, clean confident ink lines, cel shading, flat colors, restrained highlights, practical suit construction. Plain uniform light grey background. No text, no letters, no logos, no watermark, no labels, no extra views, no scenery.",
+  "refs": [
+   "squid-stickman-youtube-avatar.png (channel avatar, not in repo)"
+  ],
+  "sha": "05a43de9a459699b3996aa0b6c7963d01506ce52",
+  "source": "codex-image"
+ },
  "public/assets/audio/sfx/hornet_1.mp3": {
   "created": "2026-12-11",
   "credits": 8,
@@ -14,5 +26,23 @@
   "notes": "hero v0: diver + squid hat, joints from the original rig so HOLD/IK stay valid",
   "sha": "27ba19e99e4db59b5c0dec0ccf7bf3a7da519bb9",
   "source": "blender:tools/blender/hero.py"
+ },
+ "public/assets/tex/market/02.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; made tileable (tools/tex/tileable.py)",
+  "prompt": "Use case: stylized-concept\nAsset type: seamless repeating albedo floor texture for a three.js browser game, Sunken Fish Market zone in HYOKAI, a sunken half-frozen Japanese research city under polar ice.\nGenerate one square 1:1 image at the largest square resolution available.\nContent: an old flooded fish-market floor, worn dark blue-grey concrete with scattered small square tiles, thin frost crust in the cracks, and a few faint wet patches. Straight-down orthographic surface scan, perfectly flat with no visible depth or perspective. Even, flat, shadowless lighting: base color/albedo only, no highlights, no reflections, no cast shadows, no ambient occlusion, no vignette. Mid-dark values, low contrast, small-to-medium detail distributed evenly over the entire square. Seamlessly tileable across all opposite edges, intended to repeat every 6 meters without an obvious focal point. Subtle 1990s Japanese anime background-painting surface character, restrained material detail.\nNo text, no letters, no symbols, no objects, no people, no fish, no debris props, no horizon, no perspective.",
+  "sha": "ef3be75c9d5f0088f9c3d140e1e69faa24a3c4d6",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/02@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; made tileable (tools/tex/tileable.py)",
+  "prompt": "Use case: stylized-concept\nAsset type: seamless repeating albedo floor texture for a three.js browser game, Sunken Fish Market zone in HYOKAI, a sunken half-frozen Japanese research city under polar ice.\nGenerate one square 1:1 image at the largest square resolution available.\nContent: an old flooded fish-market floor, worn dark blue-grey concrete with scattered small square tiles, thin frost crust in the cracks, and a few faint wet patches. Straight-down orthographic surface scan, perfectly flat with no visible depth or perspective. Even, flat, shadowless lighting: base color/albedo only, no highlights, no reflections, no cast shadows, no ambient occlusion, no vignette. Mid-dark values, low contrast, small-to-medium detail distributed evenly over the entire square. Seamlessly tileable across all opposite edges, intended to repeat every 6 meters without an obvious focal point. Subtle 1990s Japanese anime background-painting surface character, restrained material detail.\nNo text, no letters, no symbols, no objects, no people, no fish, no debris props, no horizon, no perspective.",
+  "sha": "b81dd24555fa5170090633b02383e6c7e14dad3c",
+  "source": "codex-image"
  }
 }
