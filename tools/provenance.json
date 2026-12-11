@@ -1,0 +1,9 @@
+{
+ "public/assets/models/hero.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "hero v0: diver + squid hat, joints from the original rig so HOLD/IK stay valid",
+  "sha": "27ba19e99e4db59b5c0dec0ccf7bf3a7da519bb9",
+  "source": "blender:tools/blender/hero.py"
+ }
+}

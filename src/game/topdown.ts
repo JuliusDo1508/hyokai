@@ -443,7 +443,7 @@ export class TopDown {
 
   player(r: Renderer, g: Game) {
     const p = g.player;
-    if (r.cast?.has('rin')) {
+    if (r.cast?.has('hero')) {
       const dt = this.lastT < 0 ? 0 : Math.min(0.1, Math.max(0, g.time - this.lastT));
       const moved = Math.hypot(p.x - this.lastX, p.z - this.lastZ);
       const sp = dt > 0 && moved < 3 ? moved / dt : 0;
@@ -453,7 +453,7 @@ export class TopDown {
       this.runK += (Math.min(1, sp / 5.5) - this.runK) * Math.min(1, dt * 10);
       this.dt = dt;
       if (p.dashT <= 0) this.runPh = (this.runPh + (moved < 3 ? moved : 0) / lerp(WALK_STRIDE, RUN_STRIDE, this.runK)) % 1;
-      const a = r.cast.take('rin');
+      const a = r.cast.take('hero');
       const roll = p.alive ? p.rollU : -1;
       a.group.position.set(p.x, 0, p.z);
       a.group.rotation.set(0, (roll >= 0 ? Math.atan2(-p.dashX, -p.dashZ) : p.shownYaw()) + Math.PI, 0);
@@ -468,6 +468,7 @@ export class TopDown {
       if (!p.alive) this.poseFallen(a, g.mode === 'dead' ? g.modeT : 1);
       else if (roll >= 0) this.poseRoll(a, roll);
       else this.poseRin(a, p.vx, p.vz);
+      this.swayHat(a, g.time, p.alive ? this.runK : 0);
       const G = g.fx.gun;
       G.on = p.alive && !!this.muzzle;
       if (G.on && this.muzzle) {
@@ -566,6 +567,15 @@ export class TopDown {
     out.y = (h.r[1] + h.m[1]) * s;
     out.z = z - lx * sn + lz * c;
     return out;
+  }
+
+  /** The squid hat's six tentacles (hat_t0..hat_t5) swing gently, and trail back while running. */
+  private swayHat(a: Actor, t: number, runK: number) {
+    for (let i = 0; i < 6; i++) {
+      const b = a.bone['hat_t' + i];
+      if (!b) return;
+      b.rotation.x = 0.12 * Math.sin(t * 2.2 + i * 0.9) + runK * 0.35;
+    }
   }
 
   private poseRoll(a: Actor, u: number) {

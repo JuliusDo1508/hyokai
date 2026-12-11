@@ -22,3 +22,19 @@ Prompts and costs live in `tools/provenance.json`; this file is the story.
   - Hollowcore's assets sit in a local folder that git never sees, as stand-ins until ours replace them.
   - `npm run build` refuses to build while any stand-in is still in use.
   - First boot: the original game runs as-is on the stand-ins.
+
+## 2026-12-11 · Hero v0: the squid hat, built from code
+
+- **How:** `tools/blender/hero.py` stacks boxes, cylinders and spheres into 27 parts and paints them
+  with vertex colours. Each colour's alpha tells the game's toon shader what the surface is: matte,
+  gloss, metal or glow.
+- **Look:** a navy dry suit, an orange harness and knee pads, twin air tanks and teal glow strips.
+  The squid hat has two big eyes, side fins and six tentacles that hang like hair.
+- **Fit:** the joints sit exactly where the original hero's were, so the existing code for holding
+  guns, aiming and walking works untouched. Both hands grip the guns correctly on the first try.
+- **Movement:** the tentacles sway in code and trail back while running.
+- **Checks:** `python -m tools.glb.check` confirms the game's export rules. Colours come back from
+  the export exactly as painted, for example the hat orange `#F07A29`.
+- **Previews:** front, three-quarter and top renders in `art/previews/hero_*.png`.
+- **In-game screenshots** are not committed yet, because the floors around the hero are still
+  Hollowcore's stand-in art. Capture fresh ones for the video once the market zone is ours.

@@ -370,7 +370,7 @@ export class Cast {
     paint.layers.enable(CASTS);
     const ink = new THREE.SkinnedMesh(geo, this.ink);
     ink.name = 'ink';
-    const xray = new THREE.SkinnedMesh(geo, this.xray(kind === 'rin'));
+    const xray = new THREE.SkinnedMesh(geo, this.xray(kind === 'hero'));
     xray.name = 'xray';
     xray.layers.set(XRAY);
     xray.renderOrder = 1;
