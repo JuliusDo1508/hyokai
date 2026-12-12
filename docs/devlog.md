@@ -258,3 +258,34 @@ Prompts and costs live in `tools/provenance.json`; this file is the story.
   are unchanged; only names changed (HORNET → HARPOON, ARC → EEL, OVERDRIVE → ABYSS, the Matriarch → the
   Kraken Queen). So the balance is Hollowcore's, which was already tuned.
 - **Title screen** checked at desktop, phone landscape and phone portrait: the credit never covers the menu.
+
+## 2026-12-12 · Going live, co-op, new foes, a darker dungeon
+
+- **Published:** the repo went public and the game went live on GitHub Pages. Every push to main now
+  redeploys it.
+- **Co-op for 1–3 players:** a gpt-6.3-astra Codex worker built it peer-to-peer over Trystero, so there's no
+  server to pay for. Players join through open lobbies or a 5-letter code. Foes get tougher with each extra
+  diver (health ×1.6 for two players, ×2.2 for three), and downed divers can be revived. A replay of a solo
+  run with a fixed seed showed single-player unchanged.
+- **Temple redesign:** Julius's own Codex session turned the stations into drowned Greek temples, with
+  Poseidon and Talos as guardians, trial gates and route markers.
+- **Polish pass (Claude worker):**
+  - KAI's hat no longer renders inside out.
+  - Manta and Poseidon now stand out against the water.
+  - Touch buttons are at least 44 px and the title fits phones.
+  - The level geometry has no holes.
+  - The game no longer forces a page layout every frame.
+- **Five new foes:** each one asks the player for something different (Claude worker; about 280 ElevenLabs
+  credits for sounds and operator lines).
+  - **Kani:** an armoured crab with a telegraphed cleave and a slam ring. It is weak from behind.
+  - **Mimic:** an urn that bites.
+  - **Moray:** eels that work in pairs with a lightning fence between them.
+  - **Tako:** an octopus that grabs a diver and drags them in. Teammates can shoot them free.
+  - **Siren:** shields the foes around it and runs from you.
+- **Darker dungeon look:**
+  - Lower light, shadow at the room edges and pools of warm and cold light.
+  - The rock between rooms is twice as tall, and camera-side walls stay low.
+  - Floors no longer show their tiling.
+  - Settings has a Brightness slider.
+  - Combining it with the new foes exposed a bug: the crab washed out to white under lamps. The fix
+    keeps actors' colours in bright pools.
