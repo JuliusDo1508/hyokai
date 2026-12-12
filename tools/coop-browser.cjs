@@ -115,6 +115,36 @@ const wait = (page,fn,arg) => page.waitForFunction(fn,arg,{timeout:25000});
     await a.evaluate(()=>{const g=__hc.game;g.players[2].x=g.local.x;g.players[2].z=g.local.z;});
     await each(p=>wait(p,()=>__hc.game.mode==='lift'));
     console.log('all aboard');
+    await each(p=>p.waitForSelector('#implant.on'));
+    const ids=await each((p,i)=>p.locator('#implant .card').nth(i).getAttribute('data-act'));
+    await a.keyboard.press('1');
+    await b.keyboard.press('2');
+    await sleep(400);
+    assert.equal(await a.evaluate(()=>__hc.state),'implant');
+    const box = await c.locator('#implant .card').nth(2).boundingBox();
+    await c.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);
+    await each(p=>wait(p,ids=>__hc.state==='play' && __hc.game.depth===2 && __hc.game.players.every((v,i)=>v.imp(ids[i])>0),ids.map(s=>s.slice(8))));
+    console.log('individual implants',ids);
+    await a.keyboard.press('Escape');
+    const clock=await a.evaluate(()=>__hc.game.time);
+    await wait(a,time=>__hc.game.time>time+.25,clock);
+    await a.click('[data-act=resume]');
+    await a.evaluate(()=>{
+      __hc.god(false);
+      const g=__hc.game;
+      for(const p of g.players) {p.ghostT=0;g.hurtPlayer(1000,p.x,p.z,p);}
+    });
+    await each(p=>p.waitForSelector('#dead.on',{timeout:20000}));
+    await a.click('#dead [data-act=retry]');
+    await each(p=>wait(p,ids=>__hc.state==='play' && __hc.game.depth===2 && __hc.game.players.every((v,i)=>v.alive && v.imp(ids[i])>0),ids.map(s=>s.slice(8))));
+    console.log('pause, team wipe and floor retry verified');
+    await c.close();
+    await wait(a,()=>__hc.game.players.length===2);
+    await wait(b,()=>__hc.game.players.length===2);
+    await a.keyboard.press('Escape');
+    await a.click('[data-act=quit]');
+    await wait(b,()=>__hc.state==='title' && document.querySelector('#title .hint').textContent==='Host left');
+    console.log('client departure and host loss verified');
     assert.deepEqual(errors,[]);
   } catch(err) {
     for (const p of pages) console.log(await p.evaluate(()=>[window.__hc?.state, window.__hc?.game?.players.map(p=>[p.slot,p.x,p.z,p.hp,p.reviveT]),window.__hc?.game?.mode,window.__hc?.game?.aboard,window.__hc?.game?.time,document.querySelector('.screen.on')?.innerText.slice(0,300)]).catch(()=>null));

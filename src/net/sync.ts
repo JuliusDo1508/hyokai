@@ -37,9 +37,6 @@ export class Sync {
       g.fx.relay = (kind,...args) => {
         if (this.events.length<72) this.events.push([kind,...args.map(n=>Math.round(n*100)/100)]);
       };
-    } else {
-      // Locally generated floor introductions work even if asset loading spans frames.
-      this.lastSnapshot = performance.now();
     }
     session.onData = (bytes,slot) => {
       if (session.host) {

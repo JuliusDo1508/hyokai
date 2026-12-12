@@ -1875,3 +1875,7 @@ body:has(#coop.on),#coop,.listings { touch-action:pan-y; }
   .link-panel header { flex-wrap:wrap; }
   .link-panel header label { order:3; width:100%; }
 }
+
+.guest :is(#dead,#won) :is([data-act=retry],[data-act=new]) { display:none; }
+.guest :is(#dead,#won) .menu::before { content:'WAITING FOR HOST'; color:var(--g); font:16px var(--mono); }
+#implant.picked .cards { opacity:.45; pointer-events:none; }

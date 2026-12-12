@@ -193,6 +193,7 @@ export class Screens {
 
   implant(choices: ImplantDef[], levels: Record<string, number>, floor: number, pick: (id: string) => void) {
     const el = this.get('implant');
+    el.classList.remove('picked');
     (el.querySelector('.what') as HTMLElement).textContent = `BEFORE FLOOR B${floor}`;
     const cards = el.querySelector('.cards') as HTMLElement;
     cards.innerHTML = '';
@@ -260,7 +261,7 @@ export class Screens {
     const list: HTMLElement[] = [];
     if (this.current === 'settings') for (const r of this.rows) list.push(r.label);
     list.push(...(Array.from(el.querySelectorAll('.btn, .card')) as HTMLElement[]));
-    return list;
+    return list.filter(item => !item.closest('.guest #dead, .guest #won') || item.dataset.act === 'title');
   }
 
   private paint() {
