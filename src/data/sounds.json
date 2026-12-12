@@ -34,7 +34,7 @@
     "pick_ammo": { "n": 1, "gain": 0.445 },
     "pick_armor": { "n": 1, "gain": 0.55 },
     "pick_weapon": { "n": 1, "gain": 0.633 },
-    "door_open": { "n": 1, "gain": 0.191 },
+    "door_open": { "n": 1, "gain": 0.76 },
     "door_shut": { "n": 1, "gain": 0.51 },
     "lockdown": { "n": 1, "gain": 0.262 },
     "clear": { "n": 1, "gain": 0.262 },

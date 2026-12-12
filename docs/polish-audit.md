@@ -63,6 +63,27 @@ Baseline: branch `polish` at a83cdac (the temple dive is included). The **Src** 
 | market B6 (forge) | 10.8 / 16.7 | 78.3 / 108.4 |
 | core B9 (grove) | 11.7 / 16.7 | 82.7 / 124.9 |
 
+## Fix status (Phase B)
+
+| # | Status | Commit | Before / after (`docs/screens/polish/`) |
+|---|---|---|---|
+| 1 | Fixed: loft normals recalculated; hero.glb, reef.glb and pearl.glb rebuilt with the same joints and bbox | 9a5b698 | fix1-* |
+| 2 | Fixed: plum/maroon manta with coral edges; Poseidon in oxblood and bronze with a coral eye glow | dbb506a | fix2-* |
+| 3, 8, 12, 15, 17 | Fixed (CSS) | 149783b | fix3-* |
+| 7 | Fixed: the banner drops to 68% while a boss bar is up | 149783b | fix3-* |
+| 4 | Fixed. Root cause: block side faces were only built from open cells, so a block beside a flooded cell, or taller than a neighbouring block, had a hole that showed the black clear colour | 9dede28 | fix4-block-face-*, fix4-block-step-* |
+| 5 | Fixed: gold band under a marble abacus | 9dede28 | fix4-caps-* |
+| 6 | Fixed in the shader: the per-cell tone fades to neutral near cell edges (no 512 px texture needed) | 9dede28 | fix4-forge-floor-*, fix4-grove-floor-* |
+| 9 | Partly fixed: the radar and the aim reticle forced a synchronous layout every frame (about 10% of main-thread time in a busy fight). The rest is three.js skinning and matrix updates for about 50 animated actors (≈15% `updateMatrixWorld` + `multiplyMatrices`, ≈4% bone-texture upload); cutting that means animation LOD, a feature-sized change | 7f6f0ef | n/a |
+| 14 | Fixed: `door_open` gain 0.191 → 0.76 (+12 dB, about −34 LUFS effective) | this commit | n/a |
+| 13 | Left: both lines already peak near −2 dBFS, so `normalize(..., 'voice')` only reaches −22.3 / −22.6 LUFS. Raising them needs a limiter pass or a per-line gain in radio playback; neither is in the existing tools | none | n/a |
+| 11 | Left as designed: the dark pieces are the CRATER scar's "gone" plates (holes knocked in the floor) shared by every strike, not a tint bug | none | n/a |
+| 16 | Left: the frost cell edges are smoothed (9dede28); the white floes are the intended ice look | none | n/a |
+| 10 | Needs new art (below) | none | n/a |
+| 18 | Owner's call: re-record the coop-solo hashes at a83cdac. Every polish commit matches the a83cdac hashes recorded for this audit | none | n/a |
+
+Throttled (4×) timings on this machine vary ±20% from run to run. The CPU profile is the reliable before/after measure: the forced-layout share went from ~10% to 0.
+
 ## Needs new art
 
 1. **Temple versions of the station hazard props** (rack, console, cryo pod, heal tank, fridge, hazard crate). Prompt for a Codex model or texture run:
