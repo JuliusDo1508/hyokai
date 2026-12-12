@@ -76,8 +76,8 @@ Each zone has a `mood` in `themes.ts`. All six zones get darker but keep their o
   A room's own east, west and north walls lean outward, away from its floor.
 - Step faces close the joins between high and low rock. Columns, braziers, reefs, gardens and fish on
   the rock stand on the new height. Door gates are unchanged (3 m, the existing `wallH` scale).
-  Wall signs (floors 7–9) and the lift gate line up exactly as before: same height and place, and they
-  now stand against a wall at least as tall as before.
+  Wall signs (floors 7–9), wall props (lockers, vending) and the lift gate line up exactly as before:
+  same height and place, now standing against a wall at least as tall as before.
 - What remains is rock between rooms, seen at the side of the screen. A 1.5 m wall X metres to the
   side of the camera covers a strip of floor just beyond its far face. These widths were measured with
   the live camera; the visible half-width at the player's depth is 14.6 m at 844×390 and 10.8 m at
@@ -117,8 +117,8 @@ No new images. The top-down floor is mostly procedural, with the zone texture ad
 ## Readability (`src/render/shaders.ts`, `src/render/cast.ts`)
 
 - Exposure and vignette spare bright pixels: exposure blends back to 1 for source peaks 0.8…1.6, and
-  the vignette loses 65 % of its strength there. Bullets, telegraphs, glows and pickups keep full
-  strength against the darker floor.
+  the vignette loses 65 % of its strength there. Bullets, telegraphs, glows and pickups keep most of
+  their strength (a bullet core near 1.3 keeps about 94 %), and all of it above 1.6.
 - Actors (hero, foes, lit sprites) get `uActorK` = 1/expo, capped at 1.25, plus a little more rim
   (0.3 → about 0.3 + 0.8 × (uActorK − 1)). They keep their old brightness while the world around them
   is darker, so contrast improves (`fight-*-after.jpg`).
