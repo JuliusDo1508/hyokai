@@ -16,15 +16,15 @@
  {
   "type": "sfx",
   "out": "public/assets/audio/sfx/reload_cell_1.mp3",
-  "prompt": "Coil rifle reload: a spent power cell ejects with a hiss, a new heavy battery cell slides in and locks with a solid clunk, then a short rising electric whine as it charges. Single sound effect, close up, no music.",
-  "seconds": 1.7,
+  "prompt": "Coil rifle reload, three clear steps: a spent power cell pops out with a short pressurised hiss, a heavy new battery cell slides in and locks with a solid metal clunk, then a quick rising electric charging whine. Single sound effect, close up, no music.",
+  "seconds": 2.0,
   "listen": "a weapon reload: cell ejects with a hiss, a new cell clunks in, a rising electric whine"
  },
  {
   "type": "sfx",
   "out": "public/assets/audio/sfx/ox_shot_1.mp3",
-  "prompt": "A heavy robot arm cannon fires one shell: a deep muffled cannon boom with a pressurised water whoosh. Single sound effect, close up, no music.",
-  "seconds": 0.8,
+  "prompt": "Deep underwater cannon shot: one single low, muffled BOOM like a depth charge, followed by a short rushing whoosh of water. Heavy and low, no clicks, no electronic sounds. Single sound effect, close up, no music.",
+  "seconds": 1.0,
   "listen": "one heavy cannon shot: a deep muffled boom and a whoosh"
  },
  {
@@ -37,8 +37,8 @@
  {
   "type": "sfx",
   "out": "public/assets/audio/sfx/doll_alert_1.mp3",
-  "prompt": "An eerie android notices an intruder: a soft, high, glassy chime shimmer like wind bells heard underwater, then a cold electronic hum. Single sound effect, close up, no music.",
-  "seconds": 1.2,
+  "prompt": "An eerie android notices an intruder: a soft, high, clean glassy chime shimmer like crystal wind bells, then a low, steady, cold electronic hum. Clean recording, no static, no noise bursts. Single sound effect, close up, no music.",
+  "seconds": 1.4,
   "listen": "an eerie glassy chime shimmer followed by a cold electronic hum"
  },
  {
@@ -72,22 +72,22 @@
  {
   "type": "sfx",
   "out": "public/assets/audio/sfx/boss_hit_1.mp3",
-  "prompt": "A bullet strikes the heavy armoured hull of a giant machine: one deep metallic clang with a short ringing tail. Single sound effect, close up, no music.",
-  "seconds": 0.6,
+  "prompt": "A heavy shell strikes the thick armour of a gigantic machine: one very deep, low, heavy metallic clang like a sledgehammer on a ship's hull, with a dull low ringing tail. Low and weighty, no high ping, no click. Single sound effect, close up, no music.",
+  "seconds": 0.8,
   "listen": "one deep metallic clang on heavy armour"
  },
  {
   "type": "sfx",
   "out": "public/assets/audio/sfx/boss_hit_2.mp3",
-  "prompt": "A bullet strikes the heavy armoured hull of a giant machine: one deep metallic clang with a short ringing tail. Single sound effect, close up, no music.",
-  "seconds": 0.6,
+  "prompt": "A heavy round hits a giant armoured hull: a deep, dull, booming metal thunk with a low resonant ring, like striking a thick iron bulkhead. Low and weighty, no bright ping. Single sound effect, close up, no music.",
+  "seconds": 0.8,
   "listen": "one deep metallic clang on heavy armour"
  },
  {
   "type": "sfx",
   "out": "public/assets/audio/sfx/boss_die_1.mp3",
-  "prompt": "A giant mechanical kraken is destroyed: a long collapsing metallic groan, cascading explosions and crackling electricity, then heavy hull plates crashing down and a rush of rising bubbles as it sinks. Single sound effect, close up, no music.",
-  "seconds": 4.2,
+  "prompt": "A giant mechanical kraken is destroyed: a long, deep collapsing metallic groan, cascading explosions with crackling electricity, heavy hull plates crashing down, then a slow fading rumble and a rush of bubbles that dies away naturally. Single sound effect, no music.",
+  "seconds": 5.5,
   "listen": "a long giant-machine death: collapsing metallic groan, explosions, electric crackle, crashing plates, bubbles"
  },
  {
@@ -100,8 +100,8 @@
  {
   "type": "sfx",
   "out": "public/assets/audio/sfx/spindle_spin_1.mp3",
-  "prompt": "A floating spiked turret spins up its ring and sprays shots: a rising mechanical whirr with rapid soft pops. Single sound effect, close up, no music.",
-  "seconds": 1.0,
+  "prompt": "A floating spiked turret spins up: a motor whirr that rises steadily in pitch, with a rapid series of soft popping shots on top of it. Single sound effect, close up, no music.",
+  "seconds": 1.2,
   "listen": "a rising mechanical whirr with rapid soft pops"
  },
  {
@@ -114,15 +114,15 @@
  {
   "type": "sfx",
   "out": "public/assets/audio/sfx/quake_1.mp3",
-  "prompt": "A giant tentacle slams down on a frozen floor: a deep heavy ground impact boom, rumbling, cracking ice and falling debris. Single sound effect, close up, no music.",
+  "prompt": "Huge heavy body slam on a frozen floor: one massive low BOOM thud that shakes the ground, a short deep rumble, and sharp ice cracking right after. Heavy and physical. Single sound effect, close up, no music.",
   "seconds": 1.4,
   "listen": "a heavy ground slam: deep impact boom, rumble, cracking ice"
  },
  {
   "type": "sfx",
   "out": "public/assets/audio/sfx/quake_rise_1.mp3",
-  "prompt": "A deep rumble rising from beneath a frozen floor: ice creaking and cracking, building up tension. Single sound effect, close up, no music.",
-  "seconds": 1.0,
+  "prompt": "A deep rumble rising from beneath a frozen floor: it starts very quietly and swells louder, with ice creaking and cracking as tension builds. Smooth fade-in, no click at the start. Single sound effect, no music.",
+  "seconds": 1.6,
   "listen": "a rising deep rumble with creaking, cracking ice"
  },
  {
