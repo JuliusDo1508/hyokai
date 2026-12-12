@@ -22,7 +22,7 @@ from tools.glb.read import read_glb
 
 FLOOR_MIN, FLOOR_MAX = -0.004, 0.02
 # The game lifts these into the air itself, so their model space is not tied to the floor.
-AIRBORNE = {"gnat", "kite", "spindle", "matriarch"}
+AIRBORNE = {"gnat", "kite", "spindle", "matriarch", "moray", "siren"}
 
 
 def is_grounded(kind: str) -> bool:

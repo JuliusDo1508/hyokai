@@ -10,6 +10,14 @@ import type { TopDown } from './topdown';
 export const EYE = 1.62;
 export const RADIUS = 0.32;
 export const ROLL = 0.36;
+/** A tako's hold: a roll breaks it only after GRAB_LOCK seconds, and it never lasts past GRAB_MAX. */
+export const GRAB_LOCK = 0.5;
+export const GRAB_MAX = 1.5;
+/** after a release the same diver cannot be grabbed again for this long */
+export const GRAB_IMMUNE = 3;
+/** how far from the tako the pull stops, and how fast it drags */
+const GRAB_NEAR = 1.15;
+const GRAB_PULL = 3.4;
 
 export interface MoveInput {
   mx: number;
@@ -58,6 +66,17 @@ export class Player {
   dashX = 0;
   dashZ = 0;
   ghostT = 0;
+  /** seconds held by a tako (0 = free), and the point the tentacle pulls toward */
+  grabT = 0;
+  grabX = 0;
+  grabZ = 0;
+  grabCd = 0;
+  /** host only: the foe holding this diver, and set when a roll broke its hold */
+  grabBy: Foe | null = null;
+  grabBroke = false;
+  /** a moray fence's slow, and (host only) the fence's damage tick */
+  slowT = 0;
+  zapT = 0;
   rolled = false;
   caughtShot = false;
   get perfectWindow() {
@@ -154,6 +173,22 @@ export class Player {
     }
     this.dashCd -= dt;
     this.ghostT -= dt;
+    this.grabCd = Math.max(0, this.grabCd - dt);
+    this.slowT = Math.max(0, this.slowT - dt);
+    if (this.grabT > 0) {
+      this.grabT += dt;
+      if (inp.dash && this.grabT >= GRAB_LOCK && this.dashCd <= 0 && this.alive) this.release(true);
+      else {
+        // Held: no steering and no roll yet; the tentacle drags the diver in.
+        const gx = this.grabX - this.x;
+        const gz = this.grabZ - this.z;
+        const gl = Math.hypot(gx, gz);
+        const pull = gl > GRAB_NEAR ? Math.min(GRAB_PULL, (gl - GRAB_NEAR) * 8) : 0;
+        wx = gl > 1e-4 ? (gx / gl) * (pull / this.speed) : 0;
+        wz = gl > 1e-4 ? (gz / gl) * (pull / this.speed) : 0;
+        inp = { ...inp, dash: false };
+      }
+    }
     if (inp.dash && this.dashCd <= 0 && this.alive) {
       const l = Math.hypot(wx, wz);
       this.dashX = l > 0.2 ? wx / l : fx;
@@ -166,7 +201,7 @@ export class Player {
       this.rolled = true;
       sfx('roll', 0.9);
     }
-    const speed = this.speed;
+    const speed = this.speed * (this.slowT > 0 && this.grabT === 0 ? 0.55 : 1);
     if (this.dashT > 0) {
       this.dashT -= dt;
       const u = 1 - Math.max(0, this.dashT) / ROLL;
@@ -202,6 +237,21 @@ export class Player {
     }
     const side = (this.vx * rx + this.vz * rz) / speed;
     this.roll += (-side * 0.018 - this.roll) * Math.min(1, dt * 6);
+  }
+
+  /** Let go of a tako's hold: a short shove away from it, then a few seconds when it cannot grab again. */
+  release(rolled = false) {
+    if (this.grabT <= 0) return;
+    this.grabT = 0;
+    this.grabCd = GRAB_IMMUNE;
+    this.grabBroke = rolled;
+    if (!rolled) {
+      const dx = this.x - this.grabX;
+      const dz = this.z - this.grabZ;
+      const l = Math.hypot(dx, dz) || 1;
+      this.vx = (dx / l) * 9;
+      this.vz = (dz / l) * 9;
+    }
   }
 
   heal(n: number) {

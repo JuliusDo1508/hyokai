@@ -41,6 +41,11 @@ const playerFields = [
   'reviveT',
   'pickFlash',
   'whiteFlash',
+  'grabT',
+  'grabX',
+  'grabZ',
+  'grabCd',
+  'slowT',
 ] as const;
 const foeFields = [
   'y',
@@ -69,7 +74,10 @@ const foeFields = [
   'tz',
   'kbx',
   'kbz',
+  'shield',
 ] as const;
+/** foes whose current move is named by `pattern` */
+const patterned = new Set<EnemyKind>(['matriarch', 'brood', 'kani', 'mimic', 'moray', 'tako', 'siren']);
 const stats = ['kills', 'shots', 'hits', 'time', 'damage', 'floors', 'score', 'chain'] as const;
 const beam = ['x', 'y', 'z', 'a', 'len'] as const;
 
@@ -137,11 +145,11 @@ function writeFoes(w: Writer, g: Game, full: boolean) {
     }
     w.int(2 + kinds.indexOf(f.kind));
     w.int(f.room);
-    w.int(+f.elite | (+f.awake << 1) | (+f.champion << 2) | (+f.courier << 3) | (+f.moving << 4));
+    w.int(+f.elite | (+f.awake << 1) | (+f.champion << 2) | (+f.courier << 3) | (+f.moving << 4) | (+f.dormant << 5));
     w.int(states.indexOf(f.state));
     w.numbers(f.x, f.z);
     put(w, f, foeFields);
-    if (f.kind === 'matriarch' || f.kind === 'brood') w.text(f.pattern);
+    if (patterned.has(f.kind)) w.text(f.pattern);
   }
 }
 
@@ -174,8 +182,9 @@ function readFoes(r: Reader, g: Game, move: MoveReplica) {
     f.champion = !!(flags & 4);
     f.courier = !!(flags & 8);
     f.moving = !!(flags & 16);
+    f.dormant = !!(flags & 32);
     get(r, f, foeFields);
-    if (kind === 'matriarch' || kind === 'brood') f.pattern = r.text();
+    if (patterned.has(kind)) f.pattern = r.text();
     if (kind === 'matriarch') g.boss = f;
     if (f.courier) g.courier = f;
     move(f, x, z);

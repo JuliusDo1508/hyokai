@@ -44,7 +44,7 @@ import { mountRotateHint } from './ui/rotate';
 import { qualityFor as presetQuality } from './render/quality';
 
 const params = new URLSearchParams(location.search);
-const CAST_MODELS = ['hero', 'warden', 'skitter', 'kite', 'doll', 'spindle', 'ox', 'matriarch', 'sentry', 'bulwark', 'mortar', 'gnat', 'lancer', 'tick', 'ram', 'auger', 'brood'];
+const CAST_MODELS = ['hero', 'warden', 'skitter', 'kite', 'doll', 'spindle', 'ox', 'matriarch', 'sentry', 'bulwark', 'mortar', 'gnat', 'lancer', 'tick', 'ram', 'auger', 'brood', 'kani', 'mimic', 'moray', 'tako', 'siren'];
 const PICKUP_MODELS = ['health', 'healthBig', 'armor', 'armorBig', 'ammoBullets', 'ammoShells', 'ammoCells', 'wKestrel', 'wBreaker', 'wLance'].map((k) => 'pk_' + k);
 const DEBUG = params.has('debug');
 // HYŌKAI is top-down only: the original's first-person mode (?fps) and its gun-view atlases are not shipped.

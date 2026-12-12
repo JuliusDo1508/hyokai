@@ -9,6 +9,7 @@ import { poseExtra } from './pose_extra';
 import { skinKey } from '../render/skins';
 import { poseSea } from '../render/seaCast';
 import { poseMore } from './pose_more';
+import { poseFoes2 } from './pose_foes2';
 import { WRECK_HOLD, Wreck, partCentre } from './wreck';
 
 export const TD_WALL_H = 3.0;
@@ -126,7 +127,9 @@ const GAIT: Record<string, { duty: number; lift: number; half: number }> = {
   doll: { duty: 0.38, lift: 0.15, half: 0.075 },
   ox: { duty: 0.52, lift: 0.17, half: 0.3 },
 };
-const SHADOW_K: Record<string, number> = { skitter: 3.0, ox: 1.8, matriarch: 1.3, gnat: 1.5, tick: 2.6, ram: 2.0, auger: 2.3, brood: 1.7 };
+/** foes drawn bigger than their rig: the kani is a brute */
+const MODEL_K: Record<string, number> = { kani: 1.35 };
+const SHADOW_K: Record<string, number> = { skitter: 3.0, ox: 1.8, matriarch: 1.3, gnat: 1.5, tick: 2.6, ram: 2.0, auger: 2.3, brood: 1.7, kani: 2.3, mimic: 2.0, moray: 2.2, tako: 2.4, siren: 2.2 };
 
 function walkK(f: Foe) {
   const v = f.def.speed || 1;
@@ -408,7 +411,7 @@ export class TopDown {
     const a = r.cast!.take(guardian(f) ?? skinKey(f.kind, r.themeKey, (k) => r.cast!.has(k)));
     a.group.position.set(f.x, f.def.fly ? f.y : 0, f.z);
     a.group.rotation.set(0, Math.PI / 2 - f.face, 0);
-    a.group.scale.setScalar(this.modelScale * f.scale * (1 + f.punch * f.punch * 0.05));
+    a.group.scale.setScalar(this.modelScale * (MODEL_K[f.kind] ?? 1) * f.scale * (1 + f.punch * f.punch * 0.05));
     a.paint.uniforms.uFlash.value = f.flash * f.flash * (f.kind === 'matriarch' ? 0.32 : 0.9);
     a.group.updateMatrixWorld(true);
     if (guardian(f) || f.kind === 'manta' || f.kind === 'medusa') poseSea(a, f, t);
@@ -419,7 +422,7 @@ export class TopDown {
     else if (f.kind === 'spindle') this.poseSpindle(a, f, t);
     else if (f.kind === 'ox') this.poseOx(a, f, t);
     else if (f.kind === 'matriarch') this.poseMatriarch(a, f, t);
-    else if (!poseMore(a, f, t)) poseExtra(a, f, t);
+    else if (!poseFoes2(a, f, t) && !poseMore(a, f, t)) poseExtra(a, f, t);
     a.group.updateMatrixWorld(true);
     if (f.kind === 'matriarch' && !guardian(f)) {
       const pods = (f.pods ??= []);

@@ -79,6 +79,11 @@ export const DEBRIS: Record<EnemyKind, string[]> = {
   ram: ['#9e3a2c', '#2b2c32', '#e4e0d5', '#f2c11b'],
   auger: ['#3d5154', '#567174', '#b4692e', '#2b2c32'],
   brood: ['#34363c', '#c99331', '#19191d', '#ffb54d'],
+  kani: ['#b8432c', '#e9e2d6', '#3a2a2a', '#ff4a3d'],
+  mimic: ['#e06a2e', '#ffbb47', '#1a1416', '#ff4a3d'],
+  moray: ['#2c2438', '#e8c642', '#4b3d5c', '#fff3b0'],
+  tako: ['#8e3a6e', '#f0c7d6', '#4e1f40', '#ff4a3d'],
+  siren: ['#efe6f2', '#6a4c8c', '#d7a24a', '#ff4a3d'],
 };
 
 export const FOES: Record<EnemyKind, FoeDef> = {
@@ -100,6 +105,11 @@ export const FOES: Record<EnemyKind, FoeDef> = {
   ram: { hp: 170, speed: 2.6, radius: 0.6, pain: 0.12, cooldown: [2.0, 3.0], range: [3, 15], cy: 0.85, half: 0.85, sight: 28, alert: 'ram_rev', die: 'robot_die', score: 240 },
   auger: { hp: 120, speed: 2.2, radius: 0.5, pain: 0.3, cooldown: [1.2, 2.0], range: [0, 15], cy: 0.6, half: 0.6, sight: 26, alert: 'auger_dig', die: 'robot_die', score: 220 },
   brood: { hp: 360, speed: 1.4, radius: 0.9, pain: 0.08, cooldown: [3.2, 4.2], range: [6, 16], cy: 0.9, half: 0.9, sight: 26, alert: 'warden_alert', die: 'boom', score: 380 },
+  kani: { hp: 260, speed: 1.7, radius: 0.8, pain: 0.05, cooldown: [1.1, 1.7], range: [0, 2.5], cy: 0.62, half: 0.62, sight: 24, alert: 'kani_clack', die: 'robot_die', score: 300 },
+  mimic: { hp: 90, speed: 3.8, radius: 0.46, pain: 0.3, cooldown: [1.5, 2.3], range: [0, 2.2], cy: 0.74, half: 0.74, sight: 22, alert: 'mimic_wake', die: 'break_glass', score: 160 },
+  moray: { hp: 70, speed: 2.6, radius: 0.38, pain: 0.35, cooldown: [3.0, 4.0], range: [4, 11], cy: 0, half: 0.3, fly: 0.75, deadY: 0.12, sight: 26, alert: 'moray_fence', die: 'drone_die', score: 140 },
+  tako: { hp: 140, speed: 2.4, radius: 0.55, pain: 0.25, cooldown: [2.2, 3.0], range: [4, 8], cy: 0.6, half: 0.6, sight: 26, alert: 'tako_lash', die: 'drone_die', score: 230 },
+  siren: { hp: 80, speed: 3.4, radius: 0.42, pain: 0.5, cooldown: [1.8, 2.6], range: [9, 14], cy: 0, half: 0.62, fly: 1.25, deadY: 0.3, sight: 30, alert: 'siren_song', die: 'drone_die', score: 210 },
 };
 
 export interface ImplantDef {

@@ -75,7 +75,15 @@
     "ram_crash": { "n": 1, "gain": 1.0 },
     "auger_dig": { "n": 1, "gain": 0.313 },
     "auger_burst": { "n": 1, "gain": 0.681 },
-    "brood_hatch": { "n": 1, "gain": 0.35 }
+    "brood_hatch": { "n": 1, "gain": 0.35 },
+    "kani_clack": { "n": 1, "gain": 1.0 },
+    "kani_slam": { "n": 1, "gain": 0.66 },
+    "mimic_wake": { "n": 1, "gain": 1.0 },
+    "tako_lash": { "n": 1, "gain": 0.6 },
+    "tako_grab": { "n": 1, "gain": 1.0 },
+    "moray_fence": { "n": 1, "gain": 0.36 },
+    "siren_song": { "n": 1, "gain": 0.72 },
+    "bubble_pop": { "n": 1, "gain": 0.35 }
   },
   "music": {
     "title": { "gain": 0.592 },

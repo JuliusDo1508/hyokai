@@ -32,6 +32,12 @@ PARTS: dict[str, list[str]] = {
     'skitter': ['saw', 'head', 'shin_BL', 'leg_BL', 'shin_BR', 'leg_BR', 'shin_FL', 'leg_FL', 'shin_FR', 'leg_FR', 'tail', 'body'],
     'spindle': ['claw_0', 'claw_1', 'claw_2', 'arm_0', 'arm_1', 'arm_2', 'collar', 'body'],
     'tick': ['head', 'lamp', 'leg_BL', 'leg_BR', 'leg_FL', 'leg_FR', 'leg_ML', 'leg_MR', 'body'],
+    'kani': ['body', 'eye_L', 'eye_R', 'arm_L', 'claw_L', 'pincer_L', 'arm_R', 'claw_R', 'pincer_R',
+             'leg_FL', 'leg_ML', 'leg_BL', 'leg_FR', 'leg_MR', 'leg_BR'],
+    'mimic': ['body', 'lid', 'leg_FL', 'leg_FR', 'leg_BL', 'leg_BR'],
+    'moray': ['seg_0', 'jaw', 'seg_1', 'seg_2', 'seg_3', 'seg_4', 'seg_5', 'fin'],
+    'tako': ['mantle', 'eye_L', 'eye_R'] + [f'arm_{i}' for i in range(8)] + [f'tip_{i}' for i in range(8)],
+    'siren': ['torso', 'head', 'hair', 'arm_L', 'hand_L', 'arm_R', 'hand_R', 'tail_0', 'tail_1', 'tail_2', 'tail_3', 'fin'],
     'warden': ['head', 'hand_L', 'forearm_L', 'upperarm_L', 'gun', 'hand_R', 'forearm_R', 'upperarm_R', 'chest', 'foot_L', 'shin_L', 'thigh_L', 'foot_R', 'shin_R', 'thigh_R', 'hips'],
 }
 PARTS["hero"] = PARTS["rin"] + ["hat"] + [f"hat_t{i}" for i in range(6)]

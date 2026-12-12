@@ -1,0 +1,58 @@
+[
+ {
+  "type": "sfx",
+  "out": "public/assets/audio/sfx/kani_clack_1.mp3",
+  "prompt": "A huge armoured crab raises its claws to strike: two heavy chitin claws clack together twice, sharp and hollow, with a wet crunch of shell plates grinding. Underwater, close up. Single sound effect, no music.",
+  "seconds": 0.8,
+  "listen": "a giant crab's heavy claws clacking together twice, with shell plates grinding"
+ },
+ {
+  "type": "sfx",
+  "out": "public/assets/audio/sfx/kani_slam_1.mp3",
+  "prompt": "A giant crab slams both claws into a stone floor under the sea: one deep heavy thud, a crack of breaking ice and stone, and a short rolling shockwave rumble through the water. Single sound effect, close up, no music.",
+  "seconds": 1.2,
+  "listen": "a heavy ground slam: a deep thud, cracking ice and stone, a short rumble"
+ },
+ {
+  "type": "sfx",
+  "out": "public/assets/audio/sfx/mimic_wake_1.mp3",
+  "prompt": "A clay urn suddenly comes alive: a sharp ceramic crack and scrape, a lid lifting with a stony grind, and a short wet monstrous hiss. Startling. Single sound effect, close up, no music.",
+  "seconds": 0.9,
+  "listen": "a ceramic crack and scrape, a stone lid grinding open, then a wet monster hiss"
+ },
+ {
+  "type": "sfx",
+  "out": "public/assets/audio/sfx/tako_lash_1.mp3",
+  "prompt": "An octopus tentacle whips out fast through water: a quick rubbery whoosh and a wet slap at the end. Single sound effect, close up, no music.",
+  "seconds": 0.6,
+  "listen": "a fast rubbery tentacle whip whoosh ending in a wet slap"
+ },
+ {
+  "type": "sfx",
+  "out": "public/assets/audio/sfx/tako_grab_1.mp3",
+  "prompt": "A big octopus tentacle grabs a diver: a thick wet squelch of suction cups gripping tight, a rubbery stretch and a short pop of suction. Single sound effect, close up, no music.",
+  "seconds": 0.8,
+  "listen": "a wet squelch of suction cups gripping, a rubbery stretch, a suction pop"
+ },
+ {
+  "type": "sfx",
+  "out": "public/assets/audio/sfx/moray_fence_1.mp3",
+  "prompt": "An electric eel charges a lightning arc: a rising buzzing hum that snaps into a sharp crackling electric zap with sizzling sparks underwater. Single sound effect, close up, no music.",
+  "seconds": 1.0,
+  "listen": "a rising electric hum snapping into a crackling zap with sizzling sparks"
+ },
+ {
+  "type": "sfx",
+  "out": "public/assets/audio/sfx/siren_song_1.mp3",
+  "prompt": "An eerie underwater siren sings one haunting wordless note: a soft high female voice rising and falling, with a shimmering glassy chime and a gentle bubbling reverb. Single sound effect, no music, no words.",
+  "seconds": 1.4,
+  "listen": "a haunting wordless high female note with a glassy shimmer and bubbles"
+ },
+ {
+  "type": "sfx",
+  "out": "public/assets/audio/sfx/bubble_pop_1.mp3",
+  "prompt": "A large magic bubble shield bursts underwater: one crisp round pop with a short sparkling glassy shimmer and a few tiny bubbles. Single sound effect, close up, no music.",
+  "seconds": 0.5,
+  "listen": "one crisp bubble pop with a short glassy sparkle"
+ }
+]

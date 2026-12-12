@@ -1,0 +1,30 @@
+[
+ {
+  "type": "sfx",
+  "out": "public/assets/audio/sfx/kani_clack_1.mp3",
+  "prompt": "Foley: two thick lobster shells knocked hard together twice, a hollow organic clack-clack, then a short creak of a crab's joint. Natural sounds only, no electronics, no metal. Single sound effect, close up, no music.",
+  "seconds": 0.8,
+  "listen": "a giant crab's heavy claws clacking together twice, with shell plates grinding"
+ },
+ {
+  "type": "sfx",
+  "out": "public/assets/audio/sfx/kani_slam_1.mp3",
+  "prompt": "Huge heavy impact: a giant monster smashes the ground, a deep booming low thud, stone and ice cracking apart, then a rumbling shockwave. Loud, low and powerful. Single sound effect, close up, no music.",
+  "seconds": 1.2,
+  "listen": "a heavy ground slam: a deep thud, cracking ice and stone, a short rumble"
+ },
+ {
+  "type": "sfx",
+  "out": "public/assets/audio/sfx/mimic_wake_1.mp3",
+  "prompt": "Foley: a terracotta clay pot cracks and its heavy clay lid scrapes open, then an animal-like wet throaty hiss from inside the pot. Natural sounds, no electronics. Single sound effect, close up, no music.",
+  "seconds": 1.0,
+  "listen": "a ceramic crack and scrape, a stone lid grinding open, then a wet monster hiss"
+ },
+ {
+  "type": "sfx",
+  "out": "public/assets/audio/sfx/moray_fence_1.mp3",
+  "prompt": "Electricity: a low buzzing electric hum rising in pitch for half a second, then a loud crackling arc of lightning with sizzling sparks that fades out. Single sound effect, close up, no music.",
+  "seconds": 1.2,
+  "listen": "a rising electric hum snapping into a crackling zap with sizzling sparks"
+ }
+]

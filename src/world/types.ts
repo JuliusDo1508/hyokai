@@ -24,7 +24,7 @@ export type RoomRole = 'holdout' | 'generator' | 'vault' | 'gauntlet' | 'courier
 /** What unlocks the lift on a floor, besides clearing the room it is in. */
 export type FloorObjective = 'lift' | 'generators' | 'keycard' | 'boss';
 
-export type EnemyKind = 'warden' | 'skitter' | 'kite' | 'ox' | 'doll' | 'spindle' | 'matriarch' | 'sentry' | 'bulwark' | 'mortar' | 'gnat' | 'lancer' | 'tick' | 'ram' | 'auger' | 'brood' | 'medusa' | 'manta';
+export type EnemyKind = 'warden' | 'skitter' | 'kite' | 'ox' | 'doll' | 'spindle' | 'matriarch' | 'sentry' | 'bulwark' | 'mortar' | 'gnat' | 'lancer' | 'tick' | 'ram' | 'auger' | 'brood' | 'medusa' | 'manta' | 'kani' | 'mimic' | 'moray' | 'tako' | 'siren';
 
 export interface Spawn {
   kind: EnemyKind;
@@ -33,7 +33,12 @@ export interface Spawn {
   elite?: boolean;
   /** carries the lift keycard, and runs rather than fights */
   courier?: boolean;
+  /** which way it faces when it starts out (a mimic keeps its urn's turn) */
+  face?: number;
 }
+
+/** New kinds that only the foes2 placement pass puts on a floor, in the order they are introduced. */
+export const FOES2_KINDS = ['mimic', 'kani', 'moray', 'tako', 'siren'] as const;
 
 export interface Room {
   id: number;
@@ -55,6 +60,8 @@ export interface Room {
   trial?: 'champion' | 'storm';
   /** where the uplink or generator stands, for the rooms that have one */
   hold?: { x: number; z: number };
+  /** urns that are really mimics: spawned dormant with the room, outside its waves */
+  mimics?: Spawn[];
 }
 
 /** A lane a train runs down: `fixed` is the lane's centre across it, `a0`..`a1` its ends along it. */

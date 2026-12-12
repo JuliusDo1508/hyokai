@@ -2,6 +2,7 @@ import { Rng, hashSeed } from '../core/rng';
 import { isBossFloor, themeFor, type RoomStyle, type Theme } from '../data/themes';
 import { propFoot, propKit, propLight, type Foot } from '../world/props';
 import { TEMPLATES, variants } from './templates';
+import { foes2Pass } from './foes2_place';
 import {
   C,
   CELL,
@@ -25,7 +26,7 @@ import {
 const W = 64;
 const H = 64;
 
-const COST: Record<EnemyKind, number> = { medusa: 1.5, manta: 1.8, skitter: 1, kite: 1.5, warden: 2, doll: 3, spindle: 3.5, ox: 6, matriarch: 99, sentry: 2.5, bulwark: 4, mortar: 3.5, gnat: 2.5, lancer: 3, tick: 1.5, ram: 4, auger: 3.5, brood: 6.5 };
+const COST: Record<EnemyKind, number> = { medusa: 1.5, manta: 1.8, skitter: 1, kite: 1.5, warden: 2, doll: 3, spindle: 3.5, ox: 6, matriarch: 99, sentry: 2.5, bulwark: 4, mortar: 3.5, gnat: 2.5, lancer: 3, tick: 1.5, ram: 4, auger: 3.5, brood: 6.5, kani: 4, mimic: 2, moray: 2, tako: 3, siren: 3 };
 
 export const SIGN_LIGHT: Record<string, [number, number, number] | null> = {
   neon_ramen: [1.0, 0.5, 0.18],
@@ -108,7 +109,10 @@ export function generateFloor(seed: number, depth: number): FloorPlan {
   for (let attempt = 0; attempt < 8; attempt++) {
     genStats.tries++;
     const plan = tryFloor(hashSeed(seed, depth, attempt), seed, depth);
-    if (plan) return plan;
+    if (plan) {
+      foes2Pass(plan, seed, depth, (k) => COST[k]);
+      return plan;
+    }
   }
   throw new Error('could not build a floor');
 }
@@ -1649,7 +1653,7 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
     return k;
   };
   const weights = (k: EnemyKind): number =>
-    ({ medusa: 1.05, manta: 1.05, skitter: 1.2, warden: 1.1, kite: 0.75, doll: depth >= 4 ? 1 : 0.6, spindle: depth >= 4 ? 0.8 : 0.45, ox: depth >= 5 ? 0.6 : 0.35, matriarch: 0, sentry: 0.5, bulwark: depth >= 5 ? 0.7 : 0.5, mortar: 0.5, gnat: 0.7, lancer: 0.45, tick: depth >= 5 ? 0.45 : 0.3, ram: depth >= 5 ? 0.6 : 0.45, auger: depth >= 5 ? 0.6 : 0.4, brood: depth >= 6 ? 0.4 : 0.3 })[k];
+    ({ medusa: 1.05, manta: 1.05, skitter: 1.2, warden: 1.1, kite: 0.75, doll: depth >= 4 ? 1 : 0.6, spindle: depth >= 4 ? 0.8 : 0.45, ox: depth >= 5 ? 0.6 : 0.35, matriarch: 0, sentry: 0.5, bulwark: depth >= 5 ? 0.7 : 0.5, mortar: 0.5, gnat: 0.7, lancer: 0.45, tick: depth >= 5 ? 0.45 : 0.3, ram: depth >= 5 ? 0.6 : 0.45, auger: depth >= 5 ? 0.6 : 0.4, brood: depth >= 6 ? 0.4 : 0.3, kani: 0, mimic: 0, moray: 0, tako: 0, siren: 0 })[k];
 
   const fillWave = (budget: number, cellsPool: number[], elite: number): Spawn[] => {
     const kinds = roster();

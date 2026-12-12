@@ -6,6 +6,8 @@ import { CELL, type EnemyKind, type Room } from '../world/types';
 import { LANE, type BulletSpec } from './bullets';
 import type { Fx } from './fx';
 import type { FlowField } from './nav';
+import { attack2, die2, damage2, hunt2, isFoes2, tick2, wake2 } from './foes2';
+import type { Player } from './player';
 
 export type FoeState = 'spawn' | 'idle' | 'chase' | 'attack' | 'hit' | 'dead' | 'blink' | 'dig';
 
@@ -25,7 +27,7 @@ export interface FoeWorld {
   fireRate: number;
   inView(x: number, z: number): boolean;
   bullet(x: number, y: number, z: number, a: number, spec: BulletSpec): void;
-  hurtPlayer(dmg: number, fromX: number, fromZ: number): void;
+  hurtPlayer(dmg: number, fromX: number, fromZ: number, p?: Player): void;
   sfx(name: string, x: number, z: number, vol?: number): void;
   spawnFoe(kind: EnemyKind, x: number, z: number, room: number, mother?: Foe): Foe | null;
   detonate(f: Foe): void;
@@ -38,10 +40,13 @@ export interface FoeWorld {
   strike(x: number, z: number, dmg: number): void;
   erupt(x: number, z: number, dmg: number): void;
   slam(x: number, z: number, r: number, dmg: number): void;
+  /** the diver this foe is acting on (the nearest one in co-op), and all of them */
+  readonly player: Player;
+  readonly players: readonly Player[];
 }
 
 const EYE = 1.6;
-const tmp = { x: 0, z: 0 };
+export const tmp = { x: 0, z: 0 };
 const TAU = Math.PI * 2;
 export const STRIDE: Partial<Record<EnemyKind, number>> = { warden: 2.1, doll: 2.6, skitter: 2.4, ox: 2.35, bulwark: 1.9, mortar: 1.6, lancer: 2.8, tick: 0.9, auger: 1.4 };
 
@@ -101,7 +106,7 @@ export class Foe {
   sees = false;
   private losT = Math.random() * 0.3;
   strafe = Math.random() < 0.5 ? 1 : -1;
-  private strafeT = 0;
+  strafeT = 0;
   fired = 0;
   pods: number[] | null = null;
   private struck = false;
@@ -141,6 +146,14 @@ export class Foe {
   tz = 0;
   lx = 0;
   lz = 0;
+  /** siren bubble: damage it soaks before hp */
+  shield = 0;
+  /** a mimic still pretending to be an urn */
+  dormant = false;
+  /** the other half of a moray pair */
+  mate: Foe | null = null;
+  /** damage taken since a tako's grab began (anyone's shots count) */
+  grabDmg = 0;
 
   constructor(
     readonly kind: EnemyKind,
@@ -192,8 +205,10 @@ export class Foe {
     return this.state === 'spawn' || this.under > 0.5;
   }
 
-  wake(w: FoeWorld, quiet = false) {
+  wake(w: FoeWorld, quiet = false, rouse = false) {
     if (this.awake || this.state === 'dead' || this.state === 'spawn') return;
+    if (this.dormant && !rouse) return;
+    if (this.dormant) wake2(this, w);
     this.awake = true;
     if (this.state === 'idle') this.setState('chase');
     this.cd = 0.6 + Math.random() * 1.2;
@@ -217,10 +232,14 @@ export class Foe {
 
   damage(w: FoeWorld, dmg: number, kx: number, kz: number): boolean {
     if (this.state === 'dead' || this.state === 'spawn') return false;
+    if (isFoes2(this.kind) || this.shield > 0) {
+      dmg = damage2(this, w, dmg, kx, kz);
+      if (dmg <= 0) return false;
+    }
     this.hp -= dmg;
     this.flash = 1;
     this.punch = 1;
-    if (!this.awake) this.wake(w, true);
+    if (!this.awake) this.wake(w, true, true);
     if (this.hp <= 0) {
       if (this.kind !== 'matriarch' && this.kind !== 'ox') {
         this.kbx += kx * 2.4;
@@ -248,13 +267,15 @@ export class Foe {
     this.vx *= 0.3;
     this.vz *= 0.3;
     w.sfx(this.def.die, this.x, this.z, this.kind === 'matriarch' ? 1.2 : 1);
+    this.shield = 0;
+    if (isFoes2(this.kind)) die2(this, w);
     if (this.kind === 'skitter' && this.elite && tierOf(w.depth) >= 1) {
       ring(w, this.x, 0.6, this.z, 8, Math.random(), { speed: 4.2, dmg: 5 + w.depth * 0.4, color: 0, r: 0.2 }, 0);
     }
   }
 
   stun(t: number) {
-    if (this.kind === 'matriarch' || this.state === 'dead' || this.state === 'spawn') return;
+    if (this.kind === 'matriarch' || this.state === 'dead' || this.state === 'spawn' || this.dormant) return;
     this.stunT = Math.max(this.stunT, t);
     if (this.state === 'attack' || this.state === 'blink') this.setState('hit');
   }
@@ -309,10 +330,12 @@ export class Foe {
         if (facing > -0.3 * dist || dist < 7) this.wake(w);
       }
     }
+    if (this.dormant && dist < 3.5 && w.player.alive) this.wake(w, false, true);
     if (!this.awake) {
       this.bob(w, dt);
       return;
     }
+    if (isFoes2(this.kind)) tick2(this, w, dt);
     if (this.stunT > 0) {
       this.stunT -= dt;
       this.vx *= Math.pow(0.01, dt);
@@ -329,7 +352,7 @@ export class Foe {
     switch (this.state) {
       case 'idle':
       case 'chase':
-        this.hunt(w, dt, dx, dz, dist);
+        if (!isFoes2(this.kind) || !hunt2(this, w, dt, dx, dz, dist)) this.hunt(w, dt, dx, dz, dist);
         break;
       case 'hit':
         this.vx *= Math.pow(0.01, dt);
@@ -351,7 +374,7 @@ export class Foe {
     this.bob(w, dt);
   }
 
-  private keepOff(w: FoeWorld) {
+  keepOff(w: FoeWorld) {
     const min = this.radius * 0.8 + 0.42;
     const dx = this.x - w.px;
     const dz = this.z - w.pz;
@@ -390,19 +413,19 @@ export class Foe {
     this.y += (target - this.y) * Math.min(1, dt * 3);
   }
 
-  private turnTo(ax: number, az: number, dt: number, rate = 8) {
+  turnTo(ax: number, az: number, dt: number, rate = 8) {
     if (Math.abs(ax) + Math.abs(az) < 1e-5) return;
     const want = Math.atan2(az, ax);
     this.face += wrapAngle(want - this.face) * Math.min(1, dt * rate);
   }
 
-  private moveBy(w: FoeWorld, mx: number, mz: number, props = true) {
+  moveBy(w: FoeWorld, mx: number, mz: number, props = true) {
     w.level.move(this.x, this.z, mx, mz, this.radius * 0.9, tmp, props);
     this.x = tmp.x;
     this.z = tmp.z;
   }
 
-  private steer(w: FoeWorld, dt: number, tx: number, tz: number, speed: number) {
+  steer(w: FoeWorld, dt: number, tx: number, tz: number, speed: number) {
     let ax = tx - this.x;
     let az = tz - this.z;
     const l = Math.hypot(ax, az);
@@ -429,11 +452,12 @@ export class Foe {
     this.vx += (ax - this.vx) * k;
     this.vz += (az - this.vz) * k;
     this.moveBy(w, this.vx * dt, this.vz * dt);
-    if (l > 0.05) this.turnTo(this.vx, this.vz, dt);
+    // A crab walks sideways: the kani turns on its own, slowly, toward its target.
+    if (l > 0.05 && this.kind !== 'kani') this.turnTo(this.vx, this.vz, dt);
   }
 
   /** the neighbouring cell of this room that is furthest from the player by foot */
-  private flee(w: FoeWorld): boolean {
+  flee(w: FoeWorld): boolean {
     const lv = w.level;
     const cx = Math.floor(this.x / CELL);
     const cz = Math.floor(this.z / CELL);
@@ -468,7 +492,7 @@ export class Foe {
     return true;
   }
 
-  private goal(w: FoeWorld, dist: number): boolean {
+  goal(w: FoeWorld, dist: number): boolean {
     if (this.sees && dist < 11) {
       tmp.x = w.px;
       tmp.z = w.pz;
@@ -604,6 +628,7 @@ export class Foe {
   }
 
   private attack(w: FoeWorld, dt: number, dx: number, dz: number, dist: number) {
+    if (isFoes2(this.kind)) return attack2(this, w, dt, dx, dz, dist);
     const k = this.kind;
     const depth = w.depth;
     this.turnTo(dx, dz, dt, k === 'sentry' ? 1.8 : k === 'bulwark' ? 3.5 : k === 'lancer' ? 2.4 : k === 'brood' ? 2.5 : k === 'ram' ? 0 : 12);

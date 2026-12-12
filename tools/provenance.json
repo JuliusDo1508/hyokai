@@ -1232,6 +1232,14 @@
   "sha": "5ea66366a30a1c2a0d96ae7729f8ba3be39f0a99",
   "source": "elevenlabs-sfx"
  },
+ "public/assets/audio/sfx/bubble_pop_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A large magic bubble shield bursts underwater: one crisp round pop with a short sparkling glassy shimmer and a few tiny bubbles. Single sound effect, close up, no music.",
+  "sha": "e0c218e0080aece0148c6886be6455bfecc564c4",
+  "source": "elevenlabs-sfx"
+ },
  "public/assets/audio/sfx/clear_1.mp3": {
   "created": "2026-12-11",
   "credits": 9,
@@ -1409,6 +1417,22 @@
   "sha": "5317368f74caa03a8be2526970bfef2e2e7b4567",
   "source": "elevenlabs-sfx"
  },
+ "public/assets/audio/sfx/kani_clack_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 8,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Foley: two thick lobster shells knocked hard together twice, a hollow organic clack-clack, then a short creak of a crab's joint. Natural sounds only, no electronics, no metal. Single sound effect, close up, no music.",
+  "sha": "c507805a84ebb99c66272da6855448dcd91942bb",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/kani_slam_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 12,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Huge heavy impact: a giant monster smashes the ground, a deep booming low thud, stone and ice cracking apart, then a rumbling shockwave. Loud, low and powerful. Single sound effect, close up, no music.",
+  "sha": "28a27dee3ddba81e675d2138719a213af5fba4fe",
+  "source": "elevenlabs-sfx"
+ },
  "public/assets/audio/sfx/kestrel_1.mp3": {
   "created": "2026-12-11",
   "credits": 5,
@@ -1471,6 +1495,22 @@
   "model": "eleven_text_to_sound_v3",
   "prompt": "Lockdown: a short urgent electronic alarm with heavy bolts locking into place. Single sound, close up, no music, no voice.",
   "sha": "e85ea5fbba09c2d138ee02bf894bf36537b36ba7",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/mimic_wake_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 10,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Foley: a terracotta clay pot cracks and its heavy clay lid scrapes open, then an animal-like wet throaty hiss from inside the pot. Natural sounds, no electronics. Single sound effect, close up, no music.",
+  "sha": "0e06dde65c4950a76ab455920f893693cc56fe02",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/moray_fence_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 12,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Electricity: a low buzzing electric hum rising in pitch for half a second, then a loud crackling arc of lightning with sizzling sparks that fades out. Single sound effect, close up, no music.",
+  "sha": "10965a0fbe1a96000ab20abea258e328a29fdbae",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/od_ready_1.mp3": {
@@ -1641,6 +1681,14 @@
   "sha": "460cd9621bb0e32900966086d3fbad27c2b38f03",
   "source": "elevenlabs-sfx"
  },
+ "public/assets/audio/sfx/siren_song_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 14,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "An eerie underwater siren sings one haunting wordless note: a soft high female voice rising and falling, with a shimmering glassy chime and a gentle bubbling reverb. Single sound effect, no music, no words.",
+  "sha": "c6836badc838398b3747bdb1d1bf9d5d7376542f",
+  "source": "elevenlabs-sfx"
+ },
  "public/assets/audio/sfx/skitter_chitter_1.mp3": {
   "created": "2026-12-11",
   "credits": 7,
@@ -1719,6 +1767,22 @@
   "model": "eleven_text_to_sound_v3",
   "prompt": "Weapon swap: a gun is holstered and another is drawn, quick fabric rustle and one metallic clack. Single sound, close up, no music, no voice.",
   "sha": "fafd7aab2c488ca5398bd3685df65b09393210f4",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/tako_grab_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 8,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A big octopus tentacle grabs a diver: a thick wet squelch of suction cups gripping tight, a rubbery stretch and a short pop of suction. Single sound effect, close up, no music.",
+  "sha": "a40aa7e67002859387383d04a5b047f35a4c8824",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/tako_lash_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 6,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "An octopus tentacle whips out fast through water: a quick rubbery whoosh and a wet slap at the end. Single sound effect, close up, no music.",
+  "sha": "423ec7bfccee3f558bf55e67882cf40b3237d503",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/teleport_1.mp3": {
@@ -2266,6 +2330,13 @@
   "notes": "KAI; polish pass by a Claude worker: loft() now recalculates face normals so the squid hat, chest and hips are no longer inside out; joints and bounds unchanged",
   "sha": "0dc73b626e754ac16010af3f3244706b83ab8d66",
   "source": "blender:tools/blender/hero.py"
+ },
+ "public/assets/models/kani.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "kani, an armoured king crab brute (foes2); script written by a Claude worker (claude-opus-5-5)",
+  "sha": "106f7002f29c8f71c127f56990fb7ce89c44d365",
+  "source": "blender:tools/blender/kani.py"
  },
  "public/assets/models/kite.glb": {
   "created": "2026-12-12",

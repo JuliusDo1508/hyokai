@@ -12,6 +12,8 @@ import { bakeLightmap, poolLights, sampleLight, type Lightmap } from '../world/l
 import { C, CELL, type Door, type EnemyKind, type FloorObjective, type FloorPlan, type PickupKind, type PropSpot, type Room, type Spawn } from '../world/types';
 import { Bullets, BULLET_COLORS, LANE, paced, type Bullet, type BulletSpec, type BulletWorld } from './bullets';
 import { Foe, tierOf, type FoeWorld } from './foes';
+import { pairMorays } from './foes2';
+import { drawFoes2 } from './foes2_draw';
 import { Breakage } from './breakage';
 import { CRACKS, CRATER, FIRE, Fx } from './fx';
 import { Hazards } from './hazards';
@@ -122,6 +124,11 @@ const DEATH: Record<EnemyKind, [number, number, number]> = {
   ram: [1.3, 40, 0],
   auger: [1.2, 35, 0],
   brood: [1.9, 60, 2.5],
+  kani: [1.5, 45, 0],
+  mimic: [0.9, 20, 0],
+  moray: [0.7, 0, 0],
+  tako: [1.0, 25, 0],
+  siren: [0.85, 0, 0],
 };
 
 const ROLE_BANNER: Record<NonNullable<Room['role']>, [string, string]> = {
@@ -603,6 +610,15 @@ export class Game implements FoeWorld {
         }
       }
     }
+    for (const room of plan.rooms) {
+      for (const s of room.mimics ?? []) {
+        const f = new Foe('mimic', s.x, s.z, room.id, false, depth, this.players.length);
+        f.dormant = true;
+        f.face = s.face ?? f.face;
+        this.foes.push(f);
+      }
+      pairMorays(this.foes, room.id);
+    }
     this.pickups = plan.pickups.map((p) => ({ kind: p.kind, x: p.x, z: p.z, taken: false, t: Math.random() * 6 }));
     for (const p of this.players) {
       if (this.coop && !p.alive) recover(p, 0.5);
@@ -617,6 +633,8 @@ export class Game implements FoeWorld {
       p.vx = p.vz = 0;
       p.dashT = 0;
       p.hurtT = 0;
+      p.grabT = p.grabCd = p.slowT = 0;
+      p.grabBy = null;
     }
     this.exitDoor = plan.doors.find((d) => (d as Door & { lift?: string }).lift === 'exit') ?? null;
     if (this.exitDoor) {
@@ -705,6 +723,7 @@ export class Game implements FoeWorld {
       if (this.players.length === 1) f.update(this, wdt);
       else this.asPlayer(this.nearest(f.x, f.z), () => f.update(this, wdt));
     }
+    this.freeHeld();
     this.updateBullets(wdt);
     this.updateMayhem(dt, wdt);
     if (this.mode === 'play') this.hazards.update(wdt);
@@ -724,6 +743,22 @@ export class Game implements FoeWorld {
         this.mode = 'won';
         this.modeT = 0;
         this.events.push({ type: 'won' });
+      }
+    }
+  }
+
+  /** A tako's hold ends when the tako stops holding: killed, stunned, flinched, or rolled out of. */
+  private freeHeld() {
+    for (const p of this.players) {
+      if (p.grabBroke) {
+        p.grabBroke = false;
+        p.grabBy = null;
+      }
+      if (p.grabT <= 0) continue;
+      const f = p.grabBy;
+      if (!p.alive || !f || !f.alive || f.state !== 'attack' || f.pattern !== 'hold') {
+        p.release();
+        p.grabBy = null;
       }
     }
   }
@@ -757,8 +792,10 @@ export class Game implements FoeWorld {
       if (!trigger && inp.autoFire && this.player.target && this.onTarget(this.player.target)) trigger = true;
       if (!trigger) p.dryClick = false;
       const rolling = p.dashT > 0;
-      if (can && trigger && !rolling) this.tryFire(inp.assist);
-      if (!rolling) {
+      // Held by a tako: no shots and no abilities, only a roll (after a moment) breaks free.
+      const held = p.grabT > 0;
+      if (can && trigger && !rolling && !held) this.tryFire(inp.assist);
+      if (!rolling && !held) {
         if (inp.arc && this.player.arcCd <= 0) this.castArc();
         if (inp.flare && this.player.flareCd <= 0) this.throwFlare();
         if (inp.over && this.player.od >= 1) this.overdrive();
@@ -846,7 +883,7 @@ export class Game implements FoeWorld {
     const td = !!this.td;
     const cone = td ? (assist > 0 ? 0.16 + assist * 0.14 : 0.04) : 0.05 + assist * 0.08;
     for (const f of this.foes) {
-      if (!f.alive || f.hidden || f.alpha < 0.5) continue;
+      if (!f.alive || f.hidden || f.alpha < 0.5 || f.dormant) continue;
       const dx = f.x - p.x;
       const dz = f.z - p.z;
       const d = Math.hypot(dx, dz);
@@ -1961,7 +1998,8 @@ export class Game implements FoeWorld {
 
   private roomAlive(id: number) {
     let n = 0;
-    for (const f of this.foes) if (f.room === id && f.alive) n++;
+    // A mimic still posing as an urn does not hold a room shut; once it wakes it counts.
+    for (const f of this.foes) if (f.room === id && f.alive && !f.dormant) n++;
     return n;
   }
 
@@ -2177,6 +2215,7 @@ export class Game implements FoeWorld {
         made++;
       }
     }
+    pairMorays(this.foes, room.id);
     this.sfx('teleport', undefined, undefined, 0.8);
     if (!quiet) this.events.push({ type: 'banner', title: `WAVE ${i + 1}`, tone: 'alert', sub: `${made} INBOUND` });
   }
@@ -2202,6 +2241,12 @@ export class Game implements FoeWorld {
       const x = q === undefined ? original.x : (q%this.plan.w+0.5)*CELL;
       const z = q === undefined ? original.z : (Math.floor(q/this.plan.w)+0.5)*CELL;
       wave.push({kind:original.kind,elite:original.elite,x,z,single:true});
+      // Morays only come in pairs: an extra one brings its partner.
+      if (original.kind === 'moray') {
+        const ox = this.level.free(x + 1.4, z, 0.5) ? x + 1.4 : x;
+        wave.push({kind:'moray',elite:original.elite,x:ox,z:ox === x ? z + 1.4 : z,single:true});
+        i++;
+      }
     }
     return wave;
   }
@@ -2496,6 +2541,7 @@ export class Game implements FoeWorld {
     for (const b of this.bullets.list) if (visible(b.x, b.z, 1)) r.bullets.add(b);
     r.bullets.end();
     this.drawWarnings(r, visible);
+    drawFoes2(r, this, visible);
     this.drawRoles(r, visible);
     this.hazards.draw(r, visible);
     this.fx.draw(r, cx, cy, cz);
