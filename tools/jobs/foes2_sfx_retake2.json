@@ -1,0 +1,9 @@
+[
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/tako_lash_1.mp3",
+    "prompt": "An octopus tentacle whips out fast through water: a quick rubbery whoosh, a wet slap, then a short watery swirl trailing off. Single sound effect, close up, no music.",
+    "seconds": 0.8,
+    "listen": "a fast rubbery tentacle whip whoosh, a wet slap, a short watery tail"
+  }
+]

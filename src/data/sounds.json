@@ -79,7 +79,7 @@
     "kani_clack": { "n": 1, "gain": 1.0 },
     "kani_slam": { "n": 1, "gain": 0.66 },
     "mimic_wake": { "n": 1, "gain": 1.0 },
-    "tako_lash": { "n": 1, "gain": 0.6 },
+    "tako_lash": { "n": 1, "gain": 0.85 },
     "tako_grab": { "n": 1, "gain": 1.0 },
     "moray_fence": { "n": 1, "gain": 0.36 },
     "siren_song": { "n": 1, "gain": 0.72 },

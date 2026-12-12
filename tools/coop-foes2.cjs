@@ -138,6 +138,38 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await b.screenshot({ path: OUT + 'coop_guest_shield.png' });
     log('guest sees a shield:', shielded, await b.evaluate(() => window.__hc.game.foes.filter((f) => f.alive && f.shield > 0).map((f) => f.kind + ':' + Math.round(f.shield))));
     assert.ok(shielded, 'the guest sees the siren shield');
+    // 5. a moray pair: the guest sees the fence, is zapped and slowed on it without drifting from the host's copy,
+    // and one kill drops the fence and enrages the survivor.
+    await a.evaluate(() => {
+      const s = window.__spot, g = window.__hc.game;
+      for (const f of g.foes) if (f.alive) { f.state = 'dead'; f.hp = 0; }
+      const m1 = g.spawnFoe('moray', s.x - 2.6, s.z - 0.5, s.room), m2 = g.spawnFoe('moray', s.x + 2.6, s.z - 0.5, s.room);
+      m1.mate = m2; m2.mate = m1;
+      for (const f of [m1, m2]) { f.state = 'chase'; f.awake = true; f.cd = 99; }
+      window.__pin = setInterval(() => { m1.x = s.x - 2.6; m1.z = s.z - 0.5; m2.x = s.x + 2.6; m2.z = s.z - 0.5; m1.cd = m2.cd = 99; }, 8);
+      window.__mo = [m1, m2];
+      const q = g.players[1]; q.x = s.x; q.z = s.z + 3;
+    });
+    await sleep(900);
+    const fence = await b.evaluate(() => window.__hc.game.foes.filter((f) => f.alive && f.kind === 'moray').map((f) => ({ phase: f.phase, tx: +f.tx.toFixed(1), tz: +f.tz.toFixed(1), x: +f.x.toFixed(1), z: +f.z.toFixed(1) })));
+    log('guest sees morays', JSON.stringify(fence));
+    assert.equal(fence.length, 2);
+    assert.ok(fence.every((f) => f.phase === 1), 'fence up on the guest');
+    assert.ok(Math.hypot(fence[0].tx - fence[1].x, fence[0].tz - fence[1].z) < 0.6, 'tx/tz track the mate');
+    await b.screenshot({ path: OUT + 'coop_guest_moray_fence.png' });
+    await a.evaluate(() => { const s = window.__spot, q = window.__hc.game.players[1]; q.x = s.x; q.z = s.z - 0.5; });
+    await sleep(700);
+    const zap = await Promise.all([b.evaluate(() => { const p = window.__hc.game.local; return { slowT: +p.slowT.toFixed(2), hp: Math.round(p.hp), x: p.x, z: p.z }; }), a.evaluate(() => { const q = window.__hc.game.players[1]; return { slowT: +q.slowT.toFixed(2), hp: Math.round(q.hp), x: q.x, z: q.z }; })]);
+    const gap = Math.hypot(zap[0].x - zap[1].x, zap[0].z - zap[1].z);
+    log('on the fence: guest', JSON.stringify(zap[0]), 'host', JSON.stringify(zap[1]), 'gap', gap.toFixed(2));
+    assert.ok(zap[0].slowT > 0 && zap[1].slowT > 0, 'zapped and slowed on both sides');
+    assert.ok(gap < 1, 'slowed guest stays with the host copy');
+    await a.evaluate(() => { clearInterval(window.__pin); window.__mo[0].damage(window.__hc.game, 1e4, 1, 0); });
+    await sleep(700);
+    const left = await b.evaluate(() => window.__hc.game.foes.filter((f) => f.alive && f.kind === 'moray').map((f) => f.phase));
+    log('after one dies, guest sees', JSON.stringify(left));
+    assert.deepEqual(left, [2], 'fence down, survivor enraged');
+    await b.screenshot({ path: OUT + 'coop_guest_moray_enraged.png' });
     log('errors', JSON.stringify(errors));
     assert.deepEqual(errors, []);
     log('coop foes2: ok');
