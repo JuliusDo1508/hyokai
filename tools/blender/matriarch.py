@@ -1,4 +1,5 @@
-"""Mechanical kraken queen. Original skeleton offsets are preserved verbatim."""
+"""Mechanical kraken queen: deep-maroon tentacles, ivory porcelain torso, black cable hair.
+Original skeleton offsets are preserved verbatim."""
 import argparse
 import math
 import sys
@@ -56,8 +57,10 @@ JOINTS = {'tail_0': ('cable_0', [0.1430385708808899, -1.3914974927902222, 0.2580
  'upperarm_R': ('chest', [-0.3700000047683716, 0.6700000762939453, 0.019999999552965164]),
  'chest': ('waist', [0, 0.1699998378753662, 0]),
  'waist': ('matriarch', [0, 3.1500000953674316, 0])}
-WHITE, RED, RUST = H('e4ddd0'), H('9e3a2c'), H('6b2a20')
-GUN, DARK, FROST, BEIGE = H('3b3f47'), H('26282d'), H('dfeef5'), H('c9b79a')
+# Own colour identity: deep maroon tentacles, ivory porcelain torso, black cable hair.
+IVORY, MAROON, DEEP_MAROON = H('efe6d6'), H('7d1f2a'), H('521219')
+HAIR = H('1a1a1f')
+GUN, DARK, FROST = H('3b3f47'), H('26282d'), H('dfeef5')
 GLOW = H('ff4a3d')
 X90 = (90, 0, 0)
 
@@ -101,22 +104,22 @@ def studs(p, at, radius, n=8):
     for i in range(n):
         t = i*math.tau/n
         p.cyl(.012, .014, (x+radius*math.cos(t), y+radius*math.sin(t), z),
-              BEIGE, 'metal', rot=X90, segs=8)
+              GUN, 'metal', rot=X90, segs=8)
 
 
 def lens(p, at, r):
     x, y, z = at
     p.cyl(r*1.25, .07, (x, y, z-.045), DARK, 'metal', rot=X90)
-    p.cyl(r*1.10, .045, (x, y, z), RUST, 'metal', rot=X90)
+    p.cyl(r*1.10, .045, (x, y, z), DEEP_MAROON, 'metal', rot=X90)
     p.cyl(r*.86, .025, (x, y, z+.028), GLOW, 'glow', rot=X90, segs=16)
     studs(p, (x, y, z+.035), r*1.12, 6)
 
 
 def weather(p, x, y, z, scale=1):
-    # Discrete enamel losses and small frost patches, never noisy texture.
+    # Discrete worn-paint flecks, never noisy texture.
     for dx, dy, w, h in ((0, 0, .035, .018), (.05, .04, .018, .03),
                          (-.05, -.04, .025, .012)):
-        p.box((w*scale, h*scale, .008), (x+dx*scale, y+dy*scale, z), RUST,
+        p.box((w*scale, h*scale, .008), (x+dx*scale, y+dy*scale, z), DEEP_MAROON,
               rot=(0, 0, 19))
 
 
@@ -124,15 +127,15 @@ def torso(p):
     loft(p, [(0,-.06,0,.21,.15), (0,.16,0,.20,.16), (0,.38,0,.28,.19),
              (0,.63,0,.36,.20), (0,.78,0,.31,.17), (0,.88,0,.13,.12)], DARK)
     for s in (-1, 1):
-        p.sphere(.235, (s*.17,.59,.055), WHITE, squash=(.95,1.05,.80), segs=12,rings=8)
+        p.sphere(.235, (s*.17,.59,.055), IVORY, 'gloss', squash=(.95,1.05,.80), segs=12,rings=8)
         loft(p, [(s*.13,.06,.10,.06,.06), (s*.20,.29,.10,.09,.10),
-                 (s*.24,.40,.11,.10,.10)], RED)
+                 (s*.24,.40,.11,.10,.10)], IVORY)
         path(p, [(s*.09,.02,.17),(s*.10,.20,.20),(s*.08,.37,.23)], .025, GUN)
-        p.box((.11,.05,.02), (s*.22,.74,.16), RED, rot=(0,0,-s*20))
+        p.box((.11,.05,.02), (s*.22,.74,.16), MAROON, rot=(0,0,-s*20))
         weather(p,s*.20,.63,.235)
-        for y in (.12,.22,.32): p.box((.08,.018,.025),(s*.14,y,.19),BEIGE,'metal')
+        for y in (.12,.22,.32): p.box((.08,.018,.025),(s*.14,y,.19),GUN,'metal')
     loft(p, [(0,.14,.16,.04,.03),(0,.37,.23,.10,.025),
-             (0,.48,.24,.13,.035),(0,.56,.24,.09,.035)], WHITE)
+             (0,.48,.24,.13,.035),(0,.56,.24,.09,.035)], IVORY)
     lens(p,(0,.63,.25),.115)
     p.cyl(.12,.10,(0,.87,0),GUN,'metal')
 
@@ -142,36 +145,36 @@ def waist(p):
              (0,-.22,0,.41,.28),(0,.03,0,.24,.18),(0,.17,0,.21,.15)], DARK)
     for s in (-1,1):
         loft(p, [(s*.28,-.57,.10,.13,.15),(s*.34,-.36,.09,.17,.20),
-                 (s*.25,-.16,.07,.14,.17),(s*.20,.02,.04,.06,.13)], WHITE)
+                 (s*.25,-.16,.07,.14,.17),(s*.20,.02,.04,.06,.13)], IVORY)
         loft(p, [(s*.50,-.52,.02,.025,.07),(s*.43,-.29,0,.12,.15),
-                 (s*.26,-.17,0,.13,.17)], RED)
+                 (s*.26,-.17,0,.13,.17)], MAROON)
         path(p,[(s*.13,-.57,.26),(s*.17,-.30,.28),(s*.12,-.07,.19)],.035,GUN)
         weather(p,s*.31,-.35,.29,1.3)
     loft(p,[(0,-.61,.19,.07,.10),(0,-.39,.28,.15,.055),
-            (0,-.19,.24,.17,.055)],WHITE)
+            (0,-.19,.24,.17,.055)],IVORY)
 
 
 def head(p):
     p.cyl(.09,.17,(0,.03,0),DARK,'metal')
     loft(p,[(0,.12,.025,.07,.09),(0,.19,.02,.15,.15),(0,.35,0,.185,.17),
-            (0,.51,-.015,.18,.15),(0,.60,-.02,.12,.10)],WHITE)
+            (0,.51,-.015,.18,.15),(0,.60,-.02,.12,.10)],IVORY,'gloss')
     for s in (-1,1):
         p.box((.15,.065,.04),(s*.105,.40,.151),DARK,'gloss',rot=(0,0,-s*15))
         p.box((.11,.030,.015),(s*.10,.405,.178),GLOW,'glow',rot=(0,0,-s*15))
-        p.box((.14,.035,.04),(s*.11,.455,.14),RED,rot=(0,0,-s*17))
+        p.box((.14,.035,.04),(s*.11,.455,.14),MAROON,rot=(0,0,-s*17))
         p.cyl(.105,.065,(s*.195,.34,-.025),GUN,'metal',rot=(0,0,90))
-        p.cyl(.074,.07,(s*.22,.34,-.025),RED,rot=(0,0,90))
+        p.cyl(.074,.07,(s*.22,.34,-.025),MAROON,rot=(0,0,90))
         path(p,[(s*.16,.32,.12),(s*.13,.24,.15),(s*.08,.20,.15)],.014,GUN)
-    p.box((.045,.065,.035),(0,.325,.177),WHITE,rot=(15,0,0))
-    p.box((.064,.009,.012),(0,.239,.151),RUST)
+    p.box((.045,.065,.035),(0,.325,.177),IVORY,rot=(15,0,0))
+    p.box((.064,.009,.012),(0,.239,.151),DEEP_MAROON)
     loft(p,[(0,.50,-.02,.18,.16),(0,.61,-.03,.21,.17),
-            (0,.74,-.04,.11,.12)],RED)
+            (0,.74,-.04,.11,.12)],HAIR,'matte')
     lens(p,(0,.62,.155),.10)
     for s in (-1,1):
         loft(p,[(s*.23,.48,-.03,.22,.13),(s*.27,.58,-.04,.20,.16),
-                (s*.16,.68,-.04,.07,.10)],WHITE)
+                (s*.16,.68,-.04,.07,.10)],IVORY)
         loft(p,[(s*.43,.48,-.02,.035,.09),(s*.25,.64,-.07,.09,.13),
-                (s*.21,.86,-.10,.015,.025)],RED)
+                (s*.21,.86,-.10,.015,.025)],HAIR,'matte')
         weather(p,s*.25,.58,.101)
 
 
@@ -186,11 +189,11 @@ def hair(p):
              (s*(spread+.12),high*.64,-.42),
              (s*(spread+.16),high*.30,-.51),
              (s*(spread+.11),.06,-.60),(s*.20,-.10,-.65)]
-        path(p,pts,.043,DARK)
+        path(p,pts,.043,HAIR,'matte')
         for j in (1,3):
             a,b=Vector(pts[j]),Vector(pts[j+1])
             m=a.lerp(b,.22)
-            rod(p,m,m+(b-a).normalized()*.07,.050,BEIGE)
+            rod(p,m,m+(b-a).normalized()*.07,.050,GUN)
     p.box((.13,.035,.03),(0,.24,.03),FROST)
 
 
@@ -199,22 +202,22 @@ def main_arm(p, name):
     if name.startswith('upperarm'):
         end=JOINTS['forearm_'+name[-1]][1]
         ball(p,.125,(0,0,0),DARK)
-        rod(p,(0,-.03,0),end,.085,RED,'matte',r2=.065)
-        p.sphere(.14,(s*.025,-.04,0),WHITE,squash=(1.1,.85,1),segs=12,rings=6)
-        rod(p,(s*.04,-.12,.05),(s*.06,-.32,.005),.045,WHITE,'matte')
+        rod(p,(0,-.03,0),end,.085,DARK,'metal',r2=.065)
+        p.sphere(.14,(s*.025,-.04,0),IVORY,'gloss',squash=(1.1,.85,1),segs=12,rings=6)
+        rod(p,(s*.04,-.12,.05),(s*.06,-.32,.005),.045,IVORY,'matte')
     elif name.startswith('forearm'):
         end=JOINTS['hand_'+name[-1]][1]
         ball(p,.075,(0,0,0))
-        rod(p,(0,-.045,0),end,.086,WHITE,'matte',r2=.060)
-        p.box((.09,.22,.05),(s*.02,-.20,.075),RED,rot=(0,0,-s*5))
+        rod(p,(0,-.045,0),end,.086,IVORY,'matte',r2=.060)
+        p.box((.09,.22,.05),(s*.02,-.20,.075),MAROON,rot=(0,0,-s*5))
         p.cyl(.075,.06,(s*.02,-.39,.04),GUN,'metal')
     else:
-        p.box((.10,.11,.07),(0,-.07,.018),WHITE)
+        p.box((.10,.11,.07),(0,-.07,.018),IVORY)
         for i in range(4):
             x=(i-1.5)*.031
             path(p,[(x,-.10,.035),(x+s*.02,-.17,.055),
                     (x+s*.035,-.215,.10)],.013,GUN)
-        path(p,[(-s*.05,-.055,.035),(-s*.09,-.11,.08),(-s*.07,-.145,.11)],.019,WHITE,'matte')
+        path(p,[(-s*.05,-.055,.035),(-s*.09,-.11,.08),(-s*.07,-.145,.11)],.019,IVORY,'matte')
 
 
 def weapon_arm(p, name):
@@ -224,24 +227,24 @@ def weapon_arm(p, name):
     end=Vector(JOINTS[target][1])
     ball(p,.092,(0,0,0),DARK)
     rod(p,Vector((0,0,0)).lerp(end,.08),end*.94,.055,GUN)
-    rod(p,end*.18,end*.78,.089,WHITE,'matte',r2=.065)
-    rod(p,end*.50,end*.75,.093,RED,'matte',r2=.082)
+    rod(p,end*.18,end*.78,.089,MAROON,'matte',r2=.065)
+    rod(p,end*.50,end*.75,.093,IVORY,'matte',r2=.082)
     # Exposed lower hydraulic piston and a protected power cable.
     a=Vector((0,-.07,.025)); b=end+Vector((0,-.07,.025))
-    rod(p,a.lerp(b,.12),a.lerp(b,.85),.022,BEIGE)
+    rod(p,a.lerp(b,.12),a.lerp(b,.85),.022,GUN)
     path(p,[(0,0,-.065),tuple(end*.5+Vector((0,-.10,-.04))),tuple(end)],.023,DARK)
     p.cyl(.058,.12,(0,0,.01),GUN,'metal',rot=X90)
-    p.cyl(.025,.127,(0,0,.01),RED,'metal',rot=X90)
+    p.cyl(.025,.127,(0,0,.01),MAROON,'metal',rot=X90)
 
 
 def pod(p, name):
     s=1 if name.endswith('_L') else -1
     centre=(s*.13,0,-.005)
-    p.sphere(.215,centre,RED,squash=(1,1,.8),segs=12,rings=8)
+    p.sphere(.215,centre,MAROON,squash=(1,1,.8),segs=12,rings=8)
     for i in range(6):
         a=i*math.tau/6
         x,y=centre[0]+math.cos(a)*.19,math.sin(a)*.19
-        p.box((.09,.095,.19),(x,y,-.015),WHITE if i%2 else RED,rot=(0,0,math.degrees(a)))
+        p.box((.09,.095,.19),(x,y,-.015),IVORY if i%2 else MAROON,rot=(0,0,math.degrees(a)))
     lens(p,(s*.13,0,.18),.145)
     for x in (-.06,.06):
         p.cyl(.026,.09,(s*.13+x,-.16,.15),GUN,'metal',rot=X90,segs=10)
@@ -260,11 +263,11 @@ def cables(p):
         loft(p,[(x*.45,-1.44,z*.28,.18,.13),
                 (x*.52,-1.10,z*.30,.19,.13),
                 (x*.37,-.69,z*.22,.15,.10),
-                (x*.29,-.48,z*.18,.07,.07)],WHITE if i%2 else RED)
+                (x*.29,-.48,z*.18,.07,.07)],DEEP_MAROON if i%2 else MAROON)
     # Vertical umbilicals behind the torso become its articulated cable hair.
     for x in (-.22,0,.22):
         path(p,[(x,-.75,-.25),(x*.8,-.15,-.30),(x*1.7,.50,-.36),
-                (x*1.4,1.0,-.40)],.04,GUN)
+                (x*1.4,1.0,-.40)],.04,HAIR,'matte')
 
 
 def cable(p, name, worlds):
@@ -277,10 +280,10 @@ def cable(p, name, worlds):
          Vector((s*(.47+(i%4)*.06),3.45,-.67)),
          Vector((s*(.50+(i%4)*.04),2.60,-.64)),target]
     local=[tuple(v-w) for v in pts]
-    path(p,local,.040,DARK)
+    path(p,local,.040,HAIR,'matte')
     for j in range(1,4):
         a,b=Vector(local[j]),Vector(local[j+1]); m=a.lerp(b,.16)
-        rod(p,m,m+(b-a).normalized()*.07,.048,BEIGE)
+        rod(p,m,m+(b-a).normalized()*.07,.048,GUN)
 
 
 def tail(p, name, worlds):
@@ -300,27 +303,27 @@ def tail(p, name, worlds):
     for j,(a,b) in enumerate(zip(pts,pts[1:])):
         d=(b-a).normalized(); aa=a.lerp(b,.08); bb=a.lerp(b,.90)
         rod(p,tuple(a-w),tuple(b-w),radii[j]*.80,DARK,r2=radii[j+1]*.86)
-        rod(p,tuple(aa-w),tuple(bb-w),radii[j],WHITE if j%2==0 else RED,
+        rod(p,tuple(aa-w),tuple(bb-w),radii[j],MAROON if j%2==0 else DEEP_MAROON,
             'matte',r2=radii[j+1],segs=12)
-        # Dark hinge rings separate the chunky enamel segments.
+        # Dark hinge rings separate the chunky maroon segments.
         rod(p,tuple(a-w-d*.025),tuple(a-w+d*.045),radii[j]*1.02,GUN)
         if j<5:
             m=a.lerp(b,.53); r=(radii[j]+radii[j+1])*.5
             # Suckers face front for readability from the game's high camera.
             for f in (.33,.70):
                 q=a.lerp(b,f)-w; q.z+=r*.87
-                p.cyl(r*.35,.035,q,BEIGE,rot=X90,segs=10)
+                p.cyl(r*.35,.035,q,IVORY,rot=X90,segs=10)
                 q.z+=.022
-                p.cyl(r*.16,.009,q,RUST,'matte',rot=X90,segs=10)
+                p.cyl(r*.16,.009,q,DEEP_MAROON,'matte',rot=X90,segs=10)
             q=m-w; q.y+=r*.75
-            p.box((r*.75,.023,r*.55),q,RED if j%2==0 else WHITE,rot=(0,0,s*20))
+            p.box((r*.75,.023,r*.55),q,DEEP_MAROON if j%2==0 else MAROON,rot=(0,0,s*20))
             if j in (0,2):
                 q=m-w; q.z+=r*.92
                 weather(p,q.x,q.y,q.z,.7)
                 for k in range(3):
                     at=(q.x+.035*(k-1),q.y+.10,q.z-.015)
-                    p.sphere(.024,at,BEIGE,squash=(1,1,.55),segs=8,rings=6)
-                    p.cyl(.010,.008,(at[0],at[1],at[2]+.015),RUST,rot=X90,segs=8)
+                    p.sphere(.024,at,IVORY,squash=(1,1,.55),segs=8,rings=6)
+                    p.cyl(.010,.008,(at[0],at[1],at[2]+.015),DEEP_MAROON,rot=X90,segs=8)
     # One small frost chip per arm, with no large white snow blanket.
     q=pts[3]-w; q.y+=.12
     p.box((.10,.018,.07),q,FROST,rot=(0,0,s*16))

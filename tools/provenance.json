@@ -1952,8 +1952,8 @@
  "public/assets/models/matriarch.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
-  "notes": "kraken queen boss; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_matriarch_v1.png; joints copied from the original rig; 8 tentacles from the part list",
-  "sha": "fa26ddc79bb29ba2cd93ea2be64a514a905a019c",
+  "notes": "kraken queen boss; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_matriarch_v1.png; joints copied from the original rig; 8 tentacles from the part list; recoloured to its own colour identity by a Claude worker (claude-opus-5-5), shapes and joints unchanged",
+  "sha": "f4ebd0c9a23f58acf2bcfcac011cbcae5f0ba28e",
   "source": "blender:tools/blender/matriarch.py"
  },
  "public/assets/models/pk_ammoBullets.glb": {
@@ -2029,8 +2029,8 @@
  "public/assets/models/ram.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
-  "notes": "ice sled with a toothed ram plow and drive wheel; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_lineup_a_v1.png; joints copied from the original rig",
-  "sha": "c90bc65dab3cd70068f4aeb636038e491892ff53",
+  "notes": "ice sled with a toothed ram plow and drive wheel; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_lineup_a_v1.png; joints copied from the original rig; recoloured to its own colour identity by a Claude worker (claude-opus-5-5), shapes and joints unchanged",
+  "sha": "8195e4411b03c369cc8efcc0409d3aec3e225e73",
   "source": "blender:tools/blender/ram.py"
  },
  "public/assets/models/skitter.glb": {
@@ -2043,15 +2043,15 @@
  "public/assets/models/spindle.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
-  "notes": "sea-urchin turret on a ring with claw legs; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_lineup_a_v1.png; joints copied from the original rig",
-  "sha": "ca28c009e97b0673c71ead285deead88e6d6abf8",
+  "notes": "sea-urchin turret on a ring with claw legs; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_lineup_a_v1.png; joints copied from the original rig; recoloured to its own colour identity by a Claude worker (claude-opus-5-5), shapes and joints unchanged",
+  "sha": "31085bf33319f80f14f845b19120b4c36c8ea26d",
   "source": "blender:tools/blender/spindle.py"
  },
  "public/assets/models/tick.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
-  "notes": "pufferfish bomb on six crab legs; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_lineup_a_v1.png; joints copied from the original rig",
-  "sha": "20437b9f02453e8703b71e6fb6bedc7b3ea07957",
+  "notes": "pufferfish bomb on six crab legs; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_lineup_a_v1.png; joints copied from the original rig; recoloured to its own colour identity by a Claude worker (claude-opus-5-5), shapes and joints unchanged",
+  "sha": "895fd4c1607892a8bb100bcc153f468215688041",
   "source": "blender:tools/blender/tick.py"
  },
  "public/assets/models/warden.glb": {

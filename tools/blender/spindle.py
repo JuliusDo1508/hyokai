@@ -1,4 +1,4 @@
-"""Spindle: weathered enamel sea-urchin turret, with the original translation-only rig."""
+"""Spindle: red-violet sea-urchin turret with plum spines and a brass collar; original translation-only rig."""
 import argparse
 import math
 import random
@@ -13,9 +13,11 @@ from tools.blender import kit
 from tools.blender.kit import Part, hex_rgb as H
 
 K = "spindle"
-ENAMEL, RUST, DARK_RUST = H("e4ddd0"), H("9e3a2c"), H("6b2a20")
+# Own colour identity: red-violet urchin, deep plum spines, brass collar ring.
+URCHIN, DEEP_URCHIN, PLUM, DARK_PLUM = H("8e2a6e"), H("6c1f54"), H("3a1a48"), H("26102f")
+BRASS = H("b08a3e")
 METAL, JOINT, FROST = H("3b3f47"), H("26282d"), H("dfeef5")
-BEIGE, CORAL = H("c9b79a"), H("ff4a3d")
+CORAL = H("ff4a3d")
 X90 = (90, 0, 0)
 # Exact local translations from .placeholder/public/assets/models/spindle.glb.
 ARM_JOINTS = ((0, 0, 0.4399999976158142),
@@ -80,15 +82,15 @@ def patch(p, yaw, pitch, radius, color, seed, size=.06):
 
 def body(root):
     p = Part(K, "body", root, (0, 0, 0))
-    p.sphere(.345, (0, .49, .025), ENAMEL, segs=16, rings=12)
-    # Rust islands are broad enough to survive the game's high camera.
+    p.sphere(.345, (0, .49, .025), URCHIN, segs=16, rings=12)
+    # Deeper-violet mottling, broad enough to survive the game's high camera.
     for i, (yaw, pitch, size) in enumerate(((-1.0, -.45, .09), (.75, -.57, .095),
             (1.65, .18, .07), (-2.2, .35, .075), (.35, .80, .065),
             (-.46, .20, .046), (2.8, -.50, .085), (0, -.85, .075))):
-        patch(p, yaw, pitch, .347, RUST, i+10, size)
-        patch(p, yaw+.035, pitch-.02, .348, DARK_RUST, i+30, size*.34)
+        patch(p, yaw, pitch, .347, DEEP_URCHIN, i+10, size)
+        patch(p, yaw+.035, pitch-.02, .348, PLUM, i+30, size*.34)
     for i in range(19):
-        patch(p, i*2.399, math.sin(i*2.1)*.9, .349, RUST, i+90, .012+(i%3)*.004)
+        patch(p, i*2.399, math.sin(i*2.1)*.9, .349, DEEP_URCHIN, i+90, .012+(i%3)*.004)
     # Two staggered whorls and a crown: strong urchin outline without a noisy forest.
     for row, (pitch, count, offset, length) in enumerate(((.15, 9, .12, .25),
                                                         (.83, 6, .48, .23),
@@ -104,42 +106,41 @@ def body(root):
             start = center+n*.305
             tip = center+n*(.345+length)
             tip.z = max(-.477, min(.625, tip.z))
-            color = ENAMEL if (i+row*2) % 5 == 0 else RUST
-            cone(p, start, tip, .056 if row < 2 else .043, color)
+            cone(p, start, tip, .056 if row < 2 else .043, PLUM, code="gloss")
             cone(p, start-n*.005, start+n*.039, .062 if row < 2 else .047,
-                 DARK_RUST, r2=.052 if row < 2 else .038)
-    cone(p, (0, .80, .025), (0, .9831970930099487, .025), .056, RUST)
+                 DARK_PLUM, r2=.052 if row < 2 else .038)
+    cone(p, (0, .80, .025), (0, .9831970930099487, .025), .056, PLUM, code="gloss")
     # Forward rake restores the original depth envelope without hiding the eye.
-    cone(p, (.133,.594,.301), (.255,.705,.674), .057, RUST)
+    cone(p, (.133,.594,.301), (.255,.705,.674), .057, PLUM, code="gloss")
     # Inset metal eye bezel, glossy rim and coral emissive core.
-    for r, depth, z, col, code in ((.125, .055, .353, DARK_RUST, "metal"),
+    for r, depth, z, col, code in ((.125, .055, .353, BRASS, "metal"),
             (.108, .058, .382, METAL, "metal"), (.087, .030, .419, JOINT, "gloss")):
         p.cyl(r, depth, (0, .49, z), col, code, rot=X90, segs=16)
     p.sphere(.078, (0, .49, .438), CORAL, "glow", squash=(1, 1, .32), segs=16, rings=10)
     for a in range(0, 360, 60):
         t = math.radians(a)
         p.sphere(.009, (.114*math.sin(t), .49+.114*math.cos(t), .388),
-                 BEIGE, "metal", segs=8, rings=4)
+                 BRASS, "metal", segs=8, rings=4)
     # Small frost and barnacles only; silhouette remains mechanical.
     patch(p, -.5, 1.12, .352, FROST, 103, .065)
     for x, y, z, r in ((.19,.72,.218,.031),(.235,.70,.189,.027),
                         (.248,.742,.123,.023),(-.25,.37,.232,.026)):
-        p.sphere(r, (x,y,z), BEIGE, squash=(1,1,.70), segs=10, rings=6)
-        p.sphere(r*.44, (x,y+.003,z+r*.63), DARK_RUST, squash=(1,1,.3), segs=8, rings=4)
+        p.sphere(r, (x,y,z), DEEP_URCHIN, squash=(1,1,.70), segs=10, rings=6)
+        p.sphere(r*.44, (x,y+.003,z+r*.63), PLUM, squash=(1,1,.3), segs=8, rings=4)
     p.cyl(.20,.09,(0,.115,.025),JOINT,"metal",segs=12)
     return p.done()
 
 
 def collar(body_ob):
     p = Part(K, "collar", body_ob, (0, 0, 0))
-    ring(p, .452, .025, .125, METAL, thickness=.070)
-    ring(p, .463, .088, .018, JOINT, thickness=.075)
+    ring(p, .452, .025, .125, BRASS, thickness=.070)
+    ring(p, .463, .088, .018, BRASS, thickness=.075)  # top trim: brass reads from the high camera
     ring(p, .463, -.038, .018, JOINT, thickness=.075)
     for i in range(12):
         a = i*math.tau/12
         n = direction(a)
         at = n*.451+Vector((0,.027,0))
-        p.box((.11,.075,.027),at,ENAMEL if i%3==0 else RUST,rot=(0,math.degrees(a),0))
+        p.box((.11,.075,.027),at,BRASS if i%3==0 else URCHIN,"metal" if i%3==0 else "matte",rot=(0,math.degrees(a),0))
         p.box((.081,.020,.030),n*.456+Vector((0,-.012,0)),CORAL,"glow",rot=(0,math.degrees(a),0))
         p.sphere(.009,n*.471+Vector((0,.051,0)),JOINT,"metal",segs=8,rings=4)
     return p.done()
@@ -156,10 +157,10 @@ def limbs(body_ob, collar_ob):
             return n*rad+Vector((0,y,0))-origin
         shoulder, elbow, wrist = local(.338,-.079), local(.458,-.34), local(.45,-.645)
         p.sphere(.059,shoulder,JOINT,"metal",segs=12,rings=6)
-        beam(p,shoulder,elbow,.071,.067,ENAMEL)
-        beam(p,elbow,wrist,.079,.068,ENAMEL)
-        beam(p,elbow+(wrist-elbow)*.55,wrist,.082,.071,RUST)
-        beam(p,shoulder+Vector((0,-.06,0))+n*.042,elbow+n*.042,.021,.018,DARK_RUST,"metal")
+        beam(p,shoulder,elbow,.071,.067,URCHIN)
+        beam(p,elbow,wrist,.079,.068,URCHIN)
+        beam(p,elbow+(wrist-elbow)*.55,wrist,.082,.071,PLUM)
+        beam(p,shoulder+Vector((0,-.06,0))+n*.042,elbow+n*.042,.021,.018,BRASS,"metal")
         p.sphere(.057,elbow,METAL,"metal",segs=12,rings=6)
         p.sphere(.036,elbow+n*.036,JOINT,"metal",squash=(1,1,1),segs=10,rings=6)
         p.sphere(.043,wrist,JOINT,"metal",segs=12,rings=6)
@@ -169,7 +170,7 @@ def limbs(body_ob, collar_ob):
         co = Vector(CLAW_JOINTS[i])
         center = n*.45+Vector((0,-.674,0))-co
         q.sphere(.047,center,METAL,"metal",segs=12,rings=6)
-        q.box((.070,.042,.065),center,ENAMEL,rot=(0,math.degrees(a),0))
+        q.box((.070,.042,.065),center,URCHIN,rot=(0,math.degrees(a),0))
         for sign in (-1,1):
             # Broad hooked plate jaws: a chunky silhouette and an open gripping gap.
             outline = ((.027,-.005),(.071,-.014),(.107,-.069),(.092,-.143),
@@ -186,10 +187,10 @@ def limbs(body_ob, collar_ob):
             for j in range(len(outline)):
                 k = (j+1)%len(outline)
                 q.bm.faces.new((rows[0][j],rows[0][k],rows[1][k],rows[1][j]))
-            q._finish(vv,(0,0,0),RUST,"metal",(0,0,0),False)
+            q._finish(vv,(0,0,0),PLUM,"metal",(0,0,0),False)
             beam(q,center+side*(sign*.060)+Vector((0,-.027,0))+n*.026,
                  center+side*(sign*.084)+Vector((0,-.065,0))+n*.026,
-                 .012,.009,ENAMEL)
+                 .012,.009,BRASS,"metal")
         q.done()
 
 
