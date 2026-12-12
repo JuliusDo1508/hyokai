@@ -67,6 +67,7 @@ try {
   throw err;
 }
 const quality = renderer.quality;
+renderer.brightness = settings.bright;
 const input = new Input(canvas, settings);
 const audio = new AudioEngine();
 audio.setVolumes(settings.music, settings.sfx, settings.voice);
@@ -495,6 +496,7 @@ screens.onAct = (act) => {
 };
 screens.onSettings = (s) => {
   audio.setVolumes(s.music, s.sfx, s.voice);
+  renderer.brightness = s.bright;
   const q = qualityFor(s);
   quality.scale = q.scale;
   quality.maxDpr = q.maxDpr;

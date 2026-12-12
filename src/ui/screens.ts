@@ -377,7 +377,7 @@ export class Screens {
       saveSettings(s);
       this.onSettings(s);
     };
-    const range = (label: string, key: 'sens' | 'touchSens' | 'padSens' | 'music' | 'sfx' | 'voice', min: number, max: number, step: number, fmt: (v: number) => string) => {
+    const range = (label: string, key: 'sens' | 'touchSens' | 'padSens' | 'bright' | 'music' | 'sfx' | 'voice', min: number, max: number, step: number, fmt: (v: number) => string) => {
       const lab = h(`<label>${label}</label>`);
       const inp = h(`<input type="range" min="${min}" max="${max}" step="${step}">`) as HTMLInputElement;
       const val = h(`<span class="val"></span>`);
@@ -456,6 +456,7 @@ export class Screens {
         },
       });
     }
+    range('BRIGHTNESS', 'bright', 0.6, 1.8, 0.05, pct);
     range('MUSIC', 'music', 0, 1, 0.05, pct);
     range('EFFECTS', 'sfx', 0, 1, 0.05, pct);
     range('RADIO', 'voice', 0, 1, 0.05, pct);
