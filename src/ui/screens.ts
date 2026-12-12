@@ -389,9 +389,9 @@ export class Screens {
     if (!this.topdown) toggle('AUTO-FIRE ON TARGET · TOUCH', 'autoFire');
     {
       const lab = h(`<label>PICTURE</label>`);
-      const sel = h(`<select><option value="auto">AUTO</option><option value="low">FAST</option><option value="high">SHARP</option></select>`) as HTMLSelectElement;
+      const sel = h(`<select><option value="auto">AUTO</option><option value="lite">BATTERY</option><option value="low">FAST</option><option value="high">SHARP</option></select>`) as HTMLSelectElement;
       const val = h(`<span class="val"></span>`);
-      const opts: Settings['quality'][] = ['auto', 'low', 'high'];
+      const opts: Settings['quality'][] = ['auto', 'lite', 'low', 'high'];
       sel.value = s.quality;
       sel.addEventListener('change', () => {
         s.quality = sel.value as Settings['quality'];

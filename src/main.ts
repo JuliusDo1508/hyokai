@@ -36,6 +36,7 @@ import { PROP_TEX } from './world/props';
 import { Hud } from './ui/hud';
 import { Screens } from './ui/screens';
 import { mountRotateHint } from './ui/rotate';
+import { qualityFor as presetQuality } from './render/quality';
 
 const params = new URLSearchParams(location.search);
 const CAST_MODELS = ['hero', 'warden', 'skitter', 'kite', 'doll', 'spindle', 'ox', 'matriarch', 'sentry', 'bulwark', 'mortar', 'gnat', 'lancer', 'tick', 'ram', 'auger', 'brood'];
@@ -49,10 +50,7 @@ const settings = loadSettings();
 const coarse = matchMedia('(pointer: coarse)').matches;
 
 function qualityFor(s: Settings): Quality {
-  const low = s.quality === 'low' || (s.quality === 'auto' && coarse);
-  if (low) return { half: true, scale: 0.72, maxDpr: 2, reflections: true, reflScale: 0.35, msaa: 2 };
-  if (s.quality === 'high') return { half: false, scale: 1, maxDpr: 2, reflections: true, reflScale: 0.5, msaa: 4 };
-  return { half: false, scale: 1, maxDpr: 2, reflections: true, reflScale: 0.5, msaa: 4 };
+  return presetQuality(s.quality, coarse);
 }
 
 const canvas = document.getElementById('game') as HTMLCanvasElement;

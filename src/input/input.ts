@@ -10,7 +10,7 @@ export interface Settings {
   invertY: boolean;
   assist: boolean;
   autoFire: boolean;
-  quality: 'auto' | 'low' | 'high';
+  quality: 'auto' | 'lite' | 'low' | 'high';
   music: number;
   sfx: number;
   voice: number;
