@@ -248,3 +248,13 @@ Prompts and costs live in `tools/provenance.json`; this file is the story.
   nothing was bought. Codex painted on the ChatGPT plan and Claude and Codex workers wrote
   the model scripts, at no per-image cost. Both hit their 5-hour usage limits once, and the work waited
   for the reset instead of paying for more.
+
+## 2026-12-12 · Phase 5: getting ready to publish
+
+- **Credit:** the title screen now says "A reskin of Hollowcore by Kevin Ngo · MIT" in small type, bottom right,
+  with a link to his repo. A README explains what the game is, how each kind of asset was made, and the licence.
+  LICENSE keeps Kevin's copyright line and adds ours; THIRD_PARTY_NOTICES lists Hollowcore first.
+- **Balance check:** compared every gameplay number with the original fork. Guns, foes, abilities and implants
+  are unchanged; only names changed (HORNET → HARPOON, ARC → EEL, OVERDRIVE → ABYSS, the Matriarch → the
+  Kraken Queen). So the balance is Hollowcore's, which was already tuned.
+- **Title screen** checked at desktop, phone landscape and phone portrait: the credit never covers the menu.

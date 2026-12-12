@@ -1,6 +1,10 @@
 # Third-party notices
 
-Hollowcore includes the following third-party works.
+HYŌKAI includes the following third-party works.
+
+## Hollowcore
+
+The game code is forked from [Hollowcore](https://github.com/kevintngo/hollowcore) by Kevin Ngo. Copyright (c) 2026 Kevin Ngo. MIT License (below). None of Hollowcore's art, audio or models ship with HYŌKAI.
 
 ## three.js
 

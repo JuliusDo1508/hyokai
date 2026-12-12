@@ -72,6 +72,7 @@ export class Screens {
         <div class="logo">${WORD}<div class="line">NINE FLOORS DOWN · ONE FROZEN HEART · NO WAY BACK UP</div></div>
         <div class="menu">${btn('DESCEND', 'start')}${btn('SETTINGS', 'settings')}${btn('HOW TO PLAY', 'howto')}</div>
         <div class="hint">Break the lockdowns, find the lift, dive deeper. Every floor is new.</div>
+        <div class="credit">A reskin of <a href="https://github.com/kevintngo/hollowcore" target="_blank" rel="noopener">Hollowcore</a> by Kevin Ngo · MIT</div>
       </div>`,
     );
     this.add(
