@@ -53,100 +53,129 @@ def tracks(part: Part, side: int) -> None:
             part.box((0.34, 0.064, 0.045), (0, y, z), RUBBER_HI)
 
 
-def _dome_point(side: int, u: float, v: float, y_offset: float = 0.0):
-    """Point on a quarter-ellipsoid valve, with a softly scalloped fore/aft rim."""
-    ripple = 1.0 + 0.055 * math.sin(6 * math.pi * u)
-    x = -side * 0.5 * u
-    z = 0.62 * ripple * v
-    crown = math.sqrt(max(0.0, (1.0 - u * u) * (1.0 - v * v)))
-    y = 0.015 + 0.584 * crown + y_offset
-    return (x, y, z)
+RIBS = 4
 
 
-def _dome_skin(part: Part, side: int, y_offset: float, color, code: str, underside: bool = False):
-    """Create a smooth rectangular parameter grid from centre seam to hinge edge."""
-    nu, nv = 16, 28
-    grid = []
-    for i in range(nu + 1):
-        u = i / nu
-        grid.append([
-            part.bm.verts.new(_dome_point(side, u, -1.0 + 2.0 * j / nv, y_offset))
-            for j in range(nv + 1)
-        ])
-    positive_y = (side > 0) != underside
-    for i in range(nu):
-        for j in range(nv):
-            face = (grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1])
-            part.bm.faces.new(face if positive_y else tuple(reversed(face)))
-    vertices = [v for row in grid for v in row]
-    part._finish(vertices, (0, 0, 0), color, code, (0, 0, 0), True)
-    return grid
-
-
-def _dome_rib(part: Part, side: int, fan: float, inner: bool = False) -> None:
-    """Raised tapered rib fanning from the hinge midpoint to the centre seam."""
-    segments = 14
-    rows = []
-    for i in range(segments + 1):
-        u = 0.025 + 0.95 * i / segments
-        v = fan * (1.0 - u)
-        half_width = 0.028 * (1.0 - u) + 0.006
-        # Sit the inner flutes proud of the ivory skin so they remain legible when opened.
-        offset = -0.083 if inner else 0.013
-        rows.append([
-            part.bm.verts.new(_dome_point(side, u, max(-0.985, min(0.985, v + edge)), offset))
-            for edge in (-half_width, half_width)
-        ])
-    positive_y = (side > 0) != inner
-    for i in range(segments):
-        face = (rows[i][0], rows[i + 1][0], rows[i + 1][1], rows[i][1])
-        part.bm.faces.new(face if positive_y else tuple(reversed(face)))
-    verts = [v for row in rows for v in row]
-    part._finish(verts, (0, 0, 0), PEARL_RIB if inner else SHELL_D,
-                 "matte" if inner else "gloss", (0, 0, 0), True)
-
-
-def _dome_rim(part: Part, side: int, outer, inner) -> None:
-    """Close the scalloped perimeter and leave a clean seam between the two valves."""
-    nu, nv = len(outer) - 1, len(outer[0]) - 1
-    faces = []
-    # Hinge edge and the two scalloped fore/aft edges.
-    for j in range(nv):
-        faces.append((outer[nu][j], outer[nu][j + 1], inner[nu][j + 1], inner[nu][j]))
-    for i in range(nu):
-        for j in (0, nv):
-            faces.append((outer[i][j], outer[i + 1][j], inner[i + 1][j], inner[i][j]))
-    # A thin gold seam follows the centreline where the pair closes together.
-    for j in range(nv):
-        faces.append((outer[0][j], inner[0][j], inner[0][j + 1], outer[0][j + 1]))
-    verts = {v for face in faces for v in face}
-    for face in faces:
-        part.bm.faces.new(face)
-    part._finish(list(verts), (0, 0, 0), SHELL_D, "gloss", (0, 0, 0), True)
+def _valve_point(side: int, r: float, t: float, inner: bool = False):
+    """Sweep from the narrow rear umbo to the lobed lip, seam to hinge across."""
+    angle = math.pi * 0.5 * t
+    s, c = math.sin(angle), math.cos(angle)
+    wave = math.sin(math.pi * RIBS * t) ** 2
+    flute = wave * (1.45 - 0.45 * wave)
+    swell = math.sin(math.pi * r)
+    # The two halves share a crown. The first rib starts just off the split
+    # so that the centreline is another valley when the shell is shut.
+    flare = 0.19 + 0.293 * (1 - (1 - r) ** 4.5)
+    x = s * (flare + 0.11 * r ** 1.4 * flute)
+    z = -0.63 + (0.89 + 0.48 * c) * r
+    z += 0.143 * c * r ** 3 * flute
+    y = 0.078 + (0.096 + 0.386 * swell ** 0.87 + 0.102 * r - 0.162 * r ** 5) * c
+    y += (0.119 * r + 0.032 * swell) * (0.3 + 0.7 * c) * flute
+    # A wavy return along the split becomes the upper rim as the valve rises.
+    y += 0.044 * c ** 36 * math.sin(3 * math.pi * r) ** 2
+    if inner:
+        # Turn the lip in on all sides, keeping a continuous, hollow fluted bowl.
+        x -= 0.063 * s
+        z -= 0.05 * (2 * r - 1)
+        y -= 0.067 * c
+    return (side * (x - 0.5), y, z)
 
 
 def shell_door(part: Part, side: int) -> None:
-    """One shallow clam valve: domed gold outside and fluted ivory underside."""
-    inner = _dome_skin(part, side, -0.055, PEARL, "gloss", underside=True)
-    outer = _dome_skin(part, side, 0.0, SHELL, "gloss")
-    _dome_rim(part, side, outer, inner)
+    """One fan-shaped valve, with a rolled gold rim and pearl lining."""
+    steps, across = 16, RIBS * 8
 
-    # Gold radial ribs catch light from above; cream flutes read when the valve swings out.
-    for fan in (-0.90, -0.68, -0.45, -0.22, 0.0, 0.22, 0.45, 0.68, 0.90):
-        _dome_rib(part, side, fan, inner=False)
-    for fan in (-0.90, -0.68, -0.45, -0.22, 0.0, 0.22, 0.45, 0.68, 0.90):
-        _dome_rib(part, side, fan, inner=True)
+    def tint(rgb, code="gloss"):
+        return (*map(kit.srgb_to_linear, rgb), kit.CODES[code])
 
-    # Small frost patches sit on the upper outside slopes, near the scalloped edges.
-    for u, v, radius in ((0.66, -0.82, 0.060), (0.73, 0.78, 0.050)):
-        x, y, z = _dome_point(side, u, v, 0.010)
-        part.sphere(radius, (x, y, z), FROST, "matte",
-                    squash=(1.35, 0.18, 0.90), segs=10, rings=6)
+    def quad(verts, colors, smooth=True):
+        if side < 0:
+            verts, colors = verts[::-1], colors[::-1]
+        face = part.bm.faces.new(verts)
+        face.smooth = smooth
+        for loop, color in zip(face.loops, colors):
+            loop[part.col] = color
 
-    # Coral release dots are inset on the cream cavity face and appear when the valves open.
-    for u, v in ((0.26, -0.54), (0.34, 0.0), (0.26, 0.54)):
-        x, y, z = _dome_point(side, u, v, -0.078)
-        part.sphere(0.025, (x, y, z), CORAL, "glow", segs=10, rings=6)
+    # Raise the snow directly out of the rib grid. Vary the start and end of
+    # each column so that the patches break into short drips at the edges.
+    frost = {}
+    patches = ((0, 10), (2, 8), (3, 11)) if side > 0 else ((0, 9), (1, 11), (3, 8))
+    for rib, start in patches:
+        for column, drip in enumerate((-0.42, 0.38, -0.13, 0.21, -0.14, 0.48, -0.57)):
+            for row in range(4):
+                i, j = start + row, rib * 8 + 1 + column
+                u, v = row / 3, (column - 3) / 3
+                r = (i + drip * u + (0.5 * v * v - 0.15) * (1 - u)) / steps
+                t = (j + v * (0.7 * math.sin(math.pi * u) - 0.58)) / across
+                depth = 0.021 * (1 - v * v) * math.sin(math.pi * u)
+                x, y, z = _valve_point(side, r, t)
+                frost[i, j] = (x + side * depth * t, y + depth, z + depth * r)
+
+    def point(i, j, inner):
+        if not inner and (i, j) in frost:
+            return frost[i, j]
+        return _valve_point(side, rows[i], j / across, inner)
+
+    # Close-set rows give the gold return on the inside a narrow reveal.
+    rows = [i / steps for i in range(steps + 1)]
+    rows[1], rows[-2] = 0.024, 0.982
+    snow = tint(FROST, "matte")
+    gold = tint(H("e7a735"))
+
+    def skin(inner, palette):
+        grid = [[part.bm.verts.new(point(i, j, inner)) for j in range(across + 1)]
+                for i in range(steps + 1)]
+        for i in range(steps):
+            for j in range(across):
+                a, b = palette[j % 8], palette[(j + 1) % 8]
+                verts = (grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1])
+                colors = (a, a, b, b)
+                if inner:
+                    if i in (0, steps - 1) or j in (0, across - 1):
+                        colors = (gold,) * 4
+                    verts, colors = verts[::-1], colors[::-1]
+                elif (i, j) in frost and (i + 1, j + 1) in frost:
+                    colors = (snow,) * 4
+                quad(verts, colors)
+        return grid
+
+    def flute_colors(groove, shadow, base, crest):
+        return [tint(rgb) for rgb in (groove, shadow, base, base, crest, base, base, shadow)]
+
+    outer = skin(False, flute_colors(H("744319"), SHELL_D, H("c99331"), H("efb84c")))
+    inner = skin(True, flute_colors(H("aa816a"), PEARL_RIB, PEARL, H("fff5de")))
+
+    # Wind the perimeter opposite the outside faces. Colour only these loops
+    # so that the gold lip leaves the adjacent ivory and ochre intact.
+    edge = ([(i, 0) for i in range(steps)] +
+            [(steps, j) for j in range(across)] +
+            [(i, across) for i in range(steps, 0, -1)] +
+            [(0, j) for j in range(across, 0, -1)])
+    for (i, j), (k, m) in zip(edge, edge[1:] + edge[:1]):
+        quad((outer[k][m], outer[i][j], inner[i][j], inner[k][m]),
+             (tint(H("f7bd4b")),) * 2 + (tint(H("bd7923")),) * 2, smooth=False)
+
+    # Two gold knuckles engage the ends of the hull's existing hinge pin.
+    # Leave the middle clear for the fixed bracket and bore out the pin radius.
+    for centre in (-0.149, 0.149):
+        rings = []
+        for radius, dz in ((0.057, -0.038), (0.086, -0.038), (0.095, -0.03),
+                           (0.095, 0.03), (0.086, 0.038), (0.057, 0.038)):
+            ring = []
+            for j in range(16):
+                a = math.tau * j / 16
+                ring.append(part.bm.verts.new((side * radius * math.cos(a),
+                                               radius * math.sin(a), centre + dz)))
+            rings.append(ring)
+        for a, b in zip(rings, rings[1:] + rings[:1]):
+            color = tint(SHELL if a is rings[2] else SHELL_D)
+            for j in range(16):
+                quad((a[j - 1], a[j], b[j], b[j - 1]), (color,) * 4, smooth=False)
+
+    # Retain the three coral release lights on the lining.
+    for r in (0.32, 0.54, 0.76):
+        x, y, z = _valve_point(side, r, 0.375, inner=True)
+        part.sphere(0.025, (x, y - 0.01, z), CORAL, "glow", segs=10, rings=6)
 
 
 def build():

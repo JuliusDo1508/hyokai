@@ -2155,8 +2155,8 @@
  "public/assets/models/brood.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
-  "notes": "tracked carrier tank with two hinged shell valves; flak emitter at the game's spawn point; script written by a Codex worker (gpt-6-luna) from art/concept/foe_lineup_c_v2.png; joints copied from the original rig",
-  "sha": "d6baa3a64dbedcb6290f011b733a83b5f034284a",
+  "notes": "tracked carrier tank with two hinged scallop-shell valves; flak emitter at the games spawn point; hull by a Codex worker (gpt-6-luna), valves rebuilt by a Codex worker (gpt-6.3-astra) from art/concept/foe_lineup_c_v2.png; joints copied from the original rig",
+  "sha": "bd831c1cc271cc014fccceb273853c97611b914f",
   "source": "blender:tools/blender/brood.py"
  },
  "public/assets/models/bulwark.glb": {
