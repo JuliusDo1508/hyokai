@@ -168,3 +168,17 @@ Prompts and costs live in `tools/provenance.json`; this file is the story.
 - **Ship check:** one false alarm. A 200-byte table of frame numbers has to match the original,
   because the game code reads it. It is now listed as an exception with its reason, instead of
   being reformatted to slip past the check.
+
+## 2026-12-12 · Floor 1 slice, part 3: new voices, phone check
+
+- **Voices recast:** Julius heard the first radio voices as accented and "slow motion". They were
+  Japanese ElevenLabs voices reading English at 1.0–1.8 words a second. The operator is now
+  "Eric" (American, calm) and MIO is "Sarah" (American, young). All 13 lines were re-recorded.
+- **A stricter ear:** the old Gemini check had passed both Japanese voices. Now every line gets
+  two checks:
+  - code measures its pace, longest pause and pitch;
+  - Gemini writes down every word it hears and names the speaker's gender, accent and pace.
+  A line fails if it is accented, slow, the wrong gender or missing words, even when Gemini
+  calls it fine. Run on the old takes, the new check fails them for exactly what Julius heard.
+- **Phone check:** the market plays at iPhone landscape (844×390) and portrait (390×844) with
+  touch, with no console errors. Portrait shows the "rotate for the best view" hint.
