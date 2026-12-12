@@ -11,6 +11,42 @@
   "sha": "de6fa7ff5e0ac7700d0c7ddb3f9c66607cb434d9",
   "source": "codex-image"
  },
+ "art/concept/foe_lineup_a_v1.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept.\nCreate a production enemy lineup concept sheet for HYOKAI, a browser twin-stick bullet-hell shooter in a sunken half-frozen Japanese research city beneath polar ice.\nUse the attached hero_squidhat_v1.png ONLY as a style reference for clean ink line quality, 1990s Japanese anime OVA cel shading and colour treatment. Do not depict the hero, squid hat or teal accents.\nCanvas: landscape EXACT 16:9, preferably 2048 x 1152. Plain uniform light grey background. Four separate full-body enemies side by side, evenly spaced in four columns, in the exact left-to-right order below. All three-quarter FRONT views, no overlaps or cropped parts. Each enemy is independently enlarged to fill its column and remain readable; NOT to scale relative to the others. Keep every appendage inside the canvas.\nAll enemies are corroded deep-sea machines/android divers with weathered off-white and rust-red enamel armour, gunmetal joints, restrained barnacles and frost crust, hostile hot CORAL-RED glow only. NO teal, cyan or blue glow. Strong chunky simple primitive forms, readable silhouettes, visible mechanical joints and clear separations between moving components, suitable for later simple-shape 3D modeling. Do not obscure the joints with texture. Listed parts are the moving pieces; avoid extra complex mechanisms.\nAbsolutely NO text, letters, numbers, kanji, logos, labels, borders, captions, watermark or diagram arrows anywhere. Names below describe subjects only and MUST NOT appear in image.\nLEFT TO RIGHT:\n1. Gnat (real-world size about 0.4 m, flying swarm enemy): flying-fish drone. One chunky central fish body with ONE coral-red eye and exactly TWO separate fin-wings, left and right, joined visibly at the sides. Only moving parts: body, left wing, right wing. Hovering in three-quarter front view.\n2. Tick (about 0.5 m, runs in and explodes): spiky pufferfish bomb on exactly SIX short crab legs, three on each side, posed splayed and separated so all six can be counted. A distinct small head in front and a single red warning lamp on top. Moving parts: body, head, lamp, six legs.\n3. Spindle (floating turret at head height): spiked sea-urchin sphere, separate rotating collar ring around its lower body, exactly THREE jointed arms hanging below and ending in exactly THREE separate grabbing claws. Spread the arms in a fan so all three claws and joints are readable. Moving parts: body, collar, three arms, three claws.\n4. Ram (about 1.7 m tall, charging): monowheel ice-sled with exactly ONE huge spiked wheel inside a separate supporting frame, armoured body above with a projecting ram prow and ice-cutter teeth. Three-quarter front view showing wheel side and prow. Moving parts: body, frame, wheel.\nREGENERATION CORRECTIONS: Output must have EXACT 16:9 pixel dimensions, such as 1920x1080 or 2048x1152, not an approximate ratio. Tick must visibly have SIX crab legs: three distinct legs splayed to image-left and three distinct legs splayed to image-right, all six feet visible; no hidden legs. Make Gnat fill more of its column, not appear at real-world scale. Keep all four distinct and unchanged in concept.",
+  "refs": [
+   "art/concept/hero_squidhat_v1.png"
+  ],
+  "sha": "47b3919c51401d11437f65d8854e395691b840ce",
+  "source": "codex-image"
+ },
+ "art/concept/foe_lineup_b_v1.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept.\nCreate a production enemy lineup concept sheet for HYOKAI, a browser twin-stick bullet-hell shooter in a sunken half-frozen Japanese research city beneath polar ice.\nUse the attached hero_squidhat_v1.png ONLY as a style reference for clean ink line quality, 1990s Japanese anime OVA cel shading and colour treatment. Do not depict the hero, squid hat or teal accents.\nCanvas: landscape EXACT 16:9, preferably 2048 x 1152. Plain uniform light grey background. Four separate full-body enemies side by side, evenly spaced in four columns, in the exact left-to-right order below. All three-quarter FRONT views, no overlaps or cropped parts. Each enemy is independently enlarged to fill its column and remain readable; NOT to scale relative to the others. Keep every appendage inside the canvas.\nAll enemies are corroded deep-sea machines/android divers with weathered off-white and rust-red enamel armour, gunmetal joints, restrained barnacles and frost crust, hostile hot CORAL-RED glow only. NO teal, cyan or blue glow. Strong chunky simple primitive forms, readable silhouettes, visible mechanical joints and clear separations between moving components, suitable for later simple-shape 3D modeling. Do not obscure the joints with texture. Listed parts are the moving pieces; avoid extra complex mechanisms.\nAbsolutely NO text, letters, numbers, kanji, logos, labels, borders, captions, watermark or diagram arrows anywhere. Names below describe subjects only and MUST NOT appear in image.\nLEFT TO RIGHT:\n1. Doll (about 1.75 m, fast melee): jellyfish geisha android, porcelain-white face mask, long fin-like hair, slender articulated limbs with blade fingers. Translucent jellyfish-bell skirt built from EXACTLY SIX separate chunky panels with visible gaps and trailing tendrils, fanned around the hips so six can be counted. Moving parts: head, hair, chest, hips, two upper arms, two forearms, two hands, two thighs, two shins, two feet, six skirt panels. Show elbows, wrists, hips, knees and ankles clearly.\n2. Bulwark (about 2 m): riot diver in heavy chunky armour, LEFT ARM holding a submarine-hatch door shield with a round porthole, RIGHT HAND holding a short cannon. Shield slightly off to side so torso and legs remain visible. Moving parts: head, torso, pelvis, arms, legs, shield, gun.\n3. Lancer (about 2 m): slim long-limbed diver with a distinct NARWHAL-HORN helmet, aiming a long harpoon rifle across its own column without covering neighbors. Visible segmented arms and legs and gunmetal joints. Moving parts: head, torso, pelvis, arms, legs, rifle.\n4. Sentry (about 1.6 m): fixed coral-encrusted lighthouse turret. Squat base bolted to floor, distinct rotating head with ONE big coral-red glowing eye and exactly TWO separate barrels, one to each side, all clearly visible in three-quarter front view. Moving parts: base, head, eye, left barrel, right barrel.\nREGENERATION CORRECTIONS: EXACT 16:9 pixel canvas, 1920x1080 or 2048x1152, not approximate. Pose EVERY enemy in a clear three-quarter FRONT view instead of straight-on. Doll's translucent jellyfish bell must have EXACTLY SIX clearly separate panels, spread as a shallow fan with all six panel tips and gaps individually visible, three on each side of the center. No extra panel behind. Do not paint any ornamental symbols on skirt panels. Keep the same four-enemy order and readable joints.",
+  "refs": [
+   "art/concept/hero_squidhat_v1.png"
+  ],
+  "sha": "934231a75bf7c7b50a7110420fa4440e121c8c19",
+  "source": "codex-image"
+ },
+ "art/concept/foe_lineup_c_v1.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept.\nCreate a production enemy lineup concept sheet for HYOKAI, a browser twin-stick bullet-hell shooter in a sunken half-frozen Japanese research city beneath polar ice.\nUse the attached hero_squidhat_v1.png ONLY as a style reference for clean ink line quality, 1990s Japanese anime OVA cel shading and colour treatment. Do not depict the hero, squid hat or teal accents.\nCanvas: landscape EXACT 16:9, preferably 2048 x 1152. Plain uniform light grey background. Four separate full-body enemies side by side, evenly spaced in four columns, in the exact left-to-right order below. All three-quarter FRONT views, no overlaps or cropped parts. Each enemy is independently enlarged to fill its column and remain readable; NOT to scale relative to the others. Keep every appendage inside the canvas.\nAll enemies are corroded deep-sea machines/android divers with weathered off-white and rust-red enamel armour, gunmetal joints, restrained barnacles and frost crust, hostile hot CORAL-RED glow only. NO teal, cyan or blue glow. Strong chunky simple primitive forms, readable silhouettes, visible mechanical joints and clear separations between moving components, suitable for later simple-shape 3D modeling. Do not obscure the joints with texture. Listed parts are the moving pieces; avoid extra complex mechanisms.\nAbsolutely NO text, letters, numbers, kanji, logos, labels, borders, captions, watermark or diagram arrows anywhere. Names below describe subjects only and MUST NOT appear in image.\nLEFT TO RIGHT:\n1. Ox (about 3 m, heavy gunner): armoured anglerfish mech walker. Huge hunched body, separate hips, anglerfish jaw made from TWO visibly separate articulated plates, an INNER jaw plate and an OUTER jaw plate, held partly open so both are readable. Coral-red glowing lure lamp above face. Cannon mounted on anatomical RIGHT arm, clawed LEFT arm, two thick articulated legs. Moving parts: body, hips, jaw inner, jaw outer, arms, cannon, legs.\n2. Mortar (about 1.4 m, artillery): sea-spider walker. Compact hull on EXACTLY FOUR long jointed spider legs, two splayed each side; ALL FOUR complete legs and feet visible. Each leg has separate upper leg, shin and foot with visible joints. Upward-pointing mortar assembly with distinct tube and barrel, separate sensor dome. Moving parts: hull, tube, barrel, sensor, four articulated legs.\n3. Auger (about 1.2 m long, burrowing): lobster-like drone. Chunky body, big distinct spiral DRILL NOSE at front, exactly TWO large separate side claws, LEFT and RIGHT, and a segmented tail extending visibly behind. Three-quarter front view that exposes both claws, drill, body and tail. Moving parts: body, drill, left claw, right claw, tail.\n4. Brood (about 2.2 m, carrier): giant-clam crawler. Tracked hull with exactly TWO separate tracks, one left and one right, small separate sensor head in front. On its back exactly TWO giant clamshell doors, left and right, hinged open in a readable V to reveal the drone storage cavity. A small flying-fish drone nestled visibly inside the cavity explains its carrier role without adding a fifth lineup subject. Moving parts: hull, head, left track, right track, left door, right door.\nREGENERATION CORRECTIONS: EXACT 16:9 output pixel dimensions such as 1920x1080 or 2048x1152. Leave a generous 5 percent light-grey safety margin on ALL FOUR canvas edges: Ox's cannon, elbow and every claw must be completely inside the frame, never touching/crossing the left edge. All four complete silhouettes fully visible, slightly reduce subject size if needed. All are three-quarter FRONT views, not flat front views. Keep Mortar's four separate legs clearly visible and retain every specified component.",
+  "refs": [
+   "art/concept/hero_squidhat_v1.png"
+  ],
+  "sha": "b14f23ce25ea4db833387e78ba1b50a3773eb291",
+  "source": "codex-image"
+ },
  "art/concept/foe_matriarch_v1.png": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
@@ -110,6 +146,19 @@
   ],
   "sha": "05a43de9a459699b3996aa0b6c7963d01506ce52",
   "source": "codex-image"
+ },
+ "art/concept/look_board_v1.png": {
+  "created": "2026-12-11",
+  "notes": "board assembled from the picked Phase 2 concepts in art/concept",
+  "refs": [
+   "art/concept/hero_sheet_v2.png",
+   "art/concept/hero_faces_v2.png",
+   "art/concept/zone_*_v1.png",
+   "art/concept/foe_*_v1.png",
+   "art/concept/guns_v1.png"
+  ],
+  "sha": "2ffc9f0a92715733beffc936c6303117b84d7940",
+  "source": "composite:tools/_cache (Pillow)"
  },
  "art/concept/zone_core_v1.png": {
   "cost_usd": 0.0,

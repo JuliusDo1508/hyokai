@@ -79,3 +79,23 @@ Prompts and costs live in `tools/provenance.json`; this file is the story.
   runner (no new packages).
 - **Browser check:** start with the keyboard, touch, press a key, pause and resume, touch again. The
   touch buttons came back every time.
+
+## 2026-12-12 · Look lock: 19 concept paintings in one sitting
+
+- **How:** Codex agents, started from Claude through Orca, each with its own brief. Four ran in
+  parallel: the hero, zones A, zones B and the key enemies. A fifth did the enemy line-ups and a
+  sixth retook the faces. All images use the built-in GPT Image on the ChatGPT plan, so there was
+  no API charge. Every exact prompt is saved in provenance.
+- **Hero:** a model sheet (front, three-quarter and back) and four HUD expressions.
+  - The first face sheet made MIO look like a boy. A retake spelled out a 90s-anime heroine (softer
+    jaw, lashes, bob haircut) and fixed it.
+- **Zones:** six top-down keyframes, all at the game's camera angle. Lighting moves from amber
+  lanterns, through ice and kelp-green, to the orange vents at the core.
+- **Enemies:** all 16, each built around the fixed list of moving parts the game expects. A
+  diving-suit android guard, a saw crab, a manta drone, a pufferfish bomb, an anglerfish mech, a
+  jellyfish-geisha android and the kraken queen boss, among others.
+  - One rule keeps them readable from above: enemies glow coral-red, and teal belongs to the hero.
+- **Weapons:** a harpoon pistol, a needle SMG, a frost scatter gun and a coil lance.
+  - A retake to fix their relative lengths was blocked by the image tool's moderation, so the first
+    sheet stays.
+- **The whole look on one page:** `art/concept/look_board_v1.png`.
