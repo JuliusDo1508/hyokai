@@ -174,6 +174,53 @@ test('foes2: kani, mimic, moray, tako, siren', async (t) => {
       m2.damage(g, 5, 1, 0);
       assert.ok(!m2.dormant && m2.awake);
     });
+    await t.test('a moray pair fences the floor between them; a roll crosses it; one kill drops it', () => {
+      const { g, room, p } = arena(3);
+      const a = put(g, 'moray', p.x - 2.7, p.z - 2, room);
+      const b = put(g, 'moray', p.x + 2.7, p.z - 2, room);
+      const { pairMorays } = F2;
+      pairMorays(g.foes, room.id);
+      assert.equal(a.mate, b);
+      // freeze them in place to test the fence itself
+      for (const f of [a, b]) f.cd = 99;
+      const hold = () => { a.x = p.x - 2.7; b.x = p.x + 2.7; a.z = b.z = p.z - 2; };
+      p.z = a.z + 1.5;
+      hold();
+      run(g, 0.1, hold);
+      assert.equal(a.phase, 1);
+      assert.equal(p.slowT, 0);
+      // walk up into it
+      const hp = p.hp;
+      p.z = a.z + 0.2;
+      run(g, 0.1, () => { hold(); });
+      assert.ok(p.hp < hp && p.slowT > 0, 'touching the fence hurts and slows');
+      // rolling through: i-frames
+      p.slowT = 0;
+      p.zapT = 0;
+      p.z = a.z;
+      p.ghostT = 0.3;
+      const hp2 = p.hp;
+      a.update(g, 1 / 60);
+      assert.equal(p.hp, hp2);
+      p.ghostT = 0;
+      a.damage(g, 1e4, 0, 1);
+      assert.equal(b.phase, 2, 'the survivor enrages');
+      p.zapT = 0;
+      const hp3 = p.hp;
+      run(g, 0.2, hold);
+      assert.equal(p.hp, hp3, 'no fence after one dies');
+    });
+
+    await t.test('co-op extra morays come in pairs', () => {
+      const plan = generateFloor(71223, 5);
+      const seats = [{ slot: 0, name: 'A' }, { slot: 1, name: 'B' }, { slot: 2, name: 'C' }];
+      const g = new Game({ anims: {} }, 71223, seats);
+      g.setupFloor(5);
+      const n = g.foes.filter((f) => f.kind === 'moray');
+      assert.equal(n.length % 2, 0);
+      for (const f of n) assert.ok(f.mate && f.mate.mate === f);
+      void plan;
+    });
   } finally {
     await vite.close();
   }

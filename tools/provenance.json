@@ -2401,6 +2401,13 @@
   "sha": "6b2261040392d740f95e86a375ea49236f2c80cb",
   "source": "blender:tools/blender/mimic.py"
  },
+ "public/assets/models/moray.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "moray, an electric eel that always comes as a fenced pair (foes2); script written by a Claude worker (claude-opus-5-5)",
+  "sha": "e41c51a0dde85824645b681005d8c9abada4b2b4",
+  "source": "blender:tools/blender/moray.py"
+ },
  "public/assets/models/mortar.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
