@@ -29,7 +29,8 @@ def _user_env(name: str) -> str | None:
 
 
 def env_key(name: str) -> str:
-    value = os.environ.get(name) or _user_env(name)
+    # strip: a pasted key with a trailing newline would make requests print it in an InvalidHeader error
+    value = (os.environ.get(name) or "").strip() or (_user_env(name) or "").strip()
     if not value:
         raise MissingKey(name)
     return value

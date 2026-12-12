@@ -92,7 +92,18 @@ class GeminiImageTest(TempRoot):
         blocks = post.call_args.kwargs["json"]["input"]
         self.assertEqual(blocks[0], {"type": "image", "mime_type": "image/png", "data": base64.b64encode(ref.read_bytes()).decode()})
         self.assertEqual(blocks[-1], {"type": "text", "text": "same hat"})
-        self.assertEqual(provenance.load(root=self.root)["public/c.png"]["refs"], [str(ref)])
+        self.assertEqual(provenance.load(root=self.root)["public/c.png"]["refs"], ["ref.png"])
+
+    def test_refs_outside_the_repo_keep_only_their_name(self):
+        from tools.gen import gemini_image
+        with tempfile.TemporaryDirectory() as other:
+            ref = Path(other) / "avatar.png"
+            ref.write_bytes(png_bytes())
+            out = self.root / "public" / "c.png"
+            with mock.patch("tools.gen.gemini.requests.post", return_value=fake_response(200, image_reply(png_bytes()))):
+                gemini_image.generate("hat", out, refs=[ref], root=self.root)
+        refs = provenance.load(root=self.root)["public/c.png"]["refs"]
+        self.assertEqual(refs, ["avatar.png"])
 
     def test_record_false_skips_provenance(self):
         from tools.gen import gemini_image
@@ -219,6 +230,16 @@ class ElevenTest(TempRoot):
         self.assertEqual(provenance.load(root=self.root)["public/s.mp3"]["credits"], 30)
         self.assertEqual(sleep.call_count, 2)
 
+    def test_credit_poll_failure_still_records_the_asset(self):
+        from tools.gen import eleven
+        out = self.root / "public" / "s.mp3"
+        before = fake_response(200, {"character_count": 100, "character_limit": 1})
+        with mock.patch("tools.gen.eleven.requests.get", side_effect=[before, requests.ConnectionError("offline")]),              mock.patch("tools.gen.eleven.requests.post", return_value=fake_response(200, content=b"A")),              mock.patch("tools.gen.eleven.audio_post.normalize", side_effect=self._normalize_stub),              mock.patch("tools.gen.eleven.time.sleep"):
+            eleven.sfx("x", out, root=self.root)
+        entry = provenance.load(root=self.root)["public/s.mp3"]
+        self.assertNotIn("credits", entry)
+        self.assertIn("credits unknown", entry.get("notes", ""))
+
     def test_credits_from_cost_header_when_present(self):
         from tools.gen import eleven
         out = self.root / "public" / "s.mp3"
@@ -278,6 +299,29 @@ class RunListenTest(TempRoot):
         self.assertEqual(sfx.call_count, 2)
 
 
+class RunAdvisoryTest(TempRoot):
+    def test_any_listen_error_does_not_stop_later_jobs(self):
+        from tools.gen import run
+        jobs = self.root / "jobs.json"
+        outs = [self.root / "public" / f"s{i}.mp3" for i in range(2)]
+        jobs.write_text(json.dumps([{"type": "sfx", "out": str(o), "prompt": "x", "listen": "y"} for o in outs]), encoding="utf8")
+        with mock.patch("tools.gen.eleven.sfx") as sfx, mock.patch("tools.gen.listen.listen", side_effect=json.JSONDecodeError("bad", "", 0)):
+            run.run_jobs(jobs)
+        self.assertEqual(sfx.call_count, 2)
+
+    def test_existing_output_without_provenance_is_flagged(self):
+        from tools.gen import run
+        out = self.root / "public" / "orphan.mp3"
+        out.write_bytes(b"x")
+        jobs = self.root / "jobs.json"
+        jobs.write_text(json.dumps([{"type": "sfx", "out": str(out), "prompt": "x"}]), encoding="utf8")
+        buf = io.StringIO()
+        with mock.patch("tools.gen.eleven.sfx") as sfx, mock.patch("tools.gen.run.provenance.REPO", self.root), mock.patch("sys.stdout", buf):
+            run.run_jobs(jobs)
+        sfx.assert_not_called()
+        self.assertIn("no provenance", buf.getvalue())
+
+
 class EnvKeyTest(unittest.TestCase):
     def test_missing_key_names_the_variable(self):
         from tools.gen import net
@@ -285,6 +329,17 @@ class EnvKeyTest(unittest.TestCase):
             with self.assertRaises(net.MissingKey) as cm:
                 net.env_key("GEMINI_API_KEY")
         self.assertIn("GEMINI_API_KEY", str(cm.exception))
+
+    def test_key_whitespace_is_stripped(self):
+        from tools.gen import net
+        with mock.patch.dict("os.environ", {"GEMINI_API_KEY": "  abc123\r\n"}, clear=True):
+            self.assertEqual(net.env_key("GEMINI_API_KEY"), "abc123")
+
+    def test_blank_key_counts_as_missing(self):
+        from tools.gen import net
+        with mock.patch.dict("os.environ", {"GEMINI_API_KEY": " \n"}, clear=True), mock.patch("tools.gen.net._user_env", return_value=None):
+            with self.assertRaises(net.MissingKey):
+                net.env_key("GEMINI_API_KEY")
 
     def test_reads_user_scope_when_process_env_is_stale(self):
         from tools.gen import net

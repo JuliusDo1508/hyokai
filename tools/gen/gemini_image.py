@@ -42,7 +42,7 @@ def generate(prompt: str, out: Path, *, aspect: str = "1:1", size: str = "1K", r
     if not images:
         raise ApiError(f"Gemini {model} returned no image: {gemini.text_of(content)[:300]}")
     path = net.write_atomic(Path(out), base64.b64decode(images[0]["data"]))
-    res = Generated(path, model, prompt, [str(r) for r in refs], PRICE.get((model, size)))
+    res = Generated(path, model, prompt, [provenance.ref_label(r, root) for r in refs], PRICE.get((model, size)))
     if record:
         provenance.record(path, source="gemini-image", model=model, prompt=prompt, refs=res.refs, cost_usd=res.cost_usd, root=root)
     return res

@@ -18,7 +18,6 @@ from pathlib import Path
 from PIL import Image
 
 from tools.gen import eleven, gemini_image, listen
-from tools.gen.net import ApiError
 from tools.lib import provenance
 from tools.tex.encode import save_webp_pair
 from tools.tex.preview import tile_preview
@@ -30,6 +29,13 @@ META = ("type", "out", "listen", "texture")
 def _path(p: str) -> Path:
     q = Path(p)
     return q if q.is_absolute() else provenance.REPO / q
+
+
+def _key(out: Path) -> str:
+    try:
+        return provenance.key(out, provenance.REPO)
+    except ValueError:
+        return str(out)
 
 
 def _image(job: dict, out: Path, kw: dict) -> None:
@@ -51,7 +57,10 @@ def run_jobs(jobs_file: Path, force: bool = False) -> None:
     for job in json.loads(Path(jobs_file).read_text(encoding="utf8")):
         out = _path(job["out"])
         if out.exists() and not force:
-            print(f"skip   {job['out']} (exists)")
+            note = ""
+            if job.get("record", True) and _key(out) not in provenance.load(root=provenance.REPO):
+                note = ", but has no provenance entry: record it, or re-run with --force"
+            print(f"skip   {job['out']} (exists{note})")
             continue
         kw = {k: v for k, v in job.items() if k not in META}
         t = job["type"]
@@ -69,8 +78,8 @@ def run_jobs(jobs_file: Path, force: bool = False) -> None:
         if job.get("listen") and t != "image":
             try:
                 v = listen.listen(out, job["listen"])
-            except ApiError as e:
-                print(f"  listen failed, check it later: {e}")
+            except Exception as e:  # listening is advisory: never stop the batch over it
+                print(f"  listen failed, check it later: {type(e).__name__}: {e}")
                 continue
             print(f"  heard: {v.heard}\n  {'OK' if v.ok else 'RETAKE'}: {'; '.join(v.issues) or 'no issues'}")
 

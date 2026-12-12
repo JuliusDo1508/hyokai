@@ -103,6 +103,16 @@ class HalfAndPairTest(unittest.TestCase):
         self.assertIn("public/assets/tex/02@half.webp", prov)
         self.assertEqual(prov["public/assets/tex/02.webp"]["prompt"], "p")
 
+    def test_failed_half_leaves_neither_file(self):
+        from unittest import mock
+        from tools.tex.encode import save_webp_pair
+        out = self.root / "public" / "tex" / "02.webp"
+        with mock.patch("tools.tex.encode.make_half", side_effect=RuntimeError("disk full")):
+            with self.assertRaises(RuntimeError):
+                save_webp_pair(Image.new("RGB", (64, 64)), out, size=64, source="t", root=self.root)
+        self.assertEqual(sorted(p.name for p in out.parent.iterdir()), [])
+        self.assertEqual(provenance.load(root=self.root), {})
+
     def test_save_webp_pair_with_stand_in_half(self):
         """Proves the encoder itself while make_half is still Julius's exercise."""
         from unittest import mock

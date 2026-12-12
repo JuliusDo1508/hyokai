@@ -46,7 +46,10 @@ def _charged(resp, before: int) -> int | None:
     if header is not None:
         return int(header)
     for i in range(POLLS):
-        now = credits()[0]
+        try:
+            now = credits()[0]
+        except (requests.RequestException, ApiError, KeyError, ValueError):
+            return None  # best effort: the asset is already paid for and written
         if now != before:
             return now - before
         if i < POLLS - 1:
@@ -64,7 +67,8 @@ def _make(path: str, body: dict, out: Path, kind: str, *, model: str, prompt: st
     audio_post.normalize(raw, out, kind)
     used = _charged(r, before)
     if record:
-        provenance.record(out, source=f"elevenlabs-{kind}", model=model, prompt=prompt, credits=used, root=root)
+        provenance.record(out, source=f"elevenlabs-{kind}", model=model, prompt=prompt, credits=used, root=root,
+                          notes=None if used is not None else "credits unknown (usage counter unavailable)")
     return out
 
 

@@ -23,7 +23,8 @@ SKIP = {".gitkeep"}
 def _lines(p: Path) -> list[str]:
     if not p.exists():
         return []
-    return [l.strip() for l in p.read_text(encoding="utf8").splitlines() if l.strip() and not l.strip().startswith("#")]
+    # utf-8-sig: a list saved by Windows PowerShell starts with a byte-order mark
+    return [l.strip() for l in p.read_text(encoding="utf-8-sig").splitlines() if l.strip() and not l.strip().startswith("#")]
 
 
 def _text_files(root: Path) -> list[Path]:
@@ -36,6 +37,11 @@ def check(root: Path) -> list[str]:
     problems: list[str] = []
     prov = provenance.load(root)
     originals = {l.split()[0] for l in _lines(root / "tools" / "original-blobs.txt")}
+    names = _lines(root / "tools" / "original-names.txt")
+    # Fail closed: a missing or empty list would silently switch its check off
+    for lst, entries in (("tools/original-blobs.txt", originals), ("tools/original-names.txt", names)):
+        if not entries:
+            problems.append(f"{lst}: missing or empty, so its check cannot run")
 
     for f in sorted((root / "public").rglob("*")):
         if not f.is_file() or f.name in SKIP:
@@ -49,7 +55,6 @@ def check(root: Path) -> list[str]:
         elif prov[k].get("sha") != sha:
             problems.append(f"{k}: changed since recorded in provenance")
 
-    names = _lines(root / "tools" / "original-names.txt")
     patterns = [(n, re.compile(r"(?<![A-Za-z0-9_])" + re.escape(n) + r"(?![A-Za-z0-9_])")) for n in names]
     for f in _text_files(root):
         rel = f.relative_to(root).as_posix()

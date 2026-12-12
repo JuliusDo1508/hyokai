@@ -28,6 +28,14 @@ def key(path: Path, root: Path = REPO) -> str:
     return Path(path).resolve().relative_to(root.resolve()).as_posix()
 
 
+def ref_label(path: Path, root: Path = REPO) -> str:
+    """How a reference image is named in the public provenance: repo-relative, or just its file name."""
+    try:
+        return key(path, root)
+    except ValueError:
+        return Path(path).name
+
+
 def record(
     path: Path,
     *,

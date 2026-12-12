@@ -15,7 +15,8 @@ BLENDER = os.environ.get("BLENDER", "D:/blender.exe")
 
 
 def blender_cmd(script: Path, args: Sequence[object] = ()) -> list[str]:
-    return [BLENDER, "-b", "--factory-startup", "--python", str(script), "--", *(str(a) for a in args)]
+    # --python-exit-code must come before --python, or a script that raises still exits 0
+    return [BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "--python", str(script), "--", *(str(a) for a in args)]
 
 
 def run(script: Path, args: Sequence[object] = ()) -> int:
