@@ -735,6 +735,14 @@
   "sha": "f9d3fb4f69f193c0dcfdef69a1ee36da09a08fc9",
   "source": "elevenlabs-sfx"
  },
+ "public/assets/audio/sfx/auger_dig_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 12,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A drilling robot burrows into a frozen floor: a grinding drill whine with crunching ice and gravel. Single sound effect, close up, no music.",
+  "sha": "9864a3229da1b133801a299e565768ce6ed612ff",
+  "source": "elevenlabs-sfx"
+ },
  "public/assets/audio/sfx/boom_1.mp3": {
   "created": "2026-12-12",
   "credits": 16,
@@ -743,12 +751,28 @@
   "sha": "e482dccf21c599fff2a04ff8d69affaf7941dbba",
   "source": "elevenlabs-sfx"
  },
+ "public/assets/audio/sfx/boss_die_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 42,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A giant mechanical kraken is destroyed: a long collapsing metallic groan, cascading explosions and crackling electricity, then heavy hull plates crashing down and a rush of rising bubbles as it sinks. Single sound effect, close up, no music.",
+  "sha": "be5469c123e89df746250297840a99f9f7572b22",
+  "source": "elevenlabs-sfx"
+ },
  "public/assets/audio/sfx/boss_hit_1.mp3": {
   "created": "2026-12-12",
   "credits": 6,
   "model": "eleven_text_to_sound_v3",
   "prompt": "A bullet strikes the heavy armoured hull of a giant machine: one deep metallic clang with a short ringing tail. Single sound effect, close up, no music.",
   "sha": "bc1dff687c51cdf0d495b4d3a9c33da091fa897b",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/boss_hit_2.mp3": {
+  "created": "2026-12-12",
+  "credits": 6,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A bullet strikes the heavy armoured hull of a giant machine: one deep metallic clang with a short ringing tail. Single sound effect, close up, no music.",
+  "sha": "57bffc94e2100d97e0e6ff7863c31acf7fbf2745",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/boss_wail_1.mp3": {
@@ -879,6 +903,14 @@
   "sha": "7daa24bd2b88503e1e1a088959562f103aa4a4dd",
   "source": "elevenlabs-sfx"
  },
+ "public/assets/audio/sfx/fire_burst_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 7,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A hydrothermal vent erupts: a short, violent hiss of scalding steam and boiling water. Single sound effect, close up, no music.",
+  "sha": "8e1603f1fbe951168c012e6cd592200a9ab09c28",
+  "source": "elevenlabs-sfx"
+ },
  "public/assets/audio/sfx/flare_throw_1.mp3": {
   "created": "2026-12-11",
   "credits": 8,
@@ -957,7 +989,7 @@
   "credits": 7,
   "model": "eleven_text_to_sound_v3",
   "prompt": "A young man takes a heavy hit: a heavy body-impact thud with one short, sharp pained male groan. Single sound effect, close up, no music.",
-  "sha": "2fcdca7f9adfe36db5277395d5b202ee78956dab",
+  "sha": "227bb5a7557a3d0eced17c8f31e933238bae8cab",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/implant_1.mp3": {
@@ -1040,6 +1072,14 @@
   "sha": "4000937930a23e9e5f61ea46197eeb4454e89c30",
   "source": "elevenlabs-sfx"
  },
+ "public/assets/audio/sfx/orb_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "An energy orb is fired: a short warbling plasma pulse with a soft bubbling whoosh. Single sound effect, close up, no music.",
+  "sha": "4c4e7735415d96a67ebe4a7314757ab0effdf64e",
+  "source": "elevenlabs-sfx"
+ },
  "public/assets/audio/sfx/overdrive_1.mp3": {
   "created": "2026-12-11",
   "credits": 23,
@@ -1102,6 +1142,46 @@
   "model": "eleven_text_to_sound_v3",
   "prompt": "Weapon pickup: a heavy gun is picked up and cocked, a satisfying metallic slide clack. Single sound, close up, no music, no voice.",
   "sha": "a9698d4f217aa7b60b80cf47600f2849d61d7c05",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/pyre_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 16,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A ring of scalding steam jets bursts up from the floor: a deep roaring whoosh of boiling water and steam with crackling. Single sound effect, close up, no music.",
+  "sha": "55e5c82516fb47ad4b1730ff483f62fe52b3f4c3",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/quake_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 14,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A giant tentacle slams down on a frozen floor: a deep heavy ground impact boom, rumbling, cracking ice and falling debris. Single sound effect, close up, no music.",
+  "sha": "5efe90406ff1a713826f756713a74cb02b444542",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/quake_rise_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 10,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A deep rumble rising from beneath a frozen floor: ice creaking and cracking, building up tension. Single sound effect, close up, no music.",
+  "sha": "b68670e3e334dd6121dc75ec4202e1dc7c21ed01",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/ram_crash_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 7,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A heavy sled robot crashes into a wall: a loud metallic crunch and shattering ice. Single sound effect, close up, no music.",
+  "sha": "545d3d0432e39bb745964be49e119d3f87289aca",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/ram_rev_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 10,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A monowheel ice-sled robot revs its engine hard: a high electric motor whine and a spiked wheel spinning on ice. Single sound effect, close up, no music.",
+  "sha": "4dd1741b8d610d50f1a6616536ce832bf8df8046",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/reload_big_1.mp3": {
@@ -1168,6 +1248,22 @@
   "sha": "b051f42dd64137ffe72274cfad8c67952cc828b5",
   "source": "elevenlabs-sfx"
  },
+ "public/assets/audio/sfx/spindle_alert_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 9,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A floating spiked drone wakes up: a rising electronic whirr and a few sharp metallic clicks. Single sound effect, close up, no music.",
+  "sha": "2f76d6bb5e3a6192e9ca02a1960d65d2e1f1a9bd",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/spindle_spin_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 10,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A floating spiked turret spins up its ring and sprays shots: a rising mechanical whirr with rapid soft pops. Single sound effect, close up, no music.",
+  "sha": "6d865a5d39ff52ea381f716f0e843ed6ef03ad24",
+  "source": "elevenlabs-sfx"
+ },
  "public/assets/audio/sfx/splash_1.mp3": {
   "created": "2026-12-11",
   "credits": 5,
@@ -1230,6 +1326,14 @@
   "model": "eleven_text_to_sound_v3",
   "prompt": "Electric storm in a flooded hall: a loud crackling electrical thunderclap echoing off metal walls. Single sound, close up, no music, no voice.",
   "sha": "9f0ff66760d03b319bdb977629144f11354a154f",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/tick_arm_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 9,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A small bomb robot arms itself: quick electronic beeps speeding up, with a hiss as it inflates. Single sound effect, close up, no music.",
+  "sha": "01919b1d9189b924bcc52aed75a83d9c99dffbd5",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/ui_ok_1.mp3": {
@@ -1581,7 +1685,7 @@
   "credits": 5,
   "model": "eleven_multilingual_v2",
   "prompt": "On my way up.",
-  "sha": "5aff9320d76c1c812c7cc09a1088440e9a2713ed",
+  "sha": "57000c9392d1b913d498b190f0f361f6bb52ea68",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/zone_core.mp3": {
@@ -1597,7 +1701,7 @@
   "credits": 18,
   "model": "eleven_multilingual_v2",
   "prompt": "Kelp Farm Vault. Wet floors, short sightlines.",
-  "sha": "06b2e7d725e67963169c20a696741246d5c93b03",
+  "sha": "a67bbf2dc2b9912fdc244ffc82b848dacefe5203",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/zone_labs.mp3": {
@@ -1733,6 +1837,13 @@
   "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
   "sha": "b77493fbea936b1c4466c3f9c861119c408c1d5d",
   "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/ram.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "ice sled with a toothed ram plow and drive wheel; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_lineup_a_v1.png; joints copied from the original rig",
+  "sha": "c90bc65dab3cd70068f4aeb636038e491892ff53",
+  "source": "blender:tools/blender/ram.py"
  },
  "public/assets/models/skitter.glb": {
   "created": "2026-12-11",
