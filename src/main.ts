@@ -58,7 +58,7 @@ let renderer: Renderer;
 try {
   renderer = new Renderer(canvas, qualityFor(settings));
 } catch (err) {
-  document.body.innerHTML = `<div style="padding:40px;font-family:monospace;color:#86ffbe">HOLLOWCORE needs WebGL2, which this browser could not start.<br><br>${String(err)}</div>`;
+  document.body.innerHTML = `<div style="padding:40px;font-family:monospace;color:#86ffbe">HYŌKAI needs WebGL2, which this browser could not start.<br><br>${String(err)}</div>`;
   throw err;
 }
 const quality = renderer.quality;

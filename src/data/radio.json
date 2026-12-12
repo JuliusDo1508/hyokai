@@ -2,70 +2,70 @@
   "lines": {
     "intro": {
       "who": "OPERATOR",
-      "text": "Signal's clean, Rin. You're on B1. Doors seal when they spot you. Clear each lockdown, then find the lift down.",
+      "text": "Signal's clean, Mio. You're on B1. Hatches seal the moment they spot you. Break each lockdown, then find the lift down.",
       "next": "intro_reply",
       "once": "run"
     },
     "intro_reply": {
-      "who": "RIN",
-      "text": "Copy. Going in.",
+      "who": "MIO",
+      "text": "Copy. Diving in.",
       "once": "run"
     },
     "foe_skitter": {
       "who": "OPERATOR",
-      "text": "Skitters. Fast and fragile, and they come in packs. Keep moving."
+      "text": "Skitters. Saw-crabs. Fast and fragile, and they come in packs. Keep moving."
     },
     "foe_warden": {
       "who": "OPERATOR",
-      "text": "Wardens fire bolts in fans. Strafe through the gaps."
+      "text": "Wardens. Old diver frames, still on patrol. They fire bolts in fans. Strafe through the gaps."
     },
     "foe_kite": {
       "who": "OPERATOR",
-      "text": "Kites. They fly, and they fire quick needles. Don't stand still."
+      "text": "Kites. Manta drones. They fly, and they fire quick needles. Don't stand still."
     },
     "foe_doll": {
       "who": "OPERATOR",
-      "text": "Dolls blink. When one disappears, it's about to be right next to you."
+      "text": "Dolls. Jellyfish shells with something inside. When one vanishes, it's about to be right next to you."
     },
     "foe_ox": {
       "who": "OPERATOR",
-      "text": "That's an Ox. Its shells burst into rings. Keep your distance and use cover."
+      "text": "That's an Ox. Anglerfish mech. Its shells burst into rings. Keep your distance and use cover."
     },
     "foe_spindle": {
       "who": "OPERATOR",
-      "text": "Spindle. It spins out spirals. Find the gap, or roll straight through."
+      "text": "Spindle. An urchin turret. It spins out spirals. Find the gap, or roll straight through."
     },
     "foe_matriarch": {
       "who": "OPERATOR",
-      "text": "Big signature. That's a Matriarch. Everything down here answers to it."
+      "text": "Huge signature. That's a Kraken. Everything down here answers to it."
     },
     "foe_matriarch_final": {
       "who": "OPERATOR",
-      "text": "This is the source. The real Matriarch. End it."
+      "text": "This is the source. The Kraken Queen herself. End it."
     },
     "foe_sentry": {
       "who": "OPERATOR",
-      "text": "Sentry gun. It sweeps the room. Get behind something, or get around it."
+      "text": "Lighthouse sentry. Its beam sweeps the room. Get behind something, or get around it."
     },
     "foe_bulwark": {
       "who": "OPERATOR",
-      "text": "Bulwark. Its shield blocks anything from the front. Go around it, or wait for it to open up."
+      "text": "Bulwark. That hatch-shield blocks anything from the front. Go around it, or wait for it to open up."
     },
     "foe_mortar": {
       "who": "OPERATOR",
-      "text": "Mortar. Watch the floor for its marks, and don't be standing there."
+      "text": "Mortar. Sea-spider artillery. Watch the floor for its marks, and don't be standing there."
     },
     "foe_gnat": {
       "who": "OPERATOR",
-      "text": "Gnats. A swarm. Weak on their own, so thin them out fast."
+      "text": "Gnats. Flying-fish drones, a whole school. Weak on their own, so thin them out fast."
     },
     "foe_lancer": {
       "who": "OPERATOR",
-      "text": "Lancer. When you see the red line, move."
+      "text": "Lancer. Narwhal sniper. When you see the red line, move."
     },
     "foe_tick": {
       "who": "OPERATOR",
-      "text": "Ticks. Walking bombs. Drop them at range, or next to their friends."
+      "text": "Ticks. Puffer bombs on legs. Drop them at range, or next to their friends."
     },
     "foe_ram": {
       "who": "OPERATOR",
@@ -73,11 +73,11 @@
     },
     "foe_auger": {
       "who": "OPERATOR",
-      "text": "Auger. It digs. Watch for the dust trail, and move when the floor lights up."
+      "text": "Auger. A drill lobster. It digs. Watch for the silt trail, and move when the floor lights up."
     },
     "foe_brood": {
       "who": "OPERATOR",
-      "text": "Brood carrier. It keeps hatching gnats. Go for the carrier first."
+      "text": "Brood carrier. That clam keeps hatching gnats. Go for the carrier first."
     },
     "dash": {
       "who": "OPERATOR",
@@ -89,48 +89,48 @@
     },
     "lowhp": {
       "who": "OPERATOR",
-      "text": "Your vitals are dropping. Find a med kit.",
+      "text": "Your vitals are dropping, Mio. Find a med kit.",
       "once": "always",
       "cooldown": 120
     },
     "zone_market": {
       "who": "OPERATOR",
-      "text": "Drowned Market. Stalls everywhere. Use them for cover."
+      "text": "Sunken Fish Market. Stalls and crates everywhere. Use them for cover."
     },
     "zone_transit": {
       "who": "OPERATOR",
-      "text": "Rivergate Station. Old commuter line, sealed since the flood."
+      "text": "The Abyssal Line. Seabed rail tunnel, sealed since the ice came in."
     },
     "zone_servers": {
       "who": "OPERATOR",
-      "text": "Server catacombs. Cold and loud. The racks will stop rounds."
+      "text": "Frozen Archive. Cold and loud. The racks will stop rounds."
     },
     "zone_hydro": {
       "who": "OPERATOR",
-      "text": "Hydroponic vault. Wet floors, short sightlines."
+      "text": "Kelp Farm Vault. Wet floors, short sightlines."
     },
     "zone_labs": {
       "who": "OPERATOR",
-      "text": "Research Ward B. The quarantine seals are open. Careful."
+      "text": "Cryo Ward. The quarantine seals are open. Careful."
     },
     "zone_core": {
       "who": "OPERATOR",
-      "text": "That's the core. Last stretch, Rin."
+      "text": "That's the Trench Heart. Last stretch, Mio."
     },
     "win": {
       "who": "OPERATOR",
-      "text": "Core's gone quiet. That's it, Rin. Come on home.",
+      "text": "The heart's gone quiet. That's it, Mio. Come on home.",
       "next": "win_reply",
       "once": "always"
     },
     "win_reply": {
-      "who": "RIN",
+      "who": "MIO",
       "text": "On my way up.",
       "once": "always"
     },
     "dead": {
       "who": "OPERATOR",
-      "text": "Rin? Rin, respond.",
+      "text": "Mio? Mio, respond.",
       "once": "always"
     },
     "obj_generators": {
@@ -140,7 +140,7 @@
     },
     "obj_keycard": {
       "who": "OPERATOR",
-      "text": "Lift's sealed. A courier unit is carrying the keycard. It won't fight. It'll run. Chase it down.",
+      "text": "Lift's sealed. A courier drone is carrying the keycard. It won't fight. It'll run. Chase it down.",
       "once": "run"
     },
     "lift_locked": {
@@ -178,7 +178,7 @@
     },
     "tip_market": {
       "who": "OPERATOR",
-      "text": "The floor's flooded in places. Water carries your arc. Hit one in the water and they all feel it.",
+      "text": "Half this floor is flooded. Water carries your eel charge. Hit one in the water and they all feel it.",
       "once": "run"
     },
     "tip_transit": {
@@ -188,7 +188,7 @@
     },
     "tip_servers": {
       "who": "OPERATOR",
-      "text": "Racks only stop rounds for so long. When one blows, the surge stuns whatever is standing next to it.",
+      "text": "The racks are iced over, but they only stop rounds for so long. When one blows, the surge stuns whatever is standing next to it.",
       "once": "run"
     },
     "tip_hydro": {
@@ -203,7 +203,7 @@
     },
     "tip_core": {
       "who": "OPERATOR",
-      "text": "Floor vents. They flare on a cycle. Watch for the glow, and let them walk over it.",
+      "text": "Hydrothermal vents. They flare on a cycle. Watch for the glow, and let them walk over it.",
       "once": "run"
     }
   }
