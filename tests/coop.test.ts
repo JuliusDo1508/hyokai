@@ -66,3 +66,16 @@ test('rescue requires continuous proximity, expiry waits for floor recovery and 
   recover(p,0.5);
   assert.equal(p.hp,50);
 });
+
+import { difficulty, waveSize } from '../src/game/difficulty.ts';
+
+test('party difficulty scales health, boss health, wave size and fire cadence independently', () => {
+  assert.deepEqual(difficulty(1), {health:1, boss:1, wave:1, fire:1});
+  assert.deepEqual(difficulty(2), {health:1.6, boss:1.7, wave:1.35, fire:1.1});
+  assert.deepEqual(difficulty(3), {health:2.2, boss:2.4, wave:1.7, fire:1.2});
+  assert.equal(waveSize(7,1),7);
+  assert.equal(waveSize(7,2),9);
+  assert.equal(waveSize(7,3),12);
+  assert.equal(waveSize(30,3),40);
+  assert.equal(waveSize(0,3),0);
+});

@@ -9,12 +9,13 @@ import type { DynLight, FrameView, Renderer } from '../render/renderer';
 import type { Anim, SpriteDraw } from '../render/sprites';
 import { Level, type RayHit } from '../world/level';
 import { bakeLightmap, poolLights, sampleLight, type Lightmap } from '../world/lightmap';
-import { C, CELL, type Door, type EnemyKind, type FloorObjective, type FloorPlan, type PickupKind, type PropSpot, type Room } from '../world/types';
+import { C, CELL, type Door, type EnemyKind, type FloorObjective, type FloorPlan, type PickupKind, type PropSpot, type Room, type Spawn } from '../world/types';
 import { Bullets, BULLET_COLORS, LANE, paced, type Bullet, type BulletSpec, type BulletWorld } from './bullets';
 import { Foe, tierOf, type FoeWorld } from './foes';
 import { Breakage } from './breakage';
 import { CRACKS, CRATER, FIRE, Fx } from './fx';
 import { Hazards } from './hazards';
+import { difficulty, FOE_CAP, waveSize } from './difficulty';
 import { liftCount, recover, rescue } from './team';
 import { FlowField } from './nav';
 import { EYE, Player, type MoveInput } from './player';
@@ -305,6 +306,9 @@ export class Game implements FoeWorld {
   get pGhost() {
     return this.player.ghostT > 0;
   }
+  get fireRate() {
+    return difficulty(this.players.length).fire;
+  }
   get reach() {
     return this.td ? TD_REACH : 1;
   }
@@ -447,8 +451,8 @@ export class Game implements FoeWorld {
   }
 
   spawnFoe(kind: EnemyKind, x: number, z: number, room: number, mother?: Foe): Foe | null {
-    if (this.foes.filter((f) => f.alive).length > 40) return null;
-    const f = new Foe(kind, x, z, room, false, this.depth);
+    if (this.foes.filter((f) => f.alive).length > FOE_CAP) return null;
+    const f = new Foe(kind, x, z, room, false, this.depth, this.players.length);
     f.state = 'spawn';
     f.t = 0;
     this.foes.push(f);
@@ -549,9 +553,9 @@ export class Game implements FoeWorld {
     for (const room of plan.rooms) {
       room.state = 'idle';
       if (!room.waves.length) continue;
-      for (const s of room.waves[0]) {
-        for (const [x, z] of this.swarmAt(s.kind, s.x, s.z)) {
-          const f = new Foe(s.kind, x, z, room.id, !!s.elite, depth);
+      for (const s of this.wave(room,0)) {
+        for (const [x, z] of this.swarmAt(s.kind, s.x, s.z, s.single)) {
+          const f = new Foe(s.kind, x, z, room.id, !!s.elite, depth, this.players.length);
           this.foes.push(f);
           if (s.kind === 'matriarch') this.boss = f;
           if (s.courier) {
@@ -1619,7 +1623,7 @@ export class Game implements FoeWorld {
         const at = this.spotIn(room);
         if (!at) return;
         for (const [sx, sz] of this.swarmAt(kind, at[0], at[1])) {
-          const f = new Foe(kind, sx, sz, room.id, false, this.depth);
+          const f = new Foe(kind, sx, sz, room.id, false, this.depth, this.players.length);
           f.state = 'spawn';
           f.t = -Math.random() * 0.4;
           this.foes.push(f);
@@ -2016,7 +2020,7 @@ export class Game implements FoeWorld {
   private sendWave(room: Room, i: number, quiet = false) {
     const p = this.player;
     let made = 0;
-    for (const s of room.waves[i]) {
+    for (const s of this.wave(room,i)) {
       let x = s.x;
       let z = s.z;
       if (Math.hypot(x - p.x, z - p.z) < 4 || !this.level.free(x, z, 0.6)) {
@@ -2030,8 +2034,8 @@ export class Game implements FoeWorld {
           break;
         }
       }
-      for (const [sx, sz] of this.swarmAt(s.kind, x, z)) {
-        const f = new Foe(s.kind, sx, sz, room.id, !!s.elite, this.depth);
+      for (const [sx, sz] of this.swarmAt(s.kind, x, z, s.single)) {
+        const f = new Foe(s.kind, sx, sz, room.id, !!s.elite, this.depth, this.players.length);
         f.state = 'spawn';
         f.t = -made * 0.12;
         this.foes.push(f);
@@ -2043,8 +2047,33 @@ export class Game implements FoeWorld {
     if (!quiet) this.events.push({ type: 'banner', title: `WAVE ${i + 1}`, tone: 'alert', sub: `${made} INBOUND` });
   }
 
-  private swarmAt(kind: EnemyKind, x: number, z: number): [number, number][] {
-    if (kind !== 'gnat') return [[x, z]];
+  // Count individual gnats, never duplicate the boss or the keycard. An independent
+  // random stream keeps the static floor identical for every roster size.
+  private wave(room: Room, index: number): (Spawn & {single?: boolean})[] {
+    const base = room.waves[index];
+    if (this.players.length === 1 || room.kind === 'boss' || !base.length) return base;
+    const count = base.reduce((n,s) => n + (s.kind === 'gnat' ? 5 + tierOf(this.depth) : 1),0);
+    const extra = waveSize(count,this.players.length) - count;
+    if (extra <= 0) return base;
+    const rng = new Rng(hashSeed(this.seed,this.depth,room.id*4099 + index));
+    const wave: (Spawn & {single?: boolean})[] = base.slice();
+    const available = rng.shuffle(room.cells.filter(q => this.level.cell[q] === C.Open));
+    for (let i=0; i<extra; i++) {
+      const original = base[i%base.length];
+      const spot = available.findIndex(q => {
+        const x=(q%this.plan.w+0.5)*CELL, z=(Math.floor(q/this.plan.w)+0.5)*CELL;
+        return this.level.free(x,z,0.65) && wave.every(s => Math.hypot(s.x-x,s.z-z)>1);
+      });
+      const q = spot>=0 ? available.splice(spot,1)[0] : undefined;
+      const x = q === undefined ? original.x : (q%this.plan.w+0.5)*CELL;
+      const z = q === undefined ? original.z : (Math.floor(q/this.plan.w)+0.5)*CELL;
+      wave.push({kind:original.kind,elite:original.elite,x,z,single:true});
+    }
+    return wave;
+  }
+
+  private swarmAt(kind: EnemyKind, x: number, z: number, single = false): [number, number][] {
+    if (single || kind !== 'gnat') return [[x, z]];
     const n = 5 + tierOf(this.depth);
     const out: [number, number][] = [];
     for (let i = 0; i < n; i++) {
