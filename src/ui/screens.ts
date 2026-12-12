@@ -1,7 +1,7 @@
 import type { ImplantDef } from '../data/defs';
 import { saveSettings, type Settings } from '../input/input';
 
-export type ScreenId = 'loading' | 'title' | 'pause' | 'settings' | 'howto' | 'implant' | 'dead' | 'won';
+export type ScreenId = 'coop' | 'loading' | 'title' | 'pause' | 'settings' | 'howto' | 'implant' | 'dead' | 'won';
 
 const h = (html: string) => {
   const t = document.createElement('template');
@@ -70,7 +70,7 @@ export class Screens {
       `<div class="screen" id="title">
         <div class="art" style="background-image:url('${titleArt}')"></div><div class="shade"></div><div class="grain"></div>
         <div class="logo">${WORD}<div class="line">NINE FLOORS DOWN · ONE FROZEN HEART · NO WAY BACK UP</div></div>
-        <div class="menu">${btn('DESCEND', 'start')}${btn('SETTINGS', 'settings')}${btn('HOW TO PLAY', 'howto')}</div>
+        <div class="menu">${btn('DESCEND', 'start')}${btn('CO-OP', 'coop')}${btn('SETTINGS', 'settings')}${btn('HOW TO PLAY', 'howto')}</div>
         <div class="hint">Break the lockdowns, find the lift, dive deeper. Every floor is new.</div>
         <div class="credit">A reskin of <a href="https://github.com/kevintngo/hollowcore" target="_blank" rel="noopener">Hollowcore</a> by Kevin Ngo · MIT</div>
       </div>`,
@@ -130,9 +130,14 @@ export class Screens {
         <div class="stats"></div>
         <div class="menu">${btn('NEW DESCENT', 'new')}${btn('TITLE', 'title')}</div></div>`,
     );
+    this.add('coop', '<div class="screen" id="coop" tabindex="-1"></div>');
     this.buildSettings();
 
     window.addEventListener('keydown', (e) => {
+      if (this.current === 'coop') {
+        if (e.key === 'Escape' && !this.get('coop').contains(e.target as Node)) this.onAct('title');
+        return;
+      }
       if (!this.current || this.current === 'loading') return;
       const k = e.code;
       if (k === 'ArrowDown' || k === 'KeyS') this.move(1, 0);

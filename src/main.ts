@@ -3,6 +3,8 @@ import '@fontsource/chakra-petch/600.css';
 import '@fontsource/chakra-petch/700.css';
 import '@fontsource/share-tech-mono/400.css';
 import './ui/style.css';
+import type { Lobby } from './ui/lobby';
+import type { Command } from './net/session';
 import type * as THREE from 'three';
 import { AudioEngine } from './audio/audio';
 import { Radio, RADIO_LINES } from './audio/radio';
@@ -201,7 +203,47 @@ async function boot() {
   } else toTitle();
 }
 
-function toTitle() {
+let lobby: Lobby | undefined;
+let joining = false;
+
+async function showLobby() {
+  if (joining) return;
+  joining = true;
+  try {
+    const { Lobby } = await import('./ui/lobby');
+    lobby ??= new Lobby(screens, toTitle, onCommand, updateRoster);
+    if (state === 'title') lobby.open();
+  } catch {
+    toTitle('Connection module unavailable. Select CO-OP to retry.');
+  } finally { joining = false; }
+}
+
+function updateRoster() {
+  const session = lobby?.session;
+  if (!session?.started || !game) return;
+  for (const p of game.players.slice()) {
+    if (!session.seats.some(s => s.slot === p.slot)) game.players.splice(game.players.indexOf(p),1);
+  }
+}
+
+function onCommand(cmd: Command, slot: number) {
+  const session = lobby?.session;
+  if (!session) return;
+  if (cmd.type === 'floor') {
+    if (session.host) {
+      session.started = true;
+      session.onSeats();
+      session.send(cmd);
+    }
+    goFullscreen();
+    void startRun(cmd.seed, cmd.depth);
+  }
+}
+
+function toTitle(reason?: string) {
+  lobby?.close();
+  audio.duck(false);
+  screens.get('title').querySelector('.hint')!.textContent = reason ?? 'Break the lockdowns, find the lift, dive deeper. Every floor is new.';
   state = 'title';
   game = null;
   radio.clear();
@@ -223,6 +265,7 @@ async function enterFloor(depth: number) {
     screens.loading(0.6, 'DESCENDING');
   }
   const tex = await zoneTex(theme.dir);
+  if (game !== g) return;
   g.setupFloor(depth);
   renderer.setFloor(g.plan, g.theme, g.lm, tex, decals, topDown ? { wallH: TD_WALL_H } : {});
   g.fx.tones = surfaceTones(tex);
@@ -251,7 +294,8 @@ async function enterFloor(depth: number) {
 }
 
 function newGame(seed: number) {
-  const g = new Game(atlas, seed);
+  const session = lobby?.session;
+  const g = new Game(atlas, seed, session?.seats, session?.slot);
   g.td = topDown;
   g.sound = (n, x, z, v) => audio.play(n, x, z, v ?? 1);
   g.near = (n, v) => audio.near(n, v ?? 1);
@@ -269,8 +313,9 @@ async function startRun(seed: number, depth = 1, from: Snap | null = null, keepS
   state = 'loading';
   screens.show('loading');
   screens.loading(0.8, 'DESCENDING');
+  const started = game;
   await enterFloor(depth);
-  beginPlay();
+  if (game === started) beginPlay();
 }
 
 function beginPlay() {
@@ -310,6 +355,9 @@ screens.onSound = (n) => audio.play(n, undefined, undefined, 0.6);
 screens.onAct = (act) => {
   unlockAudio();
   switch (act) {
+    case 'coop':
+      void showLobby();
+      break;
     case 'start':
       input.lock();
       goFullscreen();
@@ -585,6 +633,7 @@ window.addEventListener('keydown', firstGesture);
 
 if (DEBUG) {
   const hc = {
+    get session() { return lobby?.session; },
     get game() {
       return game;
     },
