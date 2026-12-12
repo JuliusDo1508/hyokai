@@ -529,10 +529,10 @@
  },
  "public/assets/audio/sfx/explode_big_1.mp3": {
   "created": "2026-12-11",
-  "credits": 21,
+  "credits": 26,
   "model": "eleven_text_to_sound_v3",
   "prompt": "A fuel drum explodes inside a frozen station: a big deep boom, shattering ice and metal debris raining down, a rumbling tail. Single sound, close up, no music, no voice.",
-  "sha": "7ad4dcd5125c1a92029e2ae833191fd9fe20c9ce",
+  "sha": "5cd75a2f8db99f5c813bf710b0a8a95c04629e63",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/explode_small_1.mp3": {
@@ -572,7 +572,7 @@
   "credits": 5,
   "model": "eleven_text_to_sound_v3",
   "prompt": "Video game hit marker: one tiny, very short, crisp click. Single sound, close up, no music, no voice.",
-  "sha": "8c9baac85015e00bd685ad7227c525c5dad64570",
+  "sha": "48c5c8e0a5c270278c235457aa423d0a1f9eb521",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/hit_wall_1.mp3": {
@@ -588,7 +588,7 @@
   "credits": 5,
   "model": "eleven_text_to_sound_v3",
   "prompt": "A small dart round hits a frozen concrete wall: a sharp crack with a few ice chips tinkling. Single sound, close up, no music, no voice.",
-  "sha": "51df880bc1f54b788acd89a1549b86e56fea036b",
+  "sha": "f81fce2adcddb29c8004bd23fcb4adcd3d90a6f2",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/hornet_1.mp3": {
@@ -605,7 +605,7 @@
   "credits": 8,
   "model": "eleven_text_to_sound_v3",
   "prompt": "Compact harpoon pistol firing once: a sharp pressurised-gas thump with a bright metallic twang, then a short muffled underwater tail. Single sound, close up, no music, no voice.",
-  "sha": "eead2e420e61eff93819b48b8b88a5d8fc23f6db",
+  "sha": "3bfc04989d22b35a27214b3b472f53559a27057e",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/hurt_1.mp3": {
@@ -628,8 +628,8 @@
   "created": "2026-12-11",
   "credits": 6,
   "model": "eleven_text_to_sound_v3",
-  "prompt": "A young woman takes a heavy hit: one sharp pained gasp with a heavy body-impact thud. No music. Single sound, close up, no music, no voice.",
-  "sha": "8817f353287636271f6659ca96914dd2948b64ac",
+  "prompt": "A young woman takes a heavy hit: a heavy body-impact thud with one short, sharp pained gasp. Single sound, close up, no music, no words.",
+  "sha": "400d9c4f0322291b9bdb13527e4c512696f51b3b",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/implant_1.mp3": {
@@ -692,8 +692,8 @@
   "created": "2026-12-11",
   "credits": 6,
   "model": "eleven_text_to_sound_v3",
-  "prompt": "Special power fully charged: one deep resonant sonar ping with a rising shimmer. Single sound, close up, no music, no voice.",
-  "sha": "82d33f078a30a26c5dfa924d86731a49a1e46bd8",
+  "prompt": "Special power fully charged: one deep, resonant sonar ping with a soft attack and a rising shimmer. Single sound, close up, no music, no voice.",
+  "sha": "4000937930a23e9e5f61ea46197eeb4454e89c30",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/overdrive_1.mp3": {
@@ -757,7 +757,7 @@
   "credits": 15,
   "model": "eleven_text_to_sound_v3",
   "prompt": "Heavy shotgun reload: a frosty drum magazine is twisted out and a new one locks in with a heavy clunk and a ratchet, then a cold hiss. Single sound, close up, no music, no voice.",
-  "sha": "fd10d66f03ed57b10abb5e13e80d93a499a0b8bd",
+  "sha": "cd308742ebc842dde96feb4f8a404dce3bdf71fe",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/reload_mag_1.mp3": {
@@ -770,10 +770,10 @@
  },
  "public/assets/audio/sfx/robot_die_1.mp3": {
   "created": "2026-12-11",
-  "credits": 12,
+  "credits": 16,
   "model": "eleven_text_to_sound_v3",
   "prompt": "A robot is destroyed: a sparking electrical crackle, then metal parts clattering onto a wet floor and a dying servo whine. Single sound, close up, no music, no voice.",
-  "sha": "5c6967133451bd04e03963ea71cf11fc71a61a1f",
+  "sha": "ec3f6b2d9debf5243597416d48ad0b7eacf2a05d",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/roll_1.mp3": {
@@ -789,7 +789,7 @@
   "credits": 7,
   "model": "eleven_text_to_sound_v3",
   "prompt": "Crab robot alerted: fast metallic leg clicks and an eerie chittering electronic squeal. Single sound, close up, no music, no voice.",
-  "sha": "d4baec10e7971c3b2d536aa1ec81b019dae1dc7b",
+  "sha": "b80dd90b7d69daff8172e9bd3a8e422e99379f29",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/skitter_leap_1.mp3": {
@@ -797,7 +797,7 @@
   "credits": 7,
   "model": "eleven_text_to_sound_v3",
   "prompt": "A small crab robot leaps to attack: a quick clatter of metal legs, a servo whine and a circular saw blade revving up. Single sound, close up, no music, no voice.",
-  "sha": "5b28a76a416e38187d251b07c92df949ce1a8f50",
+  "sha": "b051f42dd64137ffe72274cfad8c67952cc828b5",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/splash_1.mp3": {
@@ -820,24 +820,24 @@
   "created": "2026-12-11",
   "credits": 5,
   "model": "eleven_text_to_sound_v3",
-  "prompt": "One footstep of a dive boot on a frozen concrete floor, a light crunch of thin ice. Single sound, close up, no music, no voice.",
-  "sha": "29ffa50e111b64d06c8222c45f995f16c64f093f",
+  "prompt": "One footstep of a dive boot on a dry frozen concrete floor: a crisp, light crunch of thin ice, not wet. Single sound, close up, no music, no voice.",
+  "sha": "1855d824257fc0ca044bdfbae005a0a304dbabd4",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/step_2.mp3": {
   "created": "2026-12-11",
   "credits": 5,
   "model": "eleven_text_to_sound_v3",
-  "prompt": "One footstep of a dive boot on a frozen concrete floor, a light crunch of thin ice. Single sound, close up, no music, no voice.",
-  "sha": "54134c68b359d97e807292116c87ac3d900fdd33",
+  "prompt": "One footstep of a dive boot on a dry frozen concrete floor: a crisp, light crunch of thin ice, not wet. Single sound, close up, no music, no voice.",
+  "sha": "8b08eef3dd5b3d613bc04a93e6d3b57270df0871",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/storm_charge_1.mp3": {
   "created": "2026-12-11",
   "credits": 10,
   "model": "eleven_text_to_sound_v3",
-  "prompt": "An electrical charge builds up: a rising high-voltage hum and crackle about to discharge. Single sound, close up, no music, no voice.",
-  "sha": "f503337d83f5244a4949033cb935e41474f6df76",
+  "prompt": "An electrical charge builds up: a high-voltage hum that rises steadily in pitch with crackling arcs, about to discharge. Single sound, close up, no music, no voice.",
+  "sha": "250db064269e60382374fa95a921c7220f4134b8",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/swap_1.mp3": {

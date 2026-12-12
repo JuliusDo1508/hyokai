@@ -1,0 +1,23 @@
+[
+  {
+    "type": "music",
+    "out": "public/assets/audio/music/title.mp3",
+    "ms": 60000,
+    "prompt": "Main title theme of a 1990s Japanese animated science-fiction film set in a frozen city sunk under polar ice. Opens slow and haunting: a lone breathy shakuhachi over deep, cold glassy synth pads and distant whale-like drones. Then a koto ostinato and a restrained taiko pulse build into a hopeful, melancholic main melody, cinematic and wide. Instrumental, no vocals.",
+    "listen": "about a minute of instrumental 90s-anime sci-fi title music: shakuhachi and cold synth pads, then koto and taiko building to a melancholic melody, no vocals"
+  },
+  {
+    "type": "music",
+    "out": "public/assets/audio/music/market.mp3",
+    "ms": 90000,
+    "prompt": "Moody action track for a 1990s anime sci-fi video game level: exploring and fighting through a flooded, frozen Japanese fish market under the sea. Steady electronic breakbeat around 120 BPM, deep pulsing synth bass, icy arpeggios, sharp koto riffs and short shakuhachi phrases, tense and mysterious, steady energy from start to end so it loops. Instrumental, no vocals.",
+    "listen": "about 90 seconds of instrumental tense action game music: breakbeat drums, synth bass, icy arpeggios with koto and shakuhachi, steady energy, no vocals"
+  },
+  {
+    "type": "music",
+    "out": "public/assets/audio/music/lift.mp3",
+    "ms": 30000,
+    "prompt": "Short tense cue from a 1990s anime sci-fi score while a freight lift arrives deep under the ice: low pulsing synth, ticking metallic percussion, slowly rising tension, cold glassy textures, ends unresolved. Instrumental, no vocals.",
+    "listen": "about 30 seconds of instrumental tense waiting music: low synth pulse, ticking percussion, rising tension, no vocals"
+  }
+]

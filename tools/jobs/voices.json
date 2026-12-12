@@ -1,0 +1,12 @@
+{
+  "OPERATOR": {
+    "voice_id": "pUgmTF2V1ptIKsYb6qON",
+    "library_name": "RYO - calm, slightly low (professional)",
+    "why": "calm adult radio operator; Japanese voice actor fits the 90s-anime tone"
+  },
+  "MIO": {
+    "voice_id": "PMywtDIkmVxlM8xUM9s8",
+    "library_name": "Satsuki - warm, clear English (shared library, added as 'MIO (Satsuki)')",
+    "why": "young woman, calm and determined"
+  }
+}

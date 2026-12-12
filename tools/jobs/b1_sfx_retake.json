@@ -1,0 +1,114 @@
+[
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/hornet_2.mp3",
+    "prompt": "Compact harpoon pistol firing once: a sharp pressurised-gas thump with a bright metallic twang, then a short muffled underwater tail. Single sound, close up, no music, no voice.",
+    "seconds": 0.8,
+    "listen": "one harpoon-pistol shot: gas thump and metallic twang"
+  },
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/reload_drum_1.mp3",
+    "prompt": "Heavy shotgun reload: a frosty drum magazine is twisted out and a new one locks in with a heavy clunk and a ratchet, then a cold hiss. Single sound, close up, no music, no voice.",
+    "seconds": 1.5,
+    "listen": "heavy drum-magazine reload"
+  },
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/hit_wall_2.mp3",
+    "prompt": "A small dart round hits a frozen concrete wall: a sharp crack with a few ice chips tinkling. Single sound, close up, no music, no voice.",
+    "seconds": 0.5,
+    "listen": "a bullet impact on a hard wall with ice chips"
+  },
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/skitter_leap_1.mp3",
+    "prompt": "A small crab robot leaps to attack: a quick clatter of metal legs, a servo whine and a circular saw blade revving up. Single sound, close up, no music, no voice.",
+    "seconds": 0.7,
+    "listen": "crab-robot leap with saw revving"
+  },
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/skitter_chitter_1.mp3",
+    "prompt": "Crab robot alerted: fast metallic leg clicks and an eerie chittering electronic squeal. Single sound, close up, no music, no voice.",
+    "seconds": 0.7,
+    "listen": "metallic chittering of a crab robot"
+  },
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/hit_tick_1.mp3",
+    "prompt": "Video game hit marker: one tiny, very short, crisp click. Single sound, close up, no music, no voice.",
+    "seconds": 0.5,
+    "listen": "one tiny crisp click"
+  },
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/warden_alert_1.mp3",
+    "prompt": "A robot in a diving helmet spots an intruder: a heavy pressurised valve hiss and a low electronic alarm blip. Single sound, close up, no music, no voice.",
+    "seconds": 0.7,
+    "listen": "a robot alert: valve hiss and low alarm blip"
+  },
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/robot_die_1.mp3",
+    "prompt": "A robot is destroyed: a sparking electrical crackle, then metal parts clattering onto a wet floor and a dying servo whine. Single sound, close up, no music, no voice.",
+    "seconds": 1.6,
+    "listen": "a robot breaking apart with sparks and clatter"
+  },
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/hurt_heavy_1.mp3",
+    "prompt": "A young woman takes a heavy hit: a heavy body-impact thud with one short, sharp pained gasp. Single sound, close up, no music, no words.",
+    "seconds": 0.6,
+    "listen": "a sharp female gasp of pain with an impact"
+  },
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/door_shut_1.mp3",
+    "prompt": "A heavy steel bulkhead door slams shut: a deep, low, muffled metallic boom, then a short pressurised hiss as it seals. No high ringing. Single sound, close up, no music, no voice.",
+    "seconds": 0.6,
+    "listen": "a heavy door slamming shut"
+  },
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/step_1.mp3",
+    "prompt": "One footstep of a dive boot on a dry frozen concrete floor: a crisp, light crunch of thin ice, not wet. Single sound, close up, no music, no voice.",
+    "seconds": 0.5,
+    "listen": "one boot footstep on icy concrete"
+  },
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/step_2.mp3",
+    "prompt": "One footstep of a dive boot on a dry frozen concrete floor: a crisp, light crunch of thin ice, not wet. Single sound, close up, no music, no voice.",
+    "seconds": 0.5,
+    "listen": "one boot footstep on icy concrete"
+  },
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/explode_big_1.mp3",
+    "prompt": "A fuel drum explodes inside a frozen station: a big deep boom, shattering ice and metal debris raining down, a rumbling tail. Single sound, close up, no music, no voice.",
+    "seconds": 2.6,
+    "listen": "a big deep explosion with debris"
+  },
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/storm_charge_1.mp3",
+    "prompt": "An electrical charge builds up: a high-voltage hum that rises steadily in pitch with crackling arcs, about to discharge. Single sound, close up, no music, no voice.",
+    "seconds": 1.0,
+    "listen": "a rising high-voltage charge-up"
+  },
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/od_ready_1.mp3",
+    "prompt": "Special power fully charged: one deep, resonant sonar ping with a soft attack and a rising shimmer. Single sound, close up, no music, no voice.",
+    "seconds": 0.6,
+    "listen": "a deep sonar ping with shimmer"
+  },
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/overdrive_1.mp3",
+    "prompt": "Massive special attack unleashed: a deep sonar pulse boom, then a huge wave of crackling electricity and rushing water. Single sound, close up, no music, no voice.",
+    "seconds": 2.8,
+    "listen": "a deep boom with a wave of electricity and water"
+  }
+]
