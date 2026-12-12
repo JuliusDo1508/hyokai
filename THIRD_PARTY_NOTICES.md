@@ -10,6 +10,12 @@ The game code is forked from [Hollowcore](https://github.com/kevintngo/hollowcor
 
 [three.js](https://threejs.org) r187, with its GLTFLoader, BufferGeometryUtils and SkeletonUtils add-ons, is bundled into the game. Copyright © 2010-2026 three.js authors. MIT License (below).
 
+## Trystero
+
+[Trystero](https://github.com/dmotz/trystero) 0.27.0, including @trystero-p2p/core and @trystero-p2p/nostr, is bundled for co-op. Copyright (c) 2021 Dan Motzenbecker. MIT License (below).
+
+[@noble/secp256k1](https://github.com/paulmillr/noble-secp256k1) 3.3.0 is bundled with the Nostr strategy. Copyright (c) 2019 Paul Miller (https://paulmillr.com). MIT License (below).
+
 ## Shader code
 
 Parts of the shader code are adapted from these works, each under the MIT License below:
