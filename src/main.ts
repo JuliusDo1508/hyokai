@@ -224,6 +224,7 @@ function updateRoster() {
   for (const p of game.players.slice()) {
     if (!session.seats.some(s => s.slot === p.slot)) game.players.splice(game.players.indexOf(p),1);
   }
+  if (session.host) game.checkWipe();
 }
 
 function onCommand(cmd: Command, slot: number) {
@@ -440,6 +441,7 @@ function rumble(k: number) {
 
 function onEvent(e: GameEvent) {
   const g = game!;
+  if ('slot' in e && e.slot !== undefined && e.slot !== g.local.slot) return;
   switch (e.type) {
     case 'banner':
     case 'hit':

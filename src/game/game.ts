@@ -15,6 +15,7 @@ import { Foe, tierOf, type FoeWorld } from './foes';
 import { Breakage } from './breakage';
 import { CRACKS, CRATER, FIRE, Fx } from './fx';
 import { Hazards } from './hazards';
+import { liftCount, recover, rescue } from './team';
 import { FlowField } from './nav';
 import { EYE, Player, type MoveInput } from './player';
 import { TD_COVER, TD_GUN_Y, TD_REACH, TD_SHOT_K, TopDown } from './topdown';
@@ -42,9 +43,9 @@ const EMPTY_INPUTS = new Map<number, GameInput>();
 
 export type GameEvent =
   | { type: 'banner'; title: string; tone: 'alert' | 'ok' | 'info'; sub?: string }
-  | { type: 'hit'; kill: boolean }
-  | { type: 'hurt'; dir: number; dmg: number }
-  | { type: 'pickup'; text: string }
+  | { type: 'hit'; slot?: number; kill: boolean }
+  | { type: 'hurt'; slot?: number; dir: number; dmg: number }
+  | { type: 'pickup'; slot?: number; text: string }
   | { type: 'lift' }
   | { type: 'dead' }
   | { type: 'won' }
@@ -243,6 +244,8 @@ export class Game implements FoeWorld {
   private exitDoor: (Door & { lift?: string }) | null = null;
   private exitN = { x: 0, z: 0 };
   liftOnline = false;
+  aboard = 0;
+  get coop() { return !!this.local.name; }
   boss: Foe | null = null;
   private beam: Beam = { on: false, x: 0, y: 0, z: 0, a: 0, len: 0, warn: false };
   private beamSparkT = 0;
@@ -372,7 +375,7 @@ export class Game implements FoeWorld {
     p.lastHurt = this.time;
     const ang = Math.atan2(-(fromX - p.x), -(fromZ - p.z));
     const rel = wrapAngle(ang - (this.td ? 0 : p.yaw));
-    this.events.push({ type: 'hurt', dir: rel, dmg });
+    this.events.push({ type: 'hurt', slot: this.player.slot, dir: rel, dmg });
     if (this.time - this.hurtSoundAt > 0.07) {
       this.hurtSoundAt = this.time;
       const armored = ar0 - p.armor >= lost;
@@ -384,10 +387,9 @@ export class Game implements FoeWorld {
     p.hurtDir = rel;
     if (dmg >= 14) this.fx.shake(0.008, 0.25);
     if (!p.alive) {
-      this.mode = 'dead';
-      this.modeT = 0;
-      this.events.push({ type: 'dead' });
-      this.radio('dead', 0.9, undefined, 0);
+      p.downT = p.reviveT = 0;
+      if (this.coop) p.dashT = p.vx = p.vz = 0;
+      this.checkWipe();
       return;
     }
     this.hitTimes.push(this.time);
@@ -395,6 +397,14 @@ export class Game implements FoeWorld {
     if (this.hitTimes.length >= 3) this.radio('dash', 0.4, 8);
     const low = p.maxHp * 0.3;
     if (hp0 >= low && p.hp < low) this.radio('lowhp', 0.6, 6, 0);
+  }
+
+  checkWipe() {
+    if (this.mode !== 'play' || this.players.some(p => p.alive)) return;
+    this.mode = 'dead';
+    this.modeT = 0;
+    this.events.push({type:'dead'});
+    this.radio('dead', 0.9, undefined, 0);
   }
 
   private radio(line: string, delay = 0, ttl?: number, again = 20) {
@@ -515,6 +525,7 @@ export class Game implements FoeWorld {
     this.startShut = false;
     this.boss = null;
     this.liftOnline = false;
+    this.aboard = 0;
     this.beam.on = false;
     for (const p of this.players) p.target = null;
     const plan = this.plan;
@@ -554,6 +565,7 @@ export class Game implements FoeWorld {
     }
     this.pickups = plan.pickups.map((p) => ({ kind: p.kind, x: p.x, z: p.z, taken: false, t: Math.random() * 6 }));
     for (const p of this.players) {
+      if (this.coop && !p.alive) recover(p, 0.5);
       const offset = [0, -0.8, 0.8][p.slot];
       const x = plan.start.x + Math.cos(plan.start.yaw) * offset;
       const z = plan.start.z - Math.sin(plan.start.yaw) * offset;
@@ -620,6 +632,12 @@ export class Game implements FoeWorld {
     this.stepPlayer(dt, inp);
     for (const other of this.players) {
       if (other !== p) this.asPlayer(other, () => this.stepPlayer(dt, remote.get(other.slot) ?? neutralInput()));
+    }
+    if (this.coop && this.mode === 'play') {
+      for (const diver of this.players) if (rescue(diver, this.players, dt)) {
+        this.events.push({type:'banner', tone:'ok', title:diver.name + ' REVIVED'});
+        this.sfx('pick_health',diver.x,diver.z);
+      }
     }
     this.updateDoors(dt);
     this.updateRooms(dt);
@@ -937,7 +955,7 @@ export class Game implements FoeWorld {
     }
     if (anyHit) {
       this.stats.hits++;
-      this.events.push({ type: 'hit', kill: killed });
+      this.events.push({ type: 'hit', slot: this.player.slot, kill: killed });
       this.near(killed ? 'kill_confirm' : 'hit_tick', killed ? 0.9 : 0.8);
     }
     for (const f of this.foes) {
@@ -1252,7 +1270,7 @@ export class Game implements FoeWorld {
       for (const pl of this.players) if (pl.alive && Math.hypot(pl.x - p.x, pl.z - p.z) < 3.4) {
         const got = Math.round(pl.heal(10));
         if (got > 0) {
-          this.events.push({ type: 'pickup', text: `+${got} NUTRIENT GEL` });
+          this.events.push({ type: 'pickup', slot: pl.slot, text: `+${got} NUTRIENT GEL` });
           this.sfx('pick_health');
         }
       }
@@ -1931,6 +1949,31 @@ export class Game implements FoeWorld {
       this.clearRoom(room, true);
       return;
     }
+    if (this.coop) {
+      // Select open floor cells on the room side of the nearest doorway.
+      const entries = room.doors.map(i => this.plan.doors[i]);
+      for (const p of this.players) {
+        if (!p.alive || p === this.player) continue;
+        if (this.level.regionAt(p.x,p.z) === room.id && this.level.cell[this.level.idxAt(p.x,p.z)] === C.Open) continue;
+        const distance = (d: Door) => Math.hypot((d.cx+0.5)*CELL-p.x,(d.cz+0.5)*CELL-p.z);
+        const door = entries.sort((a,b) => distance(a)-distance(b))[0];
+        let nearest = Infinity;
+        let x = this.player.x, z = this.player.z;
+        if (door) for (const q of room.cells) {
+          const nx = (q % this.plan.w + 0.5)*CELL;
+          const nz = (Math.floor(q/this.plan.w) + 0.5)*CELL;
+          const d = Math.hypot(nx-(door.cx+0.5)*CELL,nz-(door.cz+0.5)*CELL);
+          if (d >= nearest || this.level.cell[q] !== C.Open || !this.level.free(nx,nz,0.4)) continue;
+          if (this.players.some(other => other !== p && Math.hypot(other.x-nx,other.z-nz) < 0.8)) continue;
+          nearest = d;
+          x = nx;
+          z = nz;
+        }
+        p.x = x;
+        p.z = z;
+        p.vx = p.vz = p.dashT = 0;
+      }
+    }
     room.state = 'locked';
     this.roomTimer[room.id] = 0;
     for (const di of room.doors) this.plan.doors[di].locked = true;
@@ -2059,11 +2102,9 @@ export class Game implements FoeWorld {
   private checkLift() {
     const d = this.exitDoor;
     if (!d || d.locked || this.mode !== 'play') return;
-    const p = this.player;
-    const ax = (d.cx + 0.5) * CELL;
-    const az = (d.cz + 0.5) * CELL;
-    const into = (p.x - ax) * this.exitN.x + (p.z - az) * this.exitN.z;
-    if (Math.abs(p.x - ax) < 1.5 && Math.abs(p.z - az) < 1.5 && into < -0.85) {
+    const count = liftCount(this.players,(d.cx + 0.5)*CELL,(d.cz + 0.5)*CELL,this.exitN);
+    this.aboard = count.aboard;
+    if (count.ready) {
       this.mode = 'lift';
       this.modeT = 0;
       d.locked = true;
@@ -2175,7 +2216,7 @@ export class Game implements FoeWorld {
         pk.taken = true;
         this.sfx(sound);
         this.player.pickFlash = 0.18;
-        this.events.push({ type: 'pickup', text });
+        this.events.push({ type: 'pickup', slot: this.player.slot, text });
       }
     }
   }

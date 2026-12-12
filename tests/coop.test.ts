@@ -27,3 +27,42 @@ test('input preserves movement, world-space aim, held fire and buffered actions'
   data[9]=32;
   assert.equal(decodeInput(data),null);
 });
+
+import { liftCount, rescue, recover } from '../src/game/team.ts';
+import { Reader, Writer, readPose, writePose } from '../src/net/codec.ts';
+
+test('snapshot round-trip is quantized, rejects truncation and invalid slots', () => {
+  const w = new Writer();
+  writePose(w, {slot:2, x:172.123, z:0, yaw:-2.246, hp:76.43});
+  w.text('B1 · LOCKDOWN');
+  const bytes = w.bytes();
+  const r = new Reader(bytes);
+  assert.deepEqual(readPose(r),{slot:2,x:172.12,z:0,yaw:-2.25,hp:76.43});
+  assert.equal(r.text(),'B1 · LOCKDOWN');
+  r.end();
+  assert.throws(()=>readPose(new Reader(bytes.slice(0,4))));
+  bytes[0]=10;
+  assert.throws(()=>readPose(new Reader(bytes)));
+});
+
+test('rescue requires continuous proximity, expiry waits for floor recovery and lift counts only survivors', () => {
+  const p = {alive:false,x:0,z:0,hp:0,maxHp:100,downT:0,reviveT:0,ghostT:0};
+  const q = {...p,alive:true,x:1};
+  const team = [p,q];
+  assert.equal(rescue(p,team,2),false);
+  q.z = 5;
+  rescue(p,team,1);
+  assert.equal(p.reviveT,0);
+  q.z = 0;
+  const lift = () => liftCount(team,0,0,{x:-1,z:0});
+  assert.equal(lift().ready,true);
+  assert.equal(rescue(p,team,3),true);
+  assert.equal(p.hp,30);
+  assert.equal(lift().ready,false);
+  p.alive = false;
+  p.downT = 29;
+  assert.equal(rescue(p,team,1),false);
+  assert.equal(rescue(p,team,3),false);
+  recover(p,0.5);
+  assert.equal(p.hp,50);
+});

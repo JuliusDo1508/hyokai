@@ -37,6 +37,8 @@ export class Player {
   boostT = 0;
   boostHitT = 0;
   graceT = 0;
+  downT = 0;
+  reviveT = 0;
   ejectT = 0;
   pickFlash = 0;
   whiteFlash = 0;
