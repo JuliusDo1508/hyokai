@@ -54,3 +54,33 @@ class RecordTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def _record_many(root: str, tag: str, n: int) -> None:
+    from pathlib import Path as _P
+    from tools.lib import provenance as _prov
+    r = _P(root)
+    for i in range(n):
+        f = r / "public" / f"{tag}_{i}.bin"
+        f.write_bytes(f"{tag}{i}".encode())
+        _prov.record(f, source="test", root=r)
+
+
+class ConcurrentRecordTest(unittest.TestCase):
+    """Audio, texture and model tools run at the same time and all record into one file."""
+
+    def test_parallel_writers_lose_no_entries(self):
+        import multiprocessing as mp
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "tools").mkdir()
+            (root / "public").mkdir()
+            ps = [mp.Process(target=_record_many, args=(d, t, 15)) for t in "abcd"]
+            for p in ps:
+                p.start()
+            for p in ps:
+                p.join(60)
+            self.assertTrue(all(p.exitcode == 0 for p in ps), [p.exitcode for p in ps])
+            data = provenance.load(root)
+            self.assertEqual(len(data), 60, sorted(data)[:5])
