@@ -196,7 +196,7 @@ interface Glitch {
 }
 
 export class Fx {
-  relay?: (kind: 'arc' | 'blast' | 'shot' | 'strike', ...values: number[]) => void;
+  relay?: (kind: 'arc' | 'blast' | 'shot' | 'strike' | 'chain', ...values: number[]) => void;
   private sprites: SpriteFx[] = [];
   private tracers: Tracer[] = [];
   private flashes: Flash[] = [];
@@ -545,6 +545,7 @@ export class Fx {
   }
 
   chain(ax: number, ay: number, az: number, bx: number, by: number, bz: number) {
+    this.relay?.('chain',ax,ay,az,bx,by,bz);
     this.bolt(ax, ay, az, bx, by, bz, { life: 0.75, hold: 0.55, every: 0.05, jag: 0.12, forkN: 2, px: 6.5, r: 0.4, g: 0.85, b: 1.9, flk: 0.55, glow: true });
     this.bolt(ax, ay, az, bx, by, bz, { life: 0.5, hold: 0.35, every: 0.04, jag: 0.17, forkN: 0, px: 3.0, r: 0.4, g: 0.8, b: 1.6, flk: 0.35, glow: true });
     this.flash(bx, by, bz, 0.45, 0.8, 1.5, 4, 0.45);

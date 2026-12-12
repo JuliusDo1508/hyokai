@@ -49,7 +49,9 @@ export class Sync {
       } else {
         try {
           this.targets.clear();
+          const fireT = g.local.fireT;
           for (const event of readFrame(g,bytes,this.move)) this.play(event);
+          if (g.local.fireT < fireT && g.local.fireT < 0.1) g.fx.muzzle(g.local.gun,g.stats.shots*0.618);
           this.lastSnapshot=performance.now();
           this.synced=true;
         } catch { this.fail('Invalid snapshot. Rejoin a compatible host.'); }
@@ -64,6 +66,7 @@ export class Sync {
     const [x,y,z,u,v,w,a,b,c,life,alpha,size]=args as number[];
     if (kind==='sound' && typeof args[0]==='string') g.sound(args[0],y??undefined,z??undefined,u);
     if (kind==='near' && x===g.local.slot && typeof args[1]==='string') g.near(args[1],z);
+    if (kind==='chain') g.fx.chain(x,y,z,u,v,w);
     if (kind==='arc') g.fx.arc(x,y,z,u,v,w,a);
     if (kind==='shot') g.fx.tracer(x,y,z,u,v,w,[a,b,c],life,alpha,size);
     if (kind==='strike') g.fx.strike(x,y,z);

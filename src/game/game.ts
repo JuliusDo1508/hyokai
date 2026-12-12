@@ -43,7 +43,7 @@ export const neutralInput = (): GameInput => ({
 const EMPTY_INPUTS = new Map<number, GameInput>();
 
 export type GameEvent =
-  | { type: 'banner'; title: string; tone: 'alert' | 'ok' | 'info'; sub?: string }
+  | { type: 'banner'; slot?: number; title: string; tone: 'alert' | 'ok' | 'info'; sub?: string }
   | { type: 'hit'; slot?: number; kill: boolean }
   | { type: 'hurt'; slot?: number; dir: number; dmg: number }
   | { type: 'pickup'; slot?: number; text: string }
@@ -318,6 +318,10 @@ export class Game implements FoeWorld {
   }
 
   sfx(name: string, x?: number, z?: number, vol = 1) {
+    if (this.coop && x === undefined && z === undefined && this.active) {
+      x = this.player.x;
+      z = this.player.z;
+    }
     this.sound(name, x, z, vol);
   }
 
@@ -451,7 +455,8 @@ export class Game implements FoeWorld {
   }
 
   spawnFoe(kind: EnemyKind, x: number, z: number, room: number, mother?: Foe): Foe | null {
-    if (this.foes.filter((f) => f.alive).length > FOE_CAP) return null;
+    const living = this.foes.filter(f => f.alive).length;
+    if (living > FOE_CAP || (this.players.length > 1 && living === FOE_CAP)) return null;
     const f = new Foe(kind, x, z, room, false, this.depth, this.players.length);
     f.state = 'spawn';
     f.t = 0;
@@ -491,6 +496,17 @@ export class Game implements FoeWorld {
     this.sfx('auger_burst', x, z, 1);
     this.hurtWithin(x, z, 1.5, dmg);
     this.breakage.blast(x, 0.4, z, 1.3, 110, 5);
+  }
+
+  sweepDamage(x: number, z: number, a: number, len: number, dmg: number) {
+    for (const p of this.players) {
+      if (!p.alive || p.ghostT > 0) continue;
+      const dx = p.x - x;
+      const dz = p.z - z;
+      const dist = Math.hypot(dx, dz);
+      const rel = wrapAngle(Math.atan2(dz, dx) - a);
+      if (Math.abs(Math.sin(rel)) * dist < 0.45 && Math.cos(rel) > 0 && dist < len) this.hurtPlayer(dmg, x, z, p);
+    }
   }
 
   bossBeam(on: boolean, x: number, y: number, z: number, a: number, len: number, warn: boolean) {
@@ -928,7 +944,7 @@ export class Game implements FoeWorld {
     if (g === 'lance') this.fx.flash(mx, my, mz, 0.5, 1.6, 1.7, 7, 0.12);
     else this.fx.flash(mx, my, mz, 1.8, 1.05, 0.45, g === 'breaker' ? 8 : 6, 0.06);
     if (td) {
-      this.fx.muzzle(g, this.stats.shots * 0.618);
+      if (p === this.local) this.fx.muzzle(g, this.stats.shots * 0.618);
       if (g === 'lance') this.fx.sparks(mx, my, mz, fx, 0, fz, 3, 5, 1.0, [0.6, 1.7, 1.9]);
       else if (g === 'breaker') this.fx.sparks(mx, my, mz, fx, 0, fz, 5, 7, 1.2);
       else if (g === 'hornet' || this.stats.shots % 2 === 0) this.fx.sparks(mx, my, mz, fx, 0, fz, g === 'hornet' ? 2 : 1, 5, 0.9);
@@ -1108,7 +1124,10 @@ export class Game implements FoeWorld {
       const len = tEnd - ((mx - ox) * dx + (mz - oz) * dz);
       const hd = Math.hypot(dx, dz) || 1;
       const da = wrapAngle(Math.atan2(-dx, -dz) - this.player.shownYaw());
-      if (g === 'lance') {
+      if (this.player !== this.local) {
+        // Only the local tracer follows the animated muzzle in Fx.draw.
+        if (len > 0.25 && pellet < 6) this.fx.tracer(mx,my,mz,mx+dx/hd*len,my,mz+dz/hd*len,col,g === 'lance' ? 0.42 : 0.08,0.9,2);
+      } else if (g === 'lance') {
         if (len > 0.25) this.fx.gunTracer(mx, my, mz, dx / hd, dz / hd, len, da, col, 0.42, 1.0, 2.2);
         this.fx.flash(ex, my, ez, 0.4, 1.2, 1.3, 5, 0.25);
       } else if (len > 0.25 && pellet < 6) this.fx.gunTracer(mx, my, mz, dx / hd, dz / hd, len, da, col, 0.08, 0.8, 2.0);
@@ -1135,7 +1154,7 @@ export class Game implements FoeWorld {
     this.fx.debris(f.x, f.cy, f.z, n, debrisCols(f.kind), clamp(f.radius * 0.42, 0.11, 0.34), (f.x - p.x) / away, (f.z - p.z) / away);
     this.mark('oil_splat', f.x, f.z, clamp(f.radius * 2.4, 0.6, 2.2));
     const leech = p.imp('leech');
-    if (leech) p.heal(4 * leech);
+    if (leech && (p.alive || !this.coop)) p.heal(4 * leech);
     if (f.kind !== 'matriarch') {
       const [r0, d0, burn] = DEATH[f.kind];
       const strong = f.elite || f.champion;
@@ -1645,7 +1664,7 @@ export class Game implements FoeWorld {
   }
 
   private updateMayhem(dt: number, wdt: number) {
-    const p = this.player;
+    const p = this.players.find(diver => diver.alive) ?? this.local;
     for (const diver of this.players) {
       diver.arcCd -= dt;
       diver.flareCd -= dt;
@@ -2215,7 +2234,7 @@ export class Game implements FoeWorld {
           this.player.boostT = BOOST_TIME;
           took = true;
           sound = 'pick_power';
-          this.events.push({ type: 'banner', title: PICK_TEXT[pk.kind], tone: 'ok', sub: `${BOOST_TIME} S` });
+          this.events.push({ type: 'banner', slot: p.slot, title: PICK_TEXT[pk.kind], tone: 'ok', sub: `${BOOST_TIME} S` });
           break;
         case 'keycard':
           this.keycard = true;
@@ -2237,7 +2256,7 @@ export class Game implements FoeWorld {
           this.score += 500;
           this.player.whiteFlash = 0.1;
           this.fx.glitch(pk.x, pk.z, 1.6, GOLD, 0.7);
-          this.events.push({ type: 'banner', title: imp.name, tone: 'ok', sub: imp.text.toUpperCase() });
+          this.events.push({ type: 'banner', slot: p.slot, title: imp.name, tone: 'ok', sub: imp.text.toUpperCase() });
           break;
         }
         case 'wKestrel':
@@ -2251,7 +2270,7 @@ export class Game implements FoeWorld {
             p.ammo[def.ammo] = Math.min(def.maxAmmo, p.ammo[def.ammo] + def.mag * 2);
             p.selectGun(g);
             took = true;
-            this.events.push({ type: 'banner', title: def.name, tone: 'ok', sub: 'WEAPON ACQUIRED' });
+            this.events.push({ type: 'banner', slot: p.slot, title: def.name, tone: 'ok', sub: 'WEAPON ACQUIRED' });
           } else took = ammo(def.ammo, def.mag * 2, def.maxAmmo);
           sound = 'pick_weapon';
           break;

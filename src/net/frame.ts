@@ -15,9 +15,9 @@ const shots = ['orb','bolt','needle','slug'] as const;
 const rooms = ['idle','locked','clear'] as const;
 const roomEvents = ['','storm','swarm','champion','blitz'] as const;
 const playerFields = ['vx','vz','maxHp','armor','dashT','dashCd','dashX','dashZ','ghostT','hurtT',
-  'gunT','fireT','fireDur','kick','muzzle','od','arcCd','flareCd','boostT','downT','reviveT','pickFlash','whiteFlash'] as const;
+  'aimOff','aimHold','gunT','fireT','fireDur','kick','muzzle','od','arcCd','flareCd','boostT','downT','reviveT','pickFlash','whiteFlash'] as const;
 const foeFields = ['y','face','hp','maxHp','scale','flash','t','fired','walkPh','moveSp','punch','pose','pose2','under',
-  'spin','beamA','phase','alpha','stunT','lx','lz','tx','tz','kbx','kbz'] as const;
+  'spin','strafe','beamA','phase','alpha','stunT','lx','lz','tx','tz','kbx','kbz'] as const;
 const stats = ['kills','shots','hits','time','damage','floors','score','chain'] as const;
 const beam = ['x','y','z','a','len'] as const;
 
@@ -83,7 +83,7 @@ function writeFoes(w:Writer, g:Game, full:boolean) {
     w.int(states.indexOf(f.state));
     w.numbers(f.x,f.z);
     put(w,f,foeFields);
-    if (f.kind === 'matriarch') w.text(f.pattern);
+    if (f.kind === 'matriarch' || f.kind === 'brood') w.text(f.pattern);
   }
 }
 
@@ -113,7 +113,8 @@ function readFoes(r:Reader, g:Game, move:MoveReplica) {
     f.courier=!!(flags&8);
     f.moving=!!(flags&16);
     get(r,f,foeFields);
-    if (kind==='matriarch') { f.pattern=r.text(); g.boss=f; }
+    if (kind==='matriarch' || kind==='brood') f.pattern=r.text();
+    if (kind==='matriarch') g.boss=f;
     if (f.courier) g.courier=f;
     move(f,x,z);
   }
@@ -229,7 +230,7 @@ export function encodeFrame(g: Game, acks: number[], full: boolean, events: unkn
   const w = new Writer();
   w.int(g.depth);
   w.int(modes.indexOf(g.mode));
-  w.numbers(g.time,g.modeT,g.chainT);
+  w.numbers(g.time,g.modeT,g.floorT,g.chainT);
   w.int(g.chain);
   put(w,g.stats,stats);
   w.int(g.score);
@@ -248,6 +249,7 @@ export function readFrame(g:Game, bytes:Uint8Array, move:MoveReplica) {
   g.mode=r.one(modes);
   g.time=r.num();
   g.modeT=r.num();
+  g.floorT=r.num();
   g.chainT=r.num();
   g.chain=r.int();
   get(r,g.stats,stats);

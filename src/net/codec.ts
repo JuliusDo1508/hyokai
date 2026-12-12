@@ -1,5 +1,5 @@
 // All numbers on the wire are integers. Use centimetres for positions and
-// milliseconds for timers. Zig-zag varints make flags and empty timers one byte.
+// hundredths of a second for timers. Zig-zag varints make flags and empty timers one byte.
 export class Writer {
   private data: number[] = [];
 

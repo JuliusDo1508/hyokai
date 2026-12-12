@@ -31,6 +31,7 @@ export interface FoeWorld {
   detonate(f: Foe): void;
   crash(x: number, z: number, a: number): void;
   burst(x: number, z: number, dmg: number): void;
+  sweepDamage(x: number, z: number, a: number, len: number, dmg: number): void;
   bossBeam(on: boolean, x: number, y: number, z: number, angle: number, len: number, warn: boolean): void;
   later(t: number, fn: () => void): void;
   warn(x: number, z: number, r: number, life: number, kind: 'strike' | 'fire'): void;
@@ -1167,11 +1168,7 @@ export class Foe {
       if (on) {
         const hit = w.level.ray(this.x, 1.0, this.z, Math.cos(a), 0, Math.sin(a), 60, rayTmp);
         w.bossBeam(true, this.x, chestY, this.z, a, hit.t, this.t < warn);
-        if (this.t >= warn && !w.pGhost) {
-          const pa = Math.atan2(dz, dx);
-          const lateral = Math.abs(Math.sin(wrapAngle(pa - a))) * dist;
-          if (lateral < 0.45 && Math.cos(wrapAngle(pa - a)) > 0 && dist < hit.t) w.hurtPlayer(60 * dt, this.x, this.z);
-        }
+        if (this.t >= warn) w.sweepDamage(this.x, this.z, a, hit.t, 60 * dt);
         if (this.fired === 0 && this.t >= warn) {
           this.fired = 1;
           w.sfx('lance', this.x, this.z, 0.6);

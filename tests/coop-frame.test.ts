@@ -15,6 +15,16 @@ test('host snapshot restores floor combat, loadouts, active hazards and boss on 
     host.setupFloor(9);
     guest.setupFloor(9);
     assert.equal(host.boss.maxHp,3800*2.4);
+    const [hostDiver,guestDiver,other] = host.players;
+    for (const diver of host.players) { diver.x=diver.slot+1; diver.z=0; }
+    other.ghostT=1;
+    host.sweepDamage(0,0,0,10,5);
+    assert.deepEqual(host.players.map(p=>p.hp),[95,95,100]);
+    guestDiver.alive=false;
+    assert.equal(host.nearest(2.1,0),other);
+    guestDiver.alive=true;
+    assert.equal(host.nearest(2.1,0),guestDiver);
+    assert.equal(host.local,hostDiver);
     const p=host.players[1];
     p.x=42.123;
     p.hp=24;
