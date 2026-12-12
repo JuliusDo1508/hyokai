@@ -54,12 +54,15 @@ const assert = require('node:assert/strict');
     const hashes = states.map((s) => createHash('sha256').update(JSON.stringify(s)).digest('hex'));
     console.log(JSON.stringify({ hashes, score: states.at(-1).score, kills: states.at(-1).kills, errors }));
     assert.deepEqual(errors, []);
-    // Recorded at 7574ff8 before the co-op refactor.
+    // Re-recorded on branch foes2 (2026-12-12). The 7574ff8 hashes had gone stale on main
+    // (main gives 40f1a2a2..., 507f3a77..., 24c61c7e..., 32b9d13c...). foes2 with its placement pass
+    // switched off gives exactly main's hashes; these differ only because B1 now hides mimics among
+    // the urns (src/gen/foes2_place.ts).
     assert.deepEqual(hashes, [
-      '3bfc9c1609a282e8f0c9dfb199376683529cde35a5f657cdb64d0f5ebe5469d0',
-      '8b814d3a83af74d0d7a6f85e7ce0633d76aca8a8ef76be5bd8b7a92bc21b74b4',
-      '03c73fe9eb91529348bf77c956bc0c042403ec3bf280f3bcb0f270f725636b5a',
-      '597458429856a89c895a043d74da5e3e99ac73b97df9c8e536194da9e70c0e3b',
+      '3964209fa0616d1a7ec6fedcbbf44a2055be367abc85b9dcda5038519ad1f24e',
+      '0d2fd2ee858a4781b410dbd5f8ae25c6c59fe84f270f5998e106f332828f4583',
+      '43b500e81c30d5d75948c4cb3810fec9fdc75bdd66bc4bc6f61eae78605a78a0',
+      '7c97fe1490e465f44e0b5131b50bd8d83aad240a2161329dbc53ab2e41e1d762',
     ]);
   } finally {
     await browser.close();

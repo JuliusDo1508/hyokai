@@ -330,7 +330,7 @@ export class Foe {
         if (facing > -0.3 * dist || dist < 7) this.wake(w);
       }
     }
-    if (this.dormant && dist < 3.5 && w.player.alive) this.wake(w, false, true);
+    if (this.dormant && dist < 3.5 && w.player.alive) this.wake(w, true, true);
     if (!this.awake) {
       this.bob(w, dt);
       return;

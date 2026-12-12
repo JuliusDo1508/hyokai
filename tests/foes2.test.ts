@@ -217,6 +217,7 @@ test('foes2: kani, mimic, moray, tako, siren', async (t) => {
       const g = new Game({ anims: {} }, 71223, seats);
       g.setupFloor(5);
       const n = g.foes.filter((f) => f.kind === 'moray');
+      assert.ok(n.length > 0, 'no morays on this floor: pick another seed');
       assert.equal(n.length % 2, 0);
       for (const f of n) assert.ok(f.mate && f.mate.mate === f);
       void plan;
@@ -279,16 +280,23 @@ test('foes2: kani, mimic, moray, tako, siren', async (t) => {
       lashAt(g, f, p);
       run(g, 1.5, () => p.grabT > 0);
       assert.ok(p.grabT > 0);
-      const shots = g.bullets.list.length;
+      const mine = () => g.bullets.list.filter((b) => b.mine).length;
+      const before = mine();
+      const fired0 = g.stats.shots;
       for (let i = 0; i < 12; i++) g.update(1 / 60, { ...IN, fire: true, autoFire: true });
-      assert.equal(g.bullets.list.filter((b) => b.mine).length, shots === 0 ? 0 : g.bullets.list.filter((b) => b.mine).length);
-      assert.ok(!g.bullets.list.some((b) => b.mine), 'no shots while held');
+      assert.equal(mine(), before, 'no shots while held');
+      assert.equal(g.stats.shots, fired0, 'no shots while held');
       g.update(1 / 60, { ...IN, dash: true });
       assert.ok(p.grabT > 0, 'locked for the first 0.5 s');
       run(g, 0.5);
       g.update(1 / 60, { ...IN, dash: true, mx: 1 });
       assert.equal(p.grabT, 0, 'rolled free');
       assert.ok(p.grabCd > 2.9);
+      // control: the same input fires once free
+      run(g, 0.6);
+      const s0 = g.stats.shots;
+      for (let i = 0; i < 12; i++) g.update(1 / 60, { ...IN, fire: true, autoFire: true });
+      assert.ok(g.stats.shots > s0, 'fires when not held');
     });
 
     await t.test('tako: shooting it hard enough frees the diver (co-op rescue)', () => {

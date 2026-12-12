@@ -90,6 +90,17 @@ export function foes2Pass(plan: FloorPlan, seed: number, depth: number, cost: (k
         (room.mimics ??= []).push({ kind: 'mimic', x: u.x, z: u.z, face: Math.PI / 2 - (u.rot ?? 0) });
       }
     }
+    // Their first floor always has one, if any fighting room has an urn to hide among.
+    if (depth === INTRO.mimic && !take.size) {
+      for (const room of rng.shuffle([...rooms])) {
+        const urns = plan.props.filter((p) => p.key === 'amphora' && p.v === 1 && !p.wall && !p.fixed && open(p.x, p.z, room.id));
+        if (!urns.length) continue;
+        const u = rng.pick(urns);
+        take.add(u);
+        (room.mimics ??= []).push({ kind: 'mimic', x: u.x, z: u.z, face: Math.PI / 2 - (u.rot ?? 0) });
+        break;
+      }
+    }
     if (take.size) plan.props = plan.props.filter((p) => !take.has(p));
   }
   return placed;
