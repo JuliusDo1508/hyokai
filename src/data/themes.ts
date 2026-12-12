@@ -141,7 +141,7 @@ export const THEMES: Theme[] = [
     grime: [0.66, 0.68, 0.7], patch: 0, patchWet: false,
     mist: 0.12, mistCol: [0.8, 0.95, 1.0],
     grade: { lift: [0.0, 0.02, 0.015], gain: [0.97, 1.03, 1.0], sat: 0.95 },
-    mood: { amb: 0.55, expo: 0.84, sea: 0.64, edge: 0.58, pool: 1.25 },
+    mood: { amb: 0.55, expo: 0.84, sea: 0.5, edge: 0.58, pool: 1.25 },
     music: 'servers',
   },
   {
