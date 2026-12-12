@@ -205,8 +205,14 @@ The look is locked. Julius delegated the picks ("you decide").
 
 **Colour rules**
 - **Hero:** navy suit, teal glow, orange squid hat. **Teal is hers alone.**
-- **Enemies:** weathered off-white and rust-red enamel, gunmetal joints, barnacles and frost.
-  - They glow hot **coral-red**, never teal.
+- **Enemies** (changed 2026-12-12: Julius found they all looked alike): each kind has **its own
+  colour identity**, like the original cast. The table is in `tools/_cache/foe_colours.py`, for
+  example a hazard-yellow warden, an orange skitter, a violet kite and a red-and-white sentry.
+  - Shared cues: they glow hot **coral-red**, never teal; gunmetal joints; light frost on top.
+  - The three commonest (skitter, warden, kite) also get a variant per zone with the same
+    silhouette and new colours and add-ons (`foe_<kind>_v2.png`).
+  - Models are written by Claude workers from now on, as in the original's making-of. The
+    finished Codex-built ones get a Claude recolour pass, and provenance says so.
 - **World:** cold blue and teal, with one warm or toxic accent per zone.
 
 **Hero** (changed 2026-12-12: Julius made the hero male, KAI replacing MIO)

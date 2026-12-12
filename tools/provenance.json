@@ -703,6 +703,22 @@
   "sha": "3afe0ee69394f1d01108222169eea31cbde19239",
   "source": "procedural:tools/fx/impacts.py"
  },
+ "public/assets/audio/music/hydro.mp3": {
+  "created": "2026-12-12",
+  "credits": 1125,
+  "model": "music_v2_5",
+  "prompt": "Murky, organic action track for a 1990s anime sci-fi video game level: a flooded kelp farm vault. Swaying groove around 110 BPM, wet bubbling synth textures, deep pulsing bass, hand drums, warm shamisen plucks and a breathy shakuhachi line, mysterious and tense, steady energy from start to end so it loops. Instrumental, no vocals.",
+  "sha": "3a0b071fc85939aa3f9e859487e8464d067d3e72",
+  "source": "elevenlabs-music"
+ },
+ "public/assets/audio/music/labs.mp3": {
+  "created": "2026-12-12",
+  "model": "music_v2_5",
+  "notes": "credits unknown (usage counter unavailable)",
+  "prompt": "Clinical, unsettling action track for a 1990s anime sci-fi video game level: a frozen cryogenic research ward. Tight electronic beat around 120 BPM, sterile pinging synths like medical monitors, cold string pads, creeping minor-key koto motifs, tense and suspenseful, steady energy from start to end so it loops. Instrumental, no vocals.",
+  "sha": "9e35b4881f86ddca5fd40a1b3177780c08691bb3",
+  "source": "elevenlabs-music"
+ },
  "public/assets/audio/music/lift.mp3": {
   "created": "2026-12-11",
   "model": "music_v2_5",
@@ -719,6 +735,14 @@
   "sha": "e64b203871c224db14187f7c4091826e150f2d07",
   "source": "elevenlabs-music"
  },
+ "public/assets/audio/music/servers.mp3": {
+  "created": "2026-12-12",
+  "credits": 1125,
+  "model": "music_v2_5",
+  "prompt": "Cold, glitchy action track for a 1990s anime sci-fi video game level: an ice-locked data vault with a hidden shrine. Crisp electronic breakbeat around 118 BPM, frozen glassy arpeggios, digital glitches, a solemn temple bell and a hichiriki-like reed phrase, eerie and focused, steady energy from start to end so it loops. Instrumental, no vocals.",
+  "sha": "b4762aaa98118ed0eeed7221ced5dcd89315614b",
+  "source": "elevenlabs-music"
+ },
  "public/assets/audio/music/title.mp3": {
   "created": "2026-12-11",
   "credits": 916,
@@ -727,12 +751,28 @@
   "sha": "d6861e30632d40d31b83685d467ebf255459d326",
   "source": "elevenlabs-music"
  },
+ "public/assets/audio/music/transit.mp3": {
+  "created": "2026-12-12",
+  "credits": 1125,
+  "model": "music_v2_5",
+  "prompt": "Driving action track for a 1990s anime sci-fi video game level: fighting through an abandoned seabed rail station deep under polar ice. Rhythmic train-like electronic percussion around 125 BPM, rumbling sub bass, cold metallic synth stabs, a taiko pulse and a koto riff that repeats like signal bells, tense and relentless, steady energy from start to end so it loops. Instrumental, no vocals.",
+  "sha": "ee503c41e36a0f0963d00367cbb35f75be8a756e",
+  "source": "elevenlabs-music"
+ },
  "public/assets/audio/sfx/arc_1.mp3": {
   "created": "2026-12-11",
   "credits": 7,
   "model": "eleven_text_to_sound_v3",
   "prompt": "Electric eel attack: a crackling lightning arc chaining between targets, sharp electric zaps with a wet sizzle. Single sound, close up, no music, no voice.",
   "sha": "f9d3fb4f69f193c0dcfdef69a1ee36da09a08fc9",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/auger_burst_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 8,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A drilling robot bursts up out of the floor: a sudden crunch of breaking ice and concrete with a short drill whine. Single sound effect, close up, no music.",
+  "sha": "a52cdc3921861fafff39566f23dd600632ae1e13",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/auger_dig_1.mp3": {
@@ -821,6 +861,14 @@
   "model": "eleven_text_to_sound_v3",
   "prompt": "Frost scatter-gun blast: a heavy deep pressurised boom with a burst of cracking, shattering ice shards and a cold hiss tail. Single sound, close up, no music, no voice.",
   "sha": "ad872c0f1cf8645964c12313f30f645edaf13b61",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/brood_hatch_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 14,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A clam-shell carrier robot opens and releases small flying drones: a hydraulic hiss, a heavy shell hinge creak, then a flutter of small whirring rotors. Single sound effect, close up, no music.",
+  "sha": "5ea66366a30a1c2a0d96ae7729f8ba3be39f0a99",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/clear_1.mp3": {
@@ -1744,14 +1792,10 @@
   "source": "blender:tools/blender/gnat.py"
  },
  "public/assets/models/hero.glb": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
-  "notes": "hero v1: suit harness, regulator, tanks, teal piping, squid-face hat, four gun forms; script detailed by a Codex worker (gpt-6.1-sol) from the hero concept sheets; joints unchanged from v0 so HOLD/IK stay valid",
-  "refs": [
-   "art/concept/hero_sheet_v2.png",
-   "art/concept/hero_squidhat_v1.png"
-  ],
-  "sha": "6238b531d3e401e37444ec320dbc64c2ca23de82",
+  "notes": "KAI (male hero) rework of the MIO model; script edited by a Codex worker (gpt-6.1-sol) from art/concept/hero_sheet_v3.png and hero_faces_v3.png; every joint translation unchanged",
+  "sha": "40829322845be2e5965b29c8f9b57ea3a2c91681",
   "source": "blender:tools/blender/hero.py"
  },
  "public/assets/models/kite.glb": {
@@ -2697,6 +2741,318 @@
    "art/concept/zone_market_v1.png"
   ],
   "sha": "dcac1de7e01867ba4e82917ce7e5782a494576a6",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/00.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
+  "prompt": "Create a square 1:1 raw game wall texture, front-facing elevation of a 3 m wide by 3.2 m tall section of the Frozen Archive, an ice-locked data vault in a sunken half-frozen Japanese research city under polar ice. Use the attached zone concept for cold blue-white ice and dark steel material mood, and the attached finished market floor texture for painted anime background style, muted value range, and detail scale only. 1990s Japanese anime background painting with fine painted surface detail. Dark steel wall panels with vertical cable runs, thick frost and icicles creeping upward from the base; bottom edge is where wall meets floor. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, vignette, or perspective. Mid-dark values, low-medium contrast, evenly distributed detail, cold blue and white ice, gunmetal and black rubber, tiny green and blue LED specks. No bright teal/cyan as main colour. Straight-on wall section, seamless horizontally from left edge to right edge, no vertical tiling, no ceiling, floor, or wall-top cap. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "2af3df676a510a79a40982d1c3f5ddbcab435d75",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/00@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
+  "prompt": "Create a square 1:1 raw game wall texture, front-facing elevation of a 3 m wide by 3.2 m tall section of the Frozen Archive, an ice-locked data vault in a sunken half-frozen Japanese research city under polar ice. Use the attached zone concept for cold blue-white ice and dark steel material mood, and the attached finished market floor texture for painted anime background style, muted value range, and detail scale only. 1990s Japanese anime background painting with fine painted surface detail. Dark steel wall panels with vertical cable runs, thick frost and icicles creeping upward from the base; bottom edge is where wall meets floor. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, vignette, or perspective. Mid-dark values, low-medium contrast, evenly distributed detail, cold blue and white ice, gunmetal and black rubber, tiny green and blue LED specks. No bright teal/cyan as main colour. Straight-on wall section, seamless horizontally from left edge to right edge, no vertical tiling, no ceiling, floor, or wall-top cap. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "615d18e16edbad8fd52e9339bc6d839cee83337c",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/01.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: seamless square raw albedo game texture for the top surface of a wall. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, materials, and mood; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 01 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight down top-down view of a concrete wall cap slab with frozen cable bundles and crusted ice, arranged as a repeating surface with no visible sides or perspective. Cold blue-gray concrete, white and pale blue ice, restrained dark gunmetal and black rubber cables, tiny blue/green LED specks only. Mid-dark values, low-to-medium contrast, evenly distributed detail, no focal point. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless on all four edges, square, detailed raw game texture, not an illustration. No bright teal or cyan as a main colour. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "5f79221cdcd898bdd37a439dfa1a0058e46377fc",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/01@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: seamless square raw albedo game texture for the top surface of a wall. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, materials, and mood; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 01 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight down top-down view of a concrete wall cap slab with frozen cable bundles and crusted ice, arranged as a repeating surface with no visible sides or perspective. Cold blue-gray concrete, white and pale blue ice, restrained dark gunmetal and black rubber cables, tiny blue/green LED specks only. Mid-dark values, low-to-medium contrast, evenly distributed detail, no focal point. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless on all four edges, square, detailed raw game texture, not an illustration. No bright teal or cyan as a main colour. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "dcefa17dc509b9c68e33880b047a1d320ebc581c",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/02.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: seamless square raw albedo game floor texture. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, materials, and mood; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 02 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight top-down view of raised-floor tiles: square perforated steel floor panels beneath a thin layer of ice, delicate frost gathered in panel seams. Cold blue-gray steel, pale blue and white ice, restrained gunmetal and black rubber. Mid-dark values, low-to-medium contrast, detail distributed evenly, no focal point. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless on all four edges, square raw game texture, no perspective or illustration framing. No bright teal or cyan as a main colour; tiny blue-green tints only. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "5130d13f0cc9ffe2705d37d9539df7562fbdb408",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/02@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: seamless square raw albedo game floor texture. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, materials, and mood; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 02 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight top-down view of raised-floor tiles: square perforated steel floor panels beneath a thin layer of ice, delicate frost gathered in panel seams. Cold blue-gray steel, pale blue and white ice, restrained gunmetal and black rubber. Mid-dark values, low-to-medium contrast, detail distributed evenly, no focal point. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless on all four edges, square raw game texture, no perspective or illustration framing. No bright teal or cyan as a main colour; tiny blue-green tints only. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "d5a260870f75565e34827faf6762829e01d5d716",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/03.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: seamless square raw albedo game ceiling texture viewed from directly below. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, materials, and mood; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 03 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight-up view of cable ladders and industrial cooling ducts crossing a frosted ceiling, tightly composed as an overhead surface with no perspective. Cold blue-gray metal, dark gunmetal and black cables, thin white frost and pale blue ice. Mid-dark values, low-to-medium contrast, texture detail spread evenly with no focal point. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless on all four edges, square raw game texture, not an illustration. No bright teal or cyan as a main colour; tiny blue-green tints only. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "e51c17aa81695fd35f276251fec081b6c70aae42",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/03@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: seamless square raw albedo game ceiling texture viewed from directly below. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, materials, and mood; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 03 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight-up view of cable ladders and industrial cooling ducts crossing a frosted ceiling, tightly composed as an overhead surface with no perspective. Cold blue-gray metal, dark gunmetal and black cables, thin white frost and pale blue ice. Mid-dark values, low-to-medium contrast, texture detail spread evenly with no focal point. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless on all four edges, square raw game texture, not an illustration. No bright teal or cyan as a main colour; tiny blue-green tints only. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "0a5400d16866a15a68515c9470d3a3c729625f5e",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/04.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: square raw albedo game wall texture. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, materials, and mood; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 04 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight-on front-facing elevation of a 3 m wide by 3.2 m tall plain corridor wall: grey steel panels with one continuous frosted cooling pipe run; bottom edge is where wall meets floor, with light frost and grime at the base. Wall surface only, no floor, ceiling, or wall-top cap. Cold blue-gray steel, white frost, dark gunmetal brackets. Mid-dark values, low-to-medium contrast, detail evenly distributed with no focal point. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Horizontal pattern continues seamlessly from left edge to right edge, does not tile vertically, no perspective. Square raw game texture, not an illustration. No bright teal or cyan as a main colour; tiny blue-green tints only. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "069e7ef81abc6495e27917b63c6c8d3a4520db15",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/04@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: square raw albedo game wall texture. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, materials, and mood; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 04 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight-on front-facing elevation of a 3 m wide by 3.2 m tall plain corridor wall: grey steel panels with one continuous frosted cooling pipe run; bottom edge is where wall meets floor, with light frost and grime at the base. Wall surface only, no floor, ceiling, or wall-top cap. Cold blue-gray steel, white frost, dark gunmetal brackets. Mid-dark values, low-to-medium contrast, detail evenly distributed with no focal point. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Horizontal pattern continues seamlessly from left edge to right edge, does not tile vertically, no perspective. Square raw game texture, not an illustration. No bright teal or cyan as a main colour; tiny blue-green tints only. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "057f85b295a145c86080b953659168e8de2f857a",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/05.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: seamless square raw albedo game floor texture viewed straight from above. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, materials, and mood; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 05 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight-down top view of industrial steel floor grating over frozen cable trenches; grating bars and trench covers form a repeated modular pattern, with frost lodged in gaps and thin ice around the cables. Cold blue-gray steel, dark gunmetal, pale blue-white ice. Mid-dark values, low-to-medium contrast, even detail with no focal point. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless on all four edges, square raw game texture, no perspective. No bright teal or cyan as a main colour; tiny blue-green tints only. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "e20a0ae515d2339be35b6240af96556108b10f21",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/05@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: seamless square raw albedo game floor texture viewed straight from above. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, materials, and mood; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 05 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight-down top view of industrial steel floor grating over frozen cable trenches; grating bars and trench covers form a repeated modular pattern, with frost lodged in gaps and thin ice around the cables. Cold blue-gray steel, dark gunmetal, pale blue-white ice. Mid-dark values, low-to-medium contrast, even detail with no focal point. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless on all four edges, square raw game texture, no perspective. No bright teal or cyan as a main colour; tiny blue-green tints only. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "8b47e398d250b2000b25bead503ed1cac9275454",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/06.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: square raw albedo game door texture, non-tiling. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, materials, and mood; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 06 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. The full straight-on front face of a heavy steel vault door fills the image edge to edge: thick armored plates, visible frosted seams, centered round mechanical hatch wheel, and exactly one tiny coral-red status light. Cold blue-gray and gunmetal steel, white frost, black rubber details. Mid-dark values, low-to-medium contrast, surface detail evenly spread without a focal lighting effect. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Square, no perspective, not tiled, no frame or surrounding wall. No bright teal or cyan as a main colour. No other warm accent colors. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "aaabd63d5e0c0dcb11b37bc7e552fec84a5244db",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/06@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: square raw albedo game door texture, non-tiling. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, materials, and mood; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 06 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. The full straight-on front face of a heavy steel vault door fills the image edge to edge: thick armored plates, visible frosted seams, centered round mechanical hatch wheel, and exactly one tiny coral-red status light. Cold blue-gray and gunmetal steel, white frost, black rubber details. Mid-dark values, low-to-medium contrast, surface detail evenly spread without a focal lighting effect. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Square, no perspective, not tiled, no frame or surrounding wall. No bright teal or cyan as a main colour. No other warm accent colors. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "56ad246d3320d038a53805dd8fbba35e73aa7eb4",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/07.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: horizontally seamless square raw albedo game wall texture. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, materials, and mood; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 07 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight-on front elevation of a 3 m wide by 3.2 m tall tall server rack wall encased in clear ice, repeated rack structure continuing seamlessly across the width: rows of dark drive bays behind translucent ice, tiny green and blue LED specks, frost thickest at bottom where wall meets floor. Wall surface only, no floor, ceiling, or top cap. Cold blue-white ice, dark gunmetal racks and black rubber, no bright cyan. Mid-dark values, low-to-medium contrast, detail evenly distributed, no focal point. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Horizontal edge seamless, not vertically tiled, no perspective. Square raw game texture, not an illustration. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "887b3b3b0c0ed22c4791a0c055cbaf1afbc8449c",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/07@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: horizontally seamless square raw albedo game wall texture. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, materials, and mood; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 07 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight-on front elevation of a 3 m wide by 3.2 m tall tall server rack wall encased in clear ice, repeated rack structure continuing seamlessly across the width: rows of dark drive bays behind translucent ice, tiny green and blue LED specks, frost thickest at bottom where wall meets floor. Wall surface only, no floor, ceiling, or top cap. Cold blue-white ice, dark gunmetal racks and black rubber, no bright cyan. Mid-dark values, low-to-medium contrast, detail evenly distributed, no focal point. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Horizontal edge seamless, not vertically tiled, no perspective. Square raw game texture, not an illustration. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "41dd3ac96d1c3f9aff1ff3a3105260247fcf55f8",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/08.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
+  "prompt": "Use case: stylized-concept. Asset type: horizontally seamless square raw albedo game wall texture. Input images: Image 1 is the zone concept reference for materials and mood, with the shrine’s muted torii-red accent; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 08 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight-on front elevation of a 3 m wide by 3.2 m tall old wooden shrine alcove wall, repeating weathered small red-lacquer beams and aged white plaster panels, frost and a few small blank paper charms gathered at the bottom where wall meets floor. Wall surface only, no floor, ceiling, or wall-top cap. Muted torii red is the only warm accent; other colors are cold blue-white ice, plaster, and dark aged wood. Mid-dark values, low-to-medium contrast, evenly distributed detail. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless horizontally left to right, not vertically tiled, no perspective. Square raw game texture, not an illustration. No text, letters, numbers, kanji, logos, symbols, or signage; paper charms completely blank.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "b6673dbebc453b48b96994a50652f9061be8b824",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/08@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
+  "prompt": "Use case: stylized-concept. Asset type: horizontally seamless square raw albedo game wall texture. Input images: Image 1 is the zone concept reference for materials and mood, with the shrine’s muted torii-red accent; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 08 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight-on front elevation of a 3 m wide by 3.2 m tall old wooden shrine alcove wall, repeating weathered small red-lacquer beams and aged white plaster panels, frost and a few small blank paper charms gathered at the bottom where wall meets floor. Wall surface only, no floor, ceiling, or wall-top cap. Muted torii red is the only warm accent; other colors are cold blue-white ice, plaster, and dark aged wood. Mid-dark values, low-to-medium contrast, evenly distributed detail. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless horizontally left to right, not vertically tiled, no perspective. Square raw game texture, not an illustration. No text, letters, numbers, kanji, logos, symbols, or signage; paper charms completely blank.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "9b7843050179c7e95c98b266592868c1d6781ca1",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/09.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: seamless square raw albedo shrine floor texture viewed straight from above. Input images: Image 1 is the zone concept reference for materials and mood, with the shrine’s muted torii-red accent; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 09 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight-down top view of dark stone floor slabs, subtle seams, frost, and a few small red maple-like leaves frozen beneath a thin icy crust. Leaves are scattered sparsely and evenly, no arrangement or focal cluster. Cold charcoal and blue-gray stone, pale frost and ice, muted red leaves as the only warm accent. Mid-dark values, low-to-medium contrast, detail evenly distributed. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless on all four edges, square raw game texture, no perspective. No bright teal or cyan as a main colour. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "88336401f9fae2e83cd1d52c7e250272bcc29329",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/09@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: seamless square raw albedo shrine floor texture viewed straight from above. Input images: Image 1 is the zone concept reference for materials and mood, with the shrine’s muted torii-red accent; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 09 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight-down top view of dark stone floor slabs, subtle seams, frost, and a few small red maple-like leaves frozen beneath a thin icy crust. Leaves are scattered sparsely and evenly, no arrangement or focal cluster. Cold charcoal and blue-gray stone, pale frost and ice, muted red leaves as the only warm accent. Mid-dark values, low-to-medium contrast, detail evenly distributed. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless on all four edges, square raw game texture, no perspective. No bright teal or cyan as a main colour. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "0e6a663d84f628757111e9fac3d20f95c211cb6f",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/10.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: horizontally seamless square raw albedo game wall texture. Input images: Image 1 is the zone concept reference for cold blue-white ice and dark steel; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 10 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight-on front elevation of a 3 m wide by 3.2 m tall industrial lift shaft wall: repeating steel frame panels with narrow muted yellow-black caution stripes along the bottom edge where wall meets floor, frost creeping over the lower frame. Cold blue-gray steel and white ice; yellow-black stripes are small, subdued and confined to the base. Wall only, no floor, ceiling, or wall-top cap. Mid-dark values, low-to-medium contrast, details evenly distributed, no focal point. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless horizontally left to right, not vertically tiled, no perspective. Square raw game texture, not an illustration. No bright teal or cyan as a main colour. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "379598757b5938fb5fc4e4cb1606dc77f6f4b0f8",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/10@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: horizontally seamless square raw albedo game wall texture. Input images: Image 1 is the zone concept reference for cold blue-white ice and dark steel; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 10 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight-on front elevation of a 3 m wide by 3.2 m tall industrial lift shaft wall: repeating steel frame panels with narrow muted yellow-black caution stripes along the bottom edge where wall meets floor, frost creeping over the lower frame. Cold blue-gray steel and white ice; yellow-black stripes are small, subdued and confined to the base. Wall only, no floor, ceiling, or wall-top cap. Mid-dark values, low-to-medium contrast, details evenly distributed, no focal point. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless horizontally left to right, not vertically tiled, no perspective. Square raw game texture, not an illustration. No bright teal or cyan as a main colour. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "fcd3357e5eefae9d7eea005e10917c02ac953edc",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/11.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: horizontally seamless square raw albedo game wall texture. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, and concrete materials; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 11 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight-on front elevation of a 3 m wide by 3.2 m tall concrete pillar face wrapped in frozen cable bundles; cables loop and run vertically in a repeating structural rhythm, with frost and grime gathered at the bottom where the wall meets the floor. Cold blue-gray concrete, dark gunmetal and black rubber cable sheaths, pale blue-white frost. Mid-dark values, low-to-medium contrast, evenly distributed detail, no focal point. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless horizontally from left edge to right edge, not vertically tiled, no perspective, no ceiling, floor, or wall-top cap. Square raw game texture, not an illustration. No bright teal or cyan as a main colour; tiny blue-green tints only. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "5fc59b9f61c2af26717b1a3e3d29fb29fe5c9afc",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/11@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: horizontally seamless square raw albedo game wall texture. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, and concrete materials; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 11 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Straight-on front elevation of a 3 m wide by 3.2 m tall concrete pillar face wrapped in frozen cable bundles; cables loop and run vertically in a repeating structural rhythm, with frost and grime gathered at the bottom where the wall meets the floor. Cold blue-gray concrete, dark gunmetal and black rubber cable sheaths, pale blue-white frost. Mid-dark values, low-to-medium contrast, evenly distributed detail, no focal point. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless horizontally from left edge to right edge, not vertically tiled, no perspective, no ceiling, floor, or wall-top cap. Square raw game texture, not an illustration. No bright teal or cyan as a main colour; tiny blue-green tints only. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "09ef077a3ed8bde6e3a0c4c37fcabd79b0d1f944",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/12.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: seamless square raw albedo game texture viewed straight down onto a server rack top. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, materials, and mood; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 12 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Directly overhead view of the tops of server racks: vent grilles, cable trays, bundled cables, frost and thin ice crust arranged in a modular repeating surface. Cold blue-gray metal, dark gunmetal and black rubber, white and pale blue ice, tiny green and blue status LED specks only. Mid-dark values, low-to-medium contrast, detail spread evenly with no focal point. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless on all four edges, square raw game texture with no perspective or illustration framing. No bright teal or cyan as a main colour. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "7c57e0744bc8fc13b91013c564e848af88c0cbb2",
+  "source": "codex-image"
+ },
+ "public/assets/tex/servers/12@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
+  "prompt": "﻿Use case: stylized-concept. Asset type: seamless square raw albedo game texture viewed straight down onto a server rack top. Input images: Image 1 is the zone concept reference for cold blue-white ice, dark steel, materials, and mood; Image 2 is a finished floor texture reference for muted painted 1990s Japanese anime background style, value range, and detail scale only, not its colours. Create layer 12 for HYOKAI Frozen Archive, an ice-locked data vault in a sunken, half-frozen Japanese research city under polar ice. Directly overhead view of the tops of server racks: vent grilles, cable trays, bundled cables, frost and thin ice crust arranged in a modular repeating surface. Cold blue-gray metal, dark gunmetal and black rubber, white and pale blue ice, tiny green and blue status LED specks only. Mid-dark values, low-to-medium contrast, detail spread evenly with no focal point. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, shadows, or vignette. Seamless on all four edges, square raw game texture with no perspective or illustration framing. No bright teal or cyan as a main colour. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "85d398199f73d08d0278e3bff836a205bb7b2802",
   "source": "codex-image"
  },
  "public/assets/tex/transit/00.webp": {
