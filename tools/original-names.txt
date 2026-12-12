@@ -1,0 +1,18 @@
+# Display names from Hollowcore that must not ship (case-sensitive, whole words).
+# Lowercase internal ids (rin, hornet, matriarch, market...) are allowed; they never reach the screen.
+HOLLOWCORE
+Hollowcore
+Rin
+RIN
+Matriarch
+MATRIARCH
+DROWNED MARKET
+RIVERGATE STATION
+SERVER CATACOMBS
+HYDROPONIC VAULT
+RESEARCH WARD B
+THE HOLLOW CORE
+HORNET
+KESTREL
+BREAKER
+OVERDRIVE

@@ -1,0 +1,17 @@
+[
+  {
+    "type": "sfx",
+    "out": "public/assets/audio/sfx/hornet_1.mp3",
+    "prompt": "Compact harpoon pistol firing once: a sharp pressurised-gas thump with a bright metallic twang, then a short muffled underwater tail. Single shot, close up, no music, no voice.",
+    "seconds": 0.8,
+    "listen": "one compact harpoon-pistol shot: a gas thump plus a metallic twang and a short muffled tail, under about one second, no music or voice"
+  },
+  {
+    "type": "music",
+    "out": "tools/_cache/music_test_market.mp3",
+    "prompt": "Solo traditional Japanese koto plucks carry a slow, sparse, melancholy melody, answered by a breathy solo shakuhachi flute. Underneath: cold glassy synth pads, a faint low drone and a soft, slow heartbeat-like pulse. 1990s Japanese animated science-fiction film score, a frozen sunken city under polar ice, lonely and mysterious. Acoustic Japanese instruments in front, electronics quiet in the background. No drums kit, no bass groove, no vocals.",
+    "ms": 30000,
+    "record": false,
+    "listen": "30 seconds of instrumental 90s-anime sci-fi film score: icy synth pads, koto and shakuhachi over a muted electronic pulse, cold and mysterious, no vocals"
+  }
+]

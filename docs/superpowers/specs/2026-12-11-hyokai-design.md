@@ -244,6 +244,19 @@ I read `rig()` and the touch toggle myself. The rest comes from the code survey.
    - Make the repo public and deploy on GitHub Pages with the existing workflow.
    - README with MIT and Hollowcore credit. Capture trailer footage and finish the devlog.
 
+**Measured in phase 1 (2026-12-11), replacing the fal estimate below:**
+
+| Asset | Route | Measured unit cost | Whole game (estimate, with ~50% retakes) |
+|---|---|---|---|
+| Images (~140 + retakes ≈ 210) | Codex built-in GPT Image (ChatGPT plan) | $0 API; limited by the plan's usage | $0 |
+| Images, fallback | Google Nano Banana 3 (needs billing on) | $0.0336 at 1K, $0.0504 at 2K | ≈ $7–11 |
+| SFX (132 keys) | ElevenLabs sound effects v3 | ≈ 10 credits per second (8 for 0.8 s) | ≈ 2–3k credits |
+| Music (9 tracks × 60–90 s) | ElevenLabs music v2.5 | ≈ 380 credits per 30 s | ≈ 7–10k credits |
+| Voice (45 lines) | ElevenLabs eleven_v3 | not measured yet (≈ 1 credit per character) | ≈ 4–7k credits |
+| Listening | Gemini 4 Hydrogen | free tier | $0 |
+
+ElevenLabs total ≈ 13–20k credits of the ~53k left: comfortable. The fal cap below no longer applies.
+
 **Spend cap:** about $50 on fal in total. It rests on the real unit cost measured in phase 1 (search
 results ranged $0.01–$0.41 per image), so it is re-checked at each checkpoint. ElevenLabs stays within
 the Starter credits. Gemini stays on the free tier.

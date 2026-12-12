@@ -17,3 +17,6 @@ tools/**/__pycache__/
 
 # Playwright MCP screenshots/snapshots
 .playwright-mcp/
+
+# superpowers execution scratch
+.superpowers/

@@ -22,3 +22,44 @@ Prompts and costs live in `tools/provenance.json`; this file is the story.
   - Hollowcore's assets sit in a local folder that git never sees, as stand-ins until ours replace them.
   - `npm run build` refuses to build while any stand-in is still in use.
   - First boot: the original game runs as-is on the stand-ins.
+
+## 2026-12-11 · Hero v0: the squid hat, built from code
+
+- **How:** `tools/blender/hero.py` stacks boxes, cylinders and spheres into 27 parts and paints them
+  with vertex colours. Each colour's alpha tells the game's toon shader what the surface is: matte,
+  gloss, metal or glow.
+- **Look:** a navy dry suit, an orange harness and knee pads, twin air tanks and teal glow strips.
+  The squid hat has two big eyes, side fins and six tentacles that hang like hair.
+- **Fit:** the joints sit exactly where the original hero's were, so the existing code for holding
+  guns, aiming and walking works untouched. Both hands grip the guns correctly on the first try.
+- **Movement:** the tentacles sway in code and trail back while running.
+- **Checks:** `python -m tools.glb.check` confirms the game's export rules. Colours come back from
+  the export exactly as painted, for example the hat orange `#F07A29`.
+- **Previews:** front, three-quarter and top renders in `art/previews/hero_*.png`.
+- **In-game screenshots** are not committed yet, because the floors around the hero are still
+  Hollowcore's stand-in art. Capture fresh ones for the video once the market zone is ours.
+
+## 2026-12-11 · Pipeline spike: first sound, music test, texture and concept art
+
+- **Harpoon pistol shot** (`hornet_1.mp3`): ElevenLabs sound effects v3, then trimmed and set to the
+  game's level with ffmpeg. Gemini listened and heard "a compact pneumatic thump paired with a crisp
+  metallic spring twang and a brief, muffled decay tail". Passed first try. Cost: 8 credits.
+- **Market music test (30 s):** the first take came back as "warm modern synthwave" with no koto or
+  shakuhachi, so Gemini marked it RETAKE. A prompt led by the Japanese instruments passed on the
+  second try. Two 30 s takes cost about 760 credits. The test stays out of the game.
+- **Images:** Google's image models turned out to need billing (the free tier allows 0 images).
+  Instead, Codex, running as a worker through Orca, used its built-in GPT Image tool on the ChatGPT
+  plan, which is also what the original video used. No API charge.
+  - **Market floor:** worn blue-grey concrete with small tiles and frost in the cracks, painted flat
+    with no lighting. `tools/tex` makes it seamless, checks a 3×3 tiled preview and saves a
+    1024² WebP plus a 512² `@half` copy for phones. It is the first Hollowcore texture replaced.
+  - **Hero concept** (`art/concept/hero_squidhat_v1.png`): made with the channel avatar as the hat
+    reference. A 90s OVA-style diver in a navy suit with teal trim, a harpoon pistol and the squid
+    hat. The hat matches; the face reads boyish, which is for the look lock.
+- **`make_half`** (the half-size texture copy) was planned as Julius's exercise. It was written here
+  because the first texture needed it.
+- **Gotchas:**
+  - ElevenLabs' usage counter updates a few seconds late, so the tools now wait for it.
+  - Gemini 4 Hydrogen sometimes answers "high demand" (503), so calls retry with a growing wait.
+  - With ffmpeg's default (RMS) silence detection, a quiet test tone counted as silence and was cut
+    to nothing. Peak detection fixed it.
