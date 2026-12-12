@@ -10,9 +10,7 @@ const gold = 0xffba45,
   teal = 0x18767c,
   navy = 0x102547,
   jade = 0x4ae5ce;
-const white = 0xd7fff9,
-  hair = 0x8adbdf,
-  skin = 0x4caaac;
+const white = 0xd7fff9;
 function joint(parent: THREE.Object3D, name: string, ...at: XYZ) {
   const group = new THREE.Group();
   group.name = name;
@@ -73,24 +71,38 @@ function medusa() {
 }
 
 function manta() {
+  // Hostile reads first: a plum and crimson ray with coral edges, warm against the water floor.
+  const body = 0x3b1430,
+    tail = 0x7a1f35,
+    wingCol = 0x9b2f45,
+    edge = 0xff4a3d,
+    spot = 0xffd9c2;
   const root = new THREE.Group();
-  oval(root, navy, [0, 0, 0], [0.4, 0.25, 0.7]);
-  taper(root, teal, [0, 0, -0.43], [0, 0.08, -1.54], 0.13, 0.025);
+  oval(root, body, [0, 0, 0], [0.4, 0.25, 0.7]);
+  taper(root, tail, [0, 0, -0.43], [0, 0.08, -1.54], 0.13, 0.025);
   taper(root, gold, [0, 0.08, -1.45], [0, 0.14, -1.86], 0.065);
   for (const s of [-1, 1]) {
     const wing = joint(root, 'wing' + s, s * 0.18, 0, 0);
-    taper(wing, 0x187aa6, [0, 0, 0], [s * 0.99, 0.08, -0.33], 0.58, 0.02);
+    taper(wing, wingCol, [0, 0, 0], [s * 0.99, 0.08, -0.33], 0.58, 0.02);
     (wing.children[0] as THREE.Mesh).geometry.scale(1, 0.24, 1);
-    taper(wing, jade, [0, 0.035, 0.52], [s * 1.01, 0.08, -0.34], 0.083, 0.012, true);
+    taper(wing, edge, [0, 0.035, 0.52], [s * 1.01, 0.08, -0.34], 0.083, 0.012, true);
     taper(root, light, [s * 0.25, 0, 0.32], [s * 0.32, 0.13, 0.85], 0.094);
     oval(root, gold, [s * 0.19, 0.19, 0.32], [0.09, 0.065, 0.12], true);
     for (let i = 0; i < 3; i++)
-      oval(wing, white, [s * (0.16 + i * 0.16), 0.14 - i * 0.016, 0.1 - i * 0.12], [0.047, 0.028, 0.08], true);
+      oval(wing, spot, [s * (0.16 + i * 0.16), 0.14 - i * 0.016, 0.1 - i * 0.12], [0.047, 0.028, 0.08], true);
   }
   return root;
 }
 
 function poseidon() {
+  // A bronze sea god in oxblood and crimson with coral eyes and gems, so he never sinks into the
+  // cyan water floor of his own temple. navy, teal, jade and white shadow the shared names.
+  const navy = 0x3a0f22,
+    teal = 0x9c2a3a,
+    jade = 0xff4a3d,
+    skin = 0xc0763f,
+    hair = 0xeee2cc,
+    white = 0xfff3dc;
   const root = new THREE.Group();
   // An armoured torso rising out of a coiled, gold-edged wave.
   taper(root, navy, [0, 0.08, 0], [0, 1.9, 0], 0.92, 0.54);
@@ -117,7 +129,7 @@ function poseidon() {
   }
   for (const s of [-1, 1]) {
     oval(head, navy, [s * 0.27, 0.03, 0.65], [0.23, 0.13, 0.08]);
-    oval(head, white, [s * 0.27, 0.03, 0.73], [0.16, 0.055, 0.055], true);
+    oval(head, jade, [s * 0.27, 0.03, 0.73], [0.16, 0.055, 0.055], true);
     taper(head, white, [s * 0.08, 0.1, 0.7], [s * 0.63, 0.29, 0.61], 0.11, 0.06);
     taper(head, hair, [s * 0.1, -0.16, 0.82], [s * 0.71, -0.46, 0.81], 0.16);
     oval(root, gold, [s * 1.02, 2.88, 0], [0.64, 0.44, 0.69]);
