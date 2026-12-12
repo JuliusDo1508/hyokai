@@ -5,8 +5,10 @@ perhaps, improve the texture of the map". Hades is a mood reference only: dramat
 shadow at room edges, warm and cold pools of light, tall walls framing each arena, rich floors. Nothing
 was copied from it; HYŌKAI stays icy, underwater Greek-temple ruins under a frozen sea.
 
-All changes are render-only and apply to the top-down view (`wallH` set). Collision, line of sight and
-the baked lightmap that gameplay samples (`sampleLight`) are untouched.
+All changes are render-only. The look applies wherever a floor is drawn in the top-down view
+(`wallH` set). Other screens, such as the title, keep the old post pass; only the Brightness setting
+reaches them, and at its default of 100 % it changes nothing. Collision, line of sight and the baked
+lightmap that gameplay samples (`sampleLight`) are untouched.
 
 ## Before / after
 
@@ -55,25 +57,49 @@ Each zone has a `mood` in `themes.ts`. All six zones get darker but keep their o
   fall to `uPoolLo` = 0.34 of their lit value. Inside a pool (lamp luminance over 0.06…0.85,
   live lights included) they keep full value. Inside pools the surface also takes back 38 % of the
   lamp's hue at the same luminance, so warm braziers and cold crystals read as coloured light.
-- Vignette: strength 0.42 → 0.60, starting nearer the centre (r² 0.05…0.62, was 0.14…0.8).
+- Vignette: strength 0.42 → 0.60, starting nearer the centre (r² 0.05…0.62, was 0.14…0.8), set
+  through `uVigR` only when the mood is on.
 - Ember realm (floors 4–6): a low, slowly breathing lava glow spills over the room edges.
 
 ## Walls (`src/render/ruins.ts`, `src/world/mesh.ts`)
 
-- The flooded rock tops that frame each room rise from `SEA_LEVEL` 0.76 m to `RIM_H` 1.5 m (about 2×).
-  Raised blocks stay at `TD_WALL_H` 3.0 m.
-- **Nothing is hidden on the camera side.** The camera sits south of the player looking north (pitch
-  50°, about 19 m up), so only a wall with open floor directly north of it can lean over the play area.
-  `rimHeights()` keeps those cells at the old 0.76 m rim and raises every other rock cell. Step faces
-  close the joins between high and low rock. Columns, braziers, reefs, gardens and fish on the rock
-  stand on the new height. Door gates are unchanged (3 m, the existing `wallH` scale).
-- East/west walls lean outward from the screen centre. Over a neighbouring room or corridor to the
-  side, a 1.5 m wall covers about 1.5 × X / 18 m of floor beyond it, where X is its sideways distance
-  from the camera. That is about 0.8 m at 10 m and 1.5 m at the far edge of a phone screen; the old
-  0.76 m rim covered half of that. Foes, the hero and bullets keep their X-ray silhouettes through
-  walls, which already existed. The probe in `occl-<zone>-844-*.jpg` puts a foe and a pickup against
-  the far side of such a wall 9–12 m to the side; both stay visible in every zone. Floor telegraphs
-  there could lose that strip. No dynamic cut was added, because the probe showed no real loss.
+- The flooded rock between rooms rises from `SEA_LEVEL` 0.76 m to `RIM_H` 1.5 m (about 2×), so each
+  room is framed like an arena. Raised blocks inside rooms are unchanged: their style's `blockH`
+  (for example 1.0–1.2 m in the market stalls), capped at `TD_WALL_H` 3.0 m.
+- **Nothing inside the active room is hidden.** The camera sits south of the player looking north
+  (pitch 50°, 19.3 m up, 15.4 m back). `rimHeights()` keeps three kinds of rock at the old 0.76 m rim:
+  - Every rock cell with open floor directly north of it: the camera-side wall of every room and
+    corridor, the only wall that leans over the room it frames.
+  - Every solid cell that keeps a room's region: the in-room pillars.
+  - Every solid cell inside a room's rectangle: the corners cut off irregular rooms.
+
+  A room's own east, west and north walls lean outward, away from its floor.
+- Step faces close the joins between high and low rock. Columns, braziers, reefs, gardens and fish on
+  the rock stand on the new height. Door gates are unchanged (3 m, the existing `wallH` scale).
+  Wall signs (floors 7–9) and the lift gate line up exactly as before: same height and place, and they
+  now stand against a wall at least as tall as before.
+- What remains is rock between rooms, seen at the side of the screen. A 1.5 m wall X metres to the
+  side of the camera covers a strip of floor just beyond its far face. These widths were measured with
+  the live camera; the visible half-width at the player's depth is 14.6 m at 844×390 and 10.8 m at
+  1440×900:
+
+  | X | old 0.76 m rim | 1.5 m wall |
+  | --- | --- | --- |
+  | 6 m | 0.25 m | 0.51 m |
+  | 10 m | 0.41 m | 0.84 m |
+  | 14 m | 0.57 m | 1.18 m |
+
+  So at the edge of a phone screen, up to about 1.2 m of a neighbouring room or corridor sits behind
+  the wall (0.6 m before), and the rightmost part of that is under the touch buttons anyway. Foes, the
+  hero and bullets there keep their X-ray silhouettes through walls, which already existed. Floor
+  telegraphs and pickups in that strip can be covered until the player moves toward them: the strip
+  narrows as X shrinks and is gone once that room is the active one. No dynamic cut was added.
+
+  The probe `occl-<zone>-844-*.jpg` puts a foe 0.4 m beyond such a wall and a pickup next to it, but
+  it proves little. The spawned foe never shows in these shots, before or after; its room is not
+  awake, so it seems to stay in its spawn-in state. The pickup is small and often under the touch
+  buttons. Pickups have no X-ray silhouette, so one lying in that strip is covered until the player
+  comes closer.
 - Shading: a contact shadow where wall meets floor (38 % → 100 % over the first 0.75 m). Tall faces
   darken by up to 35 % toward the top (0.9…2.4 m). The stone lip on the rock top is at 82 %. A third
   gilded coping band is at 1.36 m. Water stains run down from the coping (noise streaks, 72…114 %).
@@ -123,6 +149,8 @@ The new cost is a few ALU ops and one noise fetch per world pixel, plus a one-of
 floor loads. Quality tiers are unchanged: BATTERY and FAST still skip what they skipped before.
 
 ## Checks
+
+All run at the final commit:
 
 - `npx tsc --noEmit`, `npm test` (47 pass), `npm run build`, `python -m tools.check_ship` (clean).
 - Single-player gameplay is unchanged. `tools/coop-solo.cjs` (now takes `GAME_URL`) gives exactly the
