@@ -1,8 +1,8 @@
 // Multiply attack cooldown progress, not movement or projectile speed.
 const tuning = [
-  { health: 1,   boss: 1,   wave: 1,    fire: 1 },
+  { health: 1, boss: 1, wave: 1, fire: 1 },
   { health: 1.6, boss: 1.7, wave: 1.35, fire: 1.1 },
-  { health: 2.2, boss: 2.4, wave: 1.7,  fire: 1.2 },
+  { health: 2.2, boss: 2.4, wave: 1.7, fire: 1.2 },
 ] as const;
 
 export const FOE_CAP = 40;

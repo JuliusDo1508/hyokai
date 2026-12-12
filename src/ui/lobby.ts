@@ -6,9 +6,15 @@ function getName() {
   try {
     const name = cleanName(localStorage.getItem('hyokai.diver'));
     if (name) return name;
-  } catch { /* Storage is optional. */ }
+  } catch {
+    /* Storage is optional. */
+  }
   const generated = 'DIVER-' + (10 + Math.floor(Math.random() * 90));
-  try { localStorage.setItem('hyokai.diver',generated); } catch { /* optional */ }
+  try {
+    localStorage.setItem('hyokai.diver', generated);
+  } catch {
+    /* optional */
+  }
   return generated;
 }
 
@@ -23,25 +29,44 @@ export class Lobby {
   private isPublic = true;
   private code = '';
 
-  constructor(private screens: Screens, private title: (reason?: string) => void,
-    private command: (cmd: Command, slot: number) => void, private changed: () => void) {
+  constructor(
+    private screens: Screens,
+    private title: (reason?: string) => void,
+    private command: (cmd: Command, slot: number) => void,
+    private changed: () => void,
+  ) {
     this.el = screens.get('coop');
-    this.el.onclick = event => {
+    this.el.onclick = (event) => {
       const b = (event.target as HTMLElement).closest('button');
       if (!b) return;
       screens.onSound('ui_ok');
       switch (b.value) {
-        case 'host': this.join(newCode(), true); break;
-        case 'join': this.join(this.code); break;
-        case 'again': this.retry(); break;
-        case 'leave': this.open(); break;
-        case 'back': this.title(); break;
-        case 'refresh': this.open(); break;
-        case 'start': this.command({type:'floor',seed:Math.floor(Math.random()*1e9),depth:1,retry:false},0); break;
-        default: if (validCode(b.value)) this.join(b.value);
+        case 'host':
+          this.join(newCode(), true);
+          break;
+        case 'join':
+          this.join(this.code);
+          break;
+        case 'again':
+          this.retry();
+          break;
+        case 'leave':
+          this.open();
+          break;
+        case 'back':
+          this.title();
+          break;
+        case 'refresh':
+          this.open();
+          break;
+        case 'start':
+          this.command({ type: 'floor', seed: Math.floor(Math.random() * 1e9), depth: 1, retry: false }, 0);
+          break;
+        default:
+          if (validCode(b.value)) this.join(b.value);
       }
     };
-    this.el.onkeydown = e => {
+    this.el.onkeydown = (e) => {
       if (e.key === 'Escape') this.session ? this.open() : this.title();
       else if (e.key === 'Enter' && (e.target as HTMLElement).id === 'join-code') this.join(this.code);
     };
@@ -68,22 +93,37 @@ export class Lobby {
     name.value = this.name;
     name.onchange = () => {
       this.name = name.value = cleanName(name.value) || this.name;
-      try { localStorage.setItem('hyokai.diver',this.name); } catch { /* optional */ }
+      try {
+        localStorage.setItem('hyokai.diver', this.name);
+      } catch {
+        /* optional */
+      }
     };
     const [size, visibility] = Array.from(this.el.querySelectorAll('select'));
     size.value = String(this.max);
-    size.onchange = () => {this.max = +size.value;};
+    size.onchange = () => {
+      this.max = +size.value;
+    };
     visibility.selectedIndex = this.isPublic ? 0 : 1;
-    visibility.onchange = () => {this.isPublic = visibility.selectedIndex === 0;};
+    visibility.onchange = () => {
+      this.isPublic = visibility.selectedIndex === 0;
+    };
     const code = this.el.querySelector<HTMLInputElement>('#join-code')!;
     code.value = this.code;
-    code.oninput = () => { this.code = code.value = code.value.toUpperCase().replace(/[^A-Z0-9]/g,''); };
+    code.oninput = () => {
+      this.code = code.value = code.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    };
     this.listing = true;
     this.list([]);
     this.retry = () => this.open();
     try {
-      this.directory = new Directory(items => this.list(items), reason => this.error(reason));
-    } catch { this.error('WebRTC unavailable. Use HTTPS and a supported browser.'); }
+      this.directory = new Directory(
+        (items) => this.list(items),
+        (reason) => this.error(reason),
+      );
+    } catch {
+      this.error('WebRTC unavailable. Use HTTPS and a supported browser.');
+    }
   }
 
   private list(items: Listing[]) {
@@ -99,8 +139,8 @@ export class Lobby {
       button.textContent = ad.started ? 'STARTED' : ad.count >= ad.max ? 'FULL' : 'JOIN';
       button.disabled = ad.started || ad.count >= ad.max;
       const label = document.createElement('span');
-      label.textContent = [ad.code,ad.name,ad.count + '/' + ad.max].join(' · ');
-      row.append(label,button);
+      label.textContent = [ad.code, ad.name, ad.count + '/' + ad.max].join(' · ');
+      row.append(label, button);
       box.append(row);
     }
   }
@@ -111,14 +151,20 @@ export class Lobby {
       return;
     }
     this.listing = false;
-    if (!host || !this.isPublic) { this.directory?.close(); this.directory = undefined; }
-    this.retry = () => { this.open(); this.join(host ? newCode() : code,host); };
+    if (!host || !this.isPublic) {
+      this.directory?.close();
+      this.directory = undefined;
+    }
+    this.retry = () => {
+      this.open();
+      this.join(host ? newCode() : code, host);
+    };
     try {
-      const s = this.session = new Session(code,this.name,host,this.max, reason => this.error(reason));
+      const s = (this.session = new Session(code, this.name, host, this.max, (reason) => this.error(reason)));
       const roster = () => {
         if (s !== this.session) return;
         if (host && this.directory) {
-          this.directory.listing = {code, name:s.name, count:s.seats.length, max:s.max, started:s.started};
+          this.directory.listing = { code, name: s.name, count: s.seats.length, max: s.max, started: s.started };
           this.directory.announce();
         }
         this.changed();
@@ -132,8 +178,9 @@ export class Lobby {
         const crew = this.el.querySelector('.crew')!;
         for (let i = 0; i < s.max; i++) {
           const row = document.createElement('div');
-          const seat = s.seats.find(p => p.slot === i);
-          row.textContent = '0' + (i+1) + '   ' + (seat?.name ?? '—') + (seat && !i ? '   HOST' : '') + (seat && i === s.slot ? '   YOU' : '');
+          const seat = s.seats.find((p) => p.slot === i);
+          row.textContent =
+            '0' + (i + 1) + '   ' + (seat?.name ?? '—') + (seat && !i ? '   HOST' : '') + (seat && i === s.slot ? '   YOU' : '');
           crew.append(row);
         }
         this.el.querySelector('button')?.focus();
@@ -141,14 +188,20 @@ export class Lobby {
       s.onCommand = this.command;
       s.onSeats = roster;
       roster();
-    } catch { this.error('Connection failed. Check WebRTC support.'); }
+    } catch {
+      this.error('Connection failed. Check WebRTC support.');
+    }
   }
 
   error(reason: string) {
-    if (reason === 'Host left' || this.session?.started) { this.title(reason); return; }
+    if (reason === 'Host left' || this.session?.started) {
+      this.title(reason);
+      return;
+    }
     this.close();
     this.screens.show('coop');
-    this.el.innerHTML = '<section class="link-panel waiting"><h3>CONNECTION</h3><p></p><div class="link-row"><button value="leave">BACK</button><button class="launch" value="again">RETRY</button></div></section>';
+    this.el.innerHTML =
+      '<section class="link-panel waiting"><h3>CONNECTION</h3><p></p><div class="link-row"><button value="leave">BACK</button><button class="launch" value="again">RETRY</button></div></section>';
     this.el.querySelector('p')!.textContent = reason;
   }
 

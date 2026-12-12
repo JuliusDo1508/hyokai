@@ -8,19 +8,25 @@ type Failure = (reason: string) => void;
 export class Directory {
   private room = connect('open');
   private adverts = this.room.makeAction<Listing>('list');
-  private entries = new Map<string, {item: Listing; time: number}>();
+  private entries = new Map<string, { item: Listing; time: number }>();
   private timer: number;
   private offline = performance.now();
   listing?: Listing;
 
-  constructor(private display: (items: Listing[]) => void, fail: Failure) {
-    this.adverts.onMessage((item, {peerId}) => {
+  constructor(
+    private display: (items: Listing[]) => void,
+    fail: Failure,
+  ) {
+    this.adverts.onMessage((item, { peerId }) => {
       if (!validListing(item)) return;
-      this.entries.set(peerId, {item, time: performance.now()});
+      this.entries.set(peerId, { item, time: performance.now() });
       this.refresh();
     });
     this.room.onPeerJoin(() => this.announce());
-    this.room.onPeerLeave(({peerId}) => { this.entries.delete(peerId); this.refresh(); });
+    this.room.onPeerLeave(({ peerId }) => {
+      this.entries.delete(peerId);
+      this.refresh();
+    });
     this.room.ready.catch(() => fail('Lobby discovery unavailable.'));
     this.timer = window.setInterval(() => {
       if (signallingOnline()) this.offline = performance.now();
@@ -39,7 +45,7 @@ export class Directory {
 
   refresh() {
     for (const [id, e] of this.entries) if (performance.now() - e.time > 10000) this.entries.delete(id);
-    this.display(Array.from(this.entries.values(), e => e.item));
+    this.display(Array.from(this.entries.values(), (e) => e.item));
   }
 
   close() {
@@ -49,13 +55,13 @@ export class Directory {
 }
 
 export type Command =
-  | {type:'hello'; name:string}
-  | {type:'reject'; started:boolean}
-  | {type:'seats'; seats:Seat[]; slot:number; max:number}
-  | {type:'floor'; depth:number; seed:number; retry:boolean}
-  | {type:'choices'; ids:string[]}
-  | {type:'pick'; id:string}
-  | {type:'beat'};
+  | { type: 'hello'; name: string }
+  | { type: 'reject'; started: boolean }
+  | { type: 'seats'; seats: Seat[]; slot: number; max: number }
+  | { type: 'floor'; depth: number; seed: number; retry: boolean }
+  | { type: 'choices'; ids: string[] }
+  | { type: 'pick'; id: string }
+  | { type: 'beat' };
 
 export class Session {
   private room;
@@ -73,21 +79,27 @@ export class Session {
   onCommand = (_command: Command, _slot: number) => {};
   onData = (_bytes: Uint8Array, _slot: number) => {};
 
-  constructor(readonly code: string, readonly name: string, readonly host: boolean, public max: number, private fail: Failure) {
+  constructor(
+    readonly code: string,
+    readonly name: string,
+    readonly host: boolean,
+    public max: number,
+    private fail: Failure,
+  ) {
     this.room = connect('game-' + code);
     this.control = this.room.makeAction<Command>('crew');
     this.data = this.room.makeAction<Uint8Array>('frame');
     const start = performance.now();
-    if (host) this.seats.push({slot: 0, name});
-    this.room.onPeerJoin(({peerId}) => {
-      if (!host && !this.hostId) this.send({type:'hello', name}, peerId);
+    if (host) this.seats.push({ slot: 0, name });
+    this.room.onPeerJoin(({ peerId }) => {
+      if (!host && !this.hostId) this.send({ type: 'hello', name }, peerId);
     });
-    this.room.onPeerLeave(({peerId}) => this.drop(peerId));
+    this.room.onPeerLeave(({ peerId }) => this.drop(peerId));
     this.room.ready.catch(() => this.error('Unable to open game room.'));
-    this.control.onMessage((c, {peerId}) => {
+    this.control.onMessage((c, { peerId }) => {
       if (!this.closed && c && typeof c === 'object') this.receive(c, peerId);
     });
-    this.data.onMessage((bytes, {peerId}) => {
+    this.data.onMessage((bytes, { peerId }) => {
       const slot = this.peers.get(peerId);
       if (this.closed || !this.started || slot === undefined || !(bytes instanceof Uint8Array)) return;
       this.last.set(peerId, performance.now());
@@ -99,7 +111,7 @@ export class Session {
       if (host && !this.started && !this.peers.size && !signallingOnline() && now - start > TIMEOUT)
         return this.error('Cannot reach signalling relays.');
       for (const [peer, time] of this.last) if (now - time > TIMEOUT) this.drop(peer);
-      if (this.peers.size) this.send({type:'beat'});
+      if (this.peers.size) this.send({ type: 'beat' });
     }, 2000);
   }
 
@@ -107,18 +119,25 @@ export class Session {
     if (this.host && c.type === 'hello' && !this.peers.has(id)) {
       const name = cleanName(c.name);
       if (!name) return;
-      const slot = [1,2].find(i => i < this.max && !this.seats.some(s => s.slot === i));
-      if (this.started || slot === undefined) return this.send({type:'reject', started:this.started}, id);
+      const slot = [1, 2].find((i) => i < this.max && !this.seats.some((s) => s.slot === i));
+      if (this.started || slot === undefined) return this.send({ type: 'reject', started: this.started }, id);
       this.peers.set(id, slot);
-      this.seats.push({slot,name});
+      this.seats.push({ slot, name });
       this.roster();
     } else if (!this.host && (!this.hostId || id === this.hostId)) {
       if (c.type === 'reject' && !this.hostId) return this.error(c.started ? 'This game has started.' : 'This game is full.');
       if (c.type === 'seats') {
-        if (![2,3].includes(c.max) || !Array.isArray(c.seats) || c.seats.length > c.max ||
-          !c.seats.every(s => s && Number.isInteger(s.slot) && s.slot >= 0 && s.slot < c.max && cleanName(s.name) === s.name) ||
-          new Set(c.seats.map(s => s.slot)).size !== c.seats.length || c.seats[0]?.slot !== 0 ||
-          !c.slot || !c.seats.some(s => s.slot === c.slot && s.name === this.name)) return;
+        if (
+          ![2, 3].includes(c.max) ||
+          !Array.isArray(c.seats) ||
+          c.seats.length > c.max ||
+          !c.seats.every((s) => s && Number.isInteger(s.slot) && s.slot >= 0 && s.slot < c.max && cleanName(s.name) === s.name) ||
+          new Set(c.seats.map((s) => s.slot)).size !== c.seats.length ||
+          c.seats[0]?.slot !== 0 ||
+          !c.slot ||
+          !c.seats.some((s) => s.slot === c.slot && s.name === this.name)
+        )
+          return;
         this.hostId = id;
         this.peers.set(id, 0);
         this.slot = c.slot;
@@ -131,15 +150,15 @@ export class Session {
     if (slot === undefined) return;
     this.last.set(id, performance.now());
     if (this.host) {
-      if (this.started && c.type === 'pick' && typeof c.id === 'string') this.onCommand(c,slot);
+      if (this.started && c.type === 'pick' && typeof c.id === 'string') this.onCommand(c, slot);
     } else if (c.type === 'floor' && Number.isInteger(c.depth) && c.depth > 0 && c.depth <= 9 && Number.isSafeInteger(c.seed)) {
       this.started = true;
       this.onCommand(c, slot);
-    } else if (c.type === 'choices' && Array.isArray(c.ids) && c.ids.length === 3) this.onCommand(c,slot);
+    } else if (c.type === 'choices' && Array.isArray(c.ids) && c.ids.length === 3) this.onCommand(c, slot);
   }
 
   private roster() {
-    for (const [id, slot] of this.peers) this.send({type:'seats', seats:this.seats, slot, max:this.max},id);
+    for (const [id, slot] of this.peers) this.send({ type: 'seats', seats: this.seats, slot, max: this.max }, id);
     this.onSeats();
   }
 
@@ -149,7 +168,7 @@ export class Session {
     const slot = this.peers.get(id);
     this.peers.delete(id);
     this.last.delete(id);
-    this.seats = this.seats.filter(s => s.slot !== slot);
+    this.seats = this.seats.filter((s) => s.slot !== slot);
     this.roster();
   }
 
@@ -158,7 +177,7 @@ export class Session {
   }
 
   send(c: Command, target: string | string[] = [...this.peers.keys()]) {
-    if (!this.closed) void this.control.send(c, {target}).catch(() => {});
+    if (!this.closed) void this.control.send(c, { target }).catch(() => {});
   }
 
   sendTo(slot: number, c: Command) {
@@ -166,7 +185,7 @@ export class Session {
   }
 
   frame(bytes: Uint8Array) {
-    if (!this.closed && this.peers.size) void this.data.send(bytes, {target:[...this.peers.keys()]}).catch(() => {});
+    if (!this.closed && this.peers.size) void this.data.send(bytes, { target: [...this.peers.keys()] }).catch(() => {});
   }
 
   close() {

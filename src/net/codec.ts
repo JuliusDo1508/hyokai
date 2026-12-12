@@ -22,14 +22,18 @@ export class Writer {
     for (const b of bytes) this.data.push(b);
   }
 
-  bytes() { return Uint8Array.from(this.data); }
+  bytes() {
+    return Uint8Array.from(this.data);
+  }
 }
 
 export class Reader {
   private index = 0;
   private bytes: Uint8Array;
 
-  constructor(bytes: Uint8Array) { this.bytes = bytes; }
+  constructor(bytes: Uint8Array) {
+    this.bytes = bytes;
+  }
 
   int() {
     let n = 0;
@@ -48,7 +52,9 @@ export class Reader {
     return n;
   }
 
-  num() { return this.int() / 100; }
+  num() {
+    return this.int() / 100;
+  }
 
   one<T>(values: readonly T[]) {
     return values[this.count(values.length - 1)];
@@ -58,7 +64,7 @@ export class Reader {
     const length = this.count(32768);
     this.index += length;
     if (this.index > this.bytes.length) throw Error('Short string');
-    return new TextDecoder().decode(this.bytes.subarray(this.index-length, this.index));
+    return new TextDecoder().decode(this.bytes.subarray(this.index - length, this.index));
   }
 
   end() {
@@ -66,13 +72,13 @@ export class Reader {
   }
 }
 
-export type Pose = {x:number; z:number; yaw:number; hp:number; slot:number};
+export type Pose = { x: number; z: number; yaw: number; hp: number; slot: number };
 
 export function writePose(w: Writer, p: Pose) {
   w.int(p.slot);
-  w.numbers(p.x,p.z,p.yaw,p.hp);
+  w.numbers(p.x, p.z, p.yaw, p.hp);
 }
 
 export function readPose(r: Reader): Pose {
-  return {slot:r.count(2),x:r.num(),z:r.num(),yaw:r.num(),hp:r.num()};
+  return { slot: r.count(2), x: r.num(), z: r.num(), yaw: r.num(), hp: r.num() };
 }
