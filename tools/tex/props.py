@@ -22,7 +22,7 @@ LAYERS: dict[int, dict] = {i: {"name": n, "axes": _AXES.get(n, "")} for i, n in 
 
 def process_props(*, layers: Iterable[int] | None = None, size: int = 512, root: Path = provenance.REPO) -> list[Path]:
     return process_layers(LAYERS, root / "tools" / "_cache" / "raw" / "props", "props", root / "public" / "assets" / "props",
-                          layers=layers, size=size, refs=["art/concept/zone_market_v1.png"], root=root)
+                          layers=layers, size=size, refs=["art/concept/zone_market_v1.png", "public/assets/tex/market/07.webp"], root=root)
 
 
 if __name__ == "__main__":

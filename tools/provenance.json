@@ -1113,6 +1113,214 @@
   "sha": "d2587ba75bb152f6ca4da5aad4ef42d49b6d84f3",
   "source": "blender:tools/blender/warden.py"
  },
+ "public/assets/props/00.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 crate, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: the side face of ONE old wooden fish crate. Horizontal wooden slats, weathered muted blue-green paint, simple dull metal corner brackets flush into the corners, frost along the edges. The slats continue to the image edges. No stack of crates.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "97c4cc56ff9876b8826a74094f3f0c051b078ab5",
+  "source": "codex-image"
+ },
+ "public/assets/props/00@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 crate, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: the side face of ONE old wooden fish crate. Horizontal wooden slats, weathered muted blue-green paint, simple dull metal corner brackets flush into the corners, frost along the edges. The slats continue to the image edges. No stack of crates.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "60139f48a3dd65ccd013a2d088ca82f2fba0cbba",
+  "source": "codex-image"
+ },
+ "public/assets/props/01.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 box, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: the side face of ONE white polystyrene fish box, rendered in muted medium grey-blue off-white so it sits in the reference value range. Horizontal lid line near the top, a broad brown packing-tape strip across the box, ice crust and grime. No printing, no contents. Correction: box material MUST cover every pixel including all four corners. No rounded outer silhouette, no dark background slivers or margins. Crop into the flat box face so its outer perimeter is outside the square. Keep lid seam and tape.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "decb9f8883fa45241f2567c8dac38693523627ed",
+  "source": "codex-image"
+ },
+ "public/assets/props/01@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 box, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: the side face of ONE white polystyrene fish box, rendered in muted medium grey-blue off-white so it sits in the reference value range. Horizontal lid line near the top, a broad brown packing-tape strip across the box, ice crust and grime. No printing, no contents. Correction: box material MUST cover every pixel including all four corners. No rounded outer silhouette, no dark background slivers or margins. Crop into the flat box face so its outer perimeter is outside the square. Keep lid seam and tape.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "6a5a8cc616159c9ba467222b734c2111ff5d0905",
+  "source": "codex-image"
+ },
+ "public/assets/props/02.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 drum, tiled 'x'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: unrolled flat cylindrical side surface of ONE steel oil drum. Rust-red paint worn through to navy blue. Exactly two continuous raised horizontal rolling hoops: one in the middle band at 45-55 percent of image height, one near the top at about 18 percent. Frost at the bottom. The texture MUST tile seamlessly from left to right: hoops perfectly horizontal across the full width, matching edge colours and patterns, no vertical boundaries, no cylinder shading, no top or bottom lid. Correction: make LEFT and RIGHT edge columns identical in colour and pattern at every height, so no seam appears when wrapped. Place no distinctive rust or ice features crossing the left/right edge unless perfectly continuous. Remove ALL hoop highlights and dark cast shadows under hoops: depict hoops as flat simple muted colour strips with thin outlines, keeping the upper hoop and middle hoop at their specified heights. No directional shading.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "3c282ed8edd8c753f09b162b900bcd0bffcc4320",
+  "source": "codex-image"
+ },
+ "public/assets/props/02@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 drum, tiled 'x'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: unrolled flat cylindrical side surface of ONE steel oil drum. Rust-red paint worn through to navy blue. Exactly two continuous raised horizontal rolling hoops: one in the middle band at 45-55 percent of image height, one near the top at about 18 percent. Frost at the bottom. The texture MUST tile seamlessly from left to right: hoops perfectly horizontal across the full width, matching edge colours and patterns, no vertical boundaries, no cylinder shading, no top or bottom lid. Correction: make LEFT and RIGHT edge columns identical in colour and pattern at every height, so no seam appears when wrapped. Place no distinctive rust or ice features crossing the left/right edge unless perfectly continuous. Remove ALL hoop highlights and dark cast shadows under hoops: depict hoops as flat simple muted colour strips with thin outlines, keeping the upper hoop and middle hoop at their specified heights. No directional shading.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "f9a83c63f5a01b80f72110b8aa038a8678d7fe69",
+  "source": "codex-image"
+ },
+ "public/assets/props/03.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 drumTop, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: the round top lid of the same steel oil drum viewed directly above in true orthographic projection. The circular rim touches all four image edges; fill the square corners with the same dark navy painted steel material, not a background. A dull rim ring, two small bung caps, frost and rust, rust-red paint over navy. Flat albedo with no shine or reflection. Correction: NO cast shadows around bung caps, NO bright bevel highlights on rim or caps. Treat all metal forms as flat matte painted shapes with simple thin dark outlines. No gradient illumination. Keep exactly two small bung caps and a circular rim touching the four edges.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "2569bda0d8e4d7f7a9fa0ab2e40810b75cb72bcd",
+  "source": "codex-image"
+ },
+ "public/assets/props/03@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 drumTop, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: the round top lid of the same steel oil drum viewed directly above in true orthographic projection. The circular rim touches all four image edges; fill the square corners with the same dark navy painted steel material, not a background. A dull rim ring, two small bung caps, frost and rust, rust-red paint over navy. Flat albedo with no shine or reflection. Correction: NO cast shadows around bung caps, NO bright bevel highlights on rim or caps. Treat all metal forms as flat matte painted shapes with simple thin dark outlines. No gradient illumination. Keep exactly two small bung caps and a circular rim touching the four edges.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "de7f1029fb1fa541660b15234ac6c0fae0e96dae",
+  "source": "codex-image"
+ },
+ "public/assets/props/04.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 vending, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: the front face of ONE Japanese drink vending machine, its complete front stretched to a square UV texture with casing touching all image edges. Rows of simple coloured drink cans behind flat dark nonreflective glass in the upper half; a row of small round buttons below; a coin panel with plain slots but no icons or characters; a dark pick-up slot near the bottom. White and teal casing in muted medium-dark reference values. Frost creeping up from bottom, one cracked glass corner. Every can is blank with plain stripes or colour blocks only. Correction: crop into the front casing so every corner pixel is casing, no rounded external silhouette or dark outer margin. Fit drinks wholly within upper 48 percent; use two rows rather than three. All cans must have flat colour with no bright rim highlights. No top-lit shading or cast shadows on controls.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "c703dc2f3586131c2e37041e51a9f50edb0255c3",
+  "source": "codex-image"
+ },
+ "public/assets/props/04@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 vending, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: the front face of ONE Japanese drink vending machine, its complete front stretched to a square UV texture with casing touching all image edges. Rows of simple coloured drink cans behind flat dark nonreflective glass in the upper half; a row of small round buttons below; a coin panel with plain slots but no icons or characters; a dark pick-up slot near the bottom. White and teal casing in muted medium-dark reference values. Frost creeping up from bottom, one cracked glass corner. Every can is blank with plain stripes or colour blocks only. Correction: crop into the front casing so every corner pixel is casing, no rounded external silhouette or dark outer margin. Fit drinks wholly within upper 48 percent; use two rows rather than three. All cans must have flat colour with no bright rim highlights. No top-lit shading or cast shadows on controls.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "6ae0657d6707529b9dcb5259b786e3e4c29eb27e",
+  "source": "codex-image"
+ },
+ "public/assets/props/05.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 console, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: ONE sloping industrial control panel, but depict its surface directly face-on as a flat UV texture with no perspective. Two round analogue gauges with plain radial tick marks and needles but NO numbers, letters or icons. One small emissive-looking teal-green screen with only abstract lines, no characters. Rows of chunky buttons and switches, worn grey-green paint. Panel face fills whole square. No directional glow spilling over the surface, no reflections. Correction: remove ALL cast shadows beneath controls and ALL bevel highlights, rim shine or reflected light. Represent hardware in a flat hand-painted albedo style with simple dark contour lines only. Screen lines may be teal but no bloom or light spill. Use worn GREY-GREEN casing, no frost required, no hazard symbols. Casing fills every corner, no outside border or background.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "c5cd8fbb9c719f487428ee6e0e24abb21124450e",
+  "source": "codex-image"
+ },
+ "public/assets/props/05@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 console, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: ONE sloping industrial control panel, but depict its surface directly face-on as a flat UV texture with no perspective. Two round analogue gauges with plain radial tick marks and needles but NO numbers, letters or icons. One small emissive-looking teal-green screen with only abstract lines, no characters. Rows of chunky buttons and switches, worn grey-green paint. Panel face fills whole square. No directional glow spilling over the surface, no reflections. Correction: remove ALL cast shadows beneath controls and ALL bevel highlights, rim shine or reflected light. Represent hardware in a flat hand-painted albedo style with simple dark contour lines only. Screen lines may be teal but no bloom or light spill. Use worn GREY-GREEN casing, no frost required, no hazard symbols. Casing fills every corner, no outside border or background.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "7fc0d216b5d11c350aa5a32fb5ade8779285efc1",
+  "source": "codex-image"
+ },
+ "public/assets/props/07.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 locker, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: ONE tall steel locker door, its full front mapped into the whole square UV texture. Muted blue-grey steel, simple horizontal vent slots near top and near bottom, latch handle, small completely blank rectangular label plate, dents and frost at bottom. No other locker doors. Flat front face edge to edge, no side panels. Correction: this must be shadowless diffuse ALBEDO, with NO cast shadow beneath latch or hinges and NO bevel highlights. Paint latch, hinges and dents as flat graphic shapes with simple dark outlines. Material continues to all four corners. Keep same restrained medium-dark colours.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "16d5cba68f7c1059b4b425ba8a237801a0e2efa0",
+  "source": "codex-image"
+ },
+ "public/assets/props/07@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 locker, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: ONE tall steel locker door, its full front mapped into the whole square UV texture. Muted blue-grey steel, simple horizontal vent slots near top and near bottom, latch handle, small completely blank rectangular label plate, dents and frost at bottom. No other locker doors. Flat front face edge to edge, no side panels. Correction: this must be shadowless diffuse ALBEDO, with NO cast shadow beneath latch or hinges and NO bevel highlights. Paint latch, hinges and dents as flat graphic shapes with simple dark outlines. Material continues to all four corners. Keep same restrained medium-dark colours.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "35dfee13fe3241f4770a28c38a8fe6a090751901",
+  "source": "codex-image"
+ },
+ "public/assets/props/13.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 13 metal, tiled 'xy'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: generic dark grey painted sheet-metal surface, used on many small props and tinted in code. Restrained muted cool dark-grey, subtle scratches and a few tiny rust spots, very low contrast. No panel lines, rivets, borders, holes, frost, objects or other features. Perfectly seamless in ALL directions; opposite edges match exactly. Even spatial distribution and flat uniform value without gradients. Correction: eliminate large patches of peeling paint; only extremely faint scratches and tiny rust specks. Use a nearly uniform dark neutral grey with subtle cool tint, suitable for colour tinting. Opposite boundary rows and columns must match exactly and broad brushwork must flow continuously across all seams. NO lighting gradient, NO clouds, NO vignette.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "20ecea941adfbd70a4ec1ceb9df031276d687c72",
+  "source": "codex-image"
+ },
+ "public/assets/props/13@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 13 metal, tiled 'xy'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: generic dark grey painted sheet-metal surface, used on many small props and tinted in code. Restrained muted cool dark-grey, subtle scratches and a few tiny rust spots, very low contrast. No panel lines, rivets, borders, holes, frost, objects or other features. Perfectly seamless in ALL directions; opposite edges match exactly. Even spatial distribution and flat uniform value without gradients. Correction: eliminate large patches of peeling paint; only extremely faint scratches and tiny rust specks. Use a nearly uniform dark neutral grey with subtle cool tint, suitable for colour tinting. Opposite boundary rows and columns must match exactly and broad brushwork must flow continuously across all seams. NO lighting gradient, NO clouds, NO vignette.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "f5bd6c986a69a587352dcb5f44f8ab3f7feb482c",
+  "source": "codex-image"
+ },
  "public/assets/tex/market/00.webp": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
