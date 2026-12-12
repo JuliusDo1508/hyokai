@@ -2152,6 +2152,13 @@
   "sha": "4762b133ab6ce949c809607d0c7b11e5834f2f3e",
   "source": "blender:tools/blender/auger.py"
  },
+ "public/assets/models/brood.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "tracked carrier tank with two hinged shell valves; flak emitter at the game's spawn point; script written by a Codex worker (gpt-6-luna) from art/concept/foe_lineup_c_v2.png; joints copied from the original rig",
+  "sha": "d6baa3a64dbedcb6290f011b733a83b5f034284a",
+  "source": "blender:tools/blender/brood.py"
+ },
  "public/assets/models/bulwark.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
