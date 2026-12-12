@@ -2271,6 +2271,13 @@
   "sha": "8195e4411b03c369cc8efcc0409d3aec3e225e73",
   "source": "blender:tools/blender/ram.py"
  },
+ "public/assets/models/sentry.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "lighthouse turret with twin cannons at the game's bullet spawn points (x +-0.17); script written by a Claude worker (claude-opus-5-5) from art/concept/foe_lineup_b_v2.png; joints copied from the original rig; 15% shallower than the original because the barrels are shorter",
+  "sha": "4b186be05a7e2bed38468b97c457db03b8dc145e",
+  "source": "blender:tools/blender/sentry.py"
+ },
  "public/assets/models/skitter.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
