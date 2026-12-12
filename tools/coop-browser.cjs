@@ -67,9 +67,22 @@ const wait = (page,fn,arg) => page.waitForFunction(fn,arg,{timeout:25000});
     await each(p=>wait(p,start=>__hc.game.players.every((v,i)=>Math.hypot(v.x-start[i][0],v.z-start[i][1])>.22),before[0]));
     await each(p=>p.evaluate(()=>{__hc.dbg.input={fire:true,aim:{kind:'dir',x:1,y:0}};}));
     console.log('movement on all pages');
-    await sleep(2000);
+    // Exercise a sustained firefight with all three heroes inside the camera frame.
+    await a.evaluate(()=>{
+      const g=__hc.game, r=g.plan.rooms[window.combat];
+      const cells=r.cells.map(q=>[(q%g.plan.w+.5)*3,(Math.floor(q/g.plan.w)+.5)*3]);
+      const [x,z]=cells.sort(([x,z],[a,b])=>Math.hypot(x-r.cx,z-r.cz)-Math.hypot(a-r.cx,b-r.cz))
+        .find(([x,z])=>[-2.6,0,2.6].every(dx=>g.level.free(x+dx,z,.6)));
+      for (const p of g.players) {
+        p.x=x+(p.slot-1)*2.6;
+        p.z=z;
+        p.vx=p.vz=0;
+      }
+    });
+    await sleep(4200);
     await shot(b,'dive');
     await shot(c,'touch');
+    await sleep(2000);
     await a.evaluate(()=>{
       const g=__hc.game;
       const f=g.foes.find(f=>f.room===window.combat && f.alive);
@@ -89,11 +102,12 @@ const wait = (page,fn,arg) => page.waitForFunction(fn,arg,{timeout:25000});
     console.log('RTC data channel bytes/second per client',end.map((n,i)=>({tx:(n.tx-start[i].tx)*1000/(n.t-start[i].t),rx:(n.rx-start[i].rx)*1000/(n.t-start[i].t),duration:(n.t-start[i].t)/1000})));
     await a.evaluate(()=>{
       const g=__hc.game,p=g.players[1];
-      p.x=g.local.x; p.z=g.local.z;
+      p.x=g.local.x+1.2; p.z=g.local.z;
       p.ghostT=0;
       g.hurtPlayer(1000,p.x,p.z,p);
     });
     await each(p=>wait(p,()=>!__hc.game.players[1].alive && __hc.game.players[1].reviveT>0));
+    await sleep(650);
     await shot(b,'revive');
     await each(p=>wait(p,()=>__hc.game.players[1].alive && __hc.game.players[1].hp===30));
     console.log('revived on all pages');
@@ -103,13 +117,13 @@ const wait = (page,fn,arg) => page.waitForFunction(fn,arg,{timeout:25000});
       for (const f of g.foes) { f.state='dead'; f.deadT=5; }
       d.locked=false; d.open=1; g.liftOnline=true;
       for (const p of g.players) {
-        p.x=(d.cx+0.5)*3-n.x*(p.slot===2?-2:1);
-        p.z=(d.cz+0.5)*3-n.z*(p.slot===2?-2:1);
+        p.x=(d.cx+0.5)*3-n.x*(p.slot===2?-2:1)+n.z*(p.slot===0?-.75:.75);
+        p.z=(d.cz+0.5)*3-n.z*(p.slot===2?-2:1)+n.x*(p.slot===0?-.75:.75);
         p.vx=p.vz=0;
       }
     });
     await each(p=>wait(p,()=>__hc.game.aboard===2 && __hc.game.mode==='play'));
-    await sleep(600);
+    await sleep(1650);
     await shot(a,'lift');
     console.log('lift waited');
     await a.evaluate(()=>{const g=__hc.game;g.players[2].x=g.local.x;g.players[2].z=g.local.z;});
@@ -145,6 +159,10 @@ const wait = (page,fn,arg) => page.waitForFunction(fn,arg,{timeout:25000});
     await a.click('[data-act=quit]');
     await wait(b,()=>__hc.state==='title' && document.querySelector('#title .hint').textContent==='Host left');
     console.log('client departure and host loss verified');
+    await b.goto('http://localhost:5173/?debug&play&seed=71223');
+    await wait(b,()=>window.__hc?.state==='play' && __hc.game.time>.8);
+    assert.equal(await b.evaluate(()=>__hc.game.players.length),1);
+    console.log('solo debug play verified, errors',errors);
     assert.deepEqual(errors,[]);
   } catch(err) {
     for (const p of pages) console.log(await p.evaluate(()=>[window.__hc?.state, window.__hc?.game?.players.map(p=>[p.slot,p.x,p.z,p.hp,p.reviveT]),window.__hc?.game?.mode,window.__hc?.game?.aboard,window.__hc?.game?.time,document.querySelector('.screen.on')?.innerText.slice(0,300)]).catch(()=>null));

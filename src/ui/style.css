@@ -1879,3 +1879,44 @@ body:has(#coop.on),#coop,.listings { touch-action:pan-y; }
 .guest :is(#dead,#won) :is([data-act=retry],[data-act=new]) { display:none; }
 .guest :is(#dead,#won) .menu::before { content:'WAITING FOR HOST'; color:var(--g); font:16px var(--mono); }
 #implant.picked .cards { opacity:.45; pointer-events:none; }
+
+body:not(.online) :is(.squad,.team-status,.diver-ring,.diver-tag),
+.online [hidden] { display:none; }
+.squad { position:absolute; top:calc(76px + var(--st)); left:calc(18px + var(--sl)); }
+.squad-row { color:var(--diver); font:clamp(12px,1.6vmin,16px) var(--mono); display:grid;
+  grid-template-columns:1fr auto; width:12em; gap:3px 10px; background:#030d10dc;
+  padding:5px 8px; margin-bottom:4px; border-left:2px solid currentColor; }
+.squad-row b { color:var(--paper); font-weight:400; }
+.squad-row i { grid-column:1/-1; height:3px; background:#456267; }
+.squad-row i::after { content:''; display:block; background:currentColor; height:100%; width:calc(var(--life) * 100%); }
+.diver-tag,.diver-ring,.team-status { position:absolute; pointer-events:none; white-space:nowrap; }
+.diver-tag { transform:translate(-50%,-100%); font:clamp(11px,1.5vmin,14px) var(--mono);
+  color:var(--diver); background:#031317de; padding:1px 5px; border-bottom:1px solid; }
+.diver-ring { transform:translate(-50%,-50%); width:clamp(24px,5.3vmin,74px); aspect-ratio:1.36;
+  color:var(--diver); border:2px solid; border-radius:50%; box-shadow:0 1px 4px #000b; opacity:.85; }
+.diver-ring.self::after { content:''; position:absolute; top:110%; left:50%; transform:translateX(-50%);
+  border-bottom:6px solid; border-left:4px solid transparent; border-right:4px solid transparent; }
+:is(.diver-ring,.squad-row,.diver-tag).down { color:#ff7182; }
+.team-status { left:50%; bottom:24%; transform:translateX(-50%); font:bold clamp(13px,2vmin,20px) var(--mono);
+  padding:5px 12px; background:#031317e8; color:var(--g); letter-spacing:.08em; }
+.touch .squad { top:calc(21px + 6.8 * var(--u) + var(--st)); }
+.touch .squad-row { padding:3px 6px; width:11em; }
+.touch.online .hud:has(.radio.on) .where { visibility:hidden; }
+.online #implant .card { transition:none; }
+.online #implant .card.focus,.online #implant .card:hover { transform:none; }
+@media (max-height:460px) {
+  .touch.online .lockinfo { left:calc(50% - 44px); font-size:10px; width:clamp(150px,100vw - 580px,260px);
+    white-space:normal; text-align:center; padding:4px 6px; letter-spacing:.09em; }
+  .touch.online .bossbar { top:calc(99px + var(--st)); width:42vw; }
+  .touch.online .feed { top:54%; }
+  .touch.online .team-status { bottom:25%; font-size:12px; }
+}
+.online .chainbox { top:max(calc(154px + var(--st)),31%); }
+@media (max-width:760px) and (orientation:landscape) {
+  .touch.online .lockinfo { top:calc(104px + var(--st)); left:50%; width:44vw; }
+  .touch.online .bossbar { width:40vw; }
+  .touch.online .hud .arms { right:calc(10px + var(--sr)); }
+  .touch.online .radar { top:calc(108px + var(--st)); width:60px; height:60px; }
+  .online #implant .card { min-width:0; padding:10px; }
+  .online #implant .cards { flex-wrap:nowrap; }
+}

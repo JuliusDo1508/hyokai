@@ -7,7 +7,9 @@ function getName() {
     const name = cleanName(localStorage.getItem('hyokai.diver'));
     if (name) return name;
   } catch { /* Storage is optional. */ }
-  return 'DIVER-' + (10 + Math.floor(Math.random() * 90));
+  const generated = 'DIVER-' + (10 + Math.floor(Math.random() * 90));
+  try { localStorage.setItem('hyokai.diver',generated); } catch { /* optional */ }
+  return generated;
 }
 
 export class Lobby {

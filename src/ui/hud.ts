@@ -1,6 +1,7 @@
 import { GUN_ORDER, GUNS } from '../data/defs';
 import { FLOORS } from '../data/themes';
 import { ARC_CD, FLARE_CD, PICK_TEXT, type Game, type GameEvent } from '../game/game';
+import { BLEED, REVIVE, REVIVE_RADIUS } from '../game/team';
 import type { Faces } from '../render/assets';
 import { C, CELL } from '../world/types';
 import { abilityIcon } from './art';
@@ -11,6 +12,7 @@ const h = (html: string) => {
   return t.content.firstElementChild as HTMLElement;
 };
 
+const DIVER_COLORS = ['#86ffbe','#ffbf5f','#c5a3ff'];
 const SHORT: Record<string, string> = { hornet: 'HRN', kestrel: 'KST', breaker: 'BRK', lance: 'LNC' };
 const BOOST_CSS: Record<string, string> = { pRapid: '#ffc14d', pSpread: '#7dff9a', pVolt: '#7fd8ff', pBlaze: '#ff6a3d' };
 
@@ -19,6 +21,15 @@ type Slot = { root: HTMLElement; key: HTMLElement; cdn: HTMLElement; k: number }
 
 export class Hud {
   readonly root: HTMLElement;
+  private crew = h('<div class="squad"></div>');
+  private prompt = h('<div class="team-status panel"></div>');
+  private tags = DIVER_COLORS.map(color => {
+    const row = h('<div class="squad-row"><span></span><b></b><i></i></div>');
+    const tag = h('<div class="diver-tag"></div>');
+    const ring = h('<div class="diver-ring"></div>');
+    for (const el of [row,tag,ring]) el.style.setProperty('--diver',color);
+    return {row,tag,ring};
+  });
   private el: Record<string, HTMLElement> = {};
   private slots: Slot[] = [];
   private face: CanvasRenderingContext2D;
@@ -79,6 +90,11 @@ export class Hud {
       </div>`);
     document.body.appendChild(root);
     this.root = root;
+    root.append(this.crew,this.prompt);
+    for (const {row,tag,ring} of this.tags) {
+      this.crew.append(row);
+      root.append(tag,ring);
+    }
     const q = (s: string) => root.querySelector(s) as HTMLElement;
     this.el = {
       floor: q('.where .floor'),
@@ -232,7 +248,56 @@ export class Hud {
     this.faceHold = hold;
   }
 
+  private updateCrew(g: Game) {
+    const me = g.local;
+    const placed: {x:number;y:number}[] = [];
+    for (let i=0; i<this.tags.length; i++) {
+      const {row,tag,ring} = this.tags[i];
+      const p = g.players.find(v=>v.slot===i);
+      tag.hidden = ring.hidden = true;
+      row.hidden = !p || p === me;
+      if (!p) continue;
+      const down = !p.alive;
+      const expired = down && p.downT >= BLEED;
+      if (p !== me) {
+        row.children[0].textContent = p.name;
+        row.children[1].textContent = expired ? 'OUT' : down ? Math.ceil(BLEED-p.downT)+'s' : String(Math.ceil(p.hp));
+        row.style.setProperty('--life',String(down ? p.reviveT/REVIVE : p.hp/p.maxHp));
+        row.classList.toggle('down',down);
+      }
+      if (expired) continue;
+      const foot = g.td?.screenOf(p.x,0.04,p.z);
+      if (!foot) continue;
+      ring.hidden = false;
+      ring.style.left = foot.x+'px';
+      ring.style.top = foot.y+'px';
+      ring.classList.toggle('down',down);
+      ring.classList.toggle('self',p===me);
+      if (p===me) continue;
+      const head = g.td?.screenOf(p.x,down ? 1.1 : 2.3,p.z);
+      if (!head) continue;
+      for (const prev of placed) if (Math.abs(prev.x-head.x)<92 && Math.abs(prev.y-head.y)<18) head.y=prev.y-18;
+      placed.push(head);
+      tag.textContent = down ? '+ '+p.name+'  '+Math.ceil(BLEED-p.downT)+'s' : p.name;
+      tag.classList.toggle('down',down);
+      tag.hidden = false;
+      tag.style.left = head.x+'px';
+      tag.style.top = head.y+'px';
+    }
+    const out = !me.alive && me.downT >= BLEED;
+    const rescue = g.players.find(p=>!p.alive && p.reviveT>0 && (p===me || Math.hypot(me.x-p.x,me.z-p.z)<REVIVE_RADIUS));
+    const living = g.players.filter(p=>p.alive).length;
+    const text = out ? 'OUT · BACK NEXT FLOOR' :
+      rescue ? (rescue===me ? 'REVIVING' : 'REVIVING '+rescue.name) + ' · ' + (REVIVE-rescue.reviveT).toFixed(1)+' s' :
+      !me.alive ? 'DOWNED · '+Math.ceil(BLEED-me.downT)+' s' :
+      g.liftOnline ? g.aboard+'/'+living+' ON LIFT' :
+      g.players.some(p=>!p.alive && p.downT<BLEED) ? 'STAND BY A DOWNED DIVER FOR 3 s' : '';
+    this.prompt.hidden = !text || g.mode!=='play';
+    this.prompt.textContent = text;
+  }
+
   update(g: Game, dt: number, target: boolean) {
+    if (g.coop) this.updateCrew(g);
     const p = g.player;
     const el = this.el;
     el.floor.textContent = `B${g.depth}`;
@@ -452,7 +517,11 @@ export class Hud {
     const sn = Math.sin(p.yaw);
     const rim = S * 0.455;
     const pulse = 0.75 + 0.25 * Math.sin(performance.now() / 180);
-    for (const m of g.markers()) {
+    const marks = g.markers();
+    if (g.coop) for (const mate of g.players) {
+      if (mate !== p && mate.downT < BLEED) marks.push({x:mate.x,z:mate.z,col:mate.alive ? DIVER_COLORS[mate.slot] : '#ff5468'});
+    }
+    for (const m of marks) {
       const dx = (m.x - p.x) * k;
       const dz = (m.z - p.z) * k;
       let sx = dx * cs - dz * sn;
