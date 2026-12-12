@@ -1,4 +1,4 @@
-// Run with Playwright on NODE_PATH, Vite on port 5173 and a local Chrome install.
+// Run with Playwright on NODE_PATH, Vite on port 5173 (or GAME_URL) and a local Chrome install.
 const { chromium } = require('playwright');
 const { createHash } = require('node:crypto');
 const assert = require('node:assert/strict');
@@ -14,7 +14,7 @@ const assert = require('node:assert/strict');
     page.on('console', (msg) => {
       if (msg.type() === 'error') errors.push(msg.text());
     });
-    await page.goto('http://localhost:5173/?debug&seed=71223');
+    await page.goto(`${process.env.GAME_URL || 'http://localhost:5173/'}?debug&seed=71223`);
     await page.waitForFunction(() => window.__hc?.state === 'title', null, { timeout: 90000 });
     const states = await page.evaluate(async () => {
       const h = window.__hc;

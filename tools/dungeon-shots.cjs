@@ -100,6 +100,47 @@ async function perf(page) {
   });
 }
 
+// Wall occlusion probe: stand in a room and put a foe and a pickup hugging the far side of an
+// east/west wall 9-12 m to the side, where a tall wall leans over the floor behind it at the edge of
+// a phone-landscape screen. Writes occl-<zone>-844-<tag>.jpg.
+async function occlusion(page) {
+  return page.evaluate(() => {
+    const h = window.__hc;
+    const g = h.game;
+    const { cell, w, h: H } = g.plan;
+    const CELL = 3;
+    const open = (x, z) => x >= 0 && z >= 0 && x < w && z < H && cell[z * w + x] !== 0;
+    const solid = (x, z) => x >= 0 && z >= 0 && x < w && z < H && cell[z * w + x] === 0;
+    for (let pz = 2; pz < H - 2; pz++)
+      for (let px = 2; px < w - 2; px++) {
+        if (!open(px, pz) || !open(px, pz - 1) || !open(px, pz + 1)) continue;
+        const x0 = (px + 0.5) * CELL;
+        const z0 = (pz + 0.5) * CELL;
+        if (!g.level.free(x0, z0, 0.6)) continue;
+        for (const s of [-1, 1]) {
+          // target cell tx is s*3..4 cells to the side; the wall cell beside it faces the player
+          for (let d = 3; d <= 4; d++) {
+            const tx = px + s * d;
+            if (!open(tx, pz) || !solid(tx - s, pz) || !solid(tx - s, pz - 1)) continue;
+            let wall = 0;
+            for (let x = tx - s; x !== px; x -= s) if (solid(x, pz)) wall++;
+            if (wall < 1) continue;
+            const fx = (tx + 0.5) * CELL + s * 0.9;
+            if (!g.level.free(fx, z0, 0.5)) continue;
+            h.tp(x0, z0);
+            h.step(30);
+            const room = g.plan.region[pz * w + tx];
+            const f = g.spawnFoe('skitter', fx, z0, room);
+            g.pickups.push({ kind: 'pRapid', x: fx, z: z0 + 1.4, taken: false, t: 0 });
+            h.step(40);
+            return { px, pz, tx, side: s, foe: !!f };
+          }
+        }
+      }
+    return null;
+  });
+}
+
 (async () => {
   const browser = await chromium.launch({
     channel: 'chrome',
@@ -125,6 +166,15 @@ async function perf(page) {
         const page = await open(browser, w, hh, `http://127.0.0.1:${PORT}/?debug&play${touch ? '&touch' : ''}&zone=market&seed=4242&floor=1`, touch);
         console.log('fight', await busy(page));
         await page.screenshot({ path: path.join(OUT, `fight${sfx}-${tag}.jpg`), quality: 88, type: 'jpeg' });
+        await page.close();
+      }
+    }
+    if (what === 'occl' || what === 'all') {
+      for (const [zone, floor, seed] of SHOTS) {
+        const page = await open(browser, 844, 390, `http://127.0.0.1:${PORT}/?debug&play&touch&zone=${zone}&seed=${seed}&floor=${floor}`, true);
+        const at = await occlusion(page);
+        console.log('occl', zone, JSON.stringify(at));
+        if (at) await page.screenshot({ path: path.join(OUT, `occl-${zone}-844-${tag}.jpg`), quality: 88, type: 'jpeg' });
         await page.close();
       }
     }
