@@ -67,6 +67,21 @@
   "sha": "de6fa7ff5e0ac7700d0c7ddb3f9c66607cb434d9",
   "source": "codex-image"
  },
+ "art/concept/foe_kite_v2.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
+  "notes": "zone variants (base, transit, servers, hydro, labs, core); Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "﻿Create a single landscape 3:2 concept-art sheet on a plain flat light-grey background, in crisp 1990s Japanese OVA anime mechanical design: sharp ink outlines, clean cel shading, controlled highlights and restrained weathering. Use the attached kite reference for shape and style only, NOT its old colours; use look board for style only. Show EXACTLY six manta-ray drone figures in one horizontal row, equally spaced with generous gaps, identical scale, same three-quarter front view, wings level and aligned at the same vertical placement. Every figure retains the base kite silhouette, wing shape and proportions, wingtip rotor placement, central face/lamp, underslung gun pod position and all part layout exactly; only recolor armor and add a few small floor-themed details. The top surface must face clearly toward camera for the high top-down game view. Keep the central glowing lamp/eye coral-red #ff4a3d on all six. No text, labels, writing-like marks, extra props, panels or duplicates. Never use teal or cyan. Left to right: (1) BASE market floor: light violet #8b5cc7 top and pearl-white belly; (2) TRANSIT rail crew: safety lime #b5d334 and dark grey with silver reflective stripes, tiny signal lamp; (3) SERVERS shrine guard: white lacquer and vermilion #d23b2a, blank white paper talisman strips with absolutely no writing and short twisted straw rope; (4) HYDRO overgrown: moss green #5f7d3a and old brass, a few dangling kelp fronds and barnacles; (5) LABS hazmat: clinical white with magenta #c2347a hazard stripes and light frost; (6) CORE scorched: black basalt #2a2624 armour with glowing orange #ff7a2a magma cracks. Keep each variant's manta wing silhouette unchanged, consistent camera and scale.",
+  "refs": [
+   "art/concept/foe_skitter_v1.png",
+   "art/concept/foe_warden_v1.png",
+   "art/concept/foe_kite_v1.png",
+   "art/concept/look_board_v1.png"
+  ],
+  "sha": "f83da025a6845b1ee3436c2a9cede3da154cd681",
+  "source": "codex-image"
+ },
  "art/concept/foe_lineup_a_v1.png": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
@@ -127,6 +142,21 @@
   "sha": "aad93822092af73e4520382ef0640b9cfa1cc5da",
   "source": "codex-image"
  },
+ "art/concept/foe_skitter_v2.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
+  "notes": "zone variants (base, transit, servers, hydro, labs, core); Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "﻿Create a single landscape 3:2 concept-art sheet on a plain flat light-grey background, in crisp 1990s Japanese OVA anime mechanical design: sharp ink outlines, clean cel shading, controlled highlights and restrained weathering. Use the attached skitter reference for shape and style only, NOT its old colours. Show EXACTLY six separate crab drone figures in one horizontal row, equally spaced with generous gaps, identical scale, same three-quarter front view, all feet/legs grounded on one aligned baseline. Each variant must preserve the base skitter's silhouette, body proportions, leg count, joint placement, face and front circular saw layout exactly; only recolor armor and add a few small floor-themed details. High top-down game camera means top shell planes face clearly toward camera. The saw at front and glowing eyes are present on every figure. No text, no labels, no symbols that resemble writing, no extra props, no panels. Keep all glowing eyes coral-red #ff4a3d. Never use teal or cyan. Left to right: (1) BASE market floor: orange #e0662a shell, cream underside; (2) TRANSIT rail crew: safety lime #b5d334 and dark grey, silver reflective stripes, tiny signal lamp; (3) SERVERS shrine guard: white lacquer and vermilion #d23b2a, blank white paper talisman strips with absolutely no writing, short twisted straw rope; (4) HYDRO overgrown: moss green #5f7d3a and old brass, a few dangling kelp fronds and barnacles; (5) LABS hazmat: clinical white, magenta #c2347a hazard stripes and light frost; (6) CORE scorched: black basalt #2a2624 armor with glowing orange #ff7a2a magma cracks. Light frost on upper surfaces is acceptable. Maintain consistent silhouette and camera for all six. Use attached look board for line quality and shading only.",
+  "refs": [
+   "art/concept/foe_skitter_v1.png",
+   "art/concept/foe_warden_v1.png",
+   "art/concept/foe_kite_v1.png",
+   "art/concept/look_board_v1.png"
+  ],
+  "sha": "92d701b05531fd7dd8cfbde08567d0cb9ffc2cc7",
+  "source": "codex-image"
+ },
  "art/concept/foe_warden_v1.png": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
@@ -137,6 +167,21 @@
    "art/concept/hero_squidhat_v1.png"
   ],
   "sha": "43f6a23b441781583b7a45061531f08f45c2ff8e",
+  "source": "codex-image"
+ },
+ "art/concept/foe_warden_v2.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
+  "notes": "zone variants (base, transit, servers, hydro, labs, core); Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "﻿Create one landscape 3:2 concept-art sheet, plain flat light-grey background, crisp 1990s Japanese OVA anime mechanical design with sharp ink lines and clean cel shading, restrained weathering. Use attached warden reference for shape and style only, NOT old colours; use look board for style only. EXACTLY six separate hard-hat diving-suit androids with rifles, arranged in one horizontal row, generous even gaps, identical scale, same three-quarter front view, feet aligned to one baseline. All six must retain the base warden silhouette, body proportions, hard hat, round diving helmet/face lamp, torso, arms/hands, legs/boots, backpack hose and rifle placement exactly; only recolor armor and add small floor details. Show upper armor planes clearly for high top-down game camera. Keep the same coral-red #ff4a3d glowing main lamp/eyes on every figure. No text, labels, writing-like marks, extra props, panels, or duplicate figures. Never use teal or cyan. Left to right: (1) BASE market floor: hazard-yellow #e3b324 suit, black rubber and brass; (2) TRANSIT rail crew: safety lime #b5d334 and dark grey with silver reflective stripes, tiny signal lamp; (3) SERVERS shrine guard: white lacquer and vermilion #d23b2a, blank white paper talisman strips with absolutely no writing, short twisted straw rope; (4) HYDRO overgrown: moss green #5f7d3a and old brass, a few hanging kelp fronds and barnacles; (5) LABS hazmat: clinical white with magenta #c2347a hazard stripes and light frost; (6) CORE scorched: black basalt #2a2624 armour with glowing orange #ff7a2a magma cracks. Maintain identical stance and silhouette; no changes to head, limbs, gear layout or rifle.",
+  "refs": [
+   "art/concept/foe_skitter_v1.png",
+   "art/concept/foe_warden_v1.png",
+   "art/concept/foe_kite_v1.png",
+   "art/concept/look_board_v1.png"
+  ],
+  "sha": "f0292c05bc548d7b6fb5426497ce3f2dc4e03d44",
   "source": "codex-image"
  },
  "art/concept/guns_v1.png": {
