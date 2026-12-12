@@ -283,6 +283,9 @@ export function hunt2(f: Foe, w: FoeWorld, dt: number, dx: number, dz: number, d
   return false;
 }
 
+/** fence-line turns tried in order, radians from straight across the diver's way */
+const FENCE_TURNS = [0, 0.5, -0.5, 1.0, -1.0, 1.57];
+
 function huntMoray(f: Foe, w: FoeWorld, dt: number, dx: number, dz: number, dist: number, sp: number) {
   const shown = w.inView(f.x, f.z);
   const m = f.mate;
@@ -305,8 +308,34 @@ function huntMoray(f: Foe, w: FoeWorld, dt: number, dx: number, dz: number, dist
     const ahead = hl < 0.8 ? 1.5 : 3;
     const side = leads(f) ? 1 : -1;
     const half = MORAY.sep / 2;
-    const tx = p.x + hx * ahead - hz * half * side;
-    const tz = p.z + hz * ahead + hx * half * side;
+    const mx = p.x + hx * ahead;
+    const mz = p.z + hz * ahead;
+    // Both work this out from the same inputs, so they agree: the first fence line, turning away from
+    // straight across, whose two ends are open floor (pillars and walls would squeeze them together).
+    let ax = -hz;
+    let az = hx;
+    for (const turn of FENCE_TURNS) {
+      const c = Math.cos(turn);
+      const s = Math.sin(turn);
+      const bx = -hz * c - hx * s;
+      const bz = hx * c - hz * s;
+      if (w.level.free(mx + bx * half, mz + bz * half, f.radius) && w.level.free(mx - bx * half, mz - bz * half, f.radius)) {
+        ax = bx;
+        az = bz;
+        break;
+      }
+    }
+    let tx = mx + ax * half * side;
+    let tz = mz + az * half * side;
+    // Keep the pair 4-7 m apart whatever the floor does to their targets.
+    const sx = f.x - m.x;
+    const sz = f.z - m.z;
+    const sep = Math.hypot(sx, sz) || 1;
+    if (sep < MORAY.minSep || sep > MORAY.maxSep) {
+      const want = sep < MORAY.minSep ? MORAY.minSep + 0.5 : MORAY.maxSep - 0.5;
+      tx = f.x + (sx / sep) * (want - sep);
+      tz = f.z + (sz / sep) * (want - sep);
+    }
     f.steer(w, dt, tx, tz, Math.hypot(tx - f.x, tz - f.z) > 0.5 ? sp * 0.6 : 0);
   } else {
     const k = enraged(f) ? 1.5 : 1;

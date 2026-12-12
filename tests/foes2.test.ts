@@ -41,6 +41,7 @@ test('foes2: kani, mimic, moray, tako, siren', async (t) => {
       f.t = 0;
       return f;
     };
+    const IN = { mx: 0, my: 0, dyaw: 0, dpitch: 0, fire: false, dash: false, reload: false, weapon: null, cycle: 0, assist: 0, autoFire: false };
     const run = (g, s, each = () => {}) => {
       for (let i = 0; i < s * 60; i++) {
         g.update(1 / 60, { mx: 0, my: 0, dyaw: 0, dpitch: 0, fire: false, dash: false, reload: false, weapon: null, cycle: 0, assist: 0, autoFire: false });
@@ -211,6 +212,29 @@ test('foes2: kani, mimic, moray, tako, siren', async (t) => {
       assert.equal(p.hp, hp3, 'no fence after one dies');
     });
 
+    await t.test('a moray pair keeps 4-7 m apart while it hunts, pillars or not', () => {
+      for (const seed of [71223, 5, 991]) {
+        const { g, room, p } = arena(3, seed);
+        g.inView = () => true;
+        const a = put(g, 'moray', p.x - 2.7, p.z - 3, room);
+        const b = put(g, 'moray', p.x + 2.7, p.z - 3, room);
+        F2.pairMorays(g.foes, room.id);
+        a.cd = b.cd = 99;
+        let ok = 0;
+        let n = 0;
+        for (let i = 0; i < 6 * 60; i++) {
+          const k = i / 60;
+          g.update(1 / 60, { ...IN, mx: Math.sin(k * 0.9), my: Math.cos(k * 0.7) });
+          a.cd = b.cd = 99;
+          if (i < 90) continue;
+          const d = Math.hypot(a.x - b.x, a.z - b.z);
+          n++;
+          if (d >= 3.6 && d <= 7.4) ok++;
+        }
+        assert.ok(ok / n > 0.9, `seed ${seed}: in range ${((100 * ok) / n).toFixed(0)}% of the time`);
+      }
+    });
+
     await t.test('co-op extra morays come in pairs', () => {
       const plan = generateFloor(71223, 5);
       const seats = [{ slot: 0, name: 'A' }, { slot: 1, name: 'B' }, { slot: 2, name: 'C' }];
@@ -222,7 +246,6 @@ test('foes2: kani, mimic, moray, tako, siren', async (t) => {
       for (const f of n) assert.ok(f.mate && f.mate.mate === f);
       void plan;
     });
-    const IN = { mx: 0, my: 0, dyaw: 0, dpitch: 0, fire: false, dash: false, reload: false, weapon: null, cycle: 0, assist: 0, autoFire: false };
     // a tako d metres from the diver with a clear line between them (rooms have pillars)
     const takoNear = (g, room, p, d = 6) => {
       for (let i = 0; i < 16; i++) {
