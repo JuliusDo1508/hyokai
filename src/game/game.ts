@@ -2450,10 +2450,12 @@ export class Game implements FoeWorld {
       if (f.state === 'dead') once('matriarch_death', f.deadT, 2.2);
       else if (f.state === 'attack') {
         const a = A.matriarch_attack;
-        const n = a.frames.length;
-        anim = a;
-        const tt = f.t;
-        frameIdx = tt < 0.5 ? Math.floor((tt / 0.5) * (n / 2)) : f.pattern === 'spiral' || f.pattern === 'flower' || f.pattern === 'wall' ? Math.floor(n / 2) + (Math.floor(tt * 6) % 2) : Math.min(n - 1, Math.floor((tt / 1.2) * n));
+        if (a) {
+          const n = a.frames.length;
+          anim = a;
+          const tt = f.t;
+          frameIdx = tt < 0.5 ? Math.floor((tt / 0.5) * (n / 2)) : f.pattern === 'spiral' || f.pattern === 'flower' || f.pattern === 'wall' ? Math.floor(n / 2) + (Math.floor(tt * 6) % 2) : Math.min(n - 1, Math.floor((tt / 1.2) * n));
+        }
       } else if (f.state === 'hit') once('matriarch_hit', f.t, 0.6);
       else loop('matriarch_idle', this.time);
     } else if (f.state === 'dead') once(k + '_death', f.deadT, 1.0);

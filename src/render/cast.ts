@@ -226,7 +226,7 @@ export class Cast {
     const loader = new GLTFLoader();
     await Promise.all(
       kinds.map(async (k) => {
-        const gltf = await loader.loadAsync(`${base}${k}.glb`).catch(() => null);
+        const gltf = await loader.loadAsync(`${base}${k}.glb`).catch((e) => (console.warn(`model ${k} failed to load`, e), null));
         if (!gltf) return;
         this.templates[k] = this.rig(k, gltf.scene.getObjectByName(k) ?? gltf.scene.children[0]);
         this.pool[k] = [];

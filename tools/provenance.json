@@ -678,6 +678,14 @@
   "sha": "f9d3fb4f69f193c0dcfdef69a1ee36da09a08fc9",
   "source": "elevenlabs-sfx"
  },
+ "public/assets/audio/sfx/boom_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 16,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A large robot explodes inside a flooded frozen hall: a deep heavy boom, metal debris and shattering ice, a short rumbling tail. Single sound effect, close up, no music.",
+  "sha": "e482dccf21c599fff2a04ff8d69affaf7941dbba",
+  "source": "elevenlabs-sfx"
+ },
  "public/assets/audio/sfx/break_glass_1.mp3": {
   "created": "2026-12-11",
   "credits": 8,
@@ -831,14 +839,6 @@
   "sha": "138e7568cb7638f3fc20ef3c448de3bb9c01e942",
   "source": "elevenlabs-sfx"
  },
- "public/assets/audio/sfx/hornet_2.mp3": {
-  "created": "2026-12-11",
-  "credits": 8,
-  "model": "eleven_text_to_sound_v3",
-  "prompt": "Compact harpoon pistol firing once: a sharp pressurised-gas thump with a bright metallic twang, then a short muffled underwater tail. Single sound, close up, no music, no voice.",
-  "sha": "3bfc04989d22b35a27214b3b472f53559a27057e",
-  "source": "elevenlabs-sfx"
- },
  "public/assets/audio/sfx/hurt_1.mp3": {
   "created": "2026-12-11",
   "credits": 5,
@@ -903,6 +903,22 @@
   "sha": "74fd0af7ef65c6772810e210cdb72c0a7ba48782",
   "source": "elevenlabs-sfx"
  },
+ "public/assets/audio/sfx/lance_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 13,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Electromagnetic coil rifle firing once underwater: three rapid rising copper-coil charge clicks, then a heavy crackling electric discharge thump and a short fizzing tail of bubbles. Single sound effect, close up, no music.",
+  "sha": "e9d89ea21b76643a09b652d96d862771d7733cc2",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/lance_2.mp3": {
+  "created": "2026-12-12",
+  "credits": 13,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Electromagnetic coil rifle firing once underwater: three rapid rising copper-coil charge clicks, then a heavy crackling electric discharge thump and a short fizzing tail of bubbles. Single sound effect, close up, no music.",
+  "sha": "8b609a9586cbaf0d8672ebcc64ca9e97e909b9f0",
+  "source": "elevenlabs-sfx"
+ },
  "public/assets/audio/sfx/lift_1.mp3": {
   "created": "2026-12-11",
   "credits": 28,
@@ -933,6 +949,14 @@
   "model": "eleven_text_to_sound_v3",
   "prompt": "Massive special attack unleashed: a deep sonar pulse boom, then a huge wave of crackling electricity and rushing water. Single sound, close up, no music, no voice.",
   "sha": "f0fee48a71ef14191542e899aded27ff769983f1",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/ox_shot_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 8,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A heavy robot arm cannon fires one shell: a deep muffled cannon boom with a pressurised water whoosh. Single sound effect, close up, no music.",
+  "sha": "da4ff961ced51eae02de7aab94e8b8a53c53d126",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/pick_ammo_1.mp3": {
@@ -981,6 +1005,14 @@
   "model": "eleven_text_to_sound_v3",
   "prompt": "SMG reload: a long magazine slides out, a new one slams in, then the bolt is racked with a sharp metallic clack. Single sound, close up, no music, no voice.",
   "sha": "4d48f71b334f4f198695de11797dd0836b9d8e4d",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/reload_cell_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 17,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Coil rifle reload: a spent power cell ejects with a hiss, a new heavy battery cell slides in and locks with a solid clunk, then a short rising electric whine as it charges. Single sound effect, close up, no music.",
+  "sha": "51dba6b2f113665af5f2d83898a65cfc5ad04352",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/reload_drum_1.mp3": {
@@ -1136,107 +1168,131 @@
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/voice/dash.mp3": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "credits": 27,
   "model": "eleven_multilingual_v2",
   "prompt": "If you can't dodge it, roll through it. You're untouchable mid-roll.",
-  "sha": "dda6de23e79d1b8cac5c3ff18188567c99e8dd84",
+  "sha": "93d26bdb0efa67ca773ef91e9821a61cbd01ea90",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/dead.mp3": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "credits": 7,
   "model": "eleven_multilingual_v2",
-  "prompt": "Mio? Mio, respond.",
-  "sha": "88e16c8d646a2c812087d4031a762d3bdd96453c",
+  "prompt": "Kai? Kai, respond.",
+  "sha": "24a957abd21b1107e22e6e02c98a4f964778b751",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_doll.mp3": {
+  "created": "2026-12-12",
+  "credits": 40,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Dolls. Jellyfish shells with something inside. When one vanishes, it's about to be right next to you.",
+  "sha": "6d4101ee2472b2b7b7e1d5a84b1ee78cf68e592a",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/foe_gnat.mp3": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "credits": 34,
   "model": "eleven_multilingual_v2",
   "prompt": "Gnats. Flying-fish drones, a whole school. Weak on their own, so thin them out fast.",
-  "sha": "33574c0c98fbf0da34a35e19b3e965070cee1ebd",
+  "sha": "af01afbcd852e096b8686c60b8c990bad533080a",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/foe_kite.mp3": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "credits": 31,
   "model": "eleven_multilingual_v2",
   "prompt": "Kites. Manta drones. They fly, and they fire quick needles. Don't stand still.",
-  "sha": "a63c244e3de4c9a2405355aaba4d1b27c1098237",
+  "sha": "930a2f1a8021eb3ea7fcc996f6a5bf838069297e",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_ox.mp3": {
+  "created": "2026-12-12",
+  "credits": 37,
+  "model": "eleven_multilingual_v2",
+  "prompt": "That's an Ox. Anglerfish mech. Its shells burst into rings. Keep your distance and use cover.",
+  "sha": "91dd965d832a83fae28a005152d19cdaa7ffdd5a",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/foe_skitter.mp3": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "credits": 30,
   "model": "eleven_multilingual_v2",
   "prompt": "Skitters. Saw-crabs. Fast and fragile, and they come in packs. Keep moving.",
-  "sha": "cf7816430b7b6a240cfd5e9511d46ee160ab316d",
+  "sha": "5c45755896c3b8f21d428075d1abea47a0023e6a",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_spindle.mp3": {
+  "created": "2026-12-12",
+  "credits": 35,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Spindle. An urchin turret. It spins out spirals. Find the gap, or roll straight through.",
+  "sha": "7d95ac0dda6ea5476351c97070c3b03b10bcf462",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/foe_warden.mp3": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "credits": 37,
   "model": "eleven_multilingual_v2",
   "prompt": "Wardens. Old diver frames, still on patrol. They fire bolts in fans. Strafe through the gaps.",
-  "sha": "f0d53e9bb4b655a0fb86f544eea2544384a16f99",
+  "sha": "084e74fcb7ca45ad204a78ef9fcd7b874d122a14",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/holdout.mp3": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "credits": 32,
   "model": "eleven_multilingual_v2",
   "prompt": "That terminal can drop every unit in the room. Stay in the ring while it charges.",
-  "sha": "61ecac110315536e1127f5da99d0b6e0a1c8f375",
+  "sha": "934cde886c37d8f42e2a0fae190dcc4571caae9e",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/intro.mp3": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "credits": 48,
   "model": "eleven_multilingual_v2",
-  "prompt": "Signal's clean, Mio. You're on B1. Hatches seal the moment they spot you. Break each lockdown, then find the lift down.",
-  "sha": "932f4c4cc79a92f9ef699a551e305668b0841202",
+  "prompt": "Signal's clean, Kai. You're on B1. Hatches seal the moment they spot you. Break each lockdown, then find the lift down.",
+  "sha": "89bcd58269aeab230ad07bdae039e1f70a65e668",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/intro_reply.mp3": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "credits": 6,
-  "model": "eleven_v3",
+  "model": "eleven_multilingual_v2",
   "prompt": "Copy. Diving in.",
-  "sha": "1077c7fc75d91e6abd6bac01cf8b153be4b65f0a",
+  "sha": "d49d93939238681182ecbf6d972602a6e3bc94ad",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/lift.mp3": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "credits": 16,
   "model": "eleven_multilingual_v2",
   "prompt": "Lift's online. Go down when you're ready.",
-  "sha": "8929a1a109ea1017f3aab3b8c77f342fce16c23a",
+  "sha": "e2fabf21869d4358f363e890d3d4b5c50a546157",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/lowhp.mp3": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "credits": 18,
   "model": "eleven_multilingual_v2",
-  "prompt": "Your vitals are dropping, Mio. Find a med kit.",
-  "sha": "edbff0bf6ff2d4b4c0534319f3565475f4f074a2",
+  "prompt": "Your vitals are dropping, Kai. Find a med kit.",
+  "sha": "4b99cb8e4bbf8c485915be010d3f4442cc635f67",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/tip_market.mp3": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "credits": 40,
   "model": "eleven_multilingual_v2",
   "prompt": "Half this floor is flooded. Water carries your eel charge. Hit one in the water and they all feel it.",
-  "sha": "1fc66b03438345ea081a7f9fb95bc5ec7abe0408",
+  "sha": "4d06040b176b650438dec93805774594bc2714b0",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/vault.mp3": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "credits": 26,
   "model": "eleven_multilingual_v2",
   "prompt": "Vault. Elite guard, and an implant cache at the back. Your call.",
-  "sha": "2ffa984c30c25bec921754befd51d58d3142d2b9",
+  "sha": "eae6a525039e0f20ba9d85ac3ef8709fed3f8f6d",
   "source": "elevenlabs-voice"
  },
  "public/assets/models/gnat.glb": {
@@ -1263,6 +1319,13 @@
   "notes": "manta drone; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_kite_v1.png; joints copied from the original rig",
   "sha": "df9e9beeb5d49a1f3f0a1444fe3ca2c0149c5c48",
   "source": "blender:tools/blender/kite.py"
+ },
+ "public/assets/models/matriarch.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "kraken queen boss; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_matriarch_v1.png; joints copied from the original rig; 8 tentacles from the part list",
+  "sha": "fa26ddc79bb29ba2cd93ea2be64a514a905a019c",
+  "source": "blender:tools/blender/matriarch.py"
  },
  "public/assets/models/pk_ammoBullets.glb": {
   "created": "2026-12-11",
@@ -1860,6 +1923,318 @@
    "art/concept/zone_market_v1.png"
   ],
   "sha": "dcac1de7e01867ba4e82917ce7e5782a494576a6",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/00.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
+  "prompt": "﻿Generate a square raw game texture for HYOKAI, a cold submerged Japanese research-city seabed rail station. Layer 00: straight-on front-facing elevation of a 3 m wide by 3.2 m tall station wall, large off-white ceramic tiles, stained and chipped, one horizontal steel trim band, frost and grime at the bottom edge. Seamlessly repeat left to right; no vertical repeat. No ceiling, floor, top cap, perspective. Flat albedo, perfectly even shadowless lighting, no highlights, reflections, vignette or baked shadows. Mid-dark values, low-to-medium contrast, evenly distributed detail. Cold blue-grey concrete and steel, small restrained safety-yellow accents. Match the provided zone concept colors, materials and 1990s Japanese anime background-painting mood; match the provided finished market texture's painting style, value range and detail scale, not its colors. Texture only, no focal point. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "4c861c18f945a0041bb7c64c215f549695ce6a57",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/00@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
+  "prompt": "﻿Generate a square raw game texture for HYOKAI, a cold submerged Japanese research-city seabed rail station. Layer 00: straight-on front-facing elevation of a 3 m wide by 3.2 m tall station wall, large off-white ceramic tiles, stained and chipped, one horizontal steel trim band, frost and grime at the bottom edge. Seamlessly repeat left to right; no vertical repeat. No ceiling, floor, top cap, perspective. Flat albedo, perfectly even shadowless lighting, no highlights, reflections, vignette or baked shadows. Mid-dark values, low-to-medium contrast, evenly distributed detail. Cold blue-grey concrete and steel, small restrained safety-yellow accents. Match the provided zone concept colors, materials and 1990s Japanese anime background-painting mood; match the provided finished market texture's painting style, value range and detail scale, not its colors. Texture only, no focal point. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "966dc780f8b646d6a72c6a3fcacc37cfa0c2d80d",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/01.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
+  "prompt": "﻿Generate a square, seamless raw albedo game texture, layer 01: the top surface of a station wall seen straight down from above. Rough cold blue-grey concrete slab, irregular frost, cable conduit running through it, broken ice crust. The slab fills the image edge to edge with organic detail balanced across the surface, seamless in all directions, no perspective or side elevation. For HYOKAI, a half-frozen seabed rail station beneath polar ice. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, vignette, cast shadows or lighting gradients. Mid-dark values, low-to-medium contrast, restrained cold blue-grey palette, no bright teal or cyan. Match provided zone concept for materials and mood, and provided finished market texture for painted style, value range and detail scale. Texture only, no focal point. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "af1a33d6008ebf7f9a31855ba9d15c33ab62211d",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/01@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
+  "prompt": "﻿Generate a square, seamless raw albedo game texture, layer 01: the top surface of a station wall seen straight down from above. Rough cold blue-grey concrete slab, irregular frost, cable conduit running through it, broken ice crust. The slab fills the image edge to edge with organic detail balanced across the surface, seamless in all directions, no perspective or side elevation. For HYOKAI, a half-frozen seabed rail station beneath polar ice. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, vignette, cast shadows or lighting gradients. Mid-dark values, low-to-medium contrast, restrained cold blue-grey palette, no bright teal or cyan. Match provided zone concept for materials and mood, and provided finished market texture for painted style, value range and detail scale. Texture only, no focal point. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "c81ab69381dd6066b7e2a86a102276e1909cabe6",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/02.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
+  "prompt": "﻿Generate a square, seamless in every direction raw albedo game texture, layer 02: top-down concourse floor at a frozen underwater Japanese rail station. Worn grey terrazzo and concrete floor tiles, subtle aggregate specks, frost settled in joints and a few sparse salt stains. Tile scale and surface variation evenly spread, no strong central feature, no perspective. For HYOKAI, under polar ice. Flat albedo only with perfectly even shadowless lighting; no highlights, reflections, vignette, cast shadows, or lighting gradients. Mid-dark values and low-to-medium contrast; cold blue-grey concrete and steel; no bright teal or cyan. Match provided zone concept for materials and mood and finished market texture for painted style, value range and detail scale, not its palette. Texture only. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "28868796aba31aecb6806e701310d27406d0543c",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/02@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
+  "prompt": "﻿Generate a square, seamless in every direction raw albedo game texture, layer 02: top-down concourse floor at a frozen underwater Japanese rail station. Worn grey terrazzo and concrete floor tiles, subtle aggregate specks, frost settled in joints and a few sparse salt stains. Tile scale and surface variation evenly spread, no strong central feature, no perspective. For HYOKAI, under polar ice. Flat albedo only with perfectly even shadowless lighting; no highlights, reflections, vignette, cast shadows, or lighting gradients. Mid-dark values and low-to-medium contrast; cold blue-grey concrete and steel; no bright teal or cyan. Match provided zone concept for materials and mood and finished market texture for painted style, value range and detail scale, not its palette. Texture only. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "134f212a8f69914a618874a8f38a1da4d4705cb2",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/03.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
+  "prompt": "﻿Generate a square, seamless in every direction raw albedo game texture, layer 03: a station ceiling viewed straight from below, as a repeating underside surface for HYOKAI, a submerged half-frozen Japanese research city. Cold blue-grey concrete ceiling with orderly cable trays and conduits crossing the surface and a few simple unlit rectangular light fixtures, all seen from directly below with no perspective. Distribute elements to tile seamlessly horizontally and vertically; no focal point. Flat albedo only: perfectly even shadowless lighting, fixtures unlit, no highlights, reflections, vignette, cast shadows or lighting gradients. Mid-dark values, low-to-medium contrast, no bright teal or cyan; small steel details. Match the zone concept's materials and 1990s anime background-painting mood, and market texture's painted style, value range and detail scale. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "88e1fed22d66e316aeab3a06bfc8867977f98a0f",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/03@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
+  "prompt": "﻿Generate a square, seamless in every direction raw albedo game texture, layer 03: a station ceiling viewed straight from below, as a repeating underside surface for HYOKAI, a submerged half-frozen Japanese research city. Cold blue-grey concrete ceiling with orderly cable trays and conduits crossing the surface and a few simple unlit rectangular light fixtures, all seen from directly below with no perspective. Distribute elements to tile seamlessly horizontally and vertically; no focal point. Flat albedo only: perfectly even shadowless lighting, fixtures unlit, no highlights, reflections, vignette, cast shadows or lighting gradients. Mid-dark values, low-to-medium contrast, no bright teal or cyan; small steel details. Match the zone concept's materials and 1990s anime background-painting mood, and market texture's painted style, value range and detail scale. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "409bb4775e4d034d49e41f4565add49e71d1e7f2",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/04.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
+  "prompt": "﻿Generate a square, horizontal edge-to-edge repeating raw game texture, layer 04: straight-on front-facing elevation of a 3 m wide by 3.2 m tall service corridor wall for a submerged Japanese rail station. Riveted cold blue-grey steel wall panels, practical cable tray running horizontally across the wall, fine frost and grime accumulating at the bottom edge where wall meets floor. Left and right edges must continue seamlessly; no vertical repeat, no perspective, no floor, ceiling or wall-top cap. Flat albedo only, even shadowless light, no highlights, reflections, vignette or baked shadows. Mid-dark values and low-to-medium contrast, evenly distributed detail, no bright teal or cyan. Match zone concept mood/materials and market texture painted detail scale/value range. Texture only, no focal point. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "204abed67b6dccd845e493e83699a5f989768635",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/04@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
+  "prompt": "﻿Generate a square, horizontal edge-to-edge repeating raw game texture, layer 04: straight-on front-facing elevation of a 3 m wide by 3.2 m tall service corridor wall for a submerged Japanese rail station. Riveted cold blue-grey steel wall panels, practical cable tray running horizontally across the wall, fine frost and grime accumulating at the bottom edge where wall meets floor. Left and right edges must continue seamlessly; no vertical repeat, no perspective, no floor, ceiling or wall-top cap. Flat albedo only, even shadowless light, no highlights, reflections, vignette or baked shadows. Mid-dark values and low-to-medium contrast, evenly distributed detail, no bright teal or cyan. Match zone concept mood/materials and market texture painted detail scale/value range. Texture only, no focal point. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "6547772af96085fd5e8d9475a22fc1452621eac2",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/05.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
+  "prompt": "﻿Generate a square, seamless in every direction raw albedo game texture, layer 05: top-down service corridor floor for HYOKAI, a submerged Japanese research city rail station. Steel checker plate across the whole square, worn cold blue-grey metal with fine frost gathered in the recesses and a few small shallow puddles; puddles are flat albedo stains only, not reflective. Evenly distributed checker pattern, no perspective, no central focal point, seamless horizontally and vertically. Perfectly even shadowless lighting, no highlights, reflections, vignette, cast shadows or lighting gradients. Mid-dark values, low-to-medium contrast, no bright teal/cyan. Match provided zone concept materials and mood, and market texture painted style/value range/detail scale. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "818a4862cc1cba8dc5f32dc108d4be3790cc2113",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/05@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
+  "prompt": "﻿Generate a square, seamless in every direction raw albedo game texture, layer 05: top-down service corridor floor for HYOKAI, a submerged Japanese research city rail station. Steel checker plate across the whole square, worn cold blue-grey metal with fine frost gathered in the recesses and a few small shallow puddles; puddles are flat albedo stains only, not reflective. Evenly distributed checker pattern, no perspective, no central focal point, seamless horizontally and vertically. Perfectly even shadowless lighting, no highlights, reflections, vignette, cast shadows or lighting gradients. Mid-dark values, low-to-medium contrast, no bright teal/cyan. Match provided zone concept materials and mood, and market texture painted style/value range/detail scale. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "e1a5b7b3934fbd32295f5f995ee0c5099e59ed3a",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/06.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
+  "prompt": "﻿Generate a square raw albedo game texture, layer 06: the complete front face of a heavy steel station blast door filling the image edge to edge, for HYOKAI, an under-ice Japanese seabed rail station. Broad industrial door slabs with stout seams and hardware integrated into the door face, frost caught in seams, restrained yellow-black hazard edging around the perimeter, exactly one tiny coral-red status light. Entire door face, no surrounding wall, no tiled wall, no perspective. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, vignette or baked shadows. Mid-dark values, low-to-medium contrast, cold blue-grey steel, yellow-black stripe and coral light only in small amounts. Match zone concept materials/mood and market texture's painted detail scale/value range. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "6be5fc91676b6f15fde828023ee56a4ae604839b",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/06@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
+  "prompt": "﻿Generate a square raw albedo game texture, layer 06: the complete front face of a heavy steel station blast door filling the image edge to edge, for HYOKAI, an under-ice Japanese seabed rail station. Broad industrial door slabs with stout seams and hardware integrated into the door face, frost caught in seams, restrained yellow-black hazard edging around the perimeter, exactly one tiny coral-red status light. Entire door face, no surrounding wall, no tiled wall, no perspective. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, vignette or baked shadows. Mid-dark values, low-to-medium contrast, cold blue-grey steel, yellow-black stripe and coral light only in small amounts. Match zone concept materials/mood and market texture's painted detail scale/value range. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "4aab2c20b7029b48c500175dd9ea417cd60cbbd0",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/07.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
+  "prompt": "﻿Generate a square, left-right seamlessly repeating raw game texture, layer 07: side elevation of a parked, frozen freight railcar section for HYOKAI undersea station. Ribbed cold blue-grey steel body filling the texture, subtle rust streaks, ice crust, with a darker undercarriage band precisely at the bottom edge (bottom is floor). Straight-on side view, no perspective, no wheels or full vehicle silhouette, no vertical repeat. Flat albedo, perfectly even shadowless lighting, no highlights, reflections, vignette or baked shadows. Mid-dark values, low-to-medium contrast, balanced repeated detail. No bright teal or cyan. Match zone concept materials and mood and market texture painterly style/value range/detail scale. Texture only. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "d3b118757ea20d3ede6f3e63906e0b1b5d0c53b0",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/07@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
+  "prompt": "﻿Generate a square, left-right seamlessly repeating raw game texture, layer 07: side elevation of a parked, frozen freight railcar section for HYOKAI undersea station. Ribbed cold blue-grey steel body filling the texture, subtle rust streaks, ice crust, with a darker undercarriage band precisely at the bottom edge (bottom is floor). Straight-on side view, no perspective, no wheels or full vehicle silhouette, no vertical repeat. Flat albedo, perfectly even shadowless lighting, no highlights, reflections, vignette or baked shadows. Mid-dark values, low-to-medium contrast, balanced repeated detail. No bright teal or cyan. Match zone concept materials and mood and market texture painterly style/value range/detail scale. Texture only. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "5656e2df9b7999d9e8d1398d4a40f8227cb617ed",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/08.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
+  "prompt": "﻿Generate a square raw game texture, layer 08: straight-on front-facing wall elevation for a seabed rail platform in HYOKAI, a half-frozen Japanese research city under polar ice. Dark blue-grey station wall tiles surround a huge pressure-window section of thick frosted glass showing only dark near-black deep sea behind it; sturdy steel mullions divide the window, frost crusts the frame. Wall section spans 3 m wide by 3.2 m tall, bottom edge meets floor with frost/grime. Horizontal repetition required: left and right edges connect seamlessly; do not repeat vertically. No floor, ceiling, wall top or cap; no perspective. Flat albedo only: no lighting through glass, no highlights, reflections, shadows, vignette or gradients. Mid-dark values, low-medium contrast, no bright teal/cyan. Match zone concept style and materials, market texture painting/detail scale/value range. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "5dd1a6cd9d466b28b3fade32c791cf67b90df15a",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/08@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
+  "prompt": "﻿Generate a square raw game texture, layer 08: straight-on front-facing wall elevation for a seabed rail platform in HYOKAI, a half-frozen Japanese research city under polar ice. Dark blue-grey station wall tiles surround a huge pressure-window section of thick frosted glass showing only dark near-black deep sea behind it; sturdy steel mullions divide the window, frost crusts the frame. Wall section spans 3 m wide by 3.2 m tall, bottom edge meets floor with frost/grime. Horizontal repetition required: left and right edges connect seamlessly; do not repeat vertically. No floor, ceiling, wall top or cap; no perspective. Flat albedo only: no lighting through glass, no highlights, reflections, shadows, vignette or gradients. Mid-dark values, low-medium contrast, no bright teal/cyan. Match zone concept style and materials, market texture painting/detail scale/value range. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "2bae8e42c8836d654f7b4da3b4691c22e1df1f48",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/09.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
+  "prompt": "﻿Generate a square seamless-in-every-direction raw albedo game texture, layer 09: top-down platform-edge floor for HYOKAI, a frozen underwater Japanese rail station. Worn cold grey concrete paving with one yellow tactile safety strip running straight along one direction from edge to edge, raised tactile bars aligned in the strip. Frost on joints and restrained ice wear. Make strip continue seamlessly across opposite edges, no perspective, evenly spread floor detail, no focal point. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, vignette, cast shadows or gradients. Mid-dark values, low-to-medium contrast, safety yellow the only warm accent, no bright teal/cyan. Match concept materials/mood and market texture painterly style/value range/detail scale. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "0809b8f93ef5f5ae1038ed1120fababd617dd4a8",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/09@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
+  "prompt": "﻿Generate a square seamless-in-every-direction raw albedo game texture, layer 09: top-down platform-edge floor for HYOKAI, a frozen underwater Japanese rail station. Worn cold grey concrete paving with one yellow tactile safety strip running straight along one direction from edge to edge, raised tactile bars aligned in the strip. Frost on joints and restrained ice wear. Make strip continue seamlessly across opposite edges, no perspective, evenly spread floor detail, no focal point. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, vignette, cast shadows or gradients. Mid-dark values, low-to-medium contrast, safety yellow the only warm accent, no bright teal/cyan. Match concept materials/mood and market texture painterly style/value range/detail scale. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "08f9b930c4f4d1f6c650a94b0477d8eb6306af71",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/10.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
+  "prompt": "﻿Generate a square raw game texture, layer 10: a lift shaft wall section for HYOKAI, a half-frozen under-ice Japanese rail station. Straight-on front-facing industrial steel frame and panel wall, frost and grime at the bottom edge, yellow-black caution stripes running along the bottom band. Cold blue-grey riveted steel, practical heavy framing, no perspective. Wall elevation repeats seamlessly left-to-right; do not repeat vertically. No floor, ceiling, wall top or cap. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, vignette or baked shadows. Mid-dark values and low-to-medium contrast, evenly distributed detail, restrained yellow stripe only, no bright teal/cyan. Match concept mood/materials and market texture painted style/value range/detail scale. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "315b5e452121b4760445bacd1ec85d759c2141ee",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/10@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
+  "prompt": "﻿Generate a square raw game texture, layer 10: a lift shaft wall section for HYOKAI, a half-frozen under-ice Japanese rail station. Straight-on front-facing industrial steel frame and panel wall, frost and grime at the bottom edge, yellow-black caution stripes running along the bottom band. Cold blue-grey riveted steel, practical heavy framing, no perspective. Wall elevation repeats seamlessly left-to-right; do not repeat vertically. No floor, ceiling, wall top or cap. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, vignette or baked shadows. Mid-dark values and low-to-medium contrast, evenly distributed detail, restrained yellow stripe only, no bright teal/cyan. Match concept mood/materials and market texture painted style/value range/detail scale. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "3128a2e3b299323db631c9ed8c369b8c022739d1",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/11.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
+  "prompt": "﻿Generate a square raw game texture, layer 11: straight-on face of a tiled station column for HYOKAI, a submerged frozen Japanese research station. Large cold blue-grey ceramic tiles with a robust vertical steel corner guard visible along one edge, frost and grime gathered at the bottom edge. Front-facing planar wall elevation, left-right seamless repetition, no vertical repeat, no floor, ceiling, top cap or perspective. Flat albedo only: even shadowless lighting, no highlights, reflections, vignette or baked shadows. Mid-dark values, low-to-medium contrast, evenly distributed tile wear, no bright teal/cyan. Match the provided zone concept's materials and anime background mood, and market texture painted detail scale/value range. Texture only. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "fea2009d7510848991f90c610f278d7de9b3b48b",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/11@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
+  "prompt": "﻿Generate a square raw game texture, layer 11: straight-on face of a tiled station column for HYOKAI, a submerged frozen Japanese research station. Large cold blue-grey ceramic tiles with a robust vertical steel corner guard visible along one edge, frost and grime gathered at the bottom edge. Front-facing planar wall elevation, left-right seamless repetition, no vertical repeat, no floor, ceiling, top cap or perspective. Flat albedo only: even shadowless lighting, no highlights, reflections, vignette or baked shadows. Mid-dark values, low-to-medium contrast, evenly distributed tile wear, no bright teal/cyan. Match the provided zone concept's materials and anime background mood, and market texture painted detail scale/value range. Texture only. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "6cc7263a9690177477e0aadc042058183e2b8a6e",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/12.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
+  "prompt": "﻿Generate a square seamless-in-every-direction raw albedo game texture, layer 12: the roof of a parked frozen freight railcar, viewed straight from directly above for HYOKAI, an under-ice Japanese research city rail station. Cold blue-grey ribbed steel roof with uneven thin ice sheets and modest rust streaks, detail distributed evenly across the surface, no vehicle silhouette or perspective. Pattern must tile seamlessly on all four edges. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, vignette, cast shadows or lighting gradients. Mid-dark values, low-to-medium contrast, no bright teal/cyan. Match zone concept's materials/mood and market texture's painterly style, value range and detail scale. Texture only, no focal point. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "661b4916c1d188938c57ff8278b3eb1ad9003007",
+  "source": "codex-image"
+ },
+ "public/assets/tex/transit/12@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
+  "prompt": "﻿Generate a square seamless-in-every-direction raw albedo game texture, layer 12: the roof of a parked frozen freight railcar, viewed straight from directly above for HYOKAI, an under-ice Japanese research city rail station. Cold blue-grey ribbed steel roof with uneven thin ice sheets and modest rust streaks, detail distributed evenly across the surface, no vehicle silhouette or perspective. Pattern must tile seamlessly on all four edges. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, vignette, cast shadows or lighting gradients. Mid-dark values, low-to-medium contrast, no bright teal/cyan. Match zone concept's materials/mood and market texture's painterly style, value range and detail scale. Texture only, no focal point. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "64e4a5bc55bae63fe321988542e696419f892141",
   "source": "codex-image"
  },
  "public/assets/ui/icons/arc.webp": {
