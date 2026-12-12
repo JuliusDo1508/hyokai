@@ -27,6 +27,23 @@ class SignTableTest(unittest.TestCase):
                 self.assertTrue(line["text"] and all(is_japanese(c) for c in line["text"]), (key, line["text"]))
                 self.assertTrue(line["en"].strip(), key)
 
+    def test_every_theme_sign_is_painted(self):
+        """Every sign a zone hangs (src/data/themes.ts) has checked lettering, none is a stand-in plate."""
+        import re
+        src = (Path(__file__).resolve().parents[2] / "src" / "data" / "themes.ts").read_text(encoding="utf8")
+        used = {k for block in re.findall(r"signs: \[([^\]]*)\]", src) for k in re.findall(r"'(\w+)'", block)}
+        self.assertGreater(len(used), 20)
+        self.assertEqual(used - set(signs.load_table()["signs"]), set())
+
+    def test_every_character_is_in_its_font(self):
+        from fontTools.ttLib import TTFont
+        cmaps = {f: TTFont(str(f)).getBestCmap() for f in (signs.ROUNDED, signs.HEAVY)}
+        for key, s in signs.load_table()["signs"].items():
+            font = signs.ROUNDED if s["style"] in ("neon", "screen") else signs.HEAVY  # lift and print use the heavy face
+            for line in s["lines"]:
+                missing = [c for c in line["text"] if ord(c) not in cmaps[font]]
+                self.assertEqual(missing, [], (key, font.name))
+
     def test_b1_and_standins_cover_the_original_26_keys(self):
         t = signs.load_table()
         self.assertEqual(len(set(t["signs"]) | set(t["standins"])), 26)

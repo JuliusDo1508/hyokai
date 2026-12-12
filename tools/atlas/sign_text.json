@@ -1,31 +1,565 @@
 {
-  "signs": {
-    "neon_ramen": {"size": [470, 153], "style": "neon", "lines": [
-      {"text": "ラーメン", "en": "ramen", "dir": "h", "box": [0.1, 0.2, 0.9, 0.8], "color": "#ffb43a"}]},
-    "neon_tea": {"size": [191, 470], "style": "neon", "lines": [
-      {"text": "喫茶", "en": "tea room, cafe", "dir": "v", "box": [0.40, 0.15, 0.84, 0.83], "color": "#fff1d6"}]},
-    "neon_night": {"size": [159, 470], "style": "neon", "lines": [
-      {"text": "夜市", "en": "night market", "dir": "v", "box": [0.16, 0.14, 0.84, 0.86], "color": "#ffb43a"}]},
-    "neon_pharm": {"size": [210, 470], "style": "neon", "lines": [
-      {"text": "薬局", "en": "pharmacy", "dir": "v", "box": [0.16, 0.3, 0.84, 0.9], "color": "#9be7ff"}]},
-    "neon_game": {"size": [161, 470], "style": "neon", "lines": [
-      {"text": "遊技場", "en": "amusement arcade", "dir": "v", "box": [0.16, 0.1, 0.84, 0.9], "color": "#ff9ad5"}]},
-    "screen_ad": {"size": [470, 295], "style": "screen", "lines": [
-      {"text": "鮮魚", "en": "fresh fish", "dir": "h", "box": [0.16, 0.24, 0.45, 0.42], "color": "#ffffff"},
-      {"text": "氷海市場", "en": "Hyokai Market (frozen-sea market)", "dir": "h", "box": [0.16, 0.43, 0.44, 0.52], "color": "#ffd27a"}]},
-    "poster_a": {"size": [334, 470], "style": "print", "lines": [
-      {"text": "安全第一", "en": "safety first", "dir": "h", "box": [0.1, 0.06, 0.9, 0.24], "color": "#2a6b4f"}]},
-    "poster_b": {"size": [336, 470], "style": "print", "lines": [
-      {"text": "立入禁止", "en": "no entry", "dir": "h", "box": [0.1, 0.06, 0.9, 0.24], "color": "#b8322a"}]},
-    "lift_down": {"size": [470, 470], "style": "lift", "arrow": "down", "lines": [
-      {"text": "昇降機", "en": "lift (elevator)", "dir": "h", "box": [0.22, 0.78, 0.78, 0.92], "color": "#ffc44d"}]},
-    "lift_up": {"size": [470, 470], "style": "lift", "arrow": "up", "lines": [
-      {"text": "昇降機", "en": "lift (elevator)", "dir": "h", "box": [0.22, 0.78, 0.78, 0.92], "color": "#ffc44d"}]}
+ "signs": {
+  "neon_ramen": {
+   "size": [
+    470,
+    153
+   ],
+   "style": "neon",
+   "lines": [
+    {
+     "text": "ラーメン",
+     "en": "ramen",
+     "dir": "h",
+     "box": [
+      0.1,
+      0.2,
+      0.9,
+      0.8
+     ],
+     "color": "#ffb43a"
+    }
+   ]
   },
-  "standins": {
-    "banner_a": [186, 470], "banner_b": [198, 470], "hazard": [470, 118], "hydro_grow": [470, 298], "hydro_tank": [470, 309],
-    "lab_bio": [364, 470], "lab_clean": [470, 211], "lab_screen": [470, 373], "screen_code": [470, 339], "screen_core": [470, 324],
-    "screen_map": [470, 322], "stencil": [470, 263], "transit_exit": [470, 186], "transit_map": [470, 302], "transit_name": [470, 95],
-    "transit_platform": [470, 298]
+  "neon_tea": {
+   "size": [
+    191,
+    470
+   ],
+   "style": "neon",
+   "lines": [
+    {
+     "text": "喫茶",
+     "en": "tea room, cafe",
+     "dir": "v",
+     "box": [
+      0.4,
+      0.15,
+      0.84,
+      0.83
+     ],
+     "color": "#fff1d6"
+    }
+   ]
+  },
+  "neon_night": {
+   "size": [
+    159,
+    470
+   ],
+   "style": "neon",
+   "lines": [
+    {
+     "text": "夜市",
+     "en": "night market",
+     "dir": "v",
+     "box": [
+      0.16,
+      0.14,
+      0.84,
+      0.86
+     ],
+     "color": "#ffb43a"
+    }
+   ]
+  },
+  "neon_pharm": {
+   "size": [
+    210,
+    470
+   ],
+   "style": "neon",
+   "lines": [
+    {
+     "text": "薬局",
+     "en": "pharmacy",
+     "dir": "v",
+     "box": [
+      0.16,
+      0.3,
+      0.84,
+      0.9
+     ],
+     "color": "#9be7ff"
+    }
+   ]
+  },
+  "neon_game": {
+   "size": [
+    161,
+    470
+   ],
+   "style": "neon",
+   "lines": [
+    {
+     "text": "遊技場",
+     "en": "amusement arcade",
+     "dir": "v",
+     "box": [
+      0.16,
+      0.1,
+      0.84,
+      0.9
+     ],
+     "color": "#ff9ad5"
+    }
+   ]
+  },
+  "screen_ad": {
+   "size": [
+    470,
+    295
+   ],
+   "style": "screen",
+   "lines": [
+    {
+     "text": "鮮魚",
+     "en": "fresh fish",
+     "dir": "h",
+     "box": [
+      0.16,
+      0.24,
+      0.45,
+      0.42
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "text": "氷海市場",
+     "en": "Hyokai Market (frozen-sea market)",
+     "dir": "h",
+     "box": [
+      0.16,
+      0.43,
+      0.44,
+      0.52
+     ],
+     "color": "#ffd27a"
+    }
+   ]
+  },
+  "poster_a": {
+   "size": [
+    334,
+    470
+   ],
+   "style": "print",
+   "lines": [
+    {
+     "text": "安全第一",
+     "en": "safety first",
+     "dir": "h",
+     "box": [
+      0.1,
+      0.06,
+      0.9,
+      0.24
+     ],
+     "color": "#2a6b4f"
+    }
+   ]
+  },
+  "poster_b": {
+   "size": [
+    336,
+    470
+   ],
+   "style": "print",
+   "lines": [
+    {
+     "text": "立入禁止",
+     "en": "no entry",
+     "dir": "h",
+     "box": [
+      0.1,
+      0.06,
+      0.9,
+      0.24
+     ],
+     "color": "#b8322a"
+    }
+   ]
+  },
+  "lift_down": {
+   "size": [
+    470,
+    470
+   ],
+   "style": "lift",
+   "arrow": "down",
+   "lines": [
+    {
+     "text": "昇降機",
+     "en": "lift (elevator)",
+     "dir": "h",
+     "box": [
+      0.22,
+      0.78,
+      0.78,
+      0.92
+     ],
+     "color": "#ffc44d"
+    }
+   ]
+  },
+  "lift_up": {
+   "size": [
+    470,
+    470
+   ],
+   "style": "lift",
+   "arrow": "up",
+   "lines": [
+    {
+     "text": "昇降機",
+     "en": "lift (elevator)",
+     "dir": "h",
+     "box": [
+      0.22,
+      0.78,
+      0.78,
+      0.92
+     ],
+     "color": "#ffc44d"
+    }
+   ]
+  },
+  "transit_name": {
+   "size": [
+    470,
+    95
+   ],
+   "style": "print",
+   "lines": [
+    {
+     "text": "深海駅",
+     "en": "Deep Sea Station",
+     "dir": "h",
+     "box": [
+      0.14,
+      0.14,
+      0.86,
+      0.68
+     ],
+     "color": "#1d2a4a"
+    }
+   ]
+  },
+  "transit_exit": {
+   "size": [
+    470,
+    186
+   ],
+   "style": "print",
+   "lines": [
+    {
+     "text": "出口",
+     "en": "exit",
+     "dir": "h",
+     "box": [
+      0.34,
+      0.16,
+      0.9,
+      0.84
+     ],
+     "color": "#141414"
+    }
+   ]
+  },
+  "transit_map": {
+   "size": [
+    470,
+    302
+   ],
+   "style": "print",
+   "lines": [
+    {
+     "text": "路線図",
+     "en": "route map",
+     "dir": "h",
+     "box": [
+      0.2,
+      0.03,
+      0.8,
+      0.18
+     ],
+     "color": "#1d2a4a"
+    }
+   ]
+  },
+  "transit_platform": {
+   "size": [
+    470,
+    298
+   ],
+   "style": "print",
+   "lines": [
+    {
+     "text": "のりば",
+     "en": "platform (boarding place)",
+     "dir": "h",
+     "box": [
+      0.16,
+      0.24,
+      0.84,
+      0.7
+     ],
+     "color": "#f4f1e8"
+    }
+   ]
+  },
+  "screen_code": {
+   "size": [
+    470,
+    339
+   ],
+   "style": "screen",
+   "lines": [
+    {
+     "text": "記録保管庫",
+     "en": "records archive",
+     "dir": "h",
+     "box": [
+      0.14,
+      0.06,
+      0.86,
+      0.22
+     ],
+     "color": "#9be7ff"
+    }
+   ]
+  },
+  "screen_map": {
+   "size": [
+    470,
+    322
+   ],
+   "style": "screen",
+   "lines": [
+    {
+     "text": "案内図",
+     "en": "floor guide map",
+     "dir": "h",
+     "box": [
+      0.07,
+      0.07,
+      0.43,
+      0.22
+     ],
+     "color": "#9be7ff"
+    }
+   ]
+  },
+  "banner_a": {
+   "size": [
+    186,
+    470
+   ],
+   "style": "print",
+   "lines": [
+    {
+     "text": "奉納",
+     "en": "offering (dedicated to the shrine)",
+     "dir": "v",
+     "box": [
+      0.26,
+      0.16,
+      0.74,
+      0.84
+     ],
+     "color": "#fff6e8"
+    }
+   ]
+  },
+  "banner_b": {
+   "size": [
+    198,
+    470
+   ],
+   "style": "print",
+   "lines": [
+    {
+     "text": "祈願",
+     "en": "prayer, wish",
+     "dir": "v",
+     "box": [
+      0.26,
+      0.16,
+      0.74,
+      0.84
+     ],
+     "color": "#b8322a"
+    }
+   ]
+  },
+  "hydro_grow": {
+   "size": [
+    470,
+    298
+   ],
+   "style": "print",
+   "lines": [
+    {
+     "text": "水耕栽培",
+     "en": "hydroponic farming",
+     "dir": "h",
+     "box": [
+      0.1,
+      0.07,
+      0.9,
+      0.3
+     ],
+     "color": "#f1ead2"
+    }
+   ]
+  },
+  "hydro_tank": {
+   "size": [
+    470,
+    309
+   ],
+   "style": "print",
+   "lines": [
+    {
+     "text": "培養槽",
+     "en": "culture tank",
+     "dir": "h",
+     "box": [
+      0.07,
+      0.3,
+      0.58,
+      0.7
+     ],
+     "color": "#ffd27a"
+    }
+   ]
+  },
+  "lab_bio": {
+   "size": [
+    364,
+    470
+   ],
+   "style": "print",
+   "lines": [
+    {
+     "text": "感染注意",
+     "en": "infection hazard, take care",
+     "dir": "h",
+     "box": [
+      0.1,
+      0.05,
+      0.9,
+      0.18
+     ],
+     "color": "#b8322a"
+    }
+   ]
+  },
+  "lab_clean": {
+   "size": [
+    470,
+    211
+   ],
+   "style": "print",
+   "lines": [
+    {
+     "text": "清潔区域",
+     "en": "clean area",
+     "dir": "h",
+     "box": [
+      0.1,
+      0.26,
+      0.9,
+      0.74
+     ],
+     "color": "#2a6b4f"
+    }
+   ]
+  },
+  "lab_screen": {
+   "size": [
+    470,
+    373
+   ],
+   "style": "screen",
+   "lines": [
+    {
+     "text": "冷凍保存",
+     "en": "cryopreservation",
+     "dir": "h",
+     "box": [
+      0.14,
+      0.05,
+      0.86,
+      0.19
+     ],
+     "color": "#9be7ff"
+    }
+   ]
+  },
+  "screen_core": {
+   "size": [
+    470,
+    324
+   ],
+   "style": "screen",
+   "lines": [
+    {
+     "text": "炉心温度",
+     "en": "core temperature",
+     "dir": "h",
+     "box": [
+      0.14,
+      0.05,
+      0.86,
+      0.19
+     ],
+     "color": "#ffb43a"
+    }
+   ]
+  },
+  "stencil": {
+   "size": [
+    470,
+    263
+   ],
+   "style": "print",
+   "lines": [
+    {
+     "text": "整備区画",
+     "en": "maintenance section",
+     "dir": "h",
+     "box": [
+      0.1,
+      0.28,
+      0.9,
+      0.72
+     ],
+     "color": "#e8c547"
+    }
+   ]
+  },
+  "hazard": {
+   "size": [
+    470,
+    118
+   ],
+   "style": "print",
+   "lines": [
+    {
+     "text": "危険",
+     "en": "danger",
+     "dir": "h",
+     "box": [
+      0.3,
+      0.14,
+      0.7,
+      0.86
+     ],
+     "color": "#141414"
+    }
+   ]
   }
+ },
+ "standins": {}
 }
