@@ -1,0 +1,3 @@
+# Original files our tools rebuild byte for byte because the game code reads them as an interface.
+# <sha> <path> <reason>
+cce7aa669f640c5eff649e04d343d50370cb2d1f public/assets/atlas/faces.json HUD face frame-index table (cell 256, 8 columns, idle/hurt/low/grin frame numbers) that src/render/assets.ts loads for the HUD; no art
