@@ -390,6 +390,18 @@
   "sha": "c8409cd8330f054f9f9cc9204f7a72273953db05",
   "source": "codex-image"
  },
+ "art/decals/decal_stain_dry.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "﻿Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: One clearly visible but soft dried salt-water stain, a single continuous irregular pale ring or tide-mark patch covering roughly 60-70% of the square canvas. Give it a crusty white-grey salt edge and a faint translucent pale fill inside, with soft broken painterly edges, subtle grain, and enough broad continuous coverage to remain legible when displayed at 55% opacity. This is dry mineral salt residue, not ice or snow: absolutely no snowflakes, star shapes, crystals, frost motifs, sparkles, plants or isolated ornaments. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "64a875bee22f133c7fa441cc4160d4f00d40badb",
+  "source": "codex-image"
+ },
  "art/decals/decal_stain_oil.png": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
@@ -570,12 +582,12 @@
  },
  "public/assets/atlas/floor_decals.json": {
   "created": "2026-12-11",
-  "sha": "654cf82d6011d09b3cf4f731d461ce6173b5360c",
+  "sha": "902d21fa4280e31c6e1f98928d5d0a5c0e6cb59e",
   "source": "tools/atlas/floor_decals.py"
  },
  "public/assets/atlas/floor_decals.webp": {
   "created": "2026-12-11",
-  "notes": "decals painted by Codex GPT Image, cropped and packed in code; faint stand-ins for stain_dry",
+  "notes": "decals painted by Codex GPT Image, cropped and packed in code",
   "refs": [
    "art/decals/decal_arrow.png",
    "art/decals/decal_crack_a.png",
@@ -588,15 +600,16 @@
    "art/decals/decal_oil_splat.png",
    "art/decals/decal_scorch.png",
    "art/decals/decal_spill.png",
+   "art/decals/decal_stain_dry.png",
    "art/decals/decal_stain_oil.png",
    "art/decals/decal_stain_rust.png"
   ],
-  "sha": "6a14abf0ad54ce96b41e425fd795c38d3b5eb4f5",
+  "sha": "efe1ad060de7f05ce2076fa3974d86692272f1c7",
   "source": "composite:tools/atlas/floor_decals.py"
  },
  "public/assets/atlas/floor_decals@half.webp": {
   "created": "2026-12-11",
-  "notes": "decals painted by Codex GPT Image, cropped and packed in code; faint stand-ins for stain_dry",
+  "notes": "decals painted by Codex GPT Image, cropped and packed in code",
   "refs": [
    "art/decals/decal_arrow.png",
    "art/decals/decal_crack_a.png",
@@ -609,10 +622,11 @@
    "art/decals/decal_oil_splat.png",
    "art/decals/decal_scorch.png",
    "art/decals/decal_spill.png",
+   "art/decals/decal_stain_dry.png",
    "art/decals/decal_stain_oil.png",
    "art/decals/decal_stain_rust.png"
   ],
-  "sha": "c5f66ef8ea94da4d4307685e1256bcd782adeda0",
+  "sha": "88edbe21165d84cca3a1648e756f941ef33328d9",
   "source": "composite:tools/atlas/floor_decals.py"
  },
  "public/assets/atlas/world.json": {
