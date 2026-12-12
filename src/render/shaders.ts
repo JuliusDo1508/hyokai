@@ -46,13 +46,14 @@ vec3 applyFog(vec3 col, vec3 p) {
 
 /**
  * Actors (hero, foes, lit sprites) under the dungeon mood. uActorK is 1 / the mood's exposure (1 when
- * the mood is off, which leaves actorTone a no-op); uLmActor undoes the mood's lamp-pool boost, which is
- * baked into uLight for the floor's sake. Sample the lightmap as lm.rgb * uLmActor, light the paint
- * without uActorK, then pass the lit colour through actorTone.
+ * the mood is off, which leaves actorTone a no-op). uLmActor and uAmbActor undo the mood's lamp-pool
+ * boost (baked into uLight) and its dimmer ambient, both meant for the floor. Light the paint with
+ * lm.rgb * uLmActor and uAmbient * uAmbActor, without uActorK, then pass the lit colour through actorTone.
  */
 export const ACTOR_TONE = `
 uniform float uActorK;
 uniform float uLmActor;
+uniform float uAmbActor;
 vec3 actorTone(vec3 c) {
   if (uActorK <= 1.0) return c;
   float pk = max(c.r, max(c.g, c.b));
@@ -712,7 +713,7 @@ void main() {
   if (vFx.w > 0.5) {
     vec4 lm = texture(uLight, vWorld.xz / uLmSize);
     float ground = mix(0.68, 1.0, smoothstep(0.0, 0.45, vWorld.y));
-    vec3 light = band(lm.rgb * uLmActor * 1.15 + uAmbient * 1.2) * ground;
+    vec3 light = band(lm.rgb * uLmActor * 1.15 + uAmbient * uAmbActor * 1.2) * ground;
     vec3 V = normalize(cameraPosition - vWorld);
     light += dynLight(vWorld, normalize(V + vec3(0.0, 0.3, 0.0)), 0.25);
     light = max(light, vec3(uMinLight));

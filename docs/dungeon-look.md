@@ -122,8 +122,8 @@ No new images. The top-down floor is mostly procedural, with the zone texture ad
 - Actors (hero, foes, lit sprites) keep their old brightness while the world around them is darker,
   so contrast improves (`fight-*-after.jpg`). `actorTone()` (`ACTOR_TONE` in `shaders.ts`) does it,
   with `uActorK` = 1/expo, capped at 1.25:
-  - Actors sample the lightmap without the pool boost (`uLmActor` = 1/pool), because that boost is
-    for the floor.
+  - Actors light themselves without the pool boost (`uLmActor` = 1/pool) or the dimmer ambient
+    (`uAmbActor` = 1/amb), because both are for the floor.
   - A soft ceiling scales all three channels together above a peak of 0.75 (the peak tends to 1.05).
   - The lift is 1/expo where the post pass applies the exposure, and fades to 1 where it spares the
     pixel (peak 0.8…1.6).

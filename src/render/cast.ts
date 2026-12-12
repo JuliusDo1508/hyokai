@@ -67,7 +67,7 @@ void main() {
     vec3 N = normalize(vNormal);
     vec4 lm = texture(uLight, vWorld.xz / uLmSize);
     float sh = keyShadow(vWorld, N);
-    vec3 light = max(band(lm.rgb * uLmActor * 1.15 * mix(uShadowK, 1.0, sh) + uAmbient * 1.2), vec3(uMinLight)) * uGain;
+    vec3 light = max(band(lm.rgb * uLmActor * 1.15 * mix(uShadowK, 1.0, sh) + uAmbient * uAmbActor * 1.2), vec3(uMinLight)) * uGain;
     float lit = smoothstep(-0.03, 0.05, dot(N, uKey)) * smoothstep(0.35, 0.65, sh);
     col = alb * light * mix(vec3(0.46, 0.46, 0.6), vec3(1.0), lit);
     if (vCol.a < 0.9) {
