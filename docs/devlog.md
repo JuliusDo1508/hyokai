@@ -63,3 +63,39 @@ Prompts and costs live in `tools/provenance.json`; this file is the story.
   - Gemini 4 Hydrogen sometimes answers "high demand" (503), so calls retry with a growing wait.
   - With ffmpeg's default (RMS) silence detection, a quiet test tone counted as silence and was cut
     to nothing. Peak detection fixed it.
+
+## 2026-12-12 · Touch controls that never get lost
+
+- **The bug, in the original:** on a phone, any key press (a Bluetooth keyboard, say) or a gamepad
+  switched the game to "mouse" mode and hid the touch buttons. The hidden layer could no longer feel
+  the touch that should bring it back, so touch stayed gone until a reload. A touchscreen laptop
+  never got touch controls at all.
+- **A second trap:** after a tap, browsers fire a fake mouse click for older websites. That fake
+  click flipped the game back to mouse mode.
+- **The fix:** a small `DeviceTracker` (`src/input/device.ts`) now makes the decision. Every touch
+  anywhere on the page reports to it first, through a window-level listener, so touch always wins
+  the controls back. Mouse clicks within 0.8 s of a touch are ignored as fake.
+- **Tests:** the project's first TypeScript tests, run with `npm test` using Node's built-in test
+  runner (no new packages).
+- **Browser check:** start with the keyboard, touch, press a key, pause and resume, touch again. The
+  touch buttons came back every time.
+
+## 2026-12-12 · Look lock: 19 concept paintings in one sitting
+
+- **How:** Codex agents, started from Claude through Orca, each with its own brief. Four ran in
+  parallel: the hero, zones A, zones B and the key enemies. A fifth did the enemy line-ups and a
+  sixth retook the faces. All images use the built-in GPT Image on the ChatGPT plan, so there was
+  no API charge. Every exact prompt is saved in provenance.
+- **Hero:** a model sheet (front, three-quarter and back) and four HUD expressions.
+  - The first face sheet made MIO look like a boy. A retake spelled out a 90s-anime heroine (softer
+    jaw, lashes, bob haircut) and fixed it.
+- **Zones:** six top-down keyframes, all at the game's camera angle. Lighting moves from amber
+  lanterns, through ice and kelp-green, to the orange vents at the core.
+- **Enemies:** all 16, each built around the fixed list of moving parts the game expects. A
+  diving-suit android guard, a saw crab, a manta drone, a pufferfish bomb, an anglerfish mech, a
+  jellyfish-geisha android and the kraken queen boss, among others.
+  - One rule keeps them readable from above: enemies glow coral-red, and teal belongs to the hero.
+- **Weapons:** a harpoon pistol, a needle SMG, a frost scatter gun and a coil lance.
+  - A retake to fix their relative lengths was blocked by the image tool's moderation, so the first
+    sheet stays.
+- **The whole look on one page:** `art/concept/look_board_v1.png`.

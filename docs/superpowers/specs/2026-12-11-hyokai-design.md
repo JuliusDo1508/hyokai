@@ -196,6 +196,63 @@ I read `rig()` and the touch toggle myself. The rest comes from the code survey.
     - PWA and fullscreen need HTTPS, which the LAN server isn't. Use private Pages if the plan
       allows it, otherwise a free Cloudflare quick tunnel (asking before installing `cloudflared`).
 
+## Look lock (Phase 2, 2026-12-12)
+
+The look is locked. Julius delegated the picks ("you decide").
+- **Board:** `art/concept/look_board_v1.png`.
+- **Sources:** every concept is in `art/concept/` and in provenance.
+
+**Colour rules**
+- **Hero:** navy suit, teal glow, orange squid hat. **Teal is hers alone.**
+- **Enemies:** weathered off-white and rust-red enamel, gunmetal joints, barnacles and frost.
+  - They glow hot **coral-red**, never teal.
+- **World:** cold blue and teal, with one warm or toxic accent per zone.
+
+**Hero**
+- `hero_sheet_v2.png`: front, three-quarter and back views. The model is built from this.
+- `hero_faces_v2.png`: four expressions for the HUD portrait atlas. v2 was picked because it reads
+  as a young woman.
+
+**Weapons** (`guns_v1.png`)
+
+| gun | design |
+|---|---|
+| hornet | harpoon pistol |
+| kestrel | needle SMG with a teal dart drum |
+| breaker | frost-finned double-bore scatter gun |
+| lance | coil lance with three copper rings |
+
+The lengths on the sheet are loose. The models keep the `HOLD` grip and muzzle points.
+
+**Zones** (`zone_<key>_v1.png`): each keyframe guides that zone's 13 texture layers, props and lights.
+- **market:** amber lanterns in teal fog, tarp stalls, fish crates, arcing puddles.
+- **transit:** platform with a yellow line, frozen rails, a pressure window onto the deep sea.
+- **servers:** racks encased in ice, a red torii shrine alcove.
+- **hydro:** green kelp tanks, gold lamps, floor channels.
+- **labs:** cryo pods, surgical lamps, frost over white tile.
+- **core:** basalt floor, orange hydrothermal vents, black smokers, reactor.
+
+**Enemies**: each design is built around the fixed part list for its kind.
+
+| kind | design | sheet |
+|---|---|---|
+| warden | hard-hat diving-suit android, rifle | `foe_warden_v1` |
+| skitter | crab drone with a front circular saw | `foe_skitter_v1` |
+| kite | manta drone with wingtip rotors, gun pod | `foe_kite_v1` |
+| matriarch | kraken queen: android torso, 8 tentacles (the sheet shows 6; the part list rules), cable hair, 3 pod-arm pairs | `foe_matriarch_v1` |
+| gnat | flying-fish drone | lineup a |
+| tick | pufferfish bomb on 6 crab legs with a warning lamp | lineup a |
+| spindle | floating urchin, collar ring, 3 claw arms | lineup a |
+| ram | monowheel ice-sled with ram teeth | lineup a |
+| doll | jellyfish-geisha android with a translucent 6-panel bell skirt | lineup b |
+| bulwark | riot diver with a submarine-hatch shield and arm cannon | lineup b |
+| lancer | narwhal-horn sniper diver with a harpoon rifle | lineup b |
+| sentry | lighthouse turret with two barrels | lineup b |
+| ox | anglerfish mech: inner and outer jaw, lure lamp, cannon arm | lineup c |
+| mortar | sea-spider walker with a mortar tube | lineup c |
+| auger | drill-nose lobster burrower | lineup c |
+| brood | clam-shell tracked carrier that releases the gnats | lineup c |
+
 ## Phases and checkpoints (Julius approves before each paid phase)
 0. **Setup ($0).**
    - Shallow-clone into `D:\Claude\Browser Game\1st game`, start fresh git history, run
