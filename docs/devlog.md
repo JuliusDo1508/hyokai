@@ -145,3 +145,26 @@ Prompts and costs live in `tools/provenance.json`; this file is the story.
   - Codex hit its plan's usage limit for a few hours. Nothing was bought; the workers resume after
     the reset.
 - **Code-drawn UI:** new implant icons (sea-themed line art) and favicons from the HYŌKAI emblem.
+
+## 2026-12-12 · Floor 1 slice, part 2: the market comes together
+
+- **Hero v1:** a Codex agent detailed MIO's Blender script from the concept sheets: harness,
+  regulator, twin tanks, teal piping, a squid-face hat with big eyes and four distinct gun shapes.
+  The moving parts kept the same names and joints, so the game's pose code didn't change.
+- **Props:** 8 painted textures (crates, boxes, drums, vending machines, console, lockers, metal).
+- **Signs:** 8 painted blank boards. The Japanese text is set in code, then fitted inside each
+  board's painted frame or screen.
+- **Floor decals:** all 14, from cracks and salt stains to drains and fish-market litter.
+  - The hazard stripes came back as a square. Cutting one band from it beat repeating it, which
+    left seams.
+  - One salt stain came out as a few specks and needed a retake.
+- **Title screen:** MIO on an icy catwalk above the sunken city, with the kraken queen's red
+  lights deep below. The left side stays dark for the menu.
+- **Ability icons:** EEL, FLARE, ABYSS and the dodge roll.
+- **Link-preview card:** drawn in code from the title art with the game's own fonts.
+- **Audio check:** Gemini flagged 16 of 58 sound effects, among them a gunshot that was a human
+  sigh and a footstep that sounded wet. One retake each fixed 11; for the other 5 the better take
+  was kept. One robot-alert retake even had a voice saying "Intruder", so the first take stayed.
+- **Ship check:** one false alarm. A 200-byte table of frame numbers has to match the original,
+  because the game code reads it. It is now listed as an exception with its reason, instead of
+  being reformatted to slip past the check.
