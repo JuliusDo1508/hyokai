@@ -25,7 +25,7 @@ interface Train {
   t: number;
   dir: 1 | -1;
   head: number;
-  hitPlayer: boolean;
+  hitPlayer: number;
   hit: Set<Foe>;
   fxT: number;
 }
@@ -41,14 +41,14 @@ export class Hazards {
   private vents: VentState[];
 
   constructor(private readonly g: Game) {
-    this.trains = g.plan.tracks.map((tr, i) => ({ tr, state: Run.Wait, t: 2.4 + ((i * 0.618) % 1) * 3, dir: i % 2 ? -1 : 1, head: 0, hitPlayer: false, hit: new Set<Foe>(), fxT: 0 }));
+    this.trains = g.plan.tracks.map((tr, i) => ({ tr, state: Run.Wait, t: 2.4 + ((i * 0.618) % 1) * 3, dir: i % 2 ? -1 : 1, head: 0, hitPlayer: 0, hit: new Set<Foe>(), fxT: 0 }));
     this.vents = g.plan.vents.map((v) => ({ v, t: v.phase * (VENT_CYCLE - VENT_WARN - 0.2), armed: false }));
   }
 
   /** a room's hazards only run while someone is there to be hurt by them */
   private live(room: number) {
     const g = this.g;
-    return g.plan.rooms[room].state === 'locked' || g.level.regionAt(g.player.x, g.player.z) === room;
+    return g.plan.rooms[room].state === 'locked' || g.players.some(p => p.alive && g.level.regionAt(p.x, p.z) === room);
   }
 
   update(dt: number) {
@@ -77,7 +77,7 @@ export class Hazards {
         if (T.t < TRAIN_WARN) continue;
         T.state = Run.Go;
         T.head = T.dir > 0 ? tr.a0 : tr.a1;
-        T.hitPlayer = false;
+        T.hitPlayer = 0;
         T.hit.clear();
         g.sfx('ram_rev', mx, mz, 1);
         g.sfx('quake', mx, mz, 0.7);
@@ -102,9 +102,10 @@ export class Hazards {
       };
       const kx = x ? T.dir : 0;
       const kz = x ? 0 : T.dir;
-      if (!T.hitPlayer && p.alive && !g.pGhost && on(p.x, p.z, 0.3)) {
-        T.hitPlayer = true;
-        g.hurtPlayer(24 + g.depth * 2, p.x - kx * 3, p.z - kz * 3);
+      for (const p of g.players) {
+        if ((T.hitPlayer & (1 << p.slot)) || !p.alive || p.ghostT > 0 || !on(p.x, p.z, 0.3)) continue;
+        T.hitPlayer |= 1 << p.slot;
+        g.hurtPlayer(24 + g.depth * 2, p.x - kx * 3, p.z - kz * 3, p);
         p.vx += kx * 9;
         p.vz += kz * 9;
         g.fx.shake(0.014, 0.4);

@@ -224,7 +224,7 @@ export class Game implements FoeWorld {
   breakage!: Breakage;
   private timers: { t: number; fn: () => void }[] = [];
   readonly warns: { x: number; z: number; r: number; t: number; life: number; kind: 'strike' | 'fire' }[] = [];
-  private quakes: { x: number; z: number; t: number; max: number; dmg: number; hit: boolean; spokes: number[]; next: number[] }[] = [];
+  private quakes: { x: number; z: number; t: number; max: number; dmg: number; hit: number; spokes: number[]; next: number[] }[] = [];
   readonly flares: { owner: Player; x: number; y: number; z: number; vx: number; vy: number; vz: number; t: number }[] = [];
   chain = 0;
   chainT = 0;
@@ -306,6 +306,7 @@ export class Game implements FoeWorld {
     return this.td ? TD_REACH : 1;
   }
   inView(x: number, z: number) {
+    if (this.player !== this.local) return Math.abs(this.px - x) < 9 && Math.abs(this.pz - z) < 7;
     return this.td ? this.td.inView(x, z) : true;
   }
 
@@ -321,16 +322,15 @@ export class Game implements FoeWorld {
 
   private bulletWorld: BulletWorld = {
     level: null as unknown as Level,
-    px: 0,
-    pz: 0,
-    hittable: false,
-    hitPlayer: (b: Bullet) => {
+    targets: [],
+    nearest: (x, z) => this.nearest(x, z),
+    hitPlayer: (b, player) => this.asPlayer(player, () => {
       if (this.player.graceT > 0) return;
       this.hurtPlayer(b.dmg, b.x - b.vx, b.z - b.vz);
       this.player.graceT = 0.22;
       const c = BULLET_COLORS[b.color];
       this.fx.flash(b.x, b.y, b.z, c[0] * 0.6, c[1] * 0.6, c[2] * 0.6, 2.5, 0.1);
-    },
+    }),
     impact: (b: Bullet, x: number, y: number, z: number) => {
       if (this.theme.key === 'servers') this.breakage.blast(x, y, z, 0.75, b.dmg * 2.4, 3, 'rack');
       if (this.impactsThisFrame > 6) return;
@@ -347,7 +347,7 @@ export class Game implements FoeWorld {
         this.sfx('explode_small', x, z, 0.6);
       }
       this.breakage.blast(x, 0.4, z, 1.0, 60, 5);
-      if (this.bulletWorld.hittable && Math.hypot(x - p.x, z - p.z) < 1.5) this.hurtPlayer(b.dmg, x, z);
+      for (const target of this.bulletWorld.targets) if (Math.hypot(x - target.x, z - target.z) < 1.5) this.hurtPlayer(b.dmg, x, z, target);
     },
   };
 
@@ -357,8 +357,12 @@ export class Game implements FoeWorld {
     if (this.marks.length < 16) this.marks.push({ key, x, z, k });
   }
 
-  hurtPlayer(dmg: number, fromX: number, fromZ: number) {
-    const p = this.player;
+  private hurtWithin(x: number, z: number, radius: number, damage: number) {
+    for (const p of this.players) if (Math.hypot(p.x - x, p.z - z) < radius) this.hurtPlayer(damage, x, z, p);
+  }
+
+  hurtPlayer(dmg: number, fromX: number, fromZ: number, p = this.player): void {
+    if (p !== this.player) return this.asPlayer(p, () => this.hurtPlayer(dmg, fromX, fromZ));
     if (!p.alive || this.mode !== 'play') return;
     if (p.ghostT > 0) return;
     const hp0 = p.hp;
@@ -471,8 +475,7 @@ export class Game implements FoeWorld {
     this.fx.dust(x, z, 10, 0.55, 3.2);
     this.fx.scar(x, z, 1.8, CRATER, [0.5, 0.3, 0.2], 0.6, 0.5);
     this.sfx('auger_burst', x, z, 1);
-    const p = this.player;
-    if (Math.hypot(p.x - x, p.z - z) < 1.5) this.hurtPlayer(dmg, x, z);
+    this.hurtWithin(x, z, 1.5, dmg);
     this.breakage.blast(x, 0.4, z, 1.3, 110, 5);
   }
 
@@ -633,7 +636,7 @@ export class Game implements FoeWorld {
     this.fx.update(wdt);
     this.updateFlicker();
     this.checkLift();
-    this.markSeen();
+    for (const diver of this.players) this.asPlayer(diver, () => this.markSeen());
     this.briefT -= dt;
     if (this.briefT <= 0 && p.alive && this.mode === 'play') {
       this.briefT = 0.3;
@@ -1246,8 +1249,7 @@ export class Game implements FoeWorld {
       this.fx.flash(p.x, 0.9, p.z, 0.4, 1.3, 0.6, 5, 0.35);
       this.fx.glitch(p.x, p.z, 1.4, [0.5, 1.4, 0.7], 0.5);
       near(3.2, (f) => f.stun(1.5));
-      const pl = this.player;
-      if (pl.alive && Math.hypot(pl.x - p.x, pl.z - p.z) < 3.4) {
+      for (const pl of this.players) if (pl.alive && Math.hypot(pl.x - p.x, pl.z - p.z) < 3.4) {
         const got = Math.round(pl.heal(10));
         if (got > 0) {
           this.events.push({ type: 'pickup', text: `+${got} NUTRIENT GEL` });
@@ -1343,15 +1345,14 @@ export class Game implements FoeWorld {
         if (f.damage(this, o.dmg * (1 - (d / reach) * 0.5), dx / l, dz / l)) this.onKill(f, true);
       }
     }
-    if (o.rin && p.alive && Math.hypot(p.x - x, p.z - z) < o.r * 0.85) this.hurtPlayer(o.rin, x, z);
+    if (o.rin) this.hurtWithin(x, z, o.r * 0.85, o.rin);
     this.breakage.blast(x, y, z, o.r * 1.1, o.props ?? Math.max(25, o.dmg), 5 + o.r * 2.5);
   }
 
   strike(x: number, z: number, rin: number, foes = 90, boss = false) {
     this.fx.strike(x, z);
     this.sfxGap('thunder', x, z, 1, 0.08);
-    const p = this.player;
-    if (rin > 0 && Math.hypot(p.x - x, p.z - z) < 1.35) this.hurtPlayer(rin, x, z);
+    if (rin > 0) this.hurtWithin(x, z, 1.35, rin);
     if (foes > 0) {
       for (const f of this.foes) {
         if (!f.alive || f.hidden || (f.kind === 'matriarch' && !boss)) continue;
@@ -1367,8 +1368,7 @@ export class Game implements FoeWorld {
   erupt(x: number, z: number, dmg: number) {
     this.fx.explode(x, 0.1, z, { r: 0.8, burn: 2.4, foes: false, shake: 0 });
     this.sfxGap('fire_burst', x, z, 0.7, 0.1);
-    const p = this.player;
-    if (Math.hypot(p.x - x, p.z - z) < 1.0) this.hurtPlayer(dmg, x, z);
+    this.hurtWithin(x, z, 1.0, dmg);
     this.breakage.blast(x, 0.4, z, 0.9, 70, 4);
   }
 
@@ -1379,7 +1379,7 @@ export class Game implements FoeWorld {
     const spokes: number[] = [];
     const n = 8;
     for (let i = 0; i < n; i++) spokes.push((i / n) * Math.PI * 2 + Math.random() * 0.5);
-    this.quakes.push({ x, z, t: 0, max: r, dmg, hit: false, spokes, next: spokes.map(() => 2.6 + Math.random() * 0.6) });
+    this.quakes.push({ x, z, t: 0, max: r, dmg, hit: 0, spokes, next: spokes.map(() => 2.6 + Math.random() * 0.6) });
   }
 
   private muzzlePoint() {
@@ -1662,7 +1662,7 @@ export class Game implements FoeWorld {
           if (!o.alive || o.hidden || o.def.fly) continue;
           if (Math.hypot(o.x - f.x, o.z - f.z) < f.r + o.radius * 0.5 && o.damage(this, 6, 0, 0)) this.onKill(o, true);
         }
-      } else if (Math.hypot(p.x - f.x, p.z - f.z) < f.r * 0.9) this.hurtPlayer(5, f.x, f.z);
+      } else this.hurtWithin(f.x, f.z, f.r * 0.9, 5);
     }
     for (let qi = this.quakes.length - 1; qi >= 0; qi--) {
       const q = this.quakes[qi];
@@ -1685,10 +1685,13 @@ export class Game implements FoeWorld {
         }
       }
       this.breakage.ring(q.x, q.z, r0, r1, 240, 7);
-      const pd = Math.hypot(p.x - q.x, p.z - q.z);
-      if (!q.hit && r1 < q.max && Math.abs(pd - r1) < 0.8) {
-        q.hit = true;
-        this.hurtPlayer(q.dmg, q.x, q.z);
+      for (const diver of this.players) {
+        const pd = Math.hypot(diver.x - q.x, diver.z - q.z);
+        const bit = 1 << diver.slot;
+        if (!(q.hit & bit) && r1 < q.max && Math.abs(pd - r1) < 0.8) {
+          q.hit |= bit;
+          this.hurtPlayer(q.dmg, q.x, q.z, diver);
+        }
       }
       if (r1 > q.max + 1) this.quakes.splice(qi, 1);
     }
@@ -1734,13 +1737,13 @@ export class Game implements FoeWorld {
   }
 
   private updateDoors(dt: number) {
-    const p = this.player;
+    const nearPlayer = (x: number, z: number, r: number) => this.players.some(p => (p.alive || this.players.length === 1) && Math.hypot(p.x - x, p.z - z) < r);
     for (const dd of this.plan.doors) {
       const d = dd as Door & { lift?: string };
       if (d.lift === 'start') {
         const sx = d.cx * CELL + CELL / 2;
         const sz = d.cz * CELL + CELL / 2;
-        if (!this.startShut && this.floorT > 2.5 && Math.hypot(p.x - sx, p.z - sz) > 2.6) this.startShut = true;
+        if (!this.startShut && this.floorT > 2.5 && this.players.every(p => !p.alive || Math.hypot(p.x - sx, p.z - sz) > 2.6)) this.startShut = true;
         if (!this.startShut && this.floorT > 0.45) {
           if (d.open === 0) this.sfx('door_open', sx, sz, 0.8);
           d.open = Math.min(1, d.open + dt * 2.2);
@@ -1752,7 +1755,7 @@ export class Game implements FoeWorld {
       }
       const mx = d.cx * CELL + CELL / 2;
       const mz = d.cz * CELL + CELL / 2;
-      let near = !d.locked && Math.hypot(p.x - mx, p.z - mz) < 3.0 && this.mode !== 'lift';
+      let near = !d.locked && nearPlayer(mx, mz, 3.0) && this.mode !== 'lift';
       if (!near && !d.locked) {
         for (const f of this.foes) {
           if (f.awake && f.alive && Math.abs(f.x - mx) < 2.2 && Math.abs(f.z - mz) < 2.2) {
@@ -1768,7 +1771,7 @@ export class Game implements FoeWorld {
         if (d.open === 0) this.sfx('door_open', mx, mz, 0.8);
         d.open = Math.min(1, d.open + dt * 2.6);
       } else if (want === 0 && d.open > 0) {
-        const blocked = Math.hypot(p.x - mx, p.z - mz) < 1.7 && !d.locked;
+        const blocked = nearPlayer(mx, mz, 1.7) && !d.locked;
         if (!blocked) d.open = Math.max(0, d.open - dt * (d.locked ? 5 : 2.8));
       }
     }
@@ -1806,8 +1809,8 @@ export class Game implements FoeWorld {
   }
 
   private inHold(room: Room) {
-    const p = this.player;
-    return !!room.hold && p.alive && Math.hypot(p.x - room.hold.x, p.z - room.hold.z) < HOLD_R;
+    const h = room.hold;
+    return !!h && this.players.some(p => p.alive && Math.hypot(p.x - h.x, p.z - h.z) < HOLD_R);
   }
 
   /** A room held rather than cleared: it charges while the player stands by the machine, and more keep coming until it is done. */
@@ -1853,7 +1856,7 @@ export class Game implements FoeWorld {
     this.clearRoom(room);
   }
 
-  private updateRooms(dt: number) {
+  private enterRoom() {
     const p = this.player;
     const rid = this.level.regionAt(p.x, p.z);
     if (rid >= 0 && this.mode === 'play') {
@@ -1863,6 +1866,12 @@ export class Game implements FoeWorld {
         this.greeted.add(rid);
         this.events.push({ type: 'banner', title: 'SAFE ROOM', tone: 'ok', sub: 'RESUPPLY' });
       }
+    }
+  }
+
+  private updateRooms(dt: number) {
+    for (const diver of this.players) {
+      if (diver.alive) this.asPlayer(diver, () => this.enterRoom());
     }
     for (const room of this.plan.rooms) {
       if (room.state !== 'locked') continue;
@@ -2172,13 +2181,13 @@ export class Game implements FoeWorld {
   }
 
   private updateBullets(dt: number) {
-    const p = this.player;
     const bw = this.bulletWorld;
     bw.level = this.level;
-    bw.px = p.x;
-    bw.pz = p.z;
-    bw.hittable = p.alive && this.mode === 'play' && p.ghostT <= 0;
-    this.player.graceT -= dt;
+    bw.targets.length = 0;
+    for (const p of this.players) {
+      p.graceT -= dt;
+      if (p.alive && this.mode === 'play' && p.ghostT <= 0) bw.targets.push(p);
+    }
     this.impactsThisFrame = 0;
     this.bullets.update(dt, bw);
   }

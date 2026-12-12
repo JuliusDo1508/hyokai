@@ -1,4 +1,5 @@
 import { wrapAngle } from '../core/math';
+import type { Player } from './player';
 import type { Level } from '../world/level';
 
 export type BulletKind = 'orb' | 'bolt' | 'needle' | 'slug';
@@ -87,10 +88,9 @@ export interface Bullet {
 
 export interface BulletWorld {
   level: Level;
-  px: number;
-  pz: number;
-  hittable: boolean;
-  hitPlayer(b: Bullet): void;
+  targets: Player[];
+  nearest(x: number, z: number): Player;
+  hitPlayer(b: Bullet, player: Player): void;
   impact(b: Bullet, x: number, y: number, z: number): void;
   landed(b: Bullet, x: number, z: number): void;
 }
@@ -191,7 +191,8 @@ export class Bullets {
       }
       b.v = Math.min(b.maxV, Math.max(b.minV, b.v + b.accel * dt));
       if (b.home > 0 && b.age < b.homeFor) {
-        const want = Math.atan2(w.pz - b.z, w.px - b.x);
+        const target = w.nearest(b.x, b.z);
+        const want = Math.atan2(target.z - b.z, target.x - b.x);
         const d = wrapAngle(want - b.a);
         const m = b.home * dt;
         b.a += d > m ? m : d < -m ? -m : d;
@@ -225,21 +226,22 @@ export class Bullets {
           b.dead = true;
           break;
         }
-        if (w.hittable) {
+        for (const target of w.targets) {
           const ddx = nx - ox;
           const ddz = nz - oz;
           const l2 = ddx * ddx + ddz * ddz;
-          let t = l2 > 1e-10 ? ((w.px - ox) * ddx + (w.pz - oz) * ddz) / l2 : 0;
+          let t = l2 > 1e-10 ? ((target.x - ox) * ddx + (target.z - oz) * ddz) / l2 : 0;
           t = t < 0 ? 0 : t > 1 ? 1 : t;
-          const cx = ox + ddx * t - w.px;
-          const cz = oz + ddz * t - w.pz;
+          const cx = ox + ddx * t - target.x;
+          const cz = oz + ddz * t - target.z;
           const rr = HIT_R + b.r * 0.7;
           if (cx * cx + cz * cz < rr * rr) {
-            w.hitPlayer(b);
+            w.hitPlayer(b, target);
             b.dead = true;
             break;
           }
         }
+        if (b.dead) break;
         b.x = nx;
         b.z = nz;
       }
