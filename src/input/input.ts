@@ -10,7 +10,7 @@ export interface Settings {
   invertY: boolean;
   assist: boolean;
   autoFire: boolean;
-  quality: 'auto' | 'low' | 'high';
+  quality: 'auto' | 'lite' | 'low' | 'high';
   music: number;
   sfx: number;
   voice: number;
@@ -20,14 +20,14 @@ export const DEFAULTS: Settings = { sens: 1, touchSens: 1, padSens: 1, invertY: 
 
 export function loadSettings(): Settings {
   try {
-    return { ...DEFAULTS, ...JSON.parse(localStorage.getItem('hollowcore.settings') || '{}') };
+    return { ...DEFAULTS, ...JSON.parse(localStorage.getItem('hyokai.settings') || '{}') };
   } catch {
     return { ...DEFAULTS };
   }
 }
 export function saveSettings(s: Settings) {
   try {
-    localStorage.setItem('hollowcore.settings', JSON.stringify(s));
+    localStorage.setItem('hyokai.settings', JSON.stringify(s));
   } catch {
   }
 }
@@ -177,7 +177,7 @@ export class Input {
       b.innerHTML = abilityIcon(art);
       return b;
     };
-    this.spellBtns = { Arc: spell('tarc', 'ARC', 'arc'), Flare: spell('tflare', 'FLARE', 'flare'), Over: spell('tover', 'OVERDRIVE', 'od') };
+    this.spellBtns = { Arc: spell('tarc', 'EEL', 'arc'), Flare: spell('tflare', 'FLARE', 'flare'), Over: spell('tover', 'ABYSS', 'od') };
     const aimBase = document.createElement('div');
     aimBase.className = 'stick-base aim';
     const aimKnob = document.createElement('div');

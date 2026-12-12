@@ -74,9 +74,9 @@ export const PICK_TEXT: Record<PickupKind, string> = {
   ammoBullets: 'ROUNDS',
   ammoShells: 'SHELLS',
   ammoCells: 'CELLS',
-  wKestrel: 'KESTREL',
-  wBreaker: 'BREAKER',
-  wLance: 'LANCE',
+  wKestrel: 'NEEDLER',
+  wBreaker: 'ICEBREAKER',
+  wLance: 'COIL LANCE',
   pRapid: 'RAPID FIRE',
   pSpread: 'SPREAD SHOT',
   pVolt: 'VOLT ROUNDS',
@@ -1444,7 +1444,7 @@ export class Game implements FoeWorld {
     p.ghostT = Math.max(p.ghostT, 1.8);
     this.whiteFlash = 0.12;
     this.sfx('overdrive', undefined, undefined, 1);
-    this.events.push({ type: 'banner', title: 'OVERDRIVE', tone: 'ok' });
+    this.events.push({ type: 'banner', title: 'ABYSS', tone: 'ok' });
     for (const b of this.bullets.list) this.fx.sparks(b.x, b.y, b.z, 0, 1, 0, 2, 4);
     this.bullets.clear();
     this.fx.crawl(p.x, 0.05, p.z, 0.45, 1.7, 1.0, { get x() { return p.x; }, get z() { return p.z; }, alive: true });
@@ -1881,7 +1881,7 @@ export class Game implements FoeWorld {
     this.doorStamp++;
     for (const f of this.foes) if (f.room === room.id) f.wake(this, true);
     if (room.kind === 'boss') {
-      this.events.push({ type: 'banner', title: 'CORE GUARDIAN', tone: 'alert', sub: this.depth >= 9 ? 'THE MATRIARCH' : 'MATRIARCH ECHO' });
+      this.events.push({ type: 'banner', title: 'TRENCH GUARDIAN', tone: 'alert', sub: this.depth >= 9 ? 'THE KRAKEN QUEEN' : 'KRAKEN ECHO' });
       this.events.push({ type: 'boss', on: true });
       this.sfx('boss_wail', undefined, undefined, 0.9);
     } else {

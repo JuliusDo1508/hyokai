@@ -35,22 +35,22 @@ import { Renderer, type Quality } from './render/renderer';
 import { PROP_TEX } from './world/props';
 import { Hud } from './ui/hud';
 import { Screens } from './ui/screens';
+import { mountRotateHint } from './ui/rotate';
+import { qualityFor as presetQuality } from './render/quality';
 
 const params = new URLSearchParams(location.search);
 const CAST_MODELS = ['hero', 'warden', 'skitter', 'kite', 'doll', 'spindle', 'ox', 'matriarch', 'sentry', 'bulwark', 'mortar', 'gnat', 'lancer', 'tick', 'ram', 'auger', 'brood'];
 const PICKUP_MODELS = ['health', 'healthBig', 'armor', 'armorBig', 'ammoBullets', 'ammoShells', 'ammoCells', 'wKestrel', 'wBreaker', 'wLance'].map((k) => 'pk_' + k);
 const DEBUG = params.has('debug');
-const TOPDOWN = !params.has('fps');
+// HYŌKAI is top-down only: the original's first-person mode (?fps) and its gun-view atlases are not shipped.
+const TOPDOWN = true;
 let topDown: TopDown | null = null;
 if (DEBUG) forceZone(params.get('zone'));
 const settings = loadSettings();
 const coarse = matchMedia('(pointer: coarse)').matches;
 
 function qualityFor(s: Settings): Quality {
-  const low = s.quality === 'low' || (s.quality === 'auto' && coarse);
-  if (low) return { half: true, scale: 0.72, maxDpr: 2, reflections: true, reflScale: 0.35, msaa: 2 };
-  if (s.quality === 'high') return { half: false, scale: 1, maxDpr: 2, reflections: true, reflScale: 0.5, msaa: 4 };
-  return { half: false, scale: 1, maxDpr: 2, reflections: true, reflScale: 0.5, msaa: 4 };
+  return presetQuality(s.quality, coarse);
 }
 
 const canvas = document.getElementById('game') as HTMLCanvasElement;
@@ -58,7 +58,7 @@ let renderer: Renderer;
 try {
   renderer = new Renderer(canvas, qualityFor(settings));
 } catch (err) {
-  document.body.innerHTML = `<div style="padding:40px;font-family:monospace;color:#86ffbe">HOLLOWCORE needs WebGL2, which this browser could not start.<br><br>${String(err)}</div>`;
+  document.body.innerHTML = `<div style="padding:40px;font-family:monospace;color:#86ffbe">HYŌKAI needs WebGL2, which this browser could not start.<br><br>${String(err)}</div>`;
   throw err;
 }
 const quality = renderer.quality;
@@ -176,7 +176,8 @@ async function boot() {
   faces = f;
   if (hv) views.hornet = hv;
   if (TOPDOWN) {
-    const td = await loadTopDownAtlas(quality.half, atlas.pages.length);
+    // Optional: these flat sprites only stand in if a model fails to load, so a missing atlas must not stop boot
+    const td = await loadTopDownAtlas(quality.half, atlas.pages.length).catch(() => ({ pages: [], anims: {} }));
     tick('VIEW');
     topDown = new TopDown(td.anims);
     topDown.cam = renderer.camera;
@@ -357,6 +358,7 @@ screens.onSettings = (s) => {
 };
 
 input.onPause = () => pause();
+const rotateHint = mountRotateHint(); // before hudTouch(), which calls layout()
 if (DEBUG && params.has('touch')) input.device = 'touch';
 hudTouch();
 
@@ -371,6 +373,7 @@ function hudTouch() {
 
 function layout() {
   const up = input.device === 'touch' && window.innerHeight > window.innerWidth;
+  rotateHint.update(input.device);
   document.body.classList.toggle('upright', up);
   input.setUpright(up);
   hud?.setUpright(up);

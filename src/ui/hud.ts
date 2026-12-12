@@ -42,12 +42,12 @@ export class Hud {
       <div class="hud">
         <div class="where">
           <div class="floor num">B1</div>
-          <div class="zone"><span class="tag zname">DROWNED MARKET</span><span class="obj">FIND THE LIFT DOWN</span><span class="scoreline"><span class="tag">SCORE</span><span class="num score">000000</span></span></div>
+          <div class="zone"><span class="tag zname">SUNKEN FISH MARKET</span><span class="obj">FIND THE LIFT DOWN</span><span class="scoreline"><span class="tag">SCORE</span><span class="num score">000000</span></span></div>
         </div>
         <div class="panel radar"><canvas></canvas><span class="north">N</span></div>
         <div class="panel pausebtn"><i></i><i></i></div>
         <div class="lockinfo panel"></div>
-        <div class="bossbar"><div class="nm"><span class="tag bname">MATRIARCH ECHO</span><span class="tag bpct"></span></div><div class="track"><i></i></div></div>
+        <div class="bossbar"><div class="nm"><span class="tag bname">KRAKEN ECHO</span><span class="tag bpct"></span></div><div class="track"><i></i></div></div>
         <div class="vitals">
           <div class="panel portrait"><canvas width="160" height="160"></canvas></div>
           <div class="panel bars">
@@ -56,15 +56,15 @@ export class Hud {
             <div class="dashline"><span></span><span></span><span></span><span></span><span></span><span></span></div>
           </div>
           <div class="skills">
-            <div class="skill arc"><div class="ico">${abilityIcon('arc')}<b class="cdn"></b><span class="key">Q</span></div><span class="nm">ARC</span></div>
+            <div class="skill arc"><div class="ico">${abilityIcon('arc')}<b class="cdn"></b><span class="key">Q</span></div><span class="nm">EEL</span></div>
             <div class="skill flare"><div class="ico">${abilityIcon('flare')}<b class="cdn"></b><span class="key">E</span></div><span class="nm">FLARE</span></div>
-            <div class="skill od"><div class="ico">${abilityIcon('od')}<b class="cdn"></b><span class="key">F</span></div><span class="nm">OVERDRIVE</span></div>
+            <div class="skill od"><div class="ico">${abilityIcon('od')}<b class="cdn"></b><span class="key">F</span></div><span class="nm">ABYSS</span></div>
           </div>
         </div>
         <div class="chainbox"><span class="num cn">×2</span><span class="tag">CHAIN</span><div class="ct"><i></i></div></div>
         <div class="panel arms">
           <div class="boost"><span class="tag bn"></span><div class="bt"><i></i></div></div>
-          <div class="gun"><span class="idx">01</span><span class="name">HORNET</span></div>
+          <div class="gun"><span class="idx">01</span><span class="name">HARPOON</span></div>
           <div class="ammo"><span class="num mag">12</span><span class="num res">∞</span></div>
           <div class="reloading"></div>
           <div class="chips"></div>
@@ -309,7 +309,7 @@ export class Hud {
     if (big) {
       const k = Math.max(0, big.hp / big.maxHp);
       el.bossFill.style.width = `${k * 100}%`;
-      el.bossName.textContent = bossOn ? (g.depth >= FLOORS ? 'THE MATRIARCH' : 'MATRIARCH ECHO') : `CHAMPION  ${big.kind.toUpperCase()}`;
+      el.bossName.textContent = bossOn ? (g.depth >= FLOORS ? 'THE KRAKEN QUEEN' : 'KRAKEN ECHO') : `CHAMPION  ${big.kind.toUpperCase()}`;
       el.bossPct.textContent = `${Math.ceil(k * 100)}%`;
     }
     if (this.radioT > 0) {

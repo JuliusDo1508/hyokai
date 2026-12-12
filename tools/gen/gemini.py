@@ -9,6 +9,7 @@ reply:   steps[] -> the step with type "model_output" -> content[] blocks (text 
 from __future__ import annotations
 
 import base64
+import re
 import time
 from pathlib import Path
 
@@ -32,6 +33,12 @@ def inline(path: Path) -> dict:
     return {"type": mime.split("/")[0], "mime_type": mime, "data": base64.b64encode(path.read_bytes()).decode()}
 
 
+def _short_wait(reason: str, longest: float = 90) -> float | None:
+    """Seconds to wait for a per-minute rate limit ("Please retry in 53s"); None for quota or daily limits."""
+    m = re.search(r"retry in (\d+(?:\.\d+)?)s", reason)
+    return float(m.group(1)) + 1 if m and float(m.group(1)) <= longest else None
+
+
 def interact(model: str, blocks: list[dict], response_format: dict | None = None, timeout_s: float = 300) -> list[dict]:
     """Send one request; return the model_output content blocks, or raise ApiError with Google's reason."""
     body = {"model": model, "input": blocks}
@@ -40,9 +47,14 @@ def interact(model: str, blocks: list[dict], response_format: dict | None = None
     headers = {"x-goog-api-key": net.env_key("GEMINI_API_KEY"), "Content-Type": "application/json", "Api-Revision": API_REVISION}
     for attempt in range(ATTEMPTS):
         resp = requests.post(URL, headers=headers, json=body, timeout=timeout_s)
-        if resp.status_code not in TRANSIENT or attempt == ATTEMPTS - 1:
+        if attempt == ATTEMPTS - 1:
             break
-        time.sleep(5 * 2**attempt)
+        if resp.status_code in TRANSIENT:
+            time.sleep(5 * 2**attempt)
+        elif resp.status_code == 429 and (wait := _short_wait(net.reason(resp))) is not None:
+            time.sleep(wait)  # free tier: a few requests per minute; Google says how long to wait
+        else:
+            break
     if not resp.ok:
         raise ApiError(f"Gemini {model} {resp.status_code}: {net.reason(resp)}")
     data = resp.json()

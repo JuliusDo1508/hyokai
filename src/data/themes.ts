@@ -71,7 +71,7 @@ const S = (name: string, o: Partial<RoomStyle> & Pick<RoomStyle, 'props' | 'sign
 export const THEMES: Theme[] = [
   {
     key: 'market',
-    name: 'DROWNED MARKET',
+    name: 'SUNKEN FISH MARKET',
     dir: 'market',
     ceil: [5.5, 8.5],
     styles: [
@@ -93,7 +93,7 @@ export const THEMES: Theme[] = [
   },
   {
     key: 'transit',
-    name: 'RIVERGATE STATION',
+    name: 'ABYSSAL LINE',
     dir: 'transit',
     ceil: [5.0, 8.0],
     styles: [
@@ -115,7 +115,7 @@ export const THEMES: Theme[] = [
   },
   {
     key: 'servers',
-    name: 'SERVER CATACOMBS',
+    name: 'FROZEN ARCHIVE',
     dir: 'servers',
     ceil: [5.0, 7.5],
     styles: [
@@ -137,7 +137,7 @@ export const THEMES: Theme[] = [
   },
   {
     key: 'hydro',
-    name: 'HYDROPONIC VAULT',
+    name: 'KELP FARM VAULT',
     dir: 'hydro',
     ceil: [5.5, 8.5],
     styles: [
@@ -159,7 +159,7 @@ export const THEMES: Theme[] = [
   },
   {
     key: 'labs',
-    name: 'RESEARCH WARD B',
+    name: 'CRYO WARD',
     dir: 'labs',
     ceil: [4.6, 7.0],
     styles: [
@@ -181,7 +181,7 @@ export const THEMES: Theme[] = [
   },
   {
     key: 'core',
-    name: 'THE HOLLOW CORE',
+    name: 'THE TRENCH HEART',
     dir: 'core',
     ceil: [6.5, 10],
     styles: [

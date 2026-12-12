@@ -166,6 +166,25 @@ class RetryTest(TempRoot):
                 gemini.interact("m", [{"type": "text", "text": "x"}])
         self.assertEqual(post.call_count, gemini.ATTEMPTS)
 
+    def test_interact_waits_out_per_minute_rate_limits(self):
+        from tools.gen import gemini
+        slow = fake_response(429, {"error": {"message": "Rate limit exceeded (limit: 5 requests per minute on Free Tier). Please retry in 53s or upgrade."}})
+        good = fake_response(200, {"steps": [{"type": "model_output", "content": [{"type": "text", "text": "ok"}]}]})
+        with mock.patch("tools.gen.gemini.requests.post", side_effect=[slow, good]) as post, mock.patch("tools.gen.gemini.time.sleep") as sleep:
+            out = gemini.interact("m", [{"type": "text", "text": "x"}])
+        self.assertEqual(out, [{"type": "text", "text": "ok"}])
+        self.assertEqual(post.call_count, 2)
+        self.assertGreaterEqual(sleep.call_args[0][0], 53)
+
+    def test_interact_does_not_wait_out_long_limits(self):
+        from tools.gen import gemini
+        from tools.gen.net import ApiError
+        daily = fake_response(429, {"error": {"message": "Daily limit reached. Please retry in 41000s."}})
+        with mock.patch("tools.gen.gemini.requests.post", return_value=daily) as post, mock.patch("tools.gen.gemini.time.sleep"):
+            with self.assertRaises(ApiError):
+                gemini.interact("m", [{"type": "text", "text": "x"}])
+        self.assertEqual(post.call_count, 1)
+
     def test_interact_does_not_retry_quota_errors(self):
         from tools.gen import gemini
         from tools.gen.net import ApiError
@@ -177,6 +196,33 @@ class RetryTest(TempRoot):
 
 
 class ListenTest(TempRoot):
+    def test_listen_falls_back_when_a_model_hits_its_daily_cap(self):
+        from tools.gen import listen
+        from tools.gen.net import ApiError
+        clip = self.root / "c.mp3"
+        clip.write_bytes(b"ID3fake")
+        good = [{"type": "text", "text": '{"heard": "a thud", "ok": true, "issues": []}'}]
+        calls = []
+        def fake(model, blocks, fmt=None):
+            calls.append(model)
+            if model == listen.LISTEN_MODELS[0]:
+                raise ApiError(f"Gemini {model} 429: limit: 20 requests per day on Free Tier")
+            return good
+        with mock.patch("tools.gen.gemini.interact", side_effect=fake):
+            v = listen.listen(clip, "a thud")
+        self.assertTrue(v.ok)
+        self.assertEqual(calls, listen.LISTEN_MODELS[:2])
+
+    def test_listen_does_not_fall_back_on_other_errors(self):
+        from tools.gen import listen
+        from tools.gen.net import ApiError
+        clip = self.root / "c.mp3"
+        clip.write_bytes(b"ID3fake")
+        with mock.patch("tools.gen.gemini.interact", side_effect=ApiError("Gemini m 400: bad audio")) as it:
+            with self.assertRaises(ApiError):
+                listen.listen(clip, "a thud")
+        self.assertEqual(it.call_count, 1)
+
     def test_listen_parses_verdict(self):
         from tools.gen import listen
         clip = self.root / "a.mp3"
@@ -186,13 +232,14 @@ class ListenTest(TempRoot):
         with mock.patch("tools.gen.gemini.requests.post", return_value=fake_response(200, reply)) as post:
             v = listen.listen(clip, "harpoon pistol shot")
         body = post.call_args.kwargs["json"]
-        self.assertEqual(body["model"], listen.LISTEN_MODEL)
+        self.assertEqual(body["model"], listen.LISTEN_MODELS[0])
         audio = [b for b in body["input"] if b["type"] == "audio"][0]
         self.assertEqual(audio["mime_type"], "audio/mp3")
         self.assertEqual(base64.b64decode(audio["data"]), b"ID3fake")
         self.assertIn("harpoon pistol shot", [b for b in body["input"] if b["type"] == "text"][0]["text"])
         self.assertEqual(body["response_format"]["mime_type"], "application/json")
-        self.assertEqual(v, listen.Verdict(ok=False, heard="a short click, then silence", issues=["too quiet", "no metallic twang"]))
+        self.assertEqual(v, listen.Verdict(ok=False, heard="a short click, then silence", issues=["too quiet", "no metallic twang"],
+                                             model=listen.LISTEN_MODELS[0]))
 
 
 class ElevenTest(TempRoot):
@@ -239,6 +286,19 @@ class ElevenTest(TempRoot):
         entry = provenance.load(root=self.root)["public/s.mp3"]
         self.assertNotIn("credits", entry)
         self.assertIn("credits unknown", entry.get("notes", ""))
+
+    def test_balance_read_failure_does_not_stop_generation(self):
+        from tools.gen import eleven
+        out = self.root / "public" / "s.mp3"
+        busy = fake_response(429, {"detail": {"message": "You have made too many requests."}})
+        with mock.patch("tools.gen.eleven.requests.get", return_value=busy) as get, \
+             mock.patch("tools.gen.eleven.requests.post", return_value=fake_response(200, content=b"A")) as post, \
+             mock.patch("tools.gen.eleven.audio_post.normalize", side_effect=self._normalize_stub), \
+             mock.patch("tools.gen.eleven.time.sleep"):
+            eleven.sfx("x", out, root=self.root)
+        post.assert_called_once()
+        self.assertEqual(get.call_count, 1)  # no polling once the balance is unknown
+        self.assertIn("credits unknown", provenance.load(root=self.root)["public/s.mp3"].get("notes", ""))
 
     def test_credits_from_cost_header_when_present(self):
         from tools.gen import eleven
@@ -309,6 +369,22 @@ class RunAdvisoryTest(TempRoot):
             run.run_jobs(jobs)
         self.assertEqual(sfx.call_count, 2)
 
+    def test_listen_only_checks_existing_outputs_without_generating(self):
+        from tools.gen import run
+        from tools.gen.listen import Verdict
+        made, missing = self.root / "public" / "made.mp3", self.root / "public" / "missing.mp3"
+        made.parent.mkdir(parents=True, exist_ok=True)
+        made.write_bytes(b"x")
+        jobs = self.root / "jobs.json"
+        jobs.write_text(json.dumps([{"type": "sfx", "out": str(o), "prompt": "x", "listen": "y"} for o in (made, missing)]), encoding="utf8")
+        buf = io.StringIO()
+        with mock.patch("tools.gen.eleven.sfx") as sfx, mock.patch("sys.stdout", buf),              mock.patch("tools.gen.listen.listen", return_value=Verdict(False, "a thud", ["too quiet"])) as heard:
+            run.run_jobs(jobs, listen_only=True)
+        sfx.assert_not_called()
+        heard.assert_called_once()
+        self.assertIn("RETAKE", buf.getvalue())
+        self.assertIn("too quiet", buf.getvalue())
+
     def test_existing_output_without_provenance_is_flagged(self):
         from tools.gen import run
         out = self.root / "public" / "orphan.mp3"
@@ -357,6 +433,85 @@ class RunTest(TempRoot):
         with mock.patch("tools.gen.eleven.sfx") as sfx:
             run.run_jobs(jobs, force=False)
         sfx.assert_not_called()
+
+
+def speech_reply(**over) -> list:
+    d = {"transcript": "Kites. Manta drones. Don't stand still.", "gender": "male", "accent": "General American",
+         "pace": "natural", "heard": "a man on a radio", "ok": True, "issues": []}
+    d.update(over)
+    return [{"type": "text", "text": json.dumps(d)}]
+
+
+class SpeechListenTest(TempRoot):
+    TEXT = "Kites. Manta drones. Don't stand still."
+
+    def _listen(self, reply, **kw):
+        from tools.gen import listen
+        clip = self.root / "v.mp3"
+        clip.write_bytes(b"ID3fake")
+        with mock.patch("tools.gen.gemini.interact", return_value=reply) as it:
+            v = listen.listen_speech(clip, self.TEXT, gender="male", brief="a calm operator", **kw)
+        return v, it
+
+    def test_a_clean_native_take_passes_and_names_its_judge(self):
+        from tools.gen import listen
+        v, it = self._listen(speech_reply())
+        self.assertTrue(v.ok, v.issues)
+        self.assertEqual(v.model, listen.LISTEN_MODELS[0])
+        prompt = it.call_args.args[1][0]["text"]
+        self.assertIn(self.TEXT, prompt)
+        self.assertIn("a calm operator", prompt)
+
+    def test_an_accented_take_fails_even_when_gemini_calls_it_ok(self):
+        v, _ = self._listen(speech_reply(accent="Japanese-accented English"))
+        self.assertFalse(v.ok)
+        self.assertTrue(any("accent" in i for i in v.issues), v.issues)
+
+    def test_a_slow_take_fails(self):
+        v, _ = self._listen(speech_reply(pace="slow"))
+        self.assertFalse(v.ok)
+        self.assertTrue(any("slow" in i for i in v.issues), v.issues)
+
+    def test_the_wrong_gender_fails(self):
+        v, _ = self._listen(speech_reply(gender="female"))
+        self.assertFalse(v.ok)
+        self.assertTrue(any("female" in i for i in v.issues), v.issues)
+
+    def test_missing_words_fail_and_are_named(self):
+        v, _ = self._listen(speech_reply(transcript="Kites. Drones. Stand."))
+        self.assertFalse(v.ok)
+        self.assertTrue(any("manta" in i and "still" in i for i in v.issues), v.issues)
+
+    def test_spelling_variants_of_the_same_words_are_not_missing(self):
+        from tools.gen import listen
+        self.assertEqual(listen.missing_words("You're on B1. Don't stop.", "you’re on B-1, don't stop"), [])
+
+
+class RunSpeechTest(TempRoot):
+    def test_a_speech_job_is_measured_and_heard_as_its_speaker(self):
+        from tools.gen import run, speech_check
+        from tools.gen.listen import Verdict
+        voices = self.root / "voices.json"
+        voices.write_text(json.dumps({"OPERATOR": {"voice_id": "v1", "gender": "male", "f0": [80, 172]}}), encoding="utf8")
+        out = self.root / "public" / "line.mp3"
+        jobs = self.root / "jobs.json"
+        jobs.write_text(json.dumps([{"type": "speech", "out": str(out), "text": "one two three four five six seven eight",
+                                     "voice_id": "v1", "speaker": "OPERATOR", "pace_min": 1.0, "listen": "a calm operator"}]),
+                        encoding="utf8")
+        buf = io.StringIO()
+        slow = speech_check.Speech(seconds=6.0, longest_pause=0.3, f0=120)
+        with mock.patch.object(run, "VOICES", voices), mock.patch("sys.stdout", buf), \
+                mock.patch("tools.gen.eleven.speech") as make, \
+                mock.patch("tools.gen.speech_check.measure", return_value=slow), \
+                mock.patch("tools.gen.listen.listen_speech", return_value=Verdict(True, "a man", [], "gemini-x")) as heard:
+            run.run_jobs(jobs)
+        self.assertNotIn("speaker", make.call_args.kwargs)
+        self.assertNotIn("pace_min", make.call_args.kwargs)
+        self.assertEqual(heard.call_args.kwargs["gender"], "male")
+        text = buf.getvalue()
+        self.assertIn("1.3 words/s", text)
+        self.assertNotIn("slow", text)  # pace_min 1.0 lets this line breathe
+        self.assertIn("gemini-x", text)
 
 
 if __name__ == "__main__":

@@ -11,20 +11,20 @@ const h = (html: string) => {
 
 const btn = (label: string, act: string) => `<div class="btn" data-act="${act}"><span>${label}</span><i></i></div>`;
 
-const MARK = `<svg class="emblem" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h28l9 9v33H15l-9-9z"/><path d="M24 11v19"/><path d="M19 25l5 5 5-5"/><path d="M15 38h18"/></svg>`;
-const WORD = `<div class="wordmark">${MARK}<span>HOLLOWCORE</span></div>`;
+const MARK = `<svg class="emblem" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z"/><path d="M24 12v17"/><path d="M18 23l6 6 6-6"/><path d="M13 36c4-3 7 3 11 0s7 3 11 0"/></svg>`;
+const WORD = `<div class="wordmark">${MARK}<span>HYŌKAI</span></div>`;
 
 const ICONS: Record<string, string> = {
-  reflex: '<path d="M4 6l6 6-6 6"/><path d="M11 6l6 6-6 6"/><path d="M20 5v14"/>',
-  frame: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M12 8.5v7"/><path d="M8.5 12h7"/>',
-  weave: '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 3v18"/><path d="M4.2 7.5l15.6 9"/><path d="M19.8 7.5l-15.6 9"/>',
-  target: '<circle cx="12" cy="12" r="6.5"/><path d="M12 2v5"/><path d="M12 17v5"/><path d="M2 12h5"/><path d="M17 12h5"/><path d="M12 11.2v1.6"/>',
-  cycler: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 3.5v4h-4"/><path d="M12 8v4l3 2"/>',
-  mags: '<path d="M8 3h7l2 18h-8z"/><path d="M9 7.5h7"/><path d="M9.3 11.5h7"/><path d="M9.6 15.5h7"/>',
-  nanite: '<path d="M2 13h5l2.2-5 3.6 10 2.2-5H22"/>',
-  leech: '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M12 11v6"/><path d="M9 14h6"/>',
-  servo: '<path d="M3 8h8"/><path d="M1.5 12h9.5"/><path d="M3 16h8"/><path d="M14 6l6 6-6 6"/>',
-  scav: '<path d="M4 8l8-4 8 4v8.5l-8 4-8-4z"/><path d="M4 8l8 4 8-4"/><path d="M12 12v8.5"/>',
+  reflex: '<path d="M4 15a8 8 0 0 1 14-5"/><path d="M18 5v5h-5"/><path d="M4 19h16"/>',
+  frame: '<circle cx="12" cy="11" r="7"/><circle cx="12" cy="11" r="3"/><path d="M7 20h10"/><path d="M12 18v2"/>',
+  weave: '<path d="M4 9c2.5-3 5.5-3 8 0 2.5-3 5.5-3 8 0"/><path d="M4 14c2.5-3 5.5-3 8 0 2.5-3 5.5-3 8 0"/><path d="M8 19c1.3-1.8 2.7-1.8 4 0 1.3-1.8 2.7-1.8 4 0"/>',
+  target: '<path d="M3 21L15 9"/><path d="M15 9l1-6 5 5-6 1z"/><path d="M8 16l-3-1"/><path d="M8 16l1 3"/>',
+  cycler: '<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 3-7 6-6-1 3-3 5-6 6z"/><path d="M14 12c4 0 7 3 6 6-3-1-5-3-6-6z"/><path d="M12 14c0 4-3 7-6 6 1-3 3-5 6-6z"/><path d="M10 12c-4 0-7-3-6-6 3 1 5 3 6 6z"/>',
+  mags: '<path d="M7 21V8l2-5 2 5v13"/><path d="M13 21V8l2-5 2 5v13"/><path d="M5 17h14"/>',
+  nanite: '<path d="M2 15h5l2-4 3 8 2-4h8"/><circle cx="16" cy="6" r="1.5"/><circle cx="20" cy="9" r="1"/>',
+  leech: '<circle cx="12" cy="12" r="7.5"/><path d="M12 7.5v2"/><path d="M16.5 12h-2"/><path d="M12 16.5v-2"/><path d="M7.5 12h2"/><path d="M15.2 8.8l-1.4 1.4"/><path d="M15.2 15.2l-1.4-1.4"/><path d="M8.8 15.2l1.4-1.4"/><path d="M8.8 8.8l1.4 1.4"/>',
+  servo: '<path d="M9 5c6 2 10 6 11 14-5-3-9-4-14-3 2-3 3-7 3-11z"/><path d="M1.5 9h4"/><path d="M1 13h3.5"/>',
+  scav: '<path d="M3 12a9 8 0 0 1 18 0z"/><path d="M3 12c2 5 5 7.5 9 7.5s7-2.5 9-7.5"/><circle cx="12" cy="14.5" r="2"/>',
 };
 const icon = (id: string) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">${ICONS[id] ?? ICONS.target}</svg>`;
 
@@ -69,9 +69,9 @@ export class Screens {
       'title',
       `<div class="screen" id="title">
         <div class="art" style="background-image:url('${titleArt}')"></div><div class="shade"></div><div class="grain"></div>
-        <div class="logo">${WORD}<div class="line">NINE FLOORS DOWN · ONE CORE · NO WAY BACK UP</div></div>
+        <div class="logo">${WORD}<div class="line">NINE FLOORS DOWN · ONE FROZEN HEART · NO WAY BACK UP</div></div>
         <div class="menu">${btn('DESCEND', 'start')}${btn('SETTINGS', 'settings')}${btn('HOW TO PLAY', 'howto')}</div>
-        <div class="hint">Clear the lockdowns, find the lift, go deeper. Every floor is new.</div>
+        <div class="hint">Break the lockdowns, find the lift, dive deeper. Every floor is new.</div>
       </div>`,
     );
     this.add(
@@ -82,13 +82,13 @@ export class Screens {
     this.add('settings', `<div class="screen" id="settings"><h2 class="head">SETTINGS</h2><div class="settings"></div><div class="menu">${btn('BACK', 'back')}</div></div>`);
     const controls = this.topdown
       ? `<span>TOUCH</span><span>Left thumb: move. Right thumb: drag to aim and fire.</span>
-          <span></span><span>ROLL dodges · ARC, FLARE and OD cast · tap the gun panel to reload, its numbers to swap guns</span>
+          <span></span><span>ROLL dodges · EEL, FLARE and ABYSS cast · tap the gun panel to reload, its numbers to swap guns</span>
           <span class="kb">KEYBOARD</span><span class="kb">WASD move · aim with the mouse · click fire · Shift, Space or right click roll</span>
           <span class="kb"></span><span class="kb">Q arc · E flare · F overdrive · R reload · 1–4 or wheel swap guns · Esc pause</span>
           <span class="kb">GAMEPAD</span><span class="kb">Left stick move · right stick aim · RT fire · A or LT roll · X reload · Y swap</span>
           <span class="kb"></span><span class="kb">LB arc · RB flare · B overdrive · Start pause</span>`
       : `<span>TOUCH</span><span>Left thumb: move. Right side: drag to look. FIRE: hold to shoot.</span>
-          <span></span><span>ROLL dodges · ARC, FLARE and OD cast · tap the gun panel to reload, its numbers to swap guns</span>
+          <span></span><span>ROLL dodges · EEL, FLARE and ABYSS cast · tap the gun panel to reload, its numbers to swap guns</span>
           <span class="kb">KEYBOARD</span><span class="kb">WASD move · mouse look · click fire · Shift or Space roll</span>
           <span class="kb"></span><span class="kb">Q arc · E flare · F overdrive · R reload · 1–4 or wheel swap guns · Esc pause</span>
           <span class="kb">GAMEPAD</span><span class="kb">Sticks move and look · RT fire · A or LT roll · X reload · Y swap</span>
@@ -101,13 +101,13 @@ export class Screens {
           <span>FIGHT</span><span>Enemy rounds are slow and bright: move through the gaps in a pattern.</span>
           <span></span><span>Roll through what you cannot dodge. Nothing touches you mid-roll.</span>
           <span></span><span>Pillars stop rounds, yours and theirs. Crates and racks do too, until they break. Red drums go up.</span>
-          <span>SPELLS</span><span>ARC chains lightning through a pack. FLARE sets the floor alight where it lands.</span>
-          <span></span><span>Kills fill OVERDRIVE, quick chains of kills faster. Let it go to clear every round and chain lightning through up to eight foes.</span>
+          <span>SPELLS</span><span>EEL chains lightning through a pack. FLARE sets the floor alight where it lands.</span>
+          <span></span><span>Kills fill ABYSS, quick chains of kills faster. Let it go to clear every round and chain lightning through up to eight foes.</span>
           <span>THE DESCENT</span><span>Nine floors, new every descent. A sealed room opens when its waves are down.</span>
           <span></span><span>Clear the lift's room to bring it online. Some floors want more first: two generators powered, or the keycard a courier runs off with. The radar points the way.</span>
           <span></span><span>Stand in the ring to power a generator or charge an uplink. A vault's cache is an implant, if you can take its guard.</span>
-          <span></span><span>Every zone bites: water carries your arc, trains still run the rails, racks surge, tanks heal, cryo pods freeze, vents flare. It all hurts them too.</span>
-          <span></span><span>Floors 3, 6 and 9 hold a core guardian.</span>
+          <span></span><span>Every zone bites: water carries your eel charge, trains still run the rails, racks surge, tanks heal, cryo pods freeze, vents flare. It all hurts them too.</span>
+          <span></span><span>Floors 3, 6 and 9 hold a trench guardian.</span>
           <span></span><span>Between floors, choose one implant.</span>
         </div>
         <div class="menu">${btn('BACK', 'back')}</div></div>`,
@@ -125,7 +125,7 @@ export class Screens {
     );
     this.add(
       'won',
-      `<div class="screen" id="won"><div class="eyebrow">B9 · THE HOLLOW CORE</div><h2 class="head big">CORE SILENCED</h2>
+      `<div class="screen" id="won"><div class="eyebrow">B9 · THE TRENCH HEART</div><h2 class="head big">THE DEEP GOES QUIET</h2>
         <div class="stats"></div>
         <div class="menu">${btn('NEW DESCENT', 'new')}${btn('TITLE', 'title')}</div></div>`,
     );
@@ -389,9 +389,9 @@ export class Screens {
     if (!this.topdown) toggle('AUTO-FIRE ON TARGET · TOUCH', 'autoFire');
     {
       const lab = h(`<label>PICTURE</label>`);
-      const sel = h(`<select><option value="auto">AUTO</option><option value="low">FAST</option><option value="high">SHARP</option></select>`) as HTMLSelectElement;
+      const sel = h(`<select><option value="auto">AUTO</option><option value="lite">BATTERY</option><option value="low">FAST</option><option value="high">SHARP</option></select>`) as HTMLSelectElement;
       const val = h(`<span class="val"></span>`);
-      const opts: Settings['quality'][] = ['auto', 'low', 'high'];
+      const opts: Settings['quality'][] = ['auto', 'lite', 'low', 'high'];
       sel.value = s.quality;
       sel.addEventListener('change', () => {
         s.quality = sel.value as Settings['quality'];

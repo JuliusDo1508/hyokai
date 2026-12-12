@@ -1,7 +1,8 @@
 """Go-public gate. Passes only when nothing of Hollowcore's art, audio or names is left to ship.
 
 1. Every file in public/ is in tools/provenance.json with a matching SHA (an allow-list).
-2. No file in public/ is byte-identical to a file in Hollowcore's repo (tools/original-blobs.txt).
+2. No file in public/ is byte-identical to a file in Hollowcore's repo (tools/original-blobs.txt),
+   except layout tables listed with a reason in tools/interface-blobs.txt (exact sha and path).
 3. src/, index.html and README.md use none of the names in tools/original-names.txt
    (case-sensitive whole words; lines crediting kevintngo/hollowcore are allowed).
 
@@ -37,7 +38,10 @@ def check(root: Path) -> list[str]:
     problems: list[str] = []
     prov = provenance.load(root)
     originals = {l.split()[0] for l in _lines(root / "tools" / "original-blobs.txt")}
-    names = _lines(root / "tools" / "original-names.txt")
+    # Layout tables the game code reads (frame indices), which our tools rebuild byte for byte:
+    # "<sha> <path> <reason>". Exact sha and path only, and the file still needs provenance.
+    interfaces = {tuple(l.split()[:2]) for l in _lines(root / "tools" / "interface-blobs.txt")}
+    names =_lines(root / "tools" / "original-names.txt")
     # Fail closed: a missing or empty list would silently switch its check off
     for lst, entries in (("tools/original-blobs.txt", originals), ("tools/original-names.txt", names)):
         if not entries:
@@ -48,7 +52,7 @@ def check(root: Path) -> list[str]:
             continue
         k = f.relative_to(root).as_posix()
         sha = blob_sha(f.read_bytes())
-        if sha in originals:
+        if sha in originals and (sha, k) not in interfaces:
             problems.append(f"{k}: original Hollowcore file")
         elif k not in prov:
             problems.append(f"{k}: not in provenance")

@@ -1773,3 +1773,32 @@ body.upright .screen:not(#title) {
     margin-top: 16px;
   }
 }
+
+/* Rotate hint (src/ui/rotate.ts): portrait phones only, fades by itself, never blocks play */
+.rotate-hint {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--st) + 10px);
+  transform: translate(-50%, -8px);
+  z-index: 60;
+  padding: 7px 14px;
+  border: 1px solid rgba(77, 242, 230, 0.45);
+  border-radius: 999px;
+  background: rgba(5, 11, 20, 0.82);
+  color: #d8f6f3;
+  font: 600 12px/1.2 system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s, transform 0.4s;
+}
+.rotate-hint.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+.rotate-hint-icon {
+  display: inline-block;
+  margin-right: 4px;
+  color: #4df2e6;
+}

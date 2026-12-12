@@ -1,4 +1,30 @@
 {
+ "art/concept/faces_keys_a.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept.\nCreate one square 1:1 PNG sprite sheet for the HUD portrait animation of MIO in HYOKAI. It is a borderless 2x2 grid containing exactly four front-facing head-and-shoulders portraits, one in each equal square quadrant.\nAttached reference 1, hero_faces_v2.png, is the exact identity and 1990s Japanese OVA anime rendering reference: match her face, brown bob hair and bangs, orange squid hat, high diving-suit collar, hoses, shoulder straps and teal detailing exactly. Attached reference 2, squid-stickman-youtube-avatar.png, is supporting reference for the orange squid hat only, not the stickman face or drawing style.\nUse true transparent alpha background throughout every cell, with no backdrop, floor, shadow, outline glow, grid lines or borders. No magenta or purple anywhere on MIO: render suit in deep navy and charcoal with neutral gray shoulder armor and teal accents; bruises if present are muted brown-red.\nLOCKED FRAMING: all four cells must be exact same registration, size, lighting and front-facing pose, and match the source sheet framing. Entire squid hat and all hanging orange tentacles visible, small margin above its tip, centred, cut immediately below shoulders. Within each quadrant hat tip at 2% of cell height, portrait centred at 50% of cell width, shoulders cut at 100% cell height. Same head size, same hat silhouette, same shoulder and collar position in every cell. Expression changes only; no tilting, turning, moving, zooming or scaling. Match this framing across both key sheets.\nNo text, letters, numbers, kanji, logos, labels, watermarks or any graphic symbols anywhere.\nSheet A expressions, reading order:\nTop-left: calm neutral, both human eyes open, mouth closed.\nTop-right: precisely the same calm neutral face as top-left, but both human eyes gently closed in a blink; otherwise identical, including closed mouth, brows, hat, hair and clothing.\nBottom-left: determined and fierce, both human eyes open and focused, strong inward lowered eyebrows, closed firm mouth.\nBottom-right: confident open grin, eyes open, self-assured eyebrows, mouth open in a confident smile with visible teeth.\nThe cartoon eyes on the squid hat remain identical and open in all cells.\nCORRECTION: remove every violet, lavender and purple tint from the armor and suit. Shoulder armor must be achromatic steel gray, RGB channels equal, with white highlights. Suit must be charcoal black, with teal accents only. Keep a clear transparent margin of 3% of cell height above the entire hat tip; no edge cropping. Make the lower-right grin visibly open-mouthed.",
+  "refs": [
+   "art/concept/hero_faces_v2.png",
+   "squid-stickman-youtube-avatar.png"
+  ],
+  "sha": "2c5e125f127f8aa4e488104d8c5262b60b862215",
+  "source": "codex-image"
+ },
+ "art/concept/faces_keys_b.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept.\nCreate one square 1:1 PNG sprite sheet for the HUD portrait animation of MIO in HYOKAI. It is a borderless 2x2 grid containing exactly four front-facing head-and-shoulders portraits, one in each equal square quadrant.\nAttached reference 1, hero_faces_v2.png, is the exact identity and 1990s Japanese OVA anime rendering reference: match her face, brown bob hair and bangs, orange squid hat, high diving-suit collar, hoses, shoulder straps and teal detailing exactly. Attached reference 2, squid-stickman-youtube-avatar.png, is supporting reference for the orange squid hat only, not the stickman face or drawing style.\nUse true transparent alpha background throughout every cell, with no backdrop, floor, shadow, outline glow, grid lines or borders. No magenta or purple anywhere on MIO: render suit in deep navy and charcoal with neutral gray shoulder armor and teal accents; bruises if present are muted brown-red.\nLOCKED FRAMING: all four cells must be exact same registration, size, lighting and front-facing pose, and match the source sheet framing. Entire squid hat and all hanging orange tentacles visible, small margin above its tip, centred, cut immediately below shoulders. Within each quadrant hat tip at 2% of cell height, portrait centred at 50% of cell width, shoulders cut at 100% cell height. Same head size, same hat silhouette, same shoulder and collar position in every cell. Expression changes only; no tilting, turning, moving, zooming or scaling. Match this framing across both key sheets.\nNo text, letters, numbers, kanji, logos, labels, watermarks or any graphic symbols anywhere.\nSheet B expressions, reading order:\nTop-left: hurt, wincing, one human eye shut and other open, teeth clenched, small scratch on one cheek.\nTop-right: pained grimace, both human eyes squeezed closed, recovering from the hit, mouth tense with clenched teeth, same small cheek scratch.\nBottom-left: exhausted at low health: sweat droplets, muted brown-red bruise and a small cut, heavy-lidded human eyes, mouth slightly open as she breathes hard.\nBottom-right: precisely the same exhausted face as bottom-left, but both human eyes closed for a blink; otherwise identical including sweat droplets, bruise, cut, brows and slightly open breathing mouth.\nThe cartoon eyes on the squid hat remain identical and open in all cells.\nCOLOR EMPHASIS: remove every violet, lavender and purple tint from the armor and suit. Shoulder armor must be achromatic steel gray, RGB channels equal, with white highlights. Suit must be charcoal black, with teal accents only. Keep a clear transparent margin of 3% of cell height above the entire hat tip; no edge cropping.\nCORRECTION: the previous attempt put the upper hat tip against the top edge. Reduce ALL portraits uniformly within their cells so each complete hat has a clearly visible 20-pixel transparent gap above its tip and 20-pixel side gaps at a 1024x1024 sheet size. Preserve equal scale and centre registration in all cells, including both bottom exhausted portraits. No purple tint even on the upper-left shoulder armor, only neutral gray. Otherwise preserve all requested expressions and identity.",
+  "refs": [
+   "art/concept/hero_faces_v2.png",
+   "squid-stickman-youtube-avatar.png"
+  ],
+  "sha": "b0e1fba1453c3c2dff0fae565cce0b9e25db57b1",
+  "source": "codex-image"
+ },
  "art/concept/foe_kite_v1.png": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
@@ -232,6 +258,570 @@
   "sha": "7d6ddffc1ed09184fbb0c70637bb631b8f443500",
   "source": "codex-image"
  },
+ "art/decals/decal_arrow.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: one worn painted amber floor arrow pointing straight UP toward the top edge of the image, bold simple arrow silhouette with triangular arrowhead and broad straight shaft, extensively chipped and scuffed amber-yellow paint, worn brushy edges. Chipped paint holes are transparent, not gray. Tall 2:3 canvas, ideally 1024 x 1536 pixels, arrow centered with breathing room, no other marks.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "92284d13c5e651691654d7bc5046ecd708405e0d",
+  "source": "codex-image"
+ },
+ "art/decals/decal_crack_a.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: A large irregular branching network of cracks in concrete, dark thin crevices with pale blue-white frost lodged within them. Network fills most of the square with organic asymmetrical branching. ONLY crack lines and narrow frost edging, transparent open spaces between all branches; absolutely no concrete chunks or surface patch. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "4505b1e490cf4af175e2695473e8386e13ce9727",
+  "source": "codex-image"
+ },
+ "art/decals/decal_crack_b.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: One small isolated single crack cluster, a few irregular branching dark hairline crevices with a little pale frost inside. Compact sparse cluster centered with generous transparent space. ONLY crack lines and narrow frost, no concrete patch. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "dd5d4624c060050fb9a3a0997425135842fdc2d9",
+  "source": "codex-image"
+ },
+ "art/decals/decal_drain.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: One square rusty steel floor drain grate seen exactly from above, straight square outline, parallel recessed drainage slots and small crossing supports. Frost clings narrowly around the slots. Muted navy steel and restrained orange-brown corrosion. Grate occupies most of square with transparent margin; slot interiors are near-black. No surrounding floor. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "f9c7e788a1cfdf3c557909e832e4f3d569a5c058",
+  "source": "codex-image"
+ },
+ "art/decals/decal_footprints.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: A line of six wet boot sole prints walking UP the image, alternating left and right, three of each foot, toes always toward the top. Flat dark water stains only, visible understated boot tread patterns and irregular wet edges, disconnected prints. Tall 2:3 canvas, ideally 1024 x 1536 pixels, line runs vertically with transparent margins. No actual boots, no person, no cast shadows.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "857be2405ddcd5dda6a62a388e3148294a3af788",
+  "source": "codex-image"
+ },
+ "art/decals/decal_hazard.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production seamless floor hazard-stripe TILE for HYOKAI Sunken Fish Market. Attached zone_market_v1.png is the STYLE REFERENCE ONLY, match hand-painted worn industrial 1990s Japanese OVA anime background materials and its muted amber and navy palette. Square 1:1 canvas, ideally 1024 x 1024 pixels. Perfectly straight overhead orthographic view and flat even lighting. The ENTIRE square must be covered edge to edge by alternating equal-width diagonal amber-yellow and dark navy painted hazard stripes at exactly 45 degrees. Set the diagonal band period so the pattern repeats seamlessly from the LEFT edge to the RIGHT edge: at every vertical position, the color and painted wear pattern touching x=0 must match exactly at x=1024, as if the same image were tiled repeatedly left-to-right. Use broad 45-degree bands. The top edge begins and ends on the same stripe color and phase. No borders or vertical seams. Wear consists only of small scuffs and chips revealing dark navy or muted amber beneath; periodic border wear must match. OPAQUE image, no transparency, no margin, no border, no ground around the stripe pattern, no perspective, no cast shadow, no drop shadow, no text, letters, numbers, kanji, logos, labels, signs or watermarks.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "a2db8f95da5bc3a9d4240a134f06f6ca77fea3e7",
+  "source": "codex-image"
+ },
+ "art/decals/decal_litter.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: A loose irregular scattering of fish-market litter: small fish bones, several ice chips, a few tiny silvery fish scales, torn wet blank paper scraps with absolutely no writing or marks, and one crushed plain unbranded blank metal can. All items lie flat, viewed exactly from overhead; compact composition with transparent gaps, no floor and no contact shadows. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "3d636b56d3864c96aadb7c18d204c7ddffbaa514",
+  "source": "codex-image"
+ },
+ "art/decals/decal_manhole.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: One round steel manhole cover filling most of square, seen exactly from overhead as a perfect circle. Raised repeating diamond tread pattern, worn blue-gray steel, rust flecks and sparse pale frost. No inscriptions, words, stamped marks, emblems or numbering. Isolated circle, transparent outside, no floor. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "c370efb4399072665d43f3de011c4fc3fc9f0254",
+  "source": "codex-image"
+ },
+ "art/decals/decal_oil_splat.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: Death splat of a robot enemy: black machine oil splash spreading irregularly outward with long uneven splatter tendrils and separated droplets, bright hot coral-red glowing coolant streaks with exact target hue #ff4a3d mixed through it, and a few small steel bolts and broken metal fragments lying flat among the splash. No teal or cyan anywhere. Flat floor stain seen exactly from overhead; no robot body. Black and coral, painterly and readable. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "f3badc6406823df353bc341e49b2386de1dad898",
+  "source": "codex-image"
+ },
+ "art/decals/decal_scorch.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: One blast scorch mark, irregular black charcoal soot spreading in radial rays from an uneven central burnt area, a narrow pale frosty cracked perimeter. Dry powdery soot grain, faded broken outer rays. ONLY soot and fine frosty fissures, no slab or floor patch, transparent between rays. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "b53d36c05b761219e99f2c16285a41c80870305d",
+  "source": "codex-image"
+ },
+ "art/decals/decal_spill.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: An irregular shallow spill of pale blue-white coolant or salty brine, thin ice forming along its ragged edges, a few disconnected droplets. Cool pale desaturated blue-white, subtle painted liquid highlights, gentle opacity variations, reads as a flat puddle seen exactly overhead. No bowl or container, no floor and no reflection of architecture. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "c8409cd8330f054f9f9cc9204f7a72273953db05",
+  "source": "codex-image"
+ },
+ "art/decals/decal_stain_dry.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "﻿Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: One clearly visible but soft dried salt-water stain, a single continuous irregular pale ring or tide-mark patch covering roughly 60-70% of the square canvas. Give it a crusty white-grey salt edge and a faint translucent pale fill inside, with soft broken painterly edges, subtle grain, and enough broad continuous coverage to remain legible when displayed at 55% opacity. This is dry mineral salt residue, not ice or snow: absolutely no snowflakes, star shapes, crystals, frost motifs, sparkles, plants or isolated ornaments. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "64a875bee22f133c7fa441cc4160d4f00d40badb",
+  "source": "codex-image"
+ },
+ "art/decals/decal_stain_oil.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: One irregular dark oily stain, broad asymmetrical black-brown translucent center and a very faint narrow rainbow sheen along portions of its edge, restrained desaturated iridescence. Flat water-thin stain, soft broken painted edges, transparent outside, no floor patch. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "8a400680fe9c7b8ecbbeb3690b63ce2e7f29fcff",
+  "source": "codex-image"
+ },
+ "art/decals/decal_stain_rust.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: One orange-brown rust stain spreading asymmetrically from a small concentrated point into irregular feathery mineral streaks and thin washed-out halos. Flat diffuse residue, pigment strongest at source and fading to transparency at outer edges. No rusty object, bolt or surrounding floor. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "3891bbf2d231a1941a33cc41393f34c94bd0518f",
+  "source": "codex-image"
+ },
+ "art/signs/sign_neon_game.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create a single isolated game prop for HYOKAI's Sunken Fish Market. Attached image 1 is STYLE AND MATERIAL REFERENCE ONLY: match its 1990s Japanese OVA anime background painting, hand-painted cel outlines and textured brushwork, cold blue-grey materials, frost and rusty weathering, restrained warm amber accents. Do not reproduce its scene or text. Straight-on orthographic front elevation, flat even lighting, NO perspective, entire object visible, object fills most of canvas. Genuine transparent RGBA background with no wall, scene, floor, cast shadow, backdrop or checkerboard painted into image. Absolutely NO text, letters, numbers, kanji, kana, lettering, logos, labels, watermarks, glyphs or decorative symbols anywhere. All lettering will be added in code later.  Critical cutout requirement: transparent pixels outside object silhouette must have alpha exactly zero. No glow, haze, vignette, halo, or shadow outside the object. Object itself opaque. Portrait 2:3 canvas, ideally 1024x1536 pixels. Sign itself exactly 1:3 width:height, centred with transparent sides. Tall vertical backplate with a row of small round bulb sockets down BOTH edges, bulbs off and dark, rusty cold blue-grey metal with edge frost. Large completely empty uninterrupted face for later lettering. Canvas is 1024 by 1536 portrait, with transparent margins left and right; full sign visible. Correction: canvas MUST be exactly 1024x1536 pixels, aspect ratio 2:3 portrait. Do not return a 1:3 tall cropped canvas. Sign itself is narrow 1:3 and should occupy about 440x1320 pixels centred, with wide transparent side margins.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "ba4ecde1fa7a378a5f073743b578b69aa1be512e",
+  "source": "codex-image"
+ },
+ "art/signs/sign_neon_night.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create a single isolated game prop for HYOKAI's Sunken Fish Market. Attached image 1 is STYLE AND MATERIAL REFERENCE ONLY: match its 1990s Japanese OVA anime background painting, hand-painted cel outlines and textured brushwork, cold blue-grey materials, frost and rusty weathering, restrained warm amber accents. Do not reproduce its scene or text. Straight-on orthographic front elevation, flat even lighting, NO perspective, entire object visible, object fills most of canvas. Genuine transparent RGBA background with no wall, scene, floor, cast shadow, backdrop or checkerboard painted into image. Absolutely NO text, letters, numbers, kanji, kana, lettering, logos, labels, watermarks, glyphs or decorative symbols anywhere. All lettering will be added in code later.  Critical cutout requirement: transparent pixels outside object silhouette must have alpha exactly zero. No glow, haze, vignette, halo, or shadow outside the object. Object itself opaque. Portrait 2:3 canvas, ideally 1024x1536 pixels. Sign itself exactly 1:3 width:height, centred with transparent sides. A tall narrow sheet-metal box backplate, scalloped top edge, two slim cable runs along its outer edges, rivets and frosted rusty border. Completely empty uninterrupted dark blue-grey face for later lettering. Preserve the full 1024x1536 canvas with transparent margins; sign metal body about 440x1320 pixels. Correction: output aspect ratio MUST be 2:3 portrait, NOT a 1:3 tightly cropped canvas. The narrow sign stands in the CENTRE of a much wider transparent canvas, wide empty transparent strips on both sides. Canvas 1024 wide 1536 high; sign occupies only central 440 pixels in width. No artwork may touch the canvas edges.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "0ba62668ae0a2780cf0ac08c62391e3ae7c3c8d8",
+  "source": "codex-image"
+ },
+ "art/signs/sign_neon_pharm.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create a single isolated game prop for HYOKAI's Sunken Fish Market. Attached image 1 is STYLE AND MATERIAL REFERENCE ONLY: match its 1990s Japanese OVA anime background painting, hand-painted cel outlines and textured brushwork, cold blue-grey materials, frost and rusty weathering, restrained warm amber accents. Do not reproduce its scene or text. Straight-on orthographic front elevation, flat even lighting, NO perspective, entire object visible, object fills most of canvas. Genuine transparent RGBA background with no wall, scene, floor, cast shadow, backdrop or checkerboard painted into image. Absolutely NO text, letters, numbers, kanji, kana, lettering, logos, labels, watermarks, glyphs or decorative symbols anywhere. All lettering will be added in code later.  Critical cutout requirement: transparent pixels outside object silhouette must have alpha exactly zero. No glow, haze, vignette, halo, or shadow outside the object. Object itself opaque. Portrait 2:3 canvas, ideally 1024x1536 pixels. Sign itself exactly 1:2.2 width:height, centred with transparent sides. A tall vertical lightbox backplate with a frosted white panel edge in a rusty blue-grey metal frame, small empty round recessed emblem space at top with NOTHING inside it. Completely empty plain face for later lettering. No cross or medical symbols. Canvas is 1024 by 1536 portrait. Centre a roughly 580 by 1276 lightbox, transparent margins on sides.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "95235b1efd68e6da0eae54e7edef2850713a9357",
+  "source": "codex-image"
+ },
+ "art/signs/sign_neon_ramen.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create a single isolated game prop for HYOKAI's Sunken Fish Market. Attached image 1 is STYLE AND MATERIAL REFERENCE ONLY: match its 1990s Japanese OVA anime background painting, hand-painted cel outlines and textured brushwork, cold blue-grey materials, frost and rusty weathering, restrained warm amber accents. Do not reproduce its scene or text. Straight-on orthographic front elevation, flat even lighting, NO perspective, entire object visible, object fills most of canvas. Genuine transparent RGBA background with no wall, scene, floor, cast shadow, backdrop or checkerboard painted into image. Absolutely NO text, letters, numbers, kanji, kana, lettering, logos, labels, watermarks, glyphs or decorative symbols anywhere. All lettering will be added in code later. Landscape 3:2 canvas, ideally 1536x1024 pixels. The sign box itself is exactly 3:1 width:height, centred with generous transparent area above and below. A long horizontal neon-sign backplate: dark rusty metal box with rivets, two mounting brackets on top, a few small unlit glass tube holders confined to the border. Face is completely plain dark blue-grey and empty, a large uninterrupted area for later lettering. No glass tubes forming shapes. Critical cutout correction: transparent pixels outside the hardware silhouette must have alpha exactly zero. No glow, haze, vignette, halo, or shadow outside the sign. Main metal panel opaque. Keep the rectangular main sign face 3:1, with brackets above it. Transparent canvas.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "26e70e2a69bee5a29bb6818f19d0dec2b2fcf53c",
+  "source": "codex-image"
+ },
+ "art/signs/sign_neon_tea.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create a single isolated game prop for HYOKAI's Sunken Fish Market. Attached image 1 is STYLE AND MATERIAL REFERENCE ONLY: match its 1990s Japanese OVA anime background painting, hand-painted cel outlines and textured brushwork, cold blue-grey materials, frost and rusty weathering, restrained warm amber accents. Do not reproduce its scene or text. Straight-on orthographic front elevation, flat even lighting, NO perspective, entire object visible, object fills most of canvas. Genuine transparent RGBA background with no wall, scene, floor, cast shadow, backdrop or checkerboard painted into image. Absolutely NO text, letters, numbers, kanji, kana, lettering, logos, labels, watermarks, glyphs or decorative symbols anywhere. All lettering will be added in code later.  Critical cutout requirement: transparent pixels outside object silhouette must have alpha exactly zero. No glow, haze, vignette, halo, or shadow outside the object. Object itself opaque. Portrait 2:3 canvas, ideally 1024x1536 pixels. The sign itself is exactly 1:2.5 width:height, centred with transparent sides. A tall vertical neon backplate on a small wall bracket, dark lacquered wood-and-metal frame, lightly frosted edges and rusty hardware. Completely empty uninterrupted dark face for later lettering. Correction: deliver a full 1024 by 1536 portrait canvas, NOT a tightly cropped tall image. Make the main sign frame about 520 pixels wide and 1300 pixels high (width to height exactly 1:2.5), centred. Small bracket contained beside it, ample fully transparent margin on left and right, all snow and icicles inside canvas. Keep face blank.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "c44c244e423dd0c49fa1b9c0fc1d615ad9a0a4f9",
+  "source": "codex-image"
+ },
+ "art/signs/sign_poster_a.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create a single isolated game prop for HYOKAI's Sunken Fish Market. Attached image 1 is STYLE AND MATERIAL REFERENCE ONLY: match its 1990s Japanese OVA anime background painting, hand-painted cel outlines and textured brushwork, cold blue-grey materials, frost and rusty weathering, restrained warm amber accents. Do not reproduce its scene or text. Straight-on orthographic front elevation, flat even lighting, NO perspective, entire object visible, object fills most of canvas. Genuine transparent RGBA background with no wall, scene, floor, cast shadow, backdrop or checkerboard painted into image. Absolutely NO text, letters, numbers, kanji, kana, lettering, logos, labels, watermarks, glyphs or decorative symbols anywhere. All lettering will be added in code later.  Critical cutout requirement: transparent pixels outside object silhouette must have alpha exactly zero. No glow, haze, vignette, halo, or shadow outside the object. Object itself opaque. Portrait 2:3 canvas, ideally 1024x1536 pixels. Paper itself exactly 1:1.4 width:height, centred. Faded water-stained paper safety poster with small pieces of worn tape attaching its corners, isolated without wall. Printed anime illustration in lower two-thirds: a friendly diver in an old sealed diving helmet giving a clear thumbs-up with one hand. Muted amber suit, cold blue-grey diving helmet and blue-grey underwater background illustration entirely within paper. Empty pale band across the entire top THIRD, absolutely blank for later lettering. No badges or symbols. Output canvas MUST be 1024 by 1536 portrait, preserving transparent margins around entire paper and tape. CRITICAL: isolate only the paper sheet and its four pieces of tape; everything outside their exact silhouette must be fully transparent alpha zero. Do not draw beige, white, grey, gradient or shadow backdrop. Paper has a pale blank top band; diver illustration begins in lower two thirds.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "ce137d25a0c06587b7b6412fdf86726546595fab",
+  "source": "codex-image"
+ },
+ "art/signs/sign_poster_b.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create a single isolated game prop for HYOKAI's Sunken Fish Market. Attached image 1 is STYLE AND MATERIAL REFERENCE ONLY: match its 1990s Japanese OVA anime background painting, hand-painted cel outlines and textured brushwork, cold blue-grey materials, frost and rusty weathering, restrained warm amber accents. Do not reproduce its scene or text. Straight-on orthographic front elevation, flat even lighting, NO perspective, entire object visible, object fills most of canvas. Genuine transparent RGBA background with no wall, scene, floor, cast shadow, backdrop or checkerboard painted into image. Absolutely NO text, letters, numbers, kanji, kana, lettering, logos, labels, watermarks, glyphs or decorative symbols anywhere. All lettering will be added in code later.  Critical cutout requirement: transparent pixels outside object silhouette must have alpha exactly zero. No glow, haze, vignette, halo, or shadow outside the object. Object itself opaque. Portrait 2:3 canvas, ideally 1024x1536 pixels. Paper itself exactly 1:1.4 width:height, centred. Faded water-stained warning poster with worn taped corners, isolated without wall. Printed anime illustration in lower two-thirds: a helmeted diver stopped in front of a large solid physical barrier. Beside the diver one simple hollow amber triangle outline, absolutely NOTHING inside, skull-free. This empty triangle is the ONLY permitted symbolic shape and is explicitly requested; no other icons or marks. Muted amber and cold blue-grey palette. Empty pale band across entire top THIRD, absolutely blank for later lettering. Output canvas MUST be 1024 by 1536 portrait. Isolated paper sheet and tape only, with everything beyond their silhouette fully transparent alpha zero. No background or shadow. Correction: exact canvas size 1024x1536 portrait, 2:3 aspect ratio. Keep the entire paper and all tape fully inside that canvas; leave transparent margin around all edges. The paper itself is about 760x1064 pixels (1:1.4), centered. Do not output 1060x1484.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "9b44058a376b53498cbd759b3db7a108d8d1709c",
+  "source": "codex-image"
+ },
+ "art/signs/sign_screen_ad.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create a single isolated game prop for HYOKAI's Sunken Fish Market. Attached image 1 is STYLE AND MATERIAL REFERENCE ONLY: match its 1990s Japanese OVA anime background painting, hand-painted cel outlines and textured brushwork, cold blue-grey materials, frost and rusty weathering, restrained warm amber accents. Do not reproduce its scene or text. Straight-on orthographic front elevation, flat even lighting, NO perspective, entire object visible, object fills most of canvas. Genuine transparent RGBA background with no wall, scene, floor, cast shadow, backdrop or checkerboard painted into image. Absolutely NO text, letters, numbers, kanji, kana, lettering, logos, labels, watermarks, glyphs or decorative symbols anywhere. All lettering will be added in code later.  Critical cutout requirement: transparent pixels outside object silhouette must have alpha exactly zero. No glow, haze, vignette, halo, or shadow outside the object. Object itself opaque. Landscape 3:2 canvas, ideally 1536x1024 pixels. Screen housing itself exactly 1.6:1 width:height, centred. A wall-mounted video screen in a chunky industrial rusty cold blue-grey bezel with frosted corners. Screen artwork: glowing cool-blue scene of one stylised fresh fish resting on crushed ice with a few ice crystals, fish placed in lower-right portion; leave upper-left THIRD of the screen completely empty and calm blue for later lettering. Restrained blue internal screen glow only, no backdrop halo. No interface icons or marks. Output canvas MUST be 1536 by 1024 landscape, 3:2; entire screen bezel visible with slim transparent margins.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "97b39593ef262d1ef83898995dc2b193eb816256",
+  "source": "codex-image"
+ },
+ "public/apple-touch-icon.png": {
+  "created": "2026-12-11",
+  "notes": "HYŌKAI emblem drawn in code",
+  "sha": "12b798856b367417ace0c7e173adfd979f2996e2",
+  "source": "procedural:tools/ui/favicons.py"
+ },
+ "public/assets/atlas/decals.json": {
+  "created": "2026-12-11",
+  "sha": "d5acda5c10c50777749b4da8b9282ef66b87ef85",
+  "source": "tools/atlas/signs.py"
+ },
+ "public/assets/atlas/decals_0.webp": {
+  "created": "2026-12-11",
+  "notes": "lettering set in code from tools/atlas/sign_text.json (M PLUS Rounded 1c, Dela Gothic One, OFL); backboards by Codex GPT Image; other-zone keys are stand-in plates",
+  "refs": [
+   "art/signs/sign_neon_ramen.png",
+   "art/signs/sign_neon_tea.png",
+   "art/signs/sign_neon_night.png",
+   "art/signs/sign_neon_pharm.png",
+   "art/signs/sign_neon_game.png",
+   "art/signs/sign_screen_ad.png",
+   "art/signs/sign_poster_a.png",
+   "art/signs/sign_poster_b.png"
+  ],
+  "sha": "bd44b3a05d58b4a753abf927287e7b6dcbc6c37e",
+  "source": "composite:tools/atlas/signs.py"
+ },
+ "public/assets/atlas/decals_0@half.webp": {
+  "created": "2026-12-11",
+  "notes": "lettering set in code from tools/atlas/sign_text.json (M PLUS Rounded 1c, Dela Gothic One, OFL); backboards by Codex GPT Image; other-zone keys are stand-in plates",
+  "refs": [
+   "art/signs/sign_neon_ramen.png",
+   "art/signs/sign_neon_tea.png",
+   "art/signs/sign_neon_night.png",
+   "art/signs/sign_neon_pharm.png",
+   "art/signs/sign_neon_game.png",
+   "art/signs/sign_screen_ad.png",
+   "art/signs/sign_poster_a.png",
+   "art/signs/sign_poster_b.png"
+  ],
+  "sha": "d4d5133650a4cdcc996df255e8e6e0bdd3bbeacf",
+  "source": "composite:tools/atlas/signs.py"
+ },
+ "public/assets/atlas/faces.json": {
+  "created": "2026-12-11",
+  "sha": "cce7aa669f640c5eff649e04d343d50370cb2d1f",
+  "source": "tools/atlas/faces.py"
+ },
+ "public/assets/atlas/faces.webp": {
+  "created": "2026-12-11",
+  "notes": "key portraits by Codex GPT Image (prompts in the sheets' provenance); motion made in code",
+  "refs": [
+   "art/concept/faces_keys_a.png",
+   "art/concept/faces_keys_b.png"
+  ],
+  "sha": "cc8d847b587803726b631095f9a7fda12b30c97a",
+  "source": "composite:tools/atlas/faces.py"
+ },
+ "public/assets/atlas/floor_decals.json": {
+  "created": "2026-12-11",
+  "sha": "902d21fa4280e31c6e1f98928d5d0a5c0e6cb59e",
+  "source": "tools/atlas/floor_decals.py"
+ },
+ "public/assets/atlas/floor_decals.webp": {
+  "created": "2026-12-11",
+  "notes": "decals painted by Codex GPT Image, cropped and packed in code",
+  "refs": [
+   "art/decals/decal_arrow.png",
+   "art/decals/decal_crack_a.png",
+   "art/decals/decal_crack_b.png",
+   "art/decals/decal_drain.png",
+   "art/decals/decal_footprints.png",
+   "art/decals/decal_hazard.png",
+   "art/decals/decal_litter.png",
+   "art/decals/decal_manhole.png",
+   "art/decals/decal_oil_splat.png",
+   "art/decals/decal_scorch.png",
+   "art/decals/decal_spill.png",
+   "art/decals/decal_stain_dry.png",
+   "art/decals/decal_stain_oil.png",
+   "art/decals/decal_stain_rust.png"
+  ],
+  "sha": "efe1ad060de7f05ce2076fa3974d86692272f1c7",
+  "source": "composite:tools/atlas/floor_decals.py"
+ },
+ "public/assets/atlas/floor_decals@half.webp": {
+  "created": "2026-12-11",
+  "notes": "decals painted by Codex GPT Image, cropped and packed in code",
+  "refs": [
+   "art/decals/decal_arrow.png",
+   "art/decals/decal_crack_a.png",
+   "art/decals/decal_crack_b.png",
+   "art/decals/decal_drain.png",
+   "art/decals/decal_footprints.png",
+   "art/decals/decal_hazard.png",
+   "art/decals/decal_litter.png",
+   "art/decals/decal_manhole.png",
+   "art/decals/decal_oil_splat.png",
+   "art/decals/decal_scorch.png",
+   "art/decals/decal_spill.png",
+   "art/decals/decal_stain_dry.png",
+   "art/decals/decal_stain_oil.png",
+   "art/decals/decal_stain_rust.png"
+  ],
+  "sha": "88edbe21165d84cca3a1648e756f941ef33328d9",
+  "source": "composite:tools/atlas/floor_decals.py"
+ },
+ "public/assets/atlas/world.json": {
+  "created": "2026-12-11",
+  "sha": "d378e23dbd4c131b3f7ab043d00b3297b9262e40",
+  "source": "tools/fx/impacts.py"
+ },
+ "public/assets/atlas/world_0.webp": {
+  "created": "2026-12-11",
+  "notes": "impact sparks and zaps drawn in code",
+  "sha": "f8810c6fcdbb48a87a0a7ed8e23750c0e8360462",
+  "source": "procedural:tools/fx/impacts.py"
+ },
+ "public/assets/atlas/world_0@half.webp": {
+  "created": "2026-12-11",
+  "notes": "impact sparks and zaps drawn in code",
+  "sha": "3afe0ee69394f1d01108222169eea31cbde19239",
+  "source": "procedural:tools/fx/impacts.py"
+ },
+ "public/assets/audio/music/lift.mp3": {
+  "created": "2026-12-11",
+  "model": "music_v2_5",
+  "notes": "credits unknown (usage counter unavailable)",
+  "prompt": "Short tense cue from a 1990s anime sci-fi score while a freight lift arrives deep under the ice: low pulsing synth, ticking metallic percussion, slowly rising tension, cold glassy textures, ends unresolved. Instrumental, no vocals.",
+  "sha": "9e6dc857a0898117810c4a2c29ee435b4efcd018",
+  "source": "elevenlabs-music"
+ },
+ "public/assets/audio/music/market.mp3": {
+  "created": "2026-12-11",
+  "credits": 1125,
+  "model": "music_v2_5",
+  "prompt": "Moody action track for a 1990s anime sci-fi video game level: exploring and fighting through a flooded, frozen Japanese fish market under the sea. Steady electronic breakbeat around 120 BPM, deep pulsing synth bass, icy arpeggios, sharp koto riffs and short shakuhachi phrases, tense and mysterious, steady energy from start to end so it loops. Instrumental, no vocals.",
+  "sha": "e64b203871c224db14187f7c4091826e150f2d07",
+  "source": "elevenlabs-music"
+ },
+ "public/assets/audio/music/title.mp3": {
+  "created": "2026-12-11",
+  "credits": 916,
+  "model": "music_v2_5",
+  "prompt": "Main title theme of a 1990s Japanese animated science-fiction film set in a frozen city sunk under polar ice. Opens slow and haunting: a lone breathy shakuhachi over deep, cold glassy synth pads and distant whale-like drones. Then a koto ostinato and a restrained taiko pulse build into a hopeful, melancholic main melody, cinematic and wide. Instrumental, no vocals.",
+  "sha": "d6861e30632d40d31b83685d467ebf255459d326",
+  "source": "elevenlabs-music"
+ },
+ "public/assets/audio/sfx/arc_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 7,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Electric eel attack: a crackling lightning arc chaining between targets, sharp electric zaps with a wet sizzle. Single sound, close up, no music, no voice.",
+  "sha": "f9d3fb4f69f193c0dcfdef69a1ee36da09a08fc9",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/break_glass_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 8,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A vending machine's glass front shatters: glass breaking and cans clattering on the floor. Single sound, close up, no music, no voice.",
+  "sha": "e36987c9d5150526708affb887913bad9f678d73",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/break_metal_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 10,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A metal locker is wrecked: a heavy crash, a dented clang and rattling sheet metal. Single sound, close up, no music, no voice.",
+  "sha": "9073155deabfc84e6166343e789c7766da0ffc8e",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/break_soft_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 6,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A sack bursts: a dull soft thump and a rustling spill. Single sound, close up, no music, no voice.",
+  "sha": "e768d0e653d71cc05dc3740800d1784d5d3ff356",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/break_wood_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 7,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A wooden fish crate is smashed: splintering wood and ice chips scattering. Single sound, close up, no music, no voice.",
+  "sha": "27a9ef0b7289a211d9b1ef649332808930c74fbb",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/breaker_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 10,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Frost scatter-gun blast: a heavy deep pressurised boom with a burst of cracking, shattering ice shards and a cold hiss tail. Single sound, close up, no music, no voice.",
+  "sha": "ad872c0f1cf8645964c12313f30f645edaf13b61",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/clear_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 9,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Area cleared: a calm rising three-note synth chime with a soft pneumatic release. Single sound, close up, no music, no voice.",
+  "sha": "f841bb5a76cf772357a665f1919566f7c8478579",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/door_open_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 9,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A heavy frozen steel bulkhead door slides open: a pneumatic hiss, ice cracking off the seams, a mechanical grind. Single sound, close up, no music, no voice.",
+  "sha": "e3f7960c3042f6a610fc051b4123422f6d4c5627",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/door_shut_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 6,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A heavy steel bulkhead door slams shut: a deep metallic boom and a pressurised hiss as it seals. Single sound, close up, no music, no voice.",
+  "sha": "564a144cf51ff1cb19c2e35e886f260c1b4ed583",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/drone_die_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 13,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A small flying drone is destroyed: its rotor whine drops in pitch, a small pop, debris falls with a splash. Single sound, close up, no music, no voice.",
+  "sha": "f0a63157e5f66ef5202f4fbd9753ed3f40a8f6cb",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/empty_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Dry fire: a gun trigger clicks on an empty chamber, one hollow metallic click, nothing fires. Single sound, close up, no music, no voice.",
+  "sha": "1a1a0947945134aaa021963afe8d9ff61331e23c",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/explode_big_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 26,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A fuel drum explodes inside a frozen station: a big deep boom, shattering ice and metal debris raining down, a rumbling tail. Single sound, close up, no music, no voice.",
+  "sha": "5cd75a2f8db99f5c813bf710b0a8a95c04629e63",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/explode_small_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 10,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A small robot explodes: a sharp crunchy blast with metal debris and a hiss of steam. Single sound, close up, no music, no voice.",
+  "sha": "7daa24bd2b88503e1e1a088959562f103aa4a4dd",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/flare_throw_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 8,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A flare is thrown: a whoosh, a pop as it ignites, then a fierce hissing burn. Single sound, close up, no music, no voice.",
+  "sha": "94efaad98822ba4d8b51883fded08444c2ee02b6",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/hit_robot_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A dart round hits an armoured robot: a hard metallic ping with a short electric fizz. Single sound, close up, no music, no voice.",
+  "sha": "ed6a64cbb4a0f4961761054c548b3935a2d06f26",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/hit_robot_2.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A dart round hits an armoured robot: a hard metallic ping with a short electric fizz. Single sound, close up, no music, no voice.",
+  "sha": "c2610c56047f89c45e7b47eb6b59d397775a6d88",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/hit_tick_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Video game hit marker: one tiny, very short, crisp click. Single sound, close up, no music, no voice.",
+  "sha": "48c5c8e0a5c270278c235457aa423d0a1f9eb521",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/hit_wall_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A small dart round hits a frozen concrete wall: a sharp crack with a few ice chips tinkling. Single sound, close up, no music, no voice.",
+  "sha": "edc308e082ab6bb8f40358fd4c69950eed55efd8",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/hit_wall_2.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A small dart round hits a frozen concrete wall: a sharp crack with a few ice chips tinkling. Single sound, close up, no music, no voice.",
+  "sha": "f81fce2adcddb29c8004bd23fcb4adcd3d90a6f2",
+  "source": "elevenlabs-sfx"
+ },
  "public/assets/audio/sfx/hornet_1.mp3": {
   "created": "2026-12-11",
   "credits": 8,
@@ -241,12 +831,778 @@
   "sha": "138e7568cb7638f3fc20ef3c448de3bb9c01e942",
   "source": "elevenlabs-sfx"
  },
+ "public/assets/audio/sfx/hornet_2.mp3": {
+  "created": "2026-12-11",
+  "credits": 8,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Compact harpoon pistol firing once: a sharp pressurised-gas thump with a bright metallic twang, then a short muffled underwater tail. Single sound, close up, no music, no voice.",
+  "sha": "3bfc04989d22b35a27214b3b472f53559a27057e",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/hurt_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A young woman in a diving suit takes a light hit: one short soft grunt with a dull thud. No music. Single sound, close up, no music, no voice.",
+  "sha": "7ce3928b3369b63a01c6ffda59f3ea4c692dc52f",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/hurt_armor_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "An armour plate absorbs a hit: a sharp metallic clang with a brief electric shield fizz. Single sound, close up, no music, no voice.",
+  "sha": "a3500fbbc51f86b7bcd3e395e9f9acdd52e122b9",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/hurt_heavy_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 6,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A young woman takes a heavy hit: a heavy body-impact thud with one short, sharp pained gasp. Single sound, close up, no music, no words.",
+  "sha": "400d9c4f0322291b9bdb13527e4c512696f51b3b",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/implant_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 12,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A cybernetic implant is installed: a surgical injector hiss, a click into place and a rising electronic power-up tone. Single sound, close up, no music, no voice.",
+  "sha": "5317368f74caa03a8be2526970bfef2e2e7b4567",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/kestrel_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Needle SMG firing a single shot: a fast, tight pneumatic snap with a thin metallic flechette whistle, very short and dry. Single sound, close up, no music, no voice.",
+  "sha": "ad5ae350cd4eec340b53abcce5b4bb89c7712fab",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/kestrel_2.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Needle SMG firing a single shot: a fast, tight pneumatic snap with a thin metallic flechette whistle, very short and dry. Single sound, close up, no music, no voice.",
+  "sha": "f952e6cfdef09b071778b815b9c17023711426eb",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/kill_confirm_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Video game kill confirm: a short crisp two-note digital chime, bright and icy. Single sound, close up, no music, no voice.",
+  "sha": "188dcb6207ab79ad893f432afdc254ca9d0c650a",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/kite_shot_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A small flying drone fires a quick needle: a thin high zip with a faint electronic chirp. Single sound, close up, no music, no voice.",
+  "sha": "74fd0af7ef65c6772810e210cdb72c0a7ba48782",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/lift_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 28,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "An old industrial freight elevator starts descending: a heavy clunk, chains and motor hum, the cabin rattles downward, cold water dripping. Single sound, close up, no music, no voice.",
+  "sha": "af917b5ca8db0a31551fb701cd6831b4c3feee59",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/lockdown_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 12,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Lockdown: a short urgent electronic alarm with heavy bolts locking into place. Single sound, close up, no music, no voice.",
+  "sha": "e85ea5fbba09c2d138ee02bf894bf36537b36ba7",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/od_ready_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 6,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Special power fully charged: one deep, resonant sonar ping with a soft attack and a rising shimmer. Single sound, close up, no music, no voice.",
+  "sha": "4000937930a23e9e5f61ea46197eeb4454e89c30",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/overdrive_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 23,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Massive special attack unleashed: a deep sonar pulse boom, then a huge wave of crackling electricity and rushing water. Single sound, close up, no music, no voice.",
+  "sha": "f0fee48a71ef14191542e899aded27ff769983f1",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/pick_ammo_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Ammo pickup: darts and magazines rattle into a pouch, a quick metallic clatter. Single sound, close up, no music, no voice.",
+  "sha": "7b2da7de9beeab4cc971f026ca7312d521d032c5",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/pick_armor_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Armour pickup: an armour plate snaps onto a suit with a solid clunk and a short rising electric hum. Single sound, close up, no music, no voice.",
+  "sha": "e95b07ad2a88386db911d79abd00f2d9118eeee8",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/pick_health_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 6,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Health pickup: a soft hiss of a medical injector and a gentle rising two-note chime. Single sound, close up, no music, no voice.",
+  "sha": "6629ef06adefa6e6ff1c07e92ddfffa56c2f7997",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/pick_power_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 6,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Power-up pickup: a quick rising sparkly synth arpeggio with a bubble pop. Single sound, close up, no music, no voice.",
+  "sha": "0de856bccacd95223fbede83d6fff7c3574412f0",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/pick_weapon_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 8,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Weapon pickup: a heavy gun is picked up and cocked, a satisfying metallic slide clack. Single sound, close up, no music, no voice.",
+  "sha": "a9698d4f217aa7b60b80cf47600f2849d61d7c05",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/reload_big_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 11,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "SMG reload: a long magazine slides out, a new one slams in, then the bolt is racked with a sharp metallic clack. Single sound, close up, no music, no voice.",
+  "sha": "4d48f71b334f4f198695de11797dd0836b9d8e4d",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/reload_drum_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 15,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Heavy shotgun reload: a frosty drum magazine is twisted out and a new one locks in with a heavy clunk and a ratchet, then a cold hiss. Single sound, close up, no music, no voice.",
+  "sha": "cd308742ebc842dde96feb4f8a404dce3bdf71fe",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/reload_mag_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 6,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Compact pistol reload: a dart magazine clicks out and a new one snaps in, two crisp metallic clicks. Single sound, close up, no music, no voice.",
+  "sha": "344a8a52605dec68cae12607b26c9f8c1409c025",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/robot_die_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 16,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A robot is destroyed: a sparking electrical crackle, then metal parts clattering onto a wet floor and a dying servo whine. Single sound, close up, no music, no voice.",
+  "sha": "ec3f6b2d9debf5243597416d48ad0b7eacf2a05d",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/roll_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A quick combat dodge roll on a wet floor: body tumbling, a fabric swish and a small splash. Single sound, close up, no music, no voice.",
+  "sha": "460cd9621bb0e32900966086d3fbad27c2b38f03",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/skitter_chitter_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 7,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Crab robot alerted: fast metallic leg clicks and an eerie chittering electronic squeal. Single sound, close up, no music, no voice.",
+  "sha": "b80dd90b7d69daff8172e9bd3a8e422e99379f29",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/skitter_leap_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 7,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A small crab robot leaps to attack: a quick clatter of metal legs, a servo whine and a circular saw blade revving up. Single sound, close up, no music, no voice.",
+  "sha": "b051f42dd64137ffe72274cfad8c67952cc828b5",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/splash_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "One footstep of a dive boot splashing into shallow icy water, a small splash. Single sound, close up, no music, no voice.",
+  "sha": "03116ab7269d71a4959bc7f04ce8aa74b508572c",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/splash_2.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "One footstep of a dive boot splashing into shallow icy water, a small splash. Single sound, close up, no music, no voice.",
+  "sha": "5a738dc3031c8c0f7ca8fba033d4d366f7f683eb",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/step_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "One footstep of a dive boot on a dry frozen concrete floor: a crisp, light crunch of thin ice, not wet. Single sound, close up, no music, no voice.",
+  "sha": "1855d824257fc0ca044bdfbae005a0a304dbabd4",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/step_2.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "One footstep of a dive boot on a dry frozen concrete floor: a crisp, light crunch of thin ice, not wet. Single sound, close up, no music, no voice.",
+  "sha": "8b08eef3dd5b3d613bc04a93e6d3b57270df0871",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/storm_charge_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 10,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "An electrical charge builds up: a high-voltage hum that rises steadily in pitch with crackling arcs, about to discharge. Single sound, close up, no music, no voice.",
+  "sha": "250db064269e60382374fa95a921c7220f4134b8",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/swap_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Weapon swap: a gun is holstered and another is drawn, quick fabric rustle and one metallic clack. Single sound, close up, no music, no voice.",
+  "sha": "fafd7aab2c488ca5398bd3685df65b09393210f4",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/teleport_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 8,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Enemy reinforcements arrive: a rising warbling electronic whoosh with a bubbling surge of water. Single sound, close up, no music, no voice.",
+  "sha": "17281fca00ab03b49290d338e71a45374f960e01",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/thunder_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 16,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Electric storm in a flooded hall: a loud crackling electrical thunderclap echoing off metal walls. Single sound, close up, no music, no voice.",
+  "sha": "9f0ff66760d03b319bdb977629144f11354a154f",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/ui_ok_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Menu confirm: one short bright two-tone digital blip. Single sound, close up, no music, no voice.",
+  "sha": "2e747f170e475611168e3002604327a87748488b",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/ui_tap_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Menu focus sound: one soft short glassy tick, cold and clean. Single sound, close up, no music, no voice.",
+  "sha": "775de84ebbe2e0264bd7c65b43fd35403ddfdeb5",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/warden_alert_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 7,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A robot in a diving helmet spots an intruder: a heavy valve hiss and a low distorted electronic alarm blip. Single sound, close up, no music, no voice.",
+  "sha": "95811e31589f8d72750692a5d4ef682ceb3a3fc7",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/warden_shot_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A robotic deep-sea diver soldier fires an energy bolt: a deep bubbling pulse shot with a muffled thump. Single sound, close up, no music, no voice.",
+  "sha": "c526e68e9033c30001339705496248fd8483ff13",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/zap_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A short electric shock through water: one sharp crackling zap with a sizzle. Single sound, close up, no music, no voice.",
+  "sha": "be9f0d96260d721dcda6cdb0ff55b3ba91489b53",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/voice/dash.mp3": {
+  "created": "2026-12-11",
+  "credits": 27,
+  "model": "eleven_multilingual_v2",
+  "prompt": "If you can't dodge it, roll through it. You're untouchable mid-roll.",
+  "sha": "dda6de23e79d1b8cac5c3ff18188567c99e8dd84",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/dead.mp3": {
+  "created": "2026-12-11",
+  "credits": 7,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Mio? Mio, respond.",
+  "sha": "88e16c8d646a2c812087d4031a762d3bdd96453c",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_gnat.mp3": {
+  "created": "2026-12-11",
+  "credits": 34,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Gnats. Flying-fish drones, a whole school. Weak on their own, so thin them out fast.",
+  "sha": "33574c0c98fbf0da34a35e19b3e965070cee1ebd",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_kite.mp3": {
+  "created": "2026-12-11",
+  "credits": 31,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Kites. Manta drones. They fly, and they fire quick needles. Don't stand still.",
+  "sha": "a63c244e3de4c9a2405355aaba4d1b27c1098237",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_skitter.mp3": {
+  "created": "2026-12-11",
+  "credits": 30,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Skitters. Saw-crabs. Fast and fragile, and they come in packs. Keep moving.",
+  "sha": "cf7816430b7b6a240cfd5e9511d46ee160ab316d",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_warden.mp3": {
+  "created": "2026-12-11",
+  "credits": 37,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Wardens. Old diver frames, still on patrol. They fire bolts in fans. Strafe through the gaps.",
+  "sha": "f0d53e9bb4b655a0fb86f544eea2544384a16f99",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/holdout.mp3": {
+  "created": "2026-12-11",
+  "credits": 32,
+  "model": "eleven_multilingual_v2",
+  "prompt": "That terminal can drop every unit in the room. Stay in the ring while it charges.",
+  "sha": "61ecac110315536e1127f5da99d0b6e0a1c8f375",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/intro.mp3": {
+  "created": "2026-12-11",
+  "credits": 48,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Signal's clean, Mio. You're on B1. Hatches seal the moment they spot you. Break each lockdown, then find the lift down.",
+  "sha": "932f4c4cc79a92f9ef699a551e305668b0841202",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/intro_reply.mp3": {
+  "created": "2026-12-11",
+  "credits": 6,
+  "model": "eleven_v3",
+  "prompt": "Copy. Diving in.",
+  "sha": "1077c7fc75d91e6abd6bac01cf8b153be4b65f0a",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/lift.mp3": {
+  "created": "2026-12-11",
+  "credits": 16,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Lift's online. Go down when you're ready.",
+  "sha": "8929a1a109ea1017f3aab3b8c77f342fce16c23a",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/lowhp.mp3": {
+  "created": "2026-12-11",
+  "credits": 18,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Your vitals are dropping, Mio. Find a med kit.",
+  "sha": "edbff0bf6ff2d4b4c0534319f3565475f4f074a2",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/tip_market.mp3": {
+  "created": "2026-12-11",
+  "credits": 40,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Half this floor is flooded. Water carries your eel charge. Hit one in the water and they all feel it.",
+  "sha": "1fc66b03438345ea081a7f9fb95bc5ec7abe0408",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/vault.mp3": {
+  "created": "2026-12-11",
+  "credits": 26,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Vault. Elite guard, and an implant cache at the back. Your call.",
+  "sha": "2ffa984c30c25bec921754befd51d58d3142d2b9",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/models/gnat.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "flying-fish drone; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_lineup_a_v1.png; joints copied from the original rig",
+  "sha": "c118f6e9f20a5fec65ccfb8c53b13091fb4359e3",
+  "source": "blender:tools/blender/gnat.py"
+ },
  "public/assets/models/hero.glb": {
   "created": "2026-12-11",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
-  "notes": "hero v0: diver + squid hat, joints from the original rig so HOLD/IK stay valid",
-  "sha": "27ba19e99e4db59b5c0dec0ccf7bf3a7da519bb9",
+  "notes": "hero v1: suit harness, regulator, tanks, teal piping, squid-face hat, four gun forms; script detailed by a Codex worker (gpt-6.1-sol) from the hero concept sheets; joints unchanged from v0 so HOLD/IK stay valid",
+  "refs": [
+   "art/concept/hero_sheet_v2.png",
+   "art/concept/hero_squidhat_v1.png"
+  ],
+  "sha": "6238b531d3e401e37444ec320dbc64c2ca23de82",
   "source": "blender:tools/blender/hero.py"
+ },
+ "public/assets/models/kite.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "manta drone; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_kite_v1.png; joints copied from the original rig",
+  "sha": "df9e9beeb5d49a1f3f0a1444fe3ca2c0149c5c48",
+  "source": "blender:tools/blender/kite.py"
+ },
+ "public/assets/models/pk_ammoBullets.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "1545c444d3f733150a99313fdd2ea3df3fb3c2f1",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_ammoCells.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "5c820cc4fe3c8afd4aa501953edbcb26d6569f9e",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_ammoShells.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "571d45d1d5b58ae9776a8c63142fad710732f3c2",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_armor.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "f55a8b57227dd6b5286f46156e87d8ae14302abd",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_armorBig.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "2189c453f7883f2084c45d930643dc353aefdfbe",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_health.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "522ad70495f57e8422aedb8724d7f19540c153c2",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_healthBig.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "ce4adda834eb238ad672d3e8ae8a91acf1aac02c",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_wBreaker.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "5affd9bd42caf103dab7ddc315181ed0b74f5cea",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_wKestrel.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "91d4f63e2d6409f054f535cd68a98ca51ef100ed",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_wLance.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "b77493fbea936b1c4466c3f9c861119c408c1d5d",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/skitter.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "saw-crab drone; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_skitter_v1.png; joints copied from the original rig",
+  "sha": "82cd936b1003fa6a052aff3c075299a0304b5be3",
+  "source": "blender:tools/blender/skitter.py"
+ },
+ "public/assets/models/warden.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "hard-hat diver android; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_warden_v1.png; joints copied from the original rig",
+  "sha": "d2587ba75bb152f6ca4da5aad4ef42d49b6d84f3",
+  "source": "blender:tools/blender/warden.py"
+ },
+ "public/assets/props/00.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 crate, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: the side face of ONE old wooden fish crate. Horizontal wooden slats, weathered muted blue-green paint, simple dull metal corner brackets flush into the corners, frost along the edges. The slats continue to the image edges. No stack of crates.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "97c4cc56ff9876b8826a74094f3f0c051b078ab5",
+  "source": "codex-image"
+ },
+ "public/assets/props/00@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 crate, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: the side face of ONE old wooden fish crate. Horizontal wooden slats, weathered muted blue-green paint, simple dull metal corner brackets flush into the corners, frost along the edges. The slats continue to the image edges. No stack of crates.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "60139f48a3dd65ccd013a2d088ca82f2fba0cbba",
+  "source": "codex-image"
+ },
+ "public/assets/props/01.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 box, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: the side face of ONE white polystyrene fish box, rendered in muted medium grey-blue off-white so it sits in the reference value range. Horizontal lid line near the top, a broad brown packing-tape strip across the box, ice crust and grime. No printing, no contents. Correction: box material MUST cover every pixel including all four corners. No rounded outer silhouette, no dark background slivers or margins. Crop into the flat box face so its outer perimeter is outside the square. Keep lid seam and tape.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "decb9f8883fa45241f2567c8dac38693523627ed",
+  "source": "codex-image"
+ },
+ "public/assets/props/01@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 box, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: the side face of ONE white polystyrene fish box, rendered in muted medium grey-blue off-white so it sits in the reference value range. Horizontal lid line near the top, a broad brown packing-tape strip across the box, ice crust and grime. No printing, no contents. Correction: box material MUST cover every pixel including all four corners. No rounded outer silhouette, no dark background slivers or margins. Crop into the flat box face so its outer perimeter is outside the square. Keep lid seam and tape.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "6a5a8cc616159c9ba467222b734c2111ff5d0905",
+  "source": "codex-image"
+ },
+ "public/assets/props/02.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 drum, tiled 'x'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: unrolled flat cylindrical side surface of ONE steel oil drum. Rust-red paint worn through to navy blue. Exactly two continuous raised horizontal rolling hoops: one in the middle band at 45-55 percent of image height, one near the top at about 18 percent. Frost at the bottom. The texture MUST tile seamlessly from left to right: hoops perfectly horizontal across the full width, matching edge colours and patterns, no vertical boundaries, no cylinder shading, no top or bottom lid. Correction: make LEFT and RIGHT edge columns identical in colour and pattern at every height, so no seam appears when wrapped. Place no distinctive rust or ice features crossing the left/right edge unless perfectly continuous. Remove ALL hoop highlights and dark cast shadows under hoops: depict hoops as flat simple muted colour strips with thin outlines, keeping the upper hoop and middle hoop at their specified heights. No directional shading.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "3c282ed8edd8c753f09b162b900bcd0bffcc4320",
+  "source": "codex-image"
+ },
+ "public/assets/props/02@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 drum, tiled 'x'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: unrolled flat cylindrical side surface of ONE steel oil drum. Rust-red paint worn through to navy blue. Exactly two continuous raised horizontal rolling hoops: one in the middle band at 45-55 percent of image height, one near the top at about 18 percent. Frost at the bottom. The texture MUST tile seamlessly from left to right: hoops perfectly horizontal across the full width, matching edge colours and patterns, no vertical boundaries, no cylinder shading, no top or bottom lid. Correction: make LEFT and RIGHT edge columns identical in colour and pattern at every height, so no seam appears when wrapped. Place no distinctive rust or ice features crossing the left/right edge unless perfectly continuous. Remove ALL hoop highlights and dark cast shadows under hoops: depict hoops as flat simple muted colour strips with thin outlines, keeping the upper hoop and middle hoop at their specified heights. No directional shading.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "f9a83c63f5a01b80f72110b8aa038a8678d7fe69",
+  "source": "codex-image"
+ },
+ "public/assets/props/03.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 drumTop, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: the round top lid of the same steel oil drum viewed directly above in true orthographic projection. The circular rim touches all four image edges; fill the square corners with the same dark navy painted steel material, not a background. A dull rim ring, two small bung caps, frost and rust, rust-red paint over navy. Flat albedo with no shine or reflection. Correction: NO cast shadows around bung caps, NO bright bevel highlights on rim or caps. Treat all metal forms as flat matte painted shapes with simple thin dark outlines. No gradient illumination. Keep exactly two small bung caps and a circular rim touching the four edges.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "2569bda0d8e4d7f7a9fa0ab2e40810b75cb72bcd",
+  "source": "codex-image"
+ },
+ "public/assets/props/03@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 drumTop, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: the round top lid of the same steel oil drum viewed directly above in true orthographic projection. The circular rim touches all four image edges; fill the square corners with the same dark navy painted steel material, not a background. A dull rim ring, two small bung caps, frost and rust, rust-red paint over navy. Flat albedo with no shine or reflection. Correction: NO cast shadows around bung caps, NO bright bevel highlights on rim or caps. Treat all metal forms as flat matte painted shapes with simple thin dark outlines. No gradient illumination. Keep exactly two small bung caps and a circular rim touching the four edges.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "de7f1029fb1fa541660b15234ac6c0fae0e96dae",
+  "source": "codex-image"
+ },
+ "public/assets/props/04.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 vending, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: the front face of ONE Japanese drink vending machine, its complete front stretched to a square UV texture with casing touching all image edges. Rows of simple coloured drink cans behind flat dark nonreflective glass in the upper half; a row of small round buttons below; a coin panel with plain slots but no icons or characters; a dark pick-up slot near the bottom. White and teal casing in muted medium-dark reference values. Frost creeping up from bottom, one cracked glass corner. Every can is blank with plain stripes or colour blocks only. Correction: crop into the front casing so every corner pixel is casing, no rounded external silhouette or dark outer margin. Fit drinks wholly within upper 48 percent; use two rows rather than three. All cans must have flat colour with no bright rim highlights. No top-lit shading or cast shadows on controls.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "c703dc2f3586131c2e37041e51a9f50edb0255c3",
+  "source": "codex-image"
+ },
+ "public/assets/props/04@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 vending, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: the front face of ONE Japanese drink vending machine, its complete front stretched to a square UV texture with casing touching all image edges. Rows of simple coloured drink cans behind flat dark nonreflective glass in the upper half; a row of small round buttons below; a coin panel with plain slots but no icons or characters; a dark pick-up slot near the bottom. White and teal casing in muted medium-dark reference values. Frost creeping up from bottom, one cracked glass corner. Every can is blank with plain stripes or colour blocks only. Correction: crop into the front casing so every corner pixel is casing, no rounded external silhouette or dark outer margin. Fit drinks wholly within upper 48 percent; use two rows rather than three. All cans must have flat colour with no bright rim highlights. No top-lit shading or cast shadows on controls.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "6ae0657d6707529b9dcb5259b786e3e4c29eb27e",
+  "source": "codex-image"
+ },
+ "public/assets/props/05.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 console, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: ONE sloping industrial control panel, but depict its surface directly face-on as a flat UV texture with no perspective. Two round analogue gauges with plain radial tick marks and needles but NO numbers, letters or icons. One small emissive-looking teal-green screen with only abstract lines, no characters. Rows of chunky buttons and switches, worn grey-green paint. Panel face fills whole square. No directional glow spilling over the surface, no reflections. Correction: remove ALL cast shadows beneath controls and ALL bevel highlights, rim shine or reflected light. Represent hardware in a flat hand-painted albedo style with simple dark contour lines only. Screen lines may be teal but no bloom or light spill. Use worn GREY-GREEN casing, no frost required, no hazard symbols. Casing fills every corner, no outside border or background.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "c5cd8fbb9c719f487428ee6e0e24abb21124450e",
+  "source": "codex-image"
+ },
+ "public/assets/props/05@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 console, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: ONE sloping industrial control panel, but depict its surface directly face-on as a flat UV texture with no perspective. Two round analogue gauges with plain radial tick marks and needles but NO numbers, letters or icons. One small emissive-looking teal-green screen with only abstract lines, no characters. Rows of chunky buttons and switches, worn grey-green paint. Panel face fills whole square. No directional glow spilling over the surface, no reflections. Correction: remove ALL cast shadows beneath controls and ALL bevel highlights, rim shine or reflected light. Represent hardware in a flat hand-painted albedo style with simple dark contour lines only. Screen lines may be teal but no bloom or light spill. Use worn GREY-GREEN casing, no frost required, no hazard symbols. Casing fills every corner, no outside border or background.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "7fc0d216b5d11c350aa5a32fb5ade8779285efc1",
+  "source": "codex-image"
+ },
+ "public/assets/props/07.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 locker, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: ONE tall steel locker door, its full front mapped into the whole square UV texture. Muted blue-grey steel, simple horizontal vent slots near top and near bottom, latch handle, small completely blank rectangular label plate, dents and frost at bottom. No other locker doors. Flat front face edge to edge, no side panels. Correction: this must be shadowless diffuse ALBEDO, with NO cast shadow beneath latch or hinges and NO bevel highlights. Paint latch, hinges and dents as flat graphic shapes with simple dark outlines. Material continues to all four corners. Keep same restrained medium-dark colours.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "16d5cba68f7c1059b4b425ba8a237801a0e2efa0",
+  "source": "codex-image"
+ },
+ "public/assets/props/07@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 locker, tiled 'none'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: ONE tall steel locker door, its full front mapped into the whole square UV texture. Muted blue-grey steel, simple horizontal vent slots near top and near bottom, latch handle, small completely blank rectangular label plate, dents and frost at bottom. No other locker doors. Flat front face edge to edge, no side panels. Correction: this must be shadowless diffuse ALBEDO, with NO cast shadow beneath latch or hinges and NO bevel highlights. Paint latch, hinges and dents as flat graphic shapes with simple dark outlines. Material continues to all four corners. Keep same restrained medium-dark colours.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "35dfee13fe3241f4770a28c38a8fe6a090751901",
+  "source": "codex-image"
+ },
+ "public/assets/props/13.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 13 metal, tiled 'xy'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: generic dark grey painted sheet-metal surface, used on many small props and tinted in code. Restrained muted cool dark-grey, subtle scratches and a few tiny rust spots, very low contrast. No panel lines, rivets, borders, holes, frost, objects or other features. Perfectly seamless in ALL directions; opposite edges match exactly. Even spatial distribution and flat uniform value without gradients. Correction: eliminate large patches of peeling paint; only extremely faint scratches and tiny rust specks. Use a nearly uniform dark neutral grey with subtle cool tint, suitable for colour tinting. Opposite boundary rows and columns must match exactly and broad brushwork must flow continuously across all seams. NO lighting gradient, NO clouds, NO vignette.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "20ecea941adfbd70a4ec1ceb9df031276d687c72",
+  "source": "codex-image"
+ },
+ "public/assets/props/13@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 13 metal, tiled 'xy'",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 raw albedo texture for HYOKAI, a high top-down browser shooter in a flooded Japanese fish market under polar ice. Input image 1 is the zone concept, for context and palette only. Input image 2 is the finished stacked-crate cover-block texture: closely match its medium-dark blue-grey value range, chunky readable detail, restrained contrast and hand-painted 1990s Japanese OVA background style. Depict only the requested single object face, perfectly flat and orthographic, filling the entire square edge to edge. This is a UV texture, not an illustration of an object in space. Absolutely no background, margins, border, perspective, visible side faces or drop shadow. Perfectly even shadowless lighting; no baked directional lighting, highlights, specular reflections or vignette. Weathering should be broad painted shapes readable at small size, not photographic noise. No text, letters, digits, kanji, logos, symbols, writing, watermarks or printed labels anywhere. All plates and packaging are blank; decorative marks must be plain colour blocks or stripes. Subject: generic dark grey painted sheet-metal surface, used on many small props and tinted in code. Restrained muted cool dark-grey, subtle scratches and a few tiny rust spots, very low contrast. No panel lines, rivets, borders, holes, frost, objects or other features. Perfectly seamless in ALL directions; opposite edges match exactly. Even spatial distribution and flat uniform value without gradients. Correction: eliminate large patches of peeling paint; only extremely faint scratches and tiny rust specks. Use a nearly uniform dark neutral grey with subtle cool tint, suitable for colour tinting. Opposite boundary rows and columns must match exactly and broad brushwork must flow continuously across all seams. NO lighting gradient, NO clouds, NO vignette.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "f5bd6c986a69a587352dcb5f44f8ab3f7feb482c",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/00.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one 1:1 square PNG at the largest square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nMarket stall WALL: straight-on front-facing flat elevation, a wall section 3 m wide by 3.2 m tall. Old white-blue ceramic tile lower wall, chipped and stained, a horizontal cold steel pipe run crossing continuously from left to right. Frost and grime concentrated at the BOTTOM edge where wall meets floor. TOP is top of wall. Image contains only wall surface, no floor plane. Perfectly seamless left-to-right with matching edge tile grid and pipe; do not tile vertically.\nCORRECTION: Output canvas MUST be exactly square (equal pixel width and height), preferably 2048 x 2048 or the largest equal-edge square available. Do NOT use the wall's physical proportions as the image aspect ratio; compress the 3 m by 3.2 m elevation into the square canvas. Frost belongs predominantly at the bottom; minimize frost at top. Remove all shadowing beneath the pipe.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "66c07bd20ca4cf88becd176eb6e7e957d10e9f64",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/00@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one 1:1 square PNG at the largest square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nMarket stall WALL: straight-on front-facing flat elevation, a wall section 3 m wide by 3.2 m tall. Old white-blue ceramic tile lower wall, chipped and stained, a horizontal cold steel pipe run crossing continuously from left to right. Frost and grime concentrated at the BOTTOM edge where wall meets floor. TOP is top of wall. Image contains only wall surface, no floor plane. Perfectly seamless left-to-right with matching edge tile grid and pipe; do not tile vertically.\nCORRECTION: Output canvas MUST be exactly square (equal pixel width and height), preferably 2048 x 2048 or the largest equal-edge square available. Do NOT use the wall's physical proportions as the image aspect ratio; compress the 3 m by 3.2 m elevation into the square canvas. Frost belongs predominantly at the bottom; minimize frost at top. Remove all shadowing beneath the pipe.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "435e6936ffe1d7e9822d42af4a3b488e1769f0db",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/01.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nWALL TOP: seen directly from above, completely orthographic. Rough concrete slab surface fills the square edge-to-edge, frost, scattered exposed rebar ends and ice crust along concrete grain. No visible vertical sides. Seamless in both horizontal and vertical directions, matching edges, no single centered slab outline.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "e4533e77fa3d4309cc7e46e4cfe6e6b349cf3523",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/01@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nWALL TOP: seen directly from above, completely orthographic. Rough concrete slab surface fills the square edge-to-edge, frost, scattered exposed rebar ends and ice crust along concrete grain. No visible vertical sides. Seamless in both horizontal and vertical directions, matching edges, no single centered slab outline.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "57012ec75ba36b2113fee010d69782d0e325289b",
+  "source": "codex-image"
  },
  "public/assets/tex/market/02.webp": {
   "cost_usd": 0.0,
@@ -265,5 +1621,354 @@
   "prompt": "Use case: stylized-concept\nAsset type: seamless repeating albedo floor texture for a three.js browser game, Sunken Fish Market zone in HYOKAI, a sunken half-frozen Japanese research city under polar ice.\nGenerate one square 1:1 image at the largest square resolution available.\nContent: an old flooded fish-market floor, worn dark blue-grey concrete with scattered small square tiles, thin frost crust in the cracks, and a few faint wet patches. Straight-down orthographic surface scan, perfectly flat with no visible depth or perspective. Even, flat, shadowless lighting: base color/albedo only, no highlights, no reflections, no cast shadows, no ambient occlusion, no vignette. Mid-dark values, low contrast, small-to-medium detail distributed evenly over the entire square. Seamlessly tileable across all opposite edges, intended to repeat every 6 meters without an obvious focal point. Subtle 1990s Japanese anime background-painting surface character, restrained material detail.\nNo text, no letters, no symbols, no objects, no people, no fish, no debris props, no horizon, no perspective.",
   "sha": "b81dd24555fa5170090633b02383e6c7e14dad3c",
   "source": "codex-image"
+ },
+ "public/assets/tex/market/03.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCEILING: concrete surface seen from directly below, orthographic, overhead pipes and cable conduits embedded as flat albedo patterns. Thin steel pipes and conduits run through boundaries with matching placements. Seamless in EVERY direction. No room, no light fixtures, no shading under pipes.\nCORRECTION: Do not frame the image with perimeter pipes. There must be NO rectangular outline, no border. Distribute straight pipes and cables through the interior, horizontally and vertically; each exits one boundary and resumes at EXACTLY the same coordinate on the opposite boundary. Concrete only, no ceramic tiles.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "54059d7252a696d112157687c750731cd3569e5b",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/03@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCEILING: concrete surface seen from directly below, orthographic, overhead pipes and cable conduits embedded as flat albedo patterns. Thin steel pipes and conduits run through boundaries with matching placements. Seamless in EVERY direction. No room, no light fixtures, no shading under pipes.\nCORRECTION: Do not frame the image with perimeter pipes. There must be NO rectangular outline, no border. Distribute straight pipes and cables through the interior, horizontally and vertically; each exits one boundary and resumes at EXACTLY the same coordinate on the opposite boundary. Concrete only, no ceramic tiles.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "1f2aea4a147dbbbae85ac286e8b50d00bcecc00e",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/04.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCORRIDOR WALL: straight-on flat elevation of 3 m wide by 3.2 m tall section. Plain riveted steel panels, horizontal cable tray continuing left-to-right, restrained wear, frost at BOTTOM floor-meeting edge. Only wall plane. Seamless horizontally with matching panel joints and tray edges; not vertically repeating.\nOutput canvas is square irrespective of physical wall proportions.\nCORRECTION: Remove all dark cast-shadow strips beneath cable tray and rivets. Cable tray and panel joints must be flat painted material patterns without 3D shading, no highlighted rims. Sideways opposite edges must join with exact same panel and tray alignment. No rectangles copied from floor tiles.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "2d771bfa8f96e485bea0db646137e0c59999e4e4",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/04@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCORRIDOR WALL: straight-on flat elevation of 3 m wide by 3.2 m tall section. Plain riveted steel panels, horizontal cable tray continuing left-to-right, restrained wear, frost at BOTTOM floor-meeting edge. Only wall plane. Seamless horizontally with matching panel joints and tray edges; not vertically repeating.\nOutput canvas is square irrespective of physical wall proportions.\nCORRECTION: Remove all dark cast-shadow strips beneath cable tray and rivets. Cable tray and panel joints must be flat painted material patterns without 3D shading, no highlighted rims. Sideways opposite edges must join with exact same panel and tray alignment. No rectangles copied from floor tiles.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "c26bedb65f1dae9a46c85f4cca0b20c87f047de5",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/05.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCORRIDOR FLOOR: directly overhead orthographic steel grating over dark water, with a few subdued small matte puddle shapes. Grating is dark desaturated blue-grey, regular even fine mesh and modest wear. Water has no reflected lights or highlights. Seamless in every direction with matching grid spacing and edges.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "89d5822aa07e0b81b409ff6971c2013439d8d4bf",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/05@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCORRIDOR FLOOR: directly overhead orthographic steel grating over dark water, with a few subdued small matte puddle shapes. Grating is dark desaturated blue-grey, regular even fine mesh and modest wear. Water has no reflected lights or highlights. Seamless in every direction with matching grid spacing and edges.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "662f246d5d5b7c8a29dd1d149b56c186bb7fc501",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/06.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nDOOR: full front face of one heavy steel bulkhead door filling the WHOLE square edge-to-edge. Straight-on orthographic front elevation. Cold muted blue-grey heavy steel panel divisions, hardware as albedo marks, ice in seams. One SMALL coral-red status light as a flat colored dot without glow spill, no other indicator colors. No wall, frame surround, background or floor outside the door. Not a tiled texture.\nCORRECTION: Absolutely NO baked shadows under hinges, wheel, latch or panel edges, no dark lower-right extruded edges. Render all door hardware as simple flat painted albedo shapes with uniform pigment fill, no 3D bevel shading. Remove window and replace with plain steel panel. No tile shapes on steel. Door fills every corner of square.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "6724cede14012c50c68585b2e28c343ed69e82b6",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/06@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nDOOR: full front face of one heavy steel bulkhead door filling the WHOLE square edge-to-edge. Straight-on orthographic front elevation. Cold muted blue-grey heavy steel panel divisions, hardware as albedo marks, ice in seams. One SMALL coral-red status light as a flat colored dot without glow spill, no other indicator colors. No wall, frame surround, background or floor outside the door. Not a tiled texture.\nCORRECTION: Absolutely NO baked shadows under hinges, wheel, latch or panel edges, no dark lower-right extruded edges. Render all door hardware as simple flat painted albedo shapes with uniform pigment fill, no 3D bevel shading. Remove window and replace with plain steel panel. No tile shapes on steel. Door fills every corner of square.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "cdeb729b8c4413a8bf44c680461018bcd83c2dc7",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/07.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCOVER BLOCK SIDE: straight-on flat front-facing elevation of stacked old fish crates and foam boxes with subdued frost and ice. Cold blue-grey crate slats, white-blue foam boxes darkened to match reference value range, rough chipped surfaces. BOTTOM edge is floor contact, frost/grime there. No top faces visible, no perspective, no fish, no labels. Fill entire square with side surfaces. Seamless left-to-right, not vertically.\nOutput canvas is exactly square. Do not render cast shadows beneath boxes or crate slats.\nCORRECTION: Darken foam boxes to muted grey-blue, nearly same value as crate faces; total contrast must match reference floor. Flatten all crate slats and box seams into painted flat surface marks, NO shadow strips beneath slats, NO highlighted top rims. Horizontal left and right boundaries must have exactly corresponding crate seams at matching heights for repeating sideways.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "507abd08b039e49e73fc1699c6917d4afe97e4c8",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/07@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCOVER BLOCK SIDE: straight-on flat front-facing elevation of stacked old fish crates and foam boxes with subdued frost and ice. Cold blue-grey crate slats, white-blue foam boxes darkened to match reference value range, rough chipped surfaces. BOTTOM edge is floor contact, frost/grime there. No top faces visible, no perspective, no fish, no labels. Fill entire square with side surfaces. Seamless left-to-right, not vertically.\nOutput canvas is exactly square. Do not render cast shadows beneath boxes or crate slats.\nCORRECTION: Darken foam boxes to muted grey-blue, nearly same value as crate faces; total contrast must match reference floor. Flatten all crate slats and box seams into painted flat surface marks, NO shadow strips beneath slats, NO highlighted top rims. Horizontal left and right boundaries must have exactly corresponding crate seams at matching heights for repeating sideways.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "40b8d3b9724bd85bafec0d0b44bb6826f36b396c",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/08.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nFLOODED WALL: straight-on front-facing flat elevation, wall section 3 m wide by 3.2 m tall. Chipped blue-grey ceramic tiles, a DARK horizontal waterline across LOWER THIRD, subtle teal-green algae pigmentation below the line, faint bioluminescent COLOR ONLY without emitted lighting or bloom. Frost/grime at bottom floor edge. No floor plane. Seamless left-to-right with waterline and tile grid continuing across edges; not vertically.\nOutput canvas exactly square; waterline at 67 percent down from TOP, upper two-thirds dry wall, lower third algae.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "9446d20c8b049d39735afb0651e3ed0d4ca629a2",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/08@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nFLOODED WALL: straight-on front-facing flat elevation, wall section 3 m wide by 3.2 m tall. Chipped blue-grey ceramic tiles, a DARK horizontal waterline across LOWER THIRD, subtle teal-green algae pigmentation below the line, faint bioluminescent COLOR ONLY without emitted lighting or bloom. Frost/grime at bottom floor edge. No floor plane. Seamless left-to-right with waterline and tile grid continuing across edges; not vertically.\nOutput canvas exactly square; waterline at 67 percent down from TOP, upper two-thirds dry wall, lower third algae.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "68bf14d4cda700f94dfcc4be395330f65c93874f",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/09.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nFLOODED FLOOR: directly overhead orthographic dark blue-grey wet ceramic tiles under shallow standing water, subtle sparse teal-green algae flecks. Faint bioluminescent color only, no bloom or light casting. Represent wetness with muted diffuse darkened pigments only, no reflection, caustics or highlights. Seamless in every direction, matching tile grid and edge patterns.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "4a2a8d7250cd0ecd83be01f98a50c949d516282f",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/09@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nFLOODED FLOOR: directly overhead orthographic dark blue-grey wet ceramic tiles under shallow standing water, subtle sparse teal-green algae flecks. Faint bioluminescent color only, no bloom or light casting. Represent wetness with muted diffuse darkened pigments only, no reflection, caustics or highlights. Seamless in every direction, matching tile grid and edge patterns.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "d72ed5704cd0b58ee029d5d5cedd390eb267219d",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/10.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nLIFT SHAFT WALL: front-facing flat elevation of 3 m wide by 3.2 m tall industrial steel framework section, broad steel panel surfaces. Narrow worn muted yellow-black diagonal caution stripe BAND along BOTTOM edge only, frost at base. Caution stripes are plain colored stripes without any symbols or lettering. Low contrast overall, keep yellow small and subdued. No shaft depth or floor plane. Seamless horizontally with matching steel frame and stripe edges, not vertically.\nOutput canvas square. Frame members are flat matte painted steel, no shading beneath their edges.\nCORRECTION: Eliminate black shadows immediately beneath steel crossbars. Frame steel must have the SAME brightness as adjacent panel material, no directional edge highlight. Do not copy floor tile rectangles onto steel. Keep frost at BOTTOM instead of hanging icicles across top. Make sideways edges continuous with no outlined border columns.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "278753058e1bae428fe44d3ac8aa1a32324fcd55",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/10@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nLIFT SHAFT WALL: front-facing flat elevation of 3 m wide by 3.2 m tall industrial steel framework section, broad steel panel surfaces. Narrow worn muted yellow-black diagonal caution stripe BAND along BOTTOM edge only, frost at base. Caution stripes are plain colored stripes without any symbols or lettering. Low contrast overall, keep yellow small and subdued. No shaft depth or floor plane. Seamless horizontally with matching steel frame and stripe edges, not vertically.\nOutput canvas square. Frame members are flat matte painted steel, no shading beneath their edges.\nCORRECTION: Eliminate black shadows immediately beneath steel crossbars. Frame steel must have the SAME brightness as adjacent panel material, no directional edge highlight. Do not copy floor tile rectangles onto steel. Keep frost at BOTTOM instead of hanging icicles across top. Make sideways edges continuous with no outlined border columns.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "7ea7d0feebb01519ca73a6bd5a86965b8202cb3e",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/11.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nPILLAR FACE: front-facing flat elevation of a concrete column surface filling whole square, without visible side planes or column outline. Wall-equivalent 3 m wide and 3.2 m high surface, weathered cold blue-grey concrete, scattered kelp strands with subdued teal pigments, frost and grime concentrated at BOTTOM floor-meeting edge. Seamless horizontally, not vertically. No centered composition.\nOutput canvas square regardless of column dimensions. Kelp is flat adhered colored strands without shadows.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "16613bb83a1281a873caf40130eea9e686cb52c2",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/11@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nPILLAR FACE: front-facing flat elevation of a concrete column surface filling whole square, without visible side planes or column outline. Wall-equivalent 3 m wide and 3.2 m high surface, weathered cold blue-grey concrete, scattered kelp strands with subdued teal pigments, frost and grime concentrated at BOTTOM floor-meeting edge. Seamless horizontally, not vertically. No centered composition.\nOutput canvas square regardless of column dimensions. Kelp is flat adhered colored strands without shadows.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "108bea8d634cdc80017e29201e8d06568195799c",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/12.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCOVER BLOCK TOP: directly overhead orthographic crate lids with a tied tarp. Entire square filled edge-to-edge with flat crate-lid slats and subdued dark teal tarp cloth panels, thin rope ties, frost. No side faces, no perspective. Match reference floor's evenly distributed fine detail. Seamless in EVERY direction; repeating tarp and crate-lid materials continue naturally through all four boundaries.\nRope and tarp folds have no directional shading or shadows. Use subdued pigment lines only, no outlined perimeter border.\nCORRECTION: Use a regular repeating lattice of crate lids alternating with flat tied tarp rectangles, with identical material placement at opposite edges. No dangling overlapping tarp silhouettes. Tarp must be flat matte teal cloth with only thin low-contrast pigment crease lines, absolutely no light-dark fold shading. Rope must cross boundaries at corresponding coordinates. NO shadow beneath rope or boards.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "7bce20c201988cc4e7a2f98ed1c91619aedc6145",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/12@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCOVER BLOCK TOP: directly overhead orthographic crate lids with a tied tarp. Entire square filled edge-to-edge with flat crate-lid slats and subdued dark teal tarp cloth panels, thin rope ties, frost. No side faces, no perspective. Match reference floor's evenly distributed fine detail. Seamless in EVERY direction; repeating tarp and crate-lid materials continue naturally through all four boundaries.\nRope and tarp folds have no directional shading or shadows. Use subdued pigment lines only, no outlined perimeter border.\nCORRECTION: Use a regular repeating lattice of crate lids alternating with flat tied tarp rectangles, with identical material placement at opposite edges. No dangling overlapping tarp silhouettes. Tarp must be flat matte teal cloth with only thin low-contrast pigment crease lines, absolutely no light-dark fold shading. Rope must cross boundaries at corresponding coordinates. NO shadow beneath rope or boards.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "dcac1de7e01867ba4e82917ce7e5782a494576a6",
+  "source": "codex-image"
+ },
+ "public/assets/ui/icons/arc.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 ability icon for the anime browser game HYOKAI. Attached look_board_v1.png and hero_sheet_v2.png are references for style, line quality, cel shading and colour ONLY, NOT composition. Match their confident clean dark ink outlines, 1990s Japanese OVA cel shading, restrained painted highlights. ONE bold simple integrated symbol, centred, filling about 70 percent of the square, instantly readable at 48 pixels. Soft glow, thick clear silhouette, minimal interior detail. Opaque dark navy-teal background between #06141a and #0b2128, subtle vignette, no border, no frame. No text, letters, numbers, kanji, logos, labels, signatures, watermarks, UI, panels or additional symbols anywhere. Ability: EEL electric chain. A single glowing teal-cyan eel-shaped lightning bolt zig-zagging diagonally across the square, with a few small sparks close to it. Integrate an unmistakable simple eel head into one end of the angular lightning silhouette, then a long tapering zig-zag electric tail. Bold teal body with cyan-white cel-highlight core and soft teal glow. No chains of metal links, no other objects.",
+  "refs": [
+   "art/concept/look_board_v1.png",
+   "art/concept/hero_sheet_v2.png"
+  ],
+  "sha": "a34ee700d32e1dde5c85744e1d9b04b4fcd50f85",
+  "source": "codex-image"
+ },
+ "public/assets/ui/icons/flare.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 ability icon for the anime browser game HYOKAI. Attached look_board_v1.png and hero_sheet_v2.png are references for style, line quality, cel shading and colour ONLY, NOT composition. Match their confident clean dark ink outlines, 1990s Japanese OVA cel shading, restrained painted highlights. ONE bold simple integrated symbol, centred, filling about 70 percent of the square, instantly readable at 48 pixels. Soft glow, thick clear silhouette, minimal interior detail. Opaque dark navy-teal background between #06141a and #0b2128, subtle vignette, no border, no frame. No text, letters, numbers, kanji, logos, labels, signatures, watermarks, UI, panels or additional symbols anywhere. Ability: a thrown flare. ONE bright orange-red flare stick angled diagonally across the square, with a brilliant burning tip and a short warm curved glow trail indicating it has been thrown. Simple orange-red cylindrical stick, restrained dark band at its base, white-yellow hot burning tip with a bold orange flame silhouette. Cel-shaded hard surfaces and painted warm glow. No hand, no character, no extra items.",
+  "refs": [
+   "art/concept/look_board_v1.png",
+   "art/concept/hero_sheet_v2.png"
+  ],
+  "sha": "23f784dbb8f9c5d9186d7fff0b03cdd81c021164",
+  "source": "codex-image"
+ },
+ "public/assets/ui/icons/od.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 ability icon for the anime browser game HYOKAI. Attached look_board_v1.png and hero_sheet_v2.png are references for style, line quality, cel shading and colour ONLY, NOT composition. Match their confident clean dark ink outlines, 1990s Japanese OVA cel shading, restrained painted highlights. ONE bold simple integrated symbol, centred, filling about 70 percent of the square, instantly readable at 48 pixels. Soft glow, thick clear silhouette, minimal interior detail. Opaque dark navy-teal background between #06141a and #0b2128, subtle vignette, no border, no frame. No text, letters, numbers, kanji, logos, labels, signatures, watermarks, UI, panels or additional symbols anywhere. Ability: ABYSS special, a powerful deep sonar pulse. ONE integrated pulse symbol made of three bold concentric expanding circular rings of teal light around an empty very dark centre. Circular face-on rings, evenly centred in square, thick luminous teal cel-shaded rims with cyan-white highlights, soft glow and a faint violet-blue shimmer between the rings. Sense of immense outward pressure, simple and powerful. No radar sweep, no crosshair, no dots, no additional objects or decorative outer frame.",
+  "refs": [
+   "art/concept/look_board_v1.png",
+   "art/concept/hero_sheet_v2.png"
+  ],
+  "sha": "1e460b7a62b705e48ac3db46547c105fa9e5c553",
+  "source": "codex-image"
+ },
+ "public/assets/ui/icons/roll.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 ability icon for the anime browser game HYOKAI. Attached look_board_v1.png and hero_sheet_v2.png are references for style, line quality, cel shading and colour ONLY, NOT composition. Match their confident clean dark ink outlines, 1990s Japanese OVA cel shading, restrained painted highlights. ONE bold simple integrated symbol, centred, filling about 70 percent of the square, instantly readable at 48 pixels. Soft glow, thick clear silhouette, minimal interior detail. Opaque dark navy-teal background between #06141a and #0b2128, subtle vignette, no border, no frame. No text, letters, numbers, kanji, logos, labels, signatures, watermarks, UI, panels or additional symbols anywhere. Ability: MIO's dodge roll. A single curved teal-white motion swoosh arc curling around one small teal dive-boot silhouette, as one unified roll emblem. Boot has a simple chunky dark navy shape with teal cel-lit surfaces matching MIO's boot. Sweeping thick tapered arc communicates fast rotation. Teal and white only for the luminous symbol.",
+  "refs": [
+   "art/concept/look_board_v1.png",
+   "art/concept/hero_sheet_v2.png"
+  ],
+  "sha": "6409030113f1568da1bccb27c169e7571e811f15",
+  "source": "codex-image"
+ },
+ "public/assets/ui/title.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Paint one finished title-screen background for HYOKAI, a 1990s Japanese OVA anime painting. Landscape 16:9, widest landscape canvas available; all important content inside the central 16:9 safe area. Attached image 1 look_board_v1 and image 2 hero_sheet_v2 are references for style, ink line quality, cel shading and colour, NOT composition. Image 3 foe_matriarch_v1 defines the mechanical kraken queen boss; image 4 hero_squidhat_v1 defines MIO and her hat. Match these character designs exactly, while creating a wholly new scene. Scene: a vast frozen vertical shaft beneath polar ice, containing a sunken Japanese research city, dark cold water-blue and ice tones, teal bioluminescence and a few warm amber lanterns. Composition is critical: LEFT 45 percent is dark calm low-detail deep blue-black shadow with soft fog and a little falling marine snow, reserved empty for a menu drawn later; no visible subjects, architecture edges or bright highlights in that left zone. On RIGHT third, MIO stands on a frosted metal catwalk, three-quarter from behind, looking back over her shoulder toward the viewer. Young adult woman with short dark brown hair, dark navy dive suit with teal piping, harness and small twin tanks, wearing the exact bright orange squid hat from references with two large round cartoon eyes, tall rounded squid crown, small side fins, and orange tentacles hanging like hair. Harpoon pistol held in her hand. Her entire hat, face, hand and pistol remain in frame. Far below and behind her in the CENTRE, looming out of dark water, the enormous mechanical kraken queen from image 3 is mostly silhouette, with recognizable crowned humanoid torso, cable hair and long mechanical tentacles rising; restrained hot coral-red glowing eyes and circular lights. Strong sense of abyssal depth and scale. Hand-painted OVA environment, confident dark outlines and clean cel-shaded MIO, atmospheric restrained painted light. No text, letters, numbers, kanji, logos, labels, signatures, watermarks, UI, border or frame anywhere. Opaque image. STRICT COMPOSITION CORRECTION: the entire left 45 percent from x=0 through x=45 percent must be nearly uniform very dark navy fog and sparse dim snow only. Keep all architecture, all tentacles, all red lamps, all city lighting and catwalk edges to the RIGHT of x=45 percent. Boss centred around x=60 percent, far below the hero, 85 percent obscured by black water and fog; only thin outlines and dim coral eyes and lights reveal its looming silhouette. Do not brightly light its face, torso or armour. Keep MIO at x=83 percent. Background light must be restrained; no bright overhead ice opening. The left menu reserve is the highest priority.",
+  "refs": [
+   "art/concept/look_board_v1.png",
+   "art/concept/hero_sheet_v2.png",
+   "art/concept/foe_matriarch_v1.png",
+   "art/concept/hero_squidhat_v1.png"
+  ],
+  "sha": "9a2cd71056e99cfa280449e7612e39b9f95dfcb6",
+  "source": "codex-image"
+ },
+ "public/assets/ui/title@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Paint one finished title-screen background for HYOKAI, a 1990s Japanese OVA anime painting. Landscape 16:9, widest landscape canvas available; all important content inside the central 16:9 safe area. Attached image 1 look_board_v1 and image 2 hero_sheet_v2 are references for style, ink line quality, cel shading and colour, NOT composition. Image 3 foe_matriarch_v1 defines the mechanical kraken queen boss; image 4 hero_squidhat_v1 defines MIO and her hat. Match these character designs exactly, while creating a wholly new scene. Scene: a vast frozen vertical shaft beneath polar ice, containing a sunken Japanese research city, dark cold water-blue and ice tones, teal bioluminescence and a few warm amber lanterns. Composition is critical: LEFT 45 percent is dark calm low-detail deep blue-black shadow with soft fog and a little falling marine snow, reserved empty for a menu drawn later; no visible subjects, architecture edges or bright highlights in that left zone. On RIGHT third, MIO stands on a frosted metal catwalk, three-quarter from behind, looking back over her shoulder toward the viewer. Young adult woman with short dark brown hair, dark navy dive suit with teal piping, harness and small twin tanks, wearing the exact bright orange squid hat from references with two large round cartoon eyes, tall rounded squid crown, small side fins, and orange tentacles hanging like hair. Harpoon pistol held in her hand. Her entire hat, face, hand and pistol remain in frame. Far below and behind her in the CENTRE, looming out of dark water, the enormous mechanical kraken queen from image 3 is mostly silhouette, with recognizable crowned humanoid torso, cable hair and long mechanical tentacles rising; restrained hot coral-red glowing eyes and circular lights. Strong sense of abyssal depth and scale. Hand-painted OVA environment, confident dark outlines and clean cel-shaded MIO, atmospheric restrained painted light. No text, letters, numbers, kanji, logos, labels, signatures, watermarks, UI, border or frame anywhere. Opaque image. STRICT COMPOSITION CORRECTION: the entire left 45 percent from x=0 through x=45 percent must be nearly uniform very dark navy fog and sparse dim snow only. Keep all architecture, all tentacles, all red lamps, all city lighting and catwalk edges to the RIGHT of x=45 percent. Boss centred around x=60 percent, far below the hero, 85 percent obscured by black water and fog; only thin outlines and dim coral eyes and lights reveal its looming silhouette. Do not brightly light its face, torso or armour. Keep MIO at x=83 percent. Background light must be restrained; no bright overhead ice opening. The left menu reserve is the highest priority.",
+  "refs": [
+   "art/concept/look_board_v1.png",
+   "art/concept/hero_sheet_v2.png",
+   "art/concept/foe_matriarch_v1.png",
+   "art/concept/hero_squidhat_v1.png"
+  ],
+  "sha": "061ab20d39f3ffef30eed36437fcb868a53c1687",
+  "source": "codex-image"
+ },
+ "public/favicon-32.png": {
+  "created": "2026-12-11",
+  "notes": "HYŌKAI emblem drawn in code",
+  "sha": "2bc214b558d89cddd02a237f0196293fc69c1bbe",
+  "source": "procedural:tools/ui/favicons.py"
+ },
+ "public/favicon.svg": {
+  "created": "2026-12-11",
+  "notes": "HYŌKAI emblem drawn in code",
+  "sha": "ca51124d4fd92f33e3c0302a7ddd92796c1cce51",
+  "source": "procedural:tools/ui/favicons.py"
+ },
+ "public/manifest.webmanifest": {
+  "created": "2026-12-11",
+  "notes": "PWA manifest: landscape, fullscreen (Android); iOS treats it as standalone",
+  "sha": "d712b1bcc8e9b2acb429c7036bd41ba9daa2e409",
+  "source": "hand-written"
+ },
+ "public/og.jpg": {
+  "created": "2026-12-11",
+  "notes": "title art (Codex GPT Image) with the wordmark set in Chakra Petch / Share Tech Mono (OFL)",
+  "refs": [
+   "public/assets/ui/title.webp"
+  ],
+  "sha": "503c111d1c21b7dca4d09c9ddd76b6b98c5bb0fa",
+  "source": "composite:tools/ui/og.py"
  }
 }
