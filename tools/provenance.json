@@ -269,6 +269,54 @@
   "sha": "d2587ba75bb152f6ca4da5aad4ef42d49b6d84f3",
   "source": "blender:tools/blender/warden.py"
  },
+ "public/assets/tex/market/00.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one 1:1 square PNG at the largest square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nMarket stall WALL: straight-on front-facing flat elevation, a wall section 3 m wide by 3.2 m tall. Old white-blue ceramic tile lower wall, chipped and stained, a horizontal cold steel pipe run crossing continuously from left to right. Frost and grime concentrated at the BOTTOM edge where wall meets floor. TOP is top of wall. Image contains only wall surface, no floor plane. Perfectly seamless left-to-right with matching edge tile grid and pipe; do not tile vertically.\nCORRECTION: Output canvas MUST be exactly square (equal pixel width and height), preferably 2048 x 2048 or the largest equal-edge square available. Do NOT use the wall's physical proportions as the image aspect ratio; compress the 3 m by 3.2 m elevation into the square canvas. Frost belongs predominantly at the bottom; minimize frost at top. Remove all shadowing beneath the pipe.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "66c07bd20ca4cf88becd176eb6e7e957d10e9f64",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/00@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one 1:1 square PNG at the largest square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nMarket stall WALL: straight-on front-facing flat elevation, a wall section 3 m wide by 3.2 m tall. Old white-blue ceramic tile lower wall, chipped and stained, a horizontal cold steel pipe run crossing continuously from left to right. Frost and grime concentrated at the BOTTOM edge where wall meets floor. TOP is top of wall. Image contains only wall surface, no floor plane. Perfectly seamless left-to-right with matching edge tile grid and pipe; do not tile vertically.\nCORRECTION: Output canvas MUST be exactly square (equal pixel width and height), preferably 2048 x 2048 or the largest equal-edge square available. Do NOT use the wall's physical proportions as the image aspect ratio; compress the 3 m by 3.2 m elevation into the square canvas. Frost belongs predominantly at the bottom; minimize frost at top. Remove all shadowing beneath the pipe.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "435e6936ffe1d7e9822d42af4a3b488e1769f0db",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/01.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nWALL TOP: seen directly from above, completely orthographic. Rough concrete slab surface fills the square edge-to-edge, frost, scattered exposed rebar ends and ice crust along concrete grain. No visible vertical sides. Seamless in both horizontal and vertical directions, matching edges, no single centered slab outline.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "e4533e77fa3d4309cc7e46e4cfe6e6b349cf3523",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/01@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nWALL TOP: seen directly from above, completely orthographic. Rough concrete slab surface fills the square edge-to-edge, frost, scattered exposed rebar ends and ice crust along concrete grain. No visible vertical sides. Seamless in both horizontal and vertical directions, matching edges, no single centered slab outline.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "57012ec75ba36b2113fee010d69782d0e325289b",
+  "source": "codex-image"
+ },
  "public/assets/tex/market/02.webp": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
@@ -285,6 +333,246 @@
   "notes": "Codex via ChatGPT plan: no per-image API charge; made tileable (tools/tex/tileable.py)",
   "prompt": "Use case: stylized-concept\nAsset type: seamless repeating albedo floor texture for a three.js browser game, Sunken Fish Market zone in HYOKAI, a sunken half-frozen Japanese research city under polar ice.\nGenerate one square 1:1 image at the largest square resolution available.\nContent: an old flooded fish-market floor, worn dark blue-grey concrete with scattered small square tiles, thin frost crust in the cracks, and a few faint wet patches. Straight-down orthographic surface scan, perfectly flat with no visible depth or perspective. Even, flat, shadowless lighting: base color/albedo only, no highlights, no reflections, no cast shadows, no ambient occlusion, no vignette. Mid-dark values, low contrast, small-to-medium detail distributed evenly over the entire square. Seamlessly tileable across all opposite edges, intended to repeat every 6 meters without an obvious focal point. Subtle 1990s Japanese anime background-painting surface character, restrained material detail.\nNo text, no letters, no symbols, no objects, no people, no fish, no debris props, no horizon, no perspective.",
   "sha": "b81dd24555fa5170090633b02383e6c7e14dad3c",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/03.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCEILING: concrete surface seen from directly below, orthographic, overhead pipes and cable conduits embedded as flat albedo patterns. Thin steel pipes and conduits run through boundaries with matching placements. Seamless in EVERY direction. No room, no light fixtures, no shading under pipes.\nCORRECTION: Do not frame the image with perimeter pipes. There must be NO rectangular outline, no border. Distribute straight pipes and cables through the interior, horizontally and vertically; each exits one boundary and resumes at EXACTLY the same coordinate on the opposite boundary. Concrete only, no ceramic tiles.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "54059d7252a696d112157687c750731cd3569e5b",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/03@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCEILING: concrete surface seen from directly below, orthographic, overhead pipes and cable conduits embedded as flat albedo patterns. Thin steel pipes and conduits run through boundaries with matching placements. Seamless in EVERY direction. No room, no light fixtures, no shading under pipes.\nCORRECTION: Do not frame the image with perimeter pipes. There must be NO rectangular outline, no border. Distribute straight pipes and cables through the interior, horizontally and vertically; each exits one boundary and resumes at EXACTLY the same coordinate on the opposite boundary. Concrete only, no ceramic tiles.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "1f2aea4a147dbbbae85ac286e8b50d00bcecc00e",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/04.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCORRIDOR WALL: straight-on flat elevation of 3 m wide by 3.2 m tall section. Plain riveted steel panels, horizontal cable tray continuing left-to-right, restrained wear, frost at BOTTOM floor-meeting edge. Only wall plane. Seamless horizontally with matching panel joints and tray edges; not vertically repeating.\nOutput canvas is square irrespective of physical wall proportions.\nCORRECTION: Remove all dark cast-shadow strips beneath cable tray and rivets. Cable tray and panel joints must be flat painted material patterns without 3D shading, no highlighted rims. Sideways opposite edges must join with exact same panel and tray alignment. No rectangles copied from floor tiles.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "2d771bfa8f96e485bea0db646137e0c59999e4e4",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/04@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCORRIDOR WALL: straight-on flat elevation of 3 m wide by 3.2 m tall section. Plain riveted steel panels, horizontal cable tray continuing left-to-right, restrained wear, frost at BOTTOM floor-meeting edge. Only wall plane. Seamless horizontally with matching panel joints and tray edges; not vertically repeating.\nOutput canvas is square irrespective of physical wall proportions.\nCORRECTION: Remove all dark cast-shadow strips beneath cable tray and rivets. Cable tray and panel joints must be flat painted material patterns without 3D shading, no highlighted rims. Sideways opposite edges must join with exact same panel and tray alignment. No rectangles copied from floor tiles.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "c26bedb65f1dae9a46c85f4cca0b20c87f047de5",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/05.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCORRIDOR FLOOR: directly overhead orthographic steel grating over dark water, with a few subdued small matte puddle shapes. Grating is dark desaturated blue-grey, regular even fine mesh and modest wear. Water has no reflected lights or highlights. Seamless in every direction with matching grid spacing and edges.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "89d5822aa07e0b81b409ff6971c2013439d8d4bf",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/05@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCORRIDOR FLOOR: directly overhead orthographic steel grating over dark water, with a few subdued small matte puddle shapes. Grating is dark desaturated blue-grey, regular even fine mesh and modest wear. Water has no reflected lights or highlights. Seamless in every direction with matching grid spacing and edges.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "662f246d5d5b7c8a29dd1d149b56c186bb7fc501",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/06.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nDOOR: full front face of one heavy steel bulkhead door filling the WHOLE square edge-to-edge. Straight-on orthographic front elevation. Cold muted blue-grey heavy steel panel divisions, hardware as albedo marks, ice in seams. One SMALL coral-red status light as a flat colored dot without glow spill, no other indicator colors. No wall, frame surround, background or floor outside the door. Not a tiled texture.\nCORRECTION: Absolutely NO baked shadows under hinges, wheel, latch or panel edges, no dark lower-right extruded edges. Render all door hardware as simple flat painted albedo shapes with uniform pigment fill, no 3D bevel shading. Remove window and replace with plain steel panel. No tile shapes on steel. Door fills every corner of square.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "6724cede14012c50c68585b2e28c343ed69e82b6",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/06@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nDOOR: full front face of one heavy steel bulkhead door filling the WHOLE square edge-to-edge. Straight-on orthographic front elevation. Cold muted blue-grey heavy steel panel divisions, hardware as albedo marks, ice in seams. One SMALL coral-red status light as a flat colored dot without glow spill, no other indicator colors. No wall, frame surround, background or floor outside the door. Not a tiled texture.\nCORRECTION: Absolutely NO baked shadows under hinges, wheel, latch or panel edges, no dark lower-right extruded edges. Render all door hardware as simple flat painted albedo shapes with uniform pigment fill, no 3D bevel shading. Remove window and replace with plain steel panel. No tile shapes on steel. Door fills every corner of square.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "cdeb729b8c4413a8bf44c680461018bcd83c2dc7",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/07.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCOVER BLOCK SIDE: straight-on flat front-facing elevation of stacked old fish crates and foam boxes with subdued frost and ice. Cold blue-grey crate slats, white-blue foam boxes darkened to match reference value range, rough chipped surfaces. BOTTOM edge is floor contact, frost/grime there. No top faces visible, no perspective, no fish, no labels. Fill entire square with side surfaces. Seamless left-to-right, not vertically.\nOutput canvas is exactly square. Do not render cast shadows beneath boxes or crate slats.\nCORRECTION: Darken foam boxes to muted grey-blue, nearly same value as crate faces; total contrast must match reference floor. Flatten all crate slats and box seams into painted flat surface marks, NO shadow strips beneath slats, NO highlighted top rims. Horizontal left and right boundaries must have exactly corresponding crate seams at matching heights for repeating sideways.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "507abd08b039e49e73fc1699c6917d4afe97e4c8",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/07@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCOVER BLOCK SIDE: straight-on flat front-facing elevation of stacked old fish crates and foam boxes with subdued frost and ice. Cold blue-grey crate slats, white-blue foam boxes darkened to match reference value range, rough chipped surfaces. BOTTOM edge is floor contact, frost/grime there. No top faces visible, no perspective, no fish, no labels. Fill entire square with side surfaces. Seamless left-to-right, not vertically.\nOutput canvas is exactly square. Do not render cast shadows beneath boxes or crate slats.\nCORRECTION: Darken foam boxes to muted grey-blue, nearly same value as crate faces; total contrast must match reference floor. Flatten all crate slats and box seams into painted flat surface marks, NO shadow strips beneath slats, NO highlighted top rims. Horizontal left and right boundaries must have exactly corresponding crate seams at matching heights for repeating sideways.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "40b8d3b9724bd85bafec0d0b44bb6826f36b396c",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/08.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nFLOODED WALL: straight-on front-facing flat elevation, wall section 3 m wide by 3.2 m tall. Chipped blue-grey ceramic tiles, a DARK horizontal waterline across LOWER THIRD, subtle teal-green algae pigmentation below the line, faint bioluminescent COLOR ONLY without emitted lighting or bloom. Frost/grime at bottom floor edge. No floor plane. Seamless left-to-right with waterline and tile grid continuing across edges; not vertically.\nOutput canvas exactly square; waterline at 67 percent down from TOP, upper two-thirds dry wall, lower third algae.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "9446d20c8b049d39735afb0651e3ed0d4ca629a2",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/08@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nFLOODED WALL: straight-on front-facing flat elevation, wall section 3 m wide by 3.2 m tall. Chipped blue-grey ceramic tiles, a DARK horizontal waterline across LOWER THIRD, subtle teal-green algae pigmentation below the line, faint bioluminescent COLOR ONLY without emitted lighting or bloom. Frost/grime at bottom floor edge. No floor plane. Seamless left-to-right with waterline and tile grid continuing across edges; not vertically.\nOutput canvas exactly square; waterline at 67 percent down from TOP, upper two-thirds dry wall, lower third algae.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "68bf14d4cda700f94dfcc4be395330f65c93874f",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/09.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nFLOODED FLOOR: directly overhead orthographic dark blue-grey wet ceramic tiles under shallow standing water, subtle sparse teal-green algae flecks. Faint bioluminescent color only, no bloom or light casting. Represent wetness with muted diffuse darkened pigments only, no reflection, caustics or highlights. Seamless in every direction, matching tile grid and edge patterns.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "4a2a8d7250cd0ecd83be01f98a50c949d516282f",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/09@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nFLOODED FLOOR: directly overhead orthographic dark blue-grey wet ceramic tiles under shallow standing water, subtle sparse teal-green algae flecks. Faint bioluminescent color only, no bloom or light casting. Represent wetness with muted diffuse darkened pigments only, no reflection, caustics or highlights. Seamless in every direction, matching tile grid and edge patterns.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "d72ed5704cd0b58ee029d5d5cedd390eb267219d",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/10.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nLIFT SHAFT WALL: front-facing flat elevation of 3 m wide by 3.2 m tall industrial steel framework section, broad steel panel surfaces. Narrow worn muted yellow-black diagonal caution stripe BAND along BOTTOM edge only, frost at base. Caution stripes are plain colored stripes without any symbols or lettering. Low contrast overall, keep yellow small and subdued. No shaft depth or floor plane. Seamless horizontally with matching steel frame and stripe edges, not vertically.\nOutput canvas square. Frame members are flat matte painted steel, no shading beneath their edges.\nCORRECTION: Eliminate black shadows immediately beneath steel crossbars. Frame steel must have the SAME brightness as adjacent panel material, no directional edge highlight. Do not copy floor tile rectangles onto steel. Keep frost at BOTTOM instead of hanging icicles across top. Make sideways edges continuous with no outlined border columns.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "278753058e1bae428fe44d3ac8aa1a32324fcd55",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/10@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nLIFT SHAFT WALL: front-facing flat elevation of 3 m wide by 3.2 m tall industrial steel framework section, broad steel panel surfaces. Narrow worn muted yellow-black diagonal caution stripe BAND along BOTTOM edge only, frost at base. Caution stripes are plain colored stripes without any symbols or lettering. Low contrast overall, keep yellow small and subdued. No shaft depth or floor plane. Seamless horizontally with matching steel frame and stripe edges, not vertically.\nOutput canvas square. Frame members are flat matte painted steel, no shading beneath their edges.\nCORRECTION: Eliminate black shadows immediately beneath steel crossbars. Frame steel must have the SAME brightness as adjacent panel material, no directional edge highlight. Do not copy floor tile rectangles onto steel. Keep frost at BOTTOM instead of hanging icicles across top. Make sideways edges continuous with no outlined border columns.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "7ea7d0feebb01519ca73a6bd5a86965b8202cb3e",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/11.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nPILLAR FACE: front-facing flat elevation of a concrete column surface filling whole square, without visible side planes or column outline. Wall-equivalent 3 m wide and 3.2 m high surface, weathered cold blue-grey concrete, scattered kelp strands with subdued teal pigments, frost and grime concentrated at BOTTOM floor-meeting edge. Seamless horizontally, not vertically. No centered composition.\nOutput canvas square regardless of column dimensions. Kelp is flat adhered colored strands without shadows.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "16613bb83a1281a873caf40130eea9e686cb52c2",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/11@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nPILLAR FACE: front-facing flat elevation of a concrete column surface filling whole square, without visible side planes or column outline. Wall-equivalent 3 m wide and 3.2 m high surface, weathered cold blue-grey concrete, scattered kelp strands with subdued teal pigments, frost and grime concentrated at BOTTOM floor-meeting edge. Seamless horizontally, not vertically. No centered composition.\nOutput canvas square regardless of column dimensions. Kelp is flat adhered colored strands without shadows.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "108bea8d634cdc80017e29201e8d06568195799c",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/12.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCOVER BLOCK TOP: directly overhead orthographic crate lids with a tied tarp. Entire square filled edge-to-edge with flat crate-lid slats and subdued dark teal tarp cloth panels, thin rope ties, frost. No side faces, no perspective. Match reference floor's evenly distributed fine detail. Seamless in EVERY direction; repeating tarp and crate-lid materials continue naturally through all four boundaries.\nRope and tarp folds have no directional shading or shadows. Use subdued pigment lines only, no outlined perimeter border.\nCORRECTION: Use a regular repeating lattice of crate lids alternating with flat tied tarp rectangles, with identical material placement at opposite edges. No dangling overlapping tarp silhouettes. Tarp must be flat matte teal cloth with only thin low-contrast pigment crease lines, absolutely no light-dark fold shading. Rope must cross boundaries at corresponding coordinates. NO shadow beneath rope or boards.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "7bce20c201988cc4e7a2f98ed1c91619aedc6145",
+  "source": "codex-image"
+ },
+ "public/assets/tex/market/12@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
+  "prompt": "Use case: stylized-concept.\nAsset type: raw square game material texture for HYOKAI, Sunken Fish Market.\nCreate one EXACTLY SQUARE PNG, equal pixel width and height, preferably 2048 x 2048 or the largest equal-edge square resolution available. Image 1 is a reference ONLY for cold materials, palette and 1990s Japanese OVA painted style. Image 2 is the finished floor texture: match its mid-dark value range, low-to-medium contrast, matte painterly detail scale and restrained surface detail exactly.\nFlat diffuse ALBEDO ONLY, perfectly uniform shadowless illumination across the entire image. No directional lighting, shading gradients, cast/contact shadows, ambient occlusion, specular highlights, reflections, vignette, perspective or scenery. Surface variation comes only from pigments and material patterns. All features lie in the same orthographic texture plane, without projecting depth.\nPalette cold blue-grey and muted teal, white-blue ice and frost kept subdued; tiny rust/amber accents only. Spread detail evenly without a focal point. No text, letters, numbers, kanji, logos, labels, symbols, signage or watermarks anywhere. No border or texture sample presentation.\nCOVER BLOCK TOP: directly overhead orthographic crate lids with a tied tarp. Entire square filled edge-to-edge with flat crate-lid slats and subdued dark teal tarp cloth panels, thin rope ties, frost. No side faces, no perspective. Match reference floor's evenly distributed fine detail. Seamless in EVERY direction; repeating tarp and crate-lid materials continue naturally through all four boundaries.\nRope and tarp folds have no directional shading or shadows. Use subdued pigment lines only, no outlined perimeter border.\nCORRECTION: Use a regular repeating lattice of crate lids alternating with flat tied tarp rectangles, with identical material placement at opposite edges. No dangling overlapping tarp silhouettes. Tarp must be flat matte teal cloth with only thin low-contrast pigment crease lines, absolutely no light-dark fold shading. Rope must cross boundaries at corresponding coordinates. NO shadow beneath rope or boards.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "dcac1de7e01867ba4e82917ce7e5782a494576a6",
   "source": "codex-image"
  },
  "public/manifest.webmanifest": {
