@@ -248,8 +248,8 @@ export class Hud {
     el.vitals.classList.toggle('low', hpk < 0.3);
     el.dash.classList.toggle('ready', p.dashCd <= 0);
     const keys = this.device === 'pad' ? ['LB', 'RB', 'B'] : ['Q', 'E', 'F'];
-    const cds = [Math.max(0, g.arcCd), Math.max(0, g.flareCd), 0];
-    const ks = [1 - cds[0] / ARC_CD, 1 - cds[1] / FLARE_CD, g.od];
+    const cds = [Math.max(0, g.player.arcCd), Math.max(0, g.player.flareCd), 0];
+    const ks = [1 - cds[0] / ARC_CD, 1 - cds[1] / FLARE_CD, g.player.od];
     this.slots.forEach((s, i) => {
       if (s.key.textContent !== keys[i]) s.key.textContent = keys[i];
       const t = cds[i] > 0 ? String(Math.ceil(cds[i])) : '';
@@ -267,11 +267,11 @@ export class Hud {
       el.chainN.textContent = `×${g.chain}`;
       el.chainBar.style.width = `${(g.chainT / 2.8) * 100}%`;
     }
-    el.boost.classList.toggle('on', !!g.boost);
-    if (g.boost) {
-      el.boostName.textContent = PICK_TEXT[g.boost];
-      el.boostBar.style.width = `${(g.boostT / 12) * 100}%`;
-      el.boost.style.setProperty('--bc', BOOST_CSS[g.boost]);
+    el.boost.classList.toggle('on', !!g.player.boost);
+    if (g.player.boost) {
+      el.boostName.textContent = PICK_TEXT[g.player.boost];
+      el.boostBar.style.width = `${(g.player.boostT / 12) * 100}%`;
+      el.boost.style.setProperty('--bc', BOOST_CSS[g.player.boost]);
     }
     if (this.hitT > 0) {
       this.hitT -= dt;

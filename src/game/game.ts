@@ -17,9 +17,9 @@ import { CRACKS, CRATER, FIRE, Fx } from './fx';
 import { Hazards } from './hazards';
 import { FlowField } from './nav';
 import { EYE, Player, type MoveInput } from './player';
-import { TD_COVER, TD_GUN_Y, TD_REACH, TD_SHOT_K, type TopDown } from './topdown';
+import { TD_COVER, TD_GUN_Y, TD_REACH, TD_SHOT_K, TopDown } from './topdown';
 
-export type Aim = { kind: 'point'; x: number; y: number } | { kind: 'dir'; x: number; y: number };
+export type Aim = { kind: 'world'; x: number; y: number } | { kind: 'point'; x: number; y: number } | { kind: 'dir'; x: number; y: number };
 
 export interface GameInput extends MoveInput {
   fire: boolean;
@@ -33,6 +33,12 @@ export interface GameInput extends MoveInput {
   autoFire: boolean;
   aim?: Aim | null;
 }
+
+export const neutralInput = (): GameInput => ({
+  mx: 0, my: 0, dyaw: 0, dpitch: 0, fire: false, dash: false, reload: false,
+  weapon: null, cycle: 0, assist: 0, autoFire: false,
+});
+const EMPTY_INPUTS = new Map<number, GameInput>();
 
 export type GameEvent =
   | { type: 'banner'; title: string; tone: 'alert' | 'ok' | 'info'; sub?: string }
@@ -171,14 +177,39 @@ function standFrame(a: Anim): number {
 }
 
 export class Game implements FoeWorld {
-  readonly player = new Player();
+  readonly players: Player[] = [];
+  readonly local: Player;
+  // Combat callbacks are synchronous. Delayed actions explicitly retain their originator.
+  private active: Player | null = null;
+
+  get player() { return this.active ?? this.local; }
+  get td() { return this.player.view; }
+  set td(view: TopDown | null) { this.local.view = view; }
+  get flow() { return this.player.flow; }
+
+  private asPlayer(p: Player, action: () => void) {
+    const previous = this.active;
+    this.active = p;
+    try { action(); } finally { this.active = previous; }
+  }
+
+  nearest(x: number, z: number) {
+    let best = this.local;
+    let d = Infinity;
+    for (const p of this.players) {
+      if (!p.alive) continue;
+      const dist = (p.x - x) ** 2 + (p.z - z) ** 2;
+      if (dist < d) { best = p; d = dist; }
+    }
+    return best;
+  }
+
   readonly fx: Fx;
   foes: Foe[] = [];
   readonly bullets = new Bullets();
   pickups: Pickup[] = [];
   plan!: FloorPlan;
   level!: Level;
-  flow!: FlowField;
   theme!: Theme;
   lm!: Lightmap;
   depth = 1;
@@ -194,16 +225,10 @@ export class Game implements FoeWorld {
   private timers: { t: number; fn: () => void }[] = [];
   readonly warns: { x: number; z: number; r: number; t: number; life: number; kind: 'strike' | 'fire' }[] = [];
   private quakes: { x: number; z: number; t: number; max: number; dmg: number; hit: boolean; spokes: number[]; next: number[] }[] = [];
-  readonly flares: { x: number; y: number; z: number; vx: number; vy: number; vz: number; t: number }[] = [];
+  readonly flares: { owner: Player; x: number; y: number; z: number; vx: number; vy: number; vz: number; t: number }[] = [];
   chain = 0;
   chainT = 0;
   score = 0;
-  od = 0;
-  arcCd = 0;
-  flareCd = 0;
-  boost: BoostKind | null = null;
-  boostT = 0;
-  private boostHitT = 0;
   roomEv: RoomEvent[] = [];
   private evT: number[] = [];
   propHost: { geo: THREE.BufferGeometry | null; hide: (i: number) => void } | null = null;
@@ -220,13 +245,10 @@ export class Game implements FoeWorld {
   liftOnline = false;
   boss: Foe | null = null;
   private beam: Beam = { on: false, x: 0, y: 0, z: 0, a: 0, len: 0, warn: false };
-  td: TopDown | null = null;
   private beamSparkT = 0;
   private readonly openAt = (x: number, z: number) => this.level.free(x, z, 0.04);
   private flickers: DynLight[] = [];
   private flickerBase: { r: number; g: number; b: number; f: number; seed: number }[] = [];
-  target: Foe | null = null;
-  private targetT = 0;
   private asked = new Map<string, number>();
   private briefT = 0;
   private hitTimes: number[] = [];
@@ -234,8 +256,6 @@ export class Game implements FoeWorld {
   private alertT = 0;
   fov = 74;
   fade = 1;
-  private pickFlash = 0;
-  private whiteFlash = 0;
   objective = '';
   hazards!: Hazards;
   /** what this floor asks for before the lift will run */
@@ -253,7 +273,15 @@ export class Game implements FoeWorld {
   constructor(
     readonly atlas: WorldAtlas,
     readonly seed: number,
+    roster: {slot: number; name: string}[] = [{slot: 0, name: ''}],
+    localSlot = 0,
   ) {
+    for (const {slot, name} of roster) {
+      const p = new Player(slot, name);
+      if (slot !== localSlot) p.view = new TopDown({});
+      this.players.push(p);
+    }
+    this.local = this.players.find(p => p.slot === localSlot)!;
     this.fx = new Fx(atlas);
     this.fx.solid = (x, z) => !!this.level && !this.level.free(x, z, 0.05);
     this.rng = new Rng(seed ^ 0x5eed);
@@ -289,7 +317,6 @@ export class Game implements FoeWorld {
     this.bullets.spawn(x, y, z, a, this.td ? paced(spec, TD_SHOT_K) : spec);
   }
 
-  private graceT = 0;
   private impactsThisFrame = 0;
 
   private bulletWorld: BulletWorld = {
@@ -298,9 +325,9 @@ export class Game implements FoeWorld {
     pz: 0,
     hittable: false,
     hitPlayer: (b: Bullet) => {
-      if (this.graceT > 0) return;
+      if (this.player.graceT > 0) return;
       this.hurtPlayer(b.dmg, b.x - b.vx, b.z - b.vz);
-      this.graceT = 0.22;
+      this.player.graceT = 0.22;
       const c = BULLET_COLORS[b.color];
       this.fx.flash(b.x, b.y, b.z, c[0] * 0.6, c[1] * 0.6, c[2] * 0.6, 2.5, 0.1);
     },
@@ -468,7 +495,7 @@ export class Game implements FoeWorld {
     this.level.cover = this.td ? TD_COVER : 0;
     if (this.td) poolLights(this.plan);
     this.lm = bakeLightmap(this.plan);
-    this.flow = new FlowField(this.level);
+    for (const p of this.players) p.flow = new FlowField(this.level);
     this.foes = [];
     this.bullets.clear();
     this.fx.clear();
@@ -486,7 +513,7 @@ export class Game implements FoeWorld {
     this.boss = null;
     this.liftOnline = false;
     this.beam.on = false;
-    this.target = null;
+    for (const p of this.players) p.target = null;
     const plan = this.plan;
     this.roomWave = plan.rooms.map(() => 0);
     this.roomTimer = plan.rooms.map(() => 0);
@@ -523,14 +550,19 @@ export class Game implements FoeWorld {
       }
     }
     this.pickups = plan.pickups.map((p) => ({ kind: p.kind, x: p.x, z: p.z, taken: false, t: Math.random() * 6 }));
-    const p = this.player;
-    p.x = plan.start.x;
-    p.z = plan.start.z;
-    p.yaw = plan.start.yaw;
-    p.pitch = 0;
-    p.vx = p.vz = 0;
-    p.dashT = 0;
-    p.hurtT = 0;
+    for (const p of this.players) {
+      const offset = [0, -0.8, 0.8][p.slot];
+      const x = plan.start.x + Math.cos(plan.start.yaw) * offset;
+      const z = plan.start.z - Math.sin(plan.start.yaw) * offset;
+      const free = offset && this.level.free(x, z, 0.32);
+      p.x = free ? x : plan.start.x;
+      p.z = free ? z : plan.start.z;
+      p.yaw = plan.start.yaw;
+      p.pitch = 0;
+      p.vx = p.vz = 0;
+      p.dashT = 0;
+      p.hurtT = 0;
+    }
     this.exitDoor = plan.doors.find((d) => (d as Door & { lift?: string }).lift === 'exit') ?? null;
     if (this.exitDoor) {
       const d = this.exitDoor;
@@ -573,7 +605,7 @@ export class Game implements FoeWorld {
     return q >= 0 && q < this.plan.water.length && this.plan.water[q] === 1;
   }
 
-  update(dt: number, inp: GameInput) {
+  update(dt: number, inp: GameInput, remote: ReadonlyMap<number, GameInput> = EMPTY_INPUTS) {
     this.time += dt;
     this.frameDt = dt;
     this.modeT += dt;
@@ -581,51 +613,20 @@ export class Game implements FoeWorld {
     if (this.mode === 'play') this.stats.time += dt;
     const p = this.player;
     this.hitSoundT -= dt;
-    if (this.ejectT > 0 && (this.ejectT -= dt) <= 0) this.eject(true);
     this.alertT -= dt;
-    this.pickFlash = Math.max(0, this.pickFlash - dt * 3);
-    this.whiteFlash = Math.max(0, this.whiteFlash - dt * 0.8);
-    p.hurtT = Math.max(0, p.hurtT - dt * 1.6);
-    const sfxHere = (n: string, v?: number) => this.sfx(n, undefined, undefined, v);
-
-    if (this.mode === 'play' && p.alive) {
-      if (this.td) this.aimFromAbove(inp);
-      this.findTarget(dt, inp.assist);
-      if (!this.td) this.assistLook(inp, dt);
-      p.move(this.level, inp, dt, this.stepSfx, (x, z) => this.isWater(x, z), !!this.td);
-      if (inp.weapon) p.selectGun(inp.weapon);
-      if (inp.cycle) p.cycleGun(inp.cycle);
-      if (inp.reload) p.startReload(sfxHere);
-      const can = p.updateGun(dt, sfxHere);
-      let trigger = inp.fire;
-      if (!trigger && inp.autoFire && this.target && this.onTarget(this.target)) trigger = true;
-      if (!trigger) p.dryClick = false;
-      const rolling = p.dashT > 0;
-      if (can && trigger && !rolling) this.tryFire(inp.assist);
-      if (!rolling) {
-        if (inp.arc && this.arcCd <= 0) this.castArc();
-        if (inp.flare && this.flareCd <= 0) this.throwFlare();
-        if (inp.over && this.od >= 1) this.overdrive();
-      }
-      if (p.rolled) {
-        p.rolled = false;
-        this.fx.dust(p.x, p.z, 4, 0.22, 1.6, -p.dashX * 1.5, -p.dashZ * 1.5);
-      }
-      this.takePickups();
-      const nan = p.imp('nanite');
-      if (nan && p.hp < p.maxHp * 0.5 && this.time - p.lastHurt > 3) p.hp = Math.min(p.maxHp * 0.5, p.hp + 2.5 * nan * dt);
-    } else {
-      p.updateGun(dt, sfxHere);
-      p.vx *= Math.pow(0.001, dt);
-      p.vz *= Math.pow(0.001, dt);
+    this.stepPlayer(dt, inp);
+    for (const other of this.players) {
+      if (other !== p) this.asPlayer(other, () => this.stepPlayer(dt, remote.get(other.slot) ?? neutralInput()));
     }
-
     this.updateDoors(dt);
     this.updateRooms(dt);
-    this.flow.update(p.x, p.z, this.doorStamp);
+    for (const diver of this.players) diver.flow.update(diver.x, diver.z, this.doorStamp);
     const wdt = this.hitStop > 0 ? 0 : dt;
     this.hitStop = Math.max(0, this.hitStop - dt);
-    for (const f of this.foes) f.update(this, wdt);
+    for (const f of this.foes) {
+      if (this.players.length === 1) f.update(this, wdt);
+      else this.asPlayer(this.nearest(f.x, f.z), () => f.update(this, wdt));
+    }
     this.updateBullets(wdt);
     this.updateMayhem(dt, wdt);
     if (this.mode === 'play') this.hazards.update(wdt);
@@ -645,6 +646,47 @@ export class Game implements FoeWorld {
         this.modeT = 0;
         this.events.push({ type: 'won' });
       }
+    }
+  }
+
+  private stepPlayer(dt: number, inp: GameInput) {
+    const p = this.player;
+    if (this.player.ejectT > 0 && (this.player.ejectT -= dt) <= 0) this.eject(true);
+    this.player.pickFlash = Math.max(0, this.player.pickFlash - dt * 3);
+    this.player.whiteFlash = Math.max(0, this.player.whiteFlash - dt * 0.8);
+    p.hurtT = Math.max(0, p.hurtT - dt * 1.6);
+    const sfxHere = (n: string, v?: number) => this.sfx(n, undefined, undefined, v);
+
+    if (this.mode === 'play' && p.alive) {
+      if (this.td) this.aimFromAbove(inp);
+      this.findTarget(dt, inp.assist);
+      if (!this.td) this.assistLook(inp, dt);
+      p.move(this.level, inp, dt, this.stepSfx, (x, z) => this.isWater(x, z), !!this.td);
+      if (inp.weapon) p.selectGun(inp.weapon);
+      if (inp.cycle) p.cycleGun(inp.cycle);
+      if (inp.reload) p.startReload(sfxHere);
+      const can = p.updateGun(dt, sfxHere);
+      let trigger = inp.fire;
+      if (!trigger && inp.autoFire && this.player.target && this.onTarget(this.player.target)) trigger = true;
+      if (!trigger) p.dryClick = false;
+      const rolling = p.dashT > 0;
+      if (can && trigger && !rolling) this.tryFire(inp.assist);
+      if (!rolling) {
+        if (inp.arc && this.player.arcCd <= 0) this.castArc();
+        if (inp.flare && this.player.flareCd <= 0) this.throwFlare();
+        if (inp.over && this.player.od >= 1) this.overdrive();
+      }
+      if (p.rolled) {
+        p.rolled = false;
+        this.fx.dust(p.x, p.z, 4, 0.22, 1.6, -p.dashX * 1.5, -p.dashZ * 1.5);
+      }
+      this.takePickups();
+      const nan = p.imp('nanite');
+      if (nan && p.hp < p.maxHp * 0.5 && this.time - p.lastHurt > 3) p.hp = Math.min(p.maxHp * 0.5, p.hp + 2.5 * nan * dt);
+    } else {
+      p.updateGun(dt, sfxHere);
+      p.vx *= Math.pow(0.001, dt);
+      p.vz *= Math.pow(0.001, dt);
     }
   }
 
@@ -690,6 +732,9 @@ export class Game implements FoeWorld {
         ax = g.x - p.x;
         az = g.z - p.z;
       }
+    } else if (a?.kind === 'world') {
+      ax = a.x;
+      az = a.y;
     } else if (a?.kind === 'dir') {
       const l = Math.hypot(a.x, a.y) || 1;
       ax = (a.x / l) * 6;
@@ -705,9 +750,9 @@ export class Game implements FoeWorld {
   }
 
   private findTarget(dt: number, assist: number) {
-    this.targetT -= dt;
-    if (this.targetT > 0 && this.target?.alive) return;
-    this.targetT = 0.08;
+    this.player.targetT -= dt;
+    if (this.player.targetT > 0 && this.player.target?.alive) return;
+    this.player.targetT = 0.08;
     const p = this.player;
     let best: Foe | null = null;
     let bestScore = Infinity;
@@ -737,7 +782,7 @@ export class Game implements FoeWorld {
         best = f;
       }
     }
-    this.target = best;
+    this.player.target = best;
   }
 
   private onTarget(f: Foe) {
@@ -750,7 +795,7 @@ export class Game implements FoeWorld {
   }
 
   private assistLook(inp: GameInput, dt: number) {
-    const f = this.target;
+    const f = this.player.target;
     if (!f || inp.assist <= 0) return;
     const p = this.player;
     const dx = f.x - p.x;
@@ -777,7 +822,7 @@ export class Game implements FoeWorld {
     const p = this.player;
     let yaw = p.yaw;
     let pitch = p.pitch;
-    const f = this.target;
+    const f = this.player.target;
     if (f && f.alive) {
       const dx = f.x - p.x;
       const dz = f.z - p.z;
@@ -815,8 +860,8 @@ export class Game implements FoeWorld {
       }
       return;
     }
-    if (this.boost !== 'pRapid') p.mag[g]--;
-    p.fireCd = p.fireRate(g) * (this.boost === 'pRapid' ? 0.55 : 1);
+    if (this.player.boost !== 'pRapid') p.mag[g]--;
+    p.fireCd = p.fireRate(g) * (this.player.boost === 'pRapid' ? 0.55 : 1);
     p.fireT = 0;
     p.fireDur = def.fireAnim;
     p.kick = def.kick;
@@ -847,12 +892,12 @@ export class Game implements FoeWorld {
       else if (g === 'breaker') this.fx.sparks(mx, my, mz, fx, 0, fz, 5, 7, 1.2);
       else if (g === 'hornet' || this.stats.shots % 2 === 0) this.fx.sparks(mx, my, mz, fx, 0, fz, g === 'hornet' ? 2 : 1, 5, 0.9);
     }
-    if (g === 'breaker') this.ejectT = 0.32;
+    if (g === 'breaker') this.player.ejectT = 0.32;
     else if (g !== 'lance') this.eject(false);
     const dmgK = 1 + 0.18 * p.imp('target');
     let anyHit = false;
     let killed = false;
-    const fan = this.boost === 'pSpread';
+    const fan = this.player.boost === 'pSpread';
     const total = def.pellets + (fan ? (def.pellets > 1 ? Math.round(def.pellets * 0.5) : 2) : 0);
     for (let i = 0; i < total; i++) {
       let dx = dir.x;
@@ -900,7 +945,6 @@ export class Game implements FoeWorld {
   }
 
   private hits: { f: Foe; t: number }[] = [];
-  private ejectT = 0;
 
   private eject(shell: boolean) {
     const p = this.player;
@@ -919,8 +963,8 @@ export class Game implements FoeWorld {
   }
 
   private boostHit(f: Foe, x: number, y: number, z: number, dmg: number) {
-    if (this.boost === 'pVolt') {
-      this.boostHitT = 0.1;
+    if (this.player.boost === 'pVolt') {
+      this.player.boostHitT = 0.1;
       let best: Foe | null = null;
       let bd = 5.5;
       for (const o of this.foes) {
@@ -937,8 +981,8 @@ export class Game implements FoeWorld {
         else best.stun(0.4);
         this.sfxGap('zap', best.x, best.z, 0.6, 0.08);
       }
-    } else if (this.boost === 'pBlaze') {
-      this.boostHitT = 0.12;
+    } else if (this.player.boost === 'pBlaze') {
+      this.player.boostHitT = 0.12;
       this.blast(x, y, z, { r: 0.7, dmg: 18 + dmg * 0.4, props: 40, shake: 0, sound: 'explode_small' });
     }
   }
@@ -991,7 +1035,7 @@ export class Game implements FoeWorld {
         killed = true;
         this.onKill(f);
       }
-      if (pellet === 0 && this.boost && this.boostHitT <= 0) this.boostHit(f, hx, hy, hz, d);
+      if (pellet === 0 && this.player.boost && this.player.boostHitT <= 0) this.boostHit(f, hx, hy, hz, d);
       const vy = this.td ? my : hy;
       this.fx.sparks(hx - dx * 0.25, vy, hz - dz * 0.25, -dx, -dy, -dz, pellet < 3 ? 4 : 1, g === 'breaker' ? 6 : 7.5);
       if (pellet === 0 || (pierce && i > 0)) this.fx.flash(hx - dx * 0.45, vy, hz - dz * 0.45, 1.3, 1.0, 0.7, 2.4, 0.07);
@@ -1010,8 +1054,8 @@ export class Game implements FoeWorld {
         if (pellet === 0 && Math.random() < 0.6) this.sfx('hit_wall', hit.x, hit.z, 0.5);
         if (hit.what !== 'ceil' && pellet < 2 && Math.random() < (g === 'kestrel' ? 0.5 : 1)) this.fx.chips(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, hit.what);
         if (hit.what === 'prop' && hit.prop !== undefined) this.breakage.shot(hit.prop, g === 'breaker' ? dmg * 1.4 : dmg, hit.x, hit.y, hit.z, dx, dz);
-        if (pellet === 0 && this.boost === 'pBlaze' && this.boostHitT <= 0) {
-          this.boostHitT = 0.12;
+        if (pellet === 0 && this.player.boost === 'pBlaze' && this.player.boostHitT <= 0) {
+          this.player.boostHitT = 0.12;
           this.blast(hit.x + hit.nx * 0.2, Math.max(0.3, hit.y), hit.z + hit.nz * 0.2, { r: 0.7, dmg: 18 + dmg * 0.4, props: 40, shake: 0, sound: 'explode_small' });
         }
       }
@@ -1081,9 +1125,9 @@ export class Game implements FoeWorld {
     this.score += Math.round(f.def.score * (1 + 0.1 * Math.min(30, this.chain - 1)) * (f.champion ? 3 : 1));
     this.stats.score = this.score;
     if (this.chain >= 2) this.events.push({ type: 'chain', n: this.chain });
-    if (this.od < 1) {
-      this.od = Math.min(1, this.od + (big ? 0.065 : 0.028) * (1 + Math.min(10, this.chain) * 0.05));
-      if (this.od >= 1) this.near('od_ready', 0.9);
+    if (this.player.od < 1) {
+      this.player.od = Math.min(1, this.player.od + (big ? 0.065 : 0.028) * (1 + Math.min(10, this.chain) * 0.05));
+      if (this.player.od >= 1) this.near('od_ready', 0.9);
     }
     if (f.champion || f.elite || (f.kind !== 'matriarch' && Math.random() < 0.035)) this.dropBoost(f.x, f.z);
     if (f.courier) this.dropKey(f);
@@ -1233,7 +1277,7 @@ export class Game implements FoeWorld {
 
   private bossDown(f: Foe) {
     this.beam.on = false;
-    this.whiteFlash = 0.6;
+    this.player.whiteFlash = 0.6;
     this.fx.shake(0.016, 1.2);
     this.warns.length = 0;
     this.quakes = [];
@@ -1246,7 +1290,7 @@ export class Game implements FoeWorld {
     }
     this.later(2.3, () => {
       this.blast(f.x, 1.5, f.z, { r: 3.4, dmg: 0, burn: 5, props: 300, shake: 0.02, sound: 'explode_big' });
-      this.whiteFlash = 0.5;
+      this.player.whiteFlash = 0.5;
     });
     for (const o of this.foes) {
       if (o === f || !o.alive || o.room !== f.room) continue;
@@ -1256,7 +1300,8 @@ export class Game implements FoeWorld {
   }
 
   later(t: number, fn: () => void) {
-    this.timers.push({ t, fn });
+    const p = this.player;
+    this.timers.push({ t, fn: () => this.asPlayer(p, fn) });
   }
 
   warn(x: number, z: number, r: number, life: number, kind: 'strike' | 'fire') {
@@ -1345,7 +1390,7 @@ export class Game implements FoeWorld {
 
   private castArc() {
     const p = this.player;
-    this.arcCd = ARC_CD * Math.pow(0.85, p.imp('cycler'));
+    this.player.arcCd = ARC_CD * Math.pow(0.85, p.imp('cycler'));
     const mu = this.muzzlePoint();
     const dmgK = 1 + 0.18 * p.imp('target');
     let cx = mu.x;
@@ -1416,7 +1461,7 @@ export class Game implements FoeWorld {
 
   private throwFlare() {
     const p = this.player;
-    this.flareCd = FLARE_CD * Math.pow(0.85, p.imp('cycler'));
+    this.player.flareCd = FLARE_CD * Math.pow(0.85, p.imp('cycler'));
     const mu = this.muzzlePoint();
     const fx = -Math.sin(p.yaw);
     const fz = -Math.cos(p.yaw);
@@ -1434,15 +1479,15 @@ export class Game implements FoeWorld {
     }
     const T = 0.36 + d * 0.025;
     const g = 16;
-    this.flares.push({ x: mu.x, y: mu.y, z: mu.z, vx: (p.x + dx - mu.x) / T, vy: (0.15 - mu.y + 0.5 * g * T * T) / T, vz: (p.z + dz - mu.z) / T, t: 0 });
+    this.flares.push({ owner: p, x: mu.x, y: mu.y, z: mu.z, vx: (p.x + dx - mu.x) / T, vy: (0.15 - mu.y + 0.5 * g * T * T) / T, vz: (p.z + dz - mu.z) / T, t: 0 });
     this.sfx('flare_throw', p.x, p.z, 0.9);
   }
 
   private overdrive() {
-    this.od = 0;
+    this.player.od = 0;
     const p = this.player;
     p.ghostT = Math.max(p.ghostT, 1.8);
-    this.whiteFlash = 0.12;
+    this.player.whiteFlash = 0.12;
     this.sfx('overdrive', undefined, undefined, 1);
     this.events.push({ type: 'banner', title: 'ABYSS', tone: 'ok' });
     for (const b of this.bullets.list) this.fx.sparks(b.x, b.y, b.z, 0, 1, 0, 2, 4);
@@ -1563,11 +1608,13 @@ export class Game implements FoeWorld {
 
   private updateMayhem(dt: number, wdt: number) {
     const p = this.player;
-    this.arcCd -= dt;
-    this.flareCd -= dt;
-    this.boostHitT -= dt;
+    for (const diver of this.players) {
+      diver.arcCd -= dt;
+      diver.flareCd -= dt;
+      diver.boostHitT -= dt;
+      if (diver.boost && (diver.boostT -= dt) <= 0) diver.boost = null;
+    }
     if (this.chainT > 0 && (this.chainT -= dt) <= 0) this.chain = 0;
-    if (this.boost && (this.boostT -= dt) <= 0) this.boost = null;
     if (this.timers.length && wdt > 0) {
       const due: (() => void)[] = [];
       this.timers = this.timers.filter((x) => {
@@ -1584,7 +1631,6 @@ export class Game implements FoeWorld {
       if (w.t < w.life) this.warns[n++] = w;
     }
     this.warns.length = n;
-    const dmgK = 1 + 0.18 * p.imp('target');
     for (let i = this.flares.length - 1; i >= 0; i--) {
       const f = this.flares[i];
       if (wdt <= 0) break;
@@ -1603,7 +1649,8 @@ export class Game implements FoeWorld {
       this.fx.puff(FIRE, f.x, f.y, f.z, { size: 0.13, grow: 0.3, life: 0.18, heat: 0.95, drag: 3 });
       if (boom) {
         this.flares.splice(i, 1);
-        this.blast(f.x, 0.35, f.z, { r: 2.1, dmg: 80 * dmgK, burn: 3, burnFoes: true, props: 220, shake: 0.012, sound: 'explode_big' });
+        const dmgK = 1 + 0.18 * f.owner.imp('target');
+        this.asPlayer(f.owner, () => this.blast(f.x, 0.35, f.z, { r: 2.1, dmg: 80 * dmgK, burn: 3, burnFoes: true, props: 220, shake: 0.012, sound: 'explode_big' }));
       }
     }
     for (const f of this.fx.fires) {
@@ -1788,7 +1835,7 @@ export class Game implements FoeWorld {
 
   private finishHold(room: Room) {
     const h = room.hold!;
-    this.whiteFlash = 0.18;
+    this.player.whiteFlash = 0.18;
     this.fx.shake(0.012, 0.5);
     this.fx.strike(h.x, h.z, 1.3);
     this.sfx('thunder', h.x, h.z, 1);
@@ -2069,8 +2116,8 @@ export class Game implements FoeWorld {
         case 'pSpread':
         case 'pVolt':
         case 'pBlaze':
-          this.boost = pk.kind;
-          this.boostT = BOOST_TIME;
+          this.player.boost = pk.kind;
+          this.player.boostT = BOOST_TIME;
           took = true;
           sound = 'pick_power';
           this.events.push({ type: 'banner', title: PICK_TEXT[pk.kind], tone: 'ok', sub: `${BOOST_TIME} S` });
@@ -2093,7 +2140,7 @@ export class Game implements FoeWorld {
           sound = 'implant';
           text = imp.name;
           this.score += 500;
-          this.whiteFlash = 0.1;
+          this.player.whiteFlash = 0.1;
           this.fx.glitch(pk.x, pk.z, 1.6, GOLD, 0.7);
           this.events.push({ type: 'banner', title: imp.name, tone: 'ok', sub: imp.text.toUpperCase() });
           break;
@@ -2118,7 +2165,7 @@ export class Game implements FoeWorld {
       if (took) {
         pk.taken = true;
         this.sfx(sound);
-        this.pickFlash = 0.18;
+        this.player.pickFlash = 0.18;
         this.events.push({ type: 'pickup', text });
       }
     }
@@ -2131,7 +2178,7 @@ export class Game implements FoeWorld {
     bw.px = p.x;
     bw.pz = p.z;
     bw.hittable = p.alive && this.mode === 'play' && p.ghostT <= 0;
-    this.graceT -= dt;
+    this.player.graceT -= dt;
     this.impactsThisFrame = 0;
     this.bullets.update(dt, bw);
   }
@@ -2190,6 +2237,9 @@ export class Game implements FoeWorld {
     for (const f of this.foes) {
       if (!visible(f.x, f.z, 3)) continue;
       if (!td?.foe(r, f, this.time, this.openAt)) this.drawFoe(r, f, cx, cz);
+    }
+    for (const diver of this.players) {
+      if (diver !== p) this.asPlayer(diver, () => diver.view?.player(r, this));
     }
     td?.player(r, this);
     r.bullets.begin();
@@ -2541,8 +2591,8 @@ export class Game implements FoeWorld {
     this.fov += (vfov - this.fov) * 0.25;
     const pose = this.viewPose();
     const lowHp = p.hp < p.maxHp * 0.3 && p.alive ? 0.25 + 0.15 * Math.sin(this.time * 4) : 0;
-    const pf = this.pickFlash;
-    const wf = this.whiteFlash;
+    const pf = this.player.pickFlash;
+    const wf = this.player.whiteFlash;
     const flash: [number, number, number, number] = wf > 0 ? [1, 0.95, 0.95, wf] : [0.6, 1, 0.75, pf * 0.25];
     const v: FrameView = {
       x: p.x + this.fx.shakeX * 0.5,
@@ -2610,8 +2660,7 @@ export class Game implements FoeWorld {
     return out;
   }
 
-  applyImplant(id: string) {
-    const p = this.player;
+  applyImplant(id: string, p = this.player) {
     p.implants[id] = (p.implants[id] ?? 0) + 1;
     if (id === 'frame') {
       p.maxHp += 25;

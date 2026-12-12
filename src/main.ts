@@ -499,14 +499,14 @@ function tick(dt: number, raw: number) {
   audio.listener.yaw = topDown ? 0 : p.yaw;
   draw(g);
   if (hud) hud.device = input.device;
-  hud?.update(g, dt, !!g.target && g.mode === 'play');
+  hud?.update(g, dt, !!g.player.target && g.mode === 'play');
   const sb = input.spellBtns;
-  sb.Arc.classList.toggle('wait', g.arcCd > 0);
-  sb.Flare.classList.toggle('wait', g.flareCd > 0);
-  sb.Over.classList.toggle('full', g.od >= 1);
-  sb.Arc.style.setProperty('--k', String(1 - Math.max(0, g.arcCd) / ARC_CD));
-  sb.Flare.style.setProperty('--k', String(1 - Math.max(0, g.flareCd) / FLARE_CD));
-  sb.Over.style.setProperty('--k', String(g.od));
+  sb.Arc.classList.toggle('wait', g.player.arcCd > 0);
+  sb.Flare.classList.toggle('wait', g.player.flareCd > 0);
+  sb.Over.classList.toggle('full', g.player.od >= 1);
+  sb.Arc.style.setProperty('--k', String(1 - Math.max(0, g.player.arcCd) / ARC_CD));
+  sb.Flare.style.setProperty('--k', String(1 - Math.max(0, g.player.flareCd) / FLARE_CD));
+  sb.Over.style.setProperty('--k', String(g.player.od));
   input.dashBtn.classList.toggle('wait', p.dashCd > 0);
   if (topDown && hud) {
     const c = (input.device === 'mouse' && input.cursorAt()) || topDown.screenOf(topDown.aimX, TD_GUN_Y, topDown.aimZ);

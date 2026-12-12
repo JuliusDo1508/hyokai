@@ -28,7 +28,7 @@ const assert = require('node:assert/strict');
         h.step(1, 1/60, { mx:Math.sin(i/33), my:0.3, aim:{kind:'dir',x:f.x-p.x,y:p.z-f.z},
           fire:i>60, dash:i===12 || i===154, arc:i===100, reload:i===211, flare:i===257 });
         if ([60,120,240,360].includes(i+1)) out.push({
-          frame:i+1, player:[p.x,p.z,p.yaw,p.vx,p.vz,p.hp,p.armor,p.gun,p.mag.hornet,p.dashCd,g.od,g.arcCd],
+          frame:i+1, player:[p.x,p.z,p.yaw,p.vx,p.vz,p.hp,p.armor,p.gun,p.mag.hornet,p.dashCd,g.player.od,g.player.arcCd],
           foes:g.foes.map(f=>[f.kind,f.x,f.z,f.hp,f.state,f.cd,f.face]), score:g.score, kills:g.stats.kills
         });
       }
