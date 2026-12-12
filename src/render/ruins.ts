@@ -11,18 +11,26 @@ export const RIM_H = 1.5;
 
 /**
  * The top of every solid cell in the top-down view. The camera sits south of the player looking
- * north, so only a wall with open floor directly north of it can hide anything: those cells keep the
- * old low rim (SEA_LEVEL); every other solid cell rises to RIM_H. Render-only: collision and line of
- * sight use the cell grid, not these heights.
+ * north, so a wall with open floor directly north of it would lean over the play area: those cells
+ * keep the old low rim (SEA_LEVEL). So do solid cells inside a room (pillars, and the corners cut off
+ * irregular rooms), which would otherwise lean sideways over that room's own floor. Every other solid
+ * cell, the rock between rooms, rises to RIM_H. Render-only: collision and line of sight use the cell
+ * grid, not these heights.
  */
 export function rimHeights(plan: FloorPlan): Float32Array {
-  const { w, h, cell } = plan;
+  const { w, h, cell, region } = plan;
+  const inRoom = new Uint8Array(w * h);
+  for (const r of plan.rooms) {
+    if (r.kind === 'corridor') continue;
+    for (let z = r.z; z < r.z + r.h; z++) for (let x = r.x; x < r.x + r.w; x++) inRoom[z * w + x] = 1;
+  }
   const out = new Float32Array(w * h);
   for (let z = 0; z < h; z++)
     for (let x = 0; x < w; x++) {
       const q = z * w + x;
       if (cell[q] !== C.Solid) continue;
-      out[q] = z > 0 && cell[q - w] !== C.Solid ? SEA_LEVEL : RIM_H;
+      const low = (z > 0 && cell[q - w] !== C.Solid) || region[q] >= 0 || inRoom[q];
+      out[q] = low ? SEA_LEVEL : RIM_H;
     }
   return out;
 }

@@ -129,15 +129,17 @@ async function occlusion(page) {
             let wall = 0;
             for (let x = tx - s; x !== px; x -= s) if (solid(x, pz)) wall++;
             if (wall < 1) continue;
-            const fx = (tx + 0.5) * CELL + s * 0.9;
-            if (!g.level.free(fx, z0, 0.5)) continue;
+            // hug the wall's far face (0.4 m off it), inside the strip a leaning wall can cover
+            const face = (tx + (s > 0 ? 0 : 1)) * CELL;
+            const fx = face + s * 0.4;
+            if (!g.level.free(fx, z0, 0.3)) continue;
             h.tp(x0, z0);
             h.step(30);
             const room = g.plan.region[pz * w + tx];
             const f = g.spawnFoe('skitter', fx, z0, room);
-            g.pickups.push({ kind: 'pRapid', x: fx, z: z0 + 1.4, taken: false, t: 0 });
+            g.pickups.push({ kind: 'pRapid', x: fx, z: z0 + 1.1, taken: false, t: 0 });
             h.step(40);
-            return { px, pz, tx, side: s, foe: !!f };
+            return { px, pz, tx, side: s, foe: !!f, fx: +fx.toFixed(2), wallX: face };
           }
         }
       }

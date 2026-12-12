@@ -890,6 +890,7 @@ uniform sampler2D uNoise;
 uniform float uTime;
 uniform float uExpo;
 uniform float uVig;
+uniform vec3 uVigR;
 uniform float uBright;
 ${VIEW_POS}
 varying vec2 vUv;
@@ -961,7 +962,8 @@ void main() {
   col = mix(vec3(l), col, uSat);
   float side = 0.6 + 0.8 * max(0.0, dot(c * inversesqrt(max(r2, 1e-5)), uHurtDir));
   col = mix(col, col * vec3(1.25, 0.45, 0.4) + vec3(0.06, 0.0, 0.0), clamp(uHurt * side, 0.0, 1.0) * smoothstep(0.08, 0.5, r2));
-  col *= 1.0 - uVig * smoothstep(0.05, 0.62, r2) * (1.0 - 0.65 * smoothstep(0.85, 1.6, pk));
+  // uVigR: vignette start and end (r2), and how much of it bright pixels are spared (dungeon mood only)
+  col *= 1.0 - uVig * smoothstep(uVigR.x, uVigR.y, r2) * (1.0 - uVigR.z * smoothstep(0.85, 1.6, pk));
   // Player Brightness: a gamma lift, so shadows open up while glows do not clip.
   col = pow(max(col, 0.0), vec3(uBright));
   float g = hash(uv * uRes + fract(uFrame * 0.6180339) * 100.0) - 0.5;

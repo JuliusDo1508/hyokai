@@ -305,6 +305,7 @@ export class Renderer {
         uGrain: { value: 0.045 },
         uExpo: { value: 1 },
         uVig: { value: 0.42 },
+        uVigR: { value: new THREE.Vector3(0.14, 0.8, 0) },
         uBright: { value: 1 },
       },
       depthTest: false,
@@ -484,6 +485,7 @@ export class Renderer {
     wu.uSea.value = mood ? mood.sea : 1;
     this.ruinsDim.value = mood ? mood.sea * 0.88 : 1;
     this.postMat.uniforms.uVig.value = mood ? 0.6 : 0.42;
+    (this.postMat.uniforms.uVigR.value as THREE.Vector3).set(mood ? 0.05 : 0.14, mood ? 0.62 : 0.8, mood ? 0.65 : 0);
     this.applyExposure();
     (this.U.uFog.value as THREE.Vector3).fromArray(theme.fog);
     this.U.uFogDensity.value = this.wallH ? theme.fogDensity * 0.2 : theme.fogDensity;
