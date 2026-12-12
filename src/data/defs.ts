@@ -109,7 +109,7 @@ export const IMPLANTS: ImplantDef[] = [
   { id: 'frame', name: 'TITANIUM FRAME', text: '+25 maximum health, and heals 25.' },
   { id: 'weave', name: 'WEAVE PLATING', text: 'Armor soaks 80% of damage instead of 60%. +30 armor.' },
   { id: 'target', name: 'TARGETING SUITE', text: 'All guns deal 18% more damage.' },
-  { id: 'cycler', name: 'RAPID CYCLER', text: 'Guns fire 15% faster and reload 20% faster. ARC and FLARE recharge 15% faster.' },
+  { id: 'cycler', name: 'RAPID CYCLER', text: 'Guns fire 15% faster and reload 20% faster. EEL and FLARE recharge 15% faster.' },
   { id: 'mags', name: 'EXTENDED MAGS', text: 'Magazines hold 40% more.' },
   { id: 'nanite', name: 'NANITE MESH', text: 'Slowly repairs you back up to half health.' },
   { id: 'leech', name: 'LEECH ROUTINE', text: 'Every kill restores 4 health.' },

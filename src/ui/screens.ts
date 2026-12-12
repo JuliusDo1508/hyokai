@@ -15,16 +15,16 @@ const MARK = `<svg class="emblem" viewBox="0 0 48 48" fill="none" stroke="curren
 const WORD = `<div class="wordmark">${MARK}<span>HYŌKAI</span></div>`;
 
 const ICONS: Record<string, string> = {
-  reflex: '<path d="M4 6l6 6-6 6"/><path d="M11 6l6 6-6 6"/><path d="M20 5v14"/>',
-  frame: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M12 8.5v7"/><path d="M8.5 12h7"/>',
-  weave: '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 3v18"/><path d="M4.2 7.5l15.6 9"/><path d="M19.8 7.5l-15.6 9"/>',
-  target: '<circle cx="12" cy="12" r="6.5"/><path d="M12 2v5"/><path d="M12 17v5"/><path d="M2 12h5"/><path d="M17 12h5"/><path d="M12 11.2v1.6"/>',
-  cycler: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 3.5v4h-4"/><path d="M12 8v4l3 2"/>',
-  mags: '<path d="M8 3h7l2 18h-8z"/><path d="M9 7.5h7"/><path d="M9.3 11.5h7"/><path d="M9.6 15.5h7"/>',
-  nanite: '<path d="M2 13h5l2.2-5 3.6 10 2.2-5H22"/>',
-  leech: '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M12 11v6"/><path d="M9 14h6"/>',
-  servo: '<path d="M3 8h8"/><path d="M1.5 12h9.5"/><path d="M3 16h8"/><path d="M14 6l6 6-6 6"/>',
-  scav: '<path d="M4 8l8-4 8 4v8.5l-8 4-8-4z"/><path d="M4 8l8 4 8-4"/><path d="M12 12v8.5"/>',
+  reflex: '<path d="M4 15a8 8 0 0 1 14-5"/><path d="M18 5v5h-5"/><path d="M4 19h16"/>',
+  frame: '<circle cx="12" cy="11" r="7"/><circle cx="12" cy="11" r="3"/><path d="M7 20h10"/><path d="M12 18v2"/>',
+  weave: '<path d="M4 9c2.5-3 5.5-3 8 0 2.5-3 5.5-3 8 0"/><path d="M4 14c2.5-3 5.5-3 8 0 2.5-3 5.5-3 8 0"/><path d="M8 19c1.3-1.8 2.7-1.8 4 0 1.3-1.8 2.7-1.8 4 0"/>',
+  target: '<path d="M3 21L15 9"/><path d="M15 9l1-6 5 5-6 1z"/><path d="M8 16l-3-1"/><path d="M8 16l1 3"/>',
+  cycler: '<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 3-7 6-6-1 3-3 5-6 6z"/><path d="M14 12c4 0 7 3 6 6-3-1-5-3-6-6z"/><path d="M12 14c0 4-3 7-6 6 1-3 3-5 6-6z"/><path d="M10 12c-4 0-7-3-6-6 3 1 5 3 6 6z"/>',
+  mags: '<path d="M7 21V8l2-5 2 5v13"/><path d="M13 21V8l2-5 2 5v13"/><path d="M5 17h14"/>',
+  nanite: '<path d="M2 15h5l2-4 3 8 2-4h8"/><circle cx="16" cy="6" r="1.5"/><circle cx="20" cy="9" r="1"/>',
+  leech: '<circle cx="12" cy="12" r="7.5"/><path d="M12 7.5v2"/><path d="M16.5 12h-2"/><path d="M12 16.5v-2"/><path d="M7.5 12h2"/><path d="M15.2 8.8l-1.4 1.4"/><path d="M15.2 15.2l-1.4-1.4"/><path d="M8.8 15.2l1.4-1.4"/><path d="M8.8 8.8l1.4 1.4"/>',
+  servo: '<path d="M9 5c6 2 10 6 11 14-5-3-9-4-14-3 2-3 3-7 3-11z"/><path d="M1.5 9h4"/><path d="M1 13h3.5"/>',
+  scav: '<path d="M3 12a9 8 0 0 1 18 0z"/><path d="M3 12c2 5 5 7.5 9 7.5s7-2.5 9-7.5"/><circle cx="12" cy="14.5" r="2"/>',
 };
 const icon = (id: string) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">${ICONS[id] ?? ICONS.target}</svg>`;
 
