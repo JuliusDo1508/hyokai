@@ -1862,6 +1862,88 @@
   "sha": "dcac1de7e01867ba4e82917ce7e5782a494576a6",
   "source": "codex-image"
  },
+ "public/assets/ui/icons/arc.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 ability icon for the anime browser game HYOKAI. Attached look_board_v1.png and hero_sheet_v2.png are references for style, line quality, cel shading and colour ONLY, NOT composition. Match their confident clean dark ink outlines, 1990s Japanese OVA cel shading, restrained painted highlights. ONE bold simple integrated symbol, centred, filling about 70 percent of the square, instantly readable at 48 pixels. Soft glow, thick clear silhouette, minimal interior detail. Opaque dark navy-teal background between #06141a and #0b2128, subtle vignette, no border, no frame. No text, letters, numbers, kanji, logos, labels, signatures, watermarks, UI, panels or additional symbols anywhere. Ability: EEL electric chain. A single glowing teal-cyan eel-shaped lightning bolt zig-zagging diagonally across the square, with a few small sparks close to it. Integrate an unmistakable simple eel head into one end of the angular lightning silhouette, then a long tapering zig-zag electric tail. Bold teal body with cyan-white cel-highlight core and soft teal glow. No chains of metal links, no other objects.",
+  "refs": [
+   "art/concept/look_board_v1.png",
+   "art/concept/hero_sheet_v2.png"
+  ],
+  "sha": "a34ee700d32e1dde5c85744e1d9b04b4fcd50f85",
+  "source": "codex-image"
+ },
+ "public/assets/ui/icons/flare.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 ability icon for the anime browser game HYOKAI. Attached look_board_v1.png and hero_sheet_v2.png are references for style, line quality, cel shading and colour ONLY, NOT composition. Match their confident clean dark ink outlines, 1990s Japanese OVA cel shading, restrained painted highlights. ONE bold simple integrated symbol, centred, filling about 70 percent of the square, instantly readable at 48 pixels. Soft glow, thick clear silhouette, minimal interior detail. Opaque dark navy-teal background between #06141a and #0b2128, subtle vignette, no border, no frame. No text, letters, numbers, kanji, logos, labels, signatures, watermarks, UI, panels or additional symbols anywhere. Ability: a thrown flare. ONE bright orange-red flare stick angled diagonally across the square, with a brilliant burning tip and a short warm curved glow trail indicating it has been thrown. Simple orange-red cylindrical stick, restrained dark band at its base, white-yellow hot burning tip with a bold orange flame silhouette. Cel-shaded hard surfaces and painted warm glow. No hand, no character, no extra items.",
+  "refs": [
+   "art/concept/look_board_v1.png",
+   "art/concept/hero_sheet_v2.png"
+  ],
+  "sha": "23f784dbb8f9c5d9186d7fff0b03cdd81c021164",
+  "source": "codex-image"
+ },
+ "public/assets/ui/icons/od.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 ability icon for the anime browser game HYOKAI. Attached look_board_v1.png and hero_sheet_v2.png are references for style, line quality, cel shading and colour ONLY, NOT composition. Match their confident clean dark ink outlines, 1990s Japanese OVA cel shading, restrained painted highlights. ONE bold simple integrated symbol, centred, filling about 70 percent of the square, instantly readable at 48 pixels. Soft glow, thick clear silhouette, minimal interior detail. Opaque dark navy-teal background between #06141a and #0b2128, subtle vignette, no border, no frame. No text, letters, numbers, kanji, logos, labels, signatures, watermarks, UI, panels or additional symbols anywhere. Ability: ABYSS special, a powerful deep sonar pulse. ONE integrated pulse symbol made of three bold concentric expanding circular rings of teal light around an empty very dark centre. Circular face-on rings, evenly centred in square, thick luminous teal cel-shaded rims with cyan-white highlights, soft glow and a faint violet-blue shimmer between the rings. Sense of immense outward pressure, simple and powerful. No radar sweep, no crosshair, no dots, no additional objects or decorative outer frame.",
+  "refs": [
+   "art/concept/look_board_v1.png",
+   "art/concept/hero_sheet_v2.png"
+  ],
+  "sha": "1e460b7a62b705e48ac3db46547c105fa9e5c553",
+  "source": "codex-image"
+ },
+ "public/assets/ui/icons/roll.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create ONE square 1:1 ability icon for the anime browser game HYOKAI. Attached look_board_v1.png and hero_sheet_v2.png are references for style, line quality, cel shading and colour ONLY, NOT composition. Match their confident clean dark ink outlines, 1990s Japanese OVA cel shading, restrained painted highlights. ONE bold simple integrated symbol, centred, filling about 70 percent of the square, instantly readable at 48 pixels. Soft glow, thick clear silhouette, minimal interior detail. Opaque dark navy-teal background between #06141a and #0b2128, subtle vignette, no border, no frame. No text, letters, numbers, kanji, logos, labels, signatures, watermarks, UI, panels or additional symbols anywhere. Ability: MIO's dodge roll. A single curved teal-white motion swoosh arc curling around one small teal dive-boot silhouette, as one unified roll emblem. Boot has a simple chunky dark navy shape with teal cel-lit surfaces matching MIO's boot. Sweeping thick tapered arc communicates fast rotation. Teal and white only for the luminous symbol.",
+  "refs": [
+   "art/concept/look_board_v1.png",
+   "art/concept/hero_sheet_v2.png"
+  ],
+  "sha": "6409030113f1568da1bccb27c169e7571e811f15",
+  "source": "codex-image"
+ },
+ "public/assets/ui/title.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Paint one finished title-screen background for HYOKAI, a 1990s Japanese OVA anime painting. Landscape 16:9, widest landscape canvas available; all important content inside the central 16:9 safe area. Attached image 1 look_board_v1 and image 2 hero_sheet_v2 are references for style, ink line quality, cel shading and colour, NOT composition. Image 3 foe_matriarch_v1 defines the mechanical kraken queen boss; image 4 hero_squidhat_v1 defines MIO and her hat. Match these character designs exactly, while creating a wholly new scene. Scene: a vast frozen vertical shaft beneath polar ice, containing a sunken Japanese research city, dark cold water-blue and ice tones, teal bioluminescence and a few warm amber lanterns. Composition is critical: LEFT 45 percent is dark calm low-detail deep blue-black shadow with soft fog and a little falling marine snow, reserved empty for a menu drawn later; no visible subjects, architecture edges or bright highlights in that left zone. On RIGHT third, MIO stands on a frosted metal catwalk, three-quarter from behind, looking back over her shoulder toward the viewer. Young adult woman with short dark brown hair, dark navy dive suit with teal piping, harness and small twin tanks, wearing the exact bright orange squid hat from references with two large round cartoon eyes, tall rounded squid crown, small side fins, and orange tentacles hanging like hair. Harpoon pistol held in her hand. Her entire hat, face, hand and pistol remain in frame. Far below and behind her in the CENTRE, looming out of dark water, the enormous mechanical kraken queen from image 3 is mostly silhouette, with recognizable crowned humanoid torso, cable hair and long mechanical tentacles rising; restrained hot coral-red glowing eyes and circular lights. Strong sense of abyssal depth and scale. Hand-painted OVA environment, confident dark outlines and clean cel-shaded MIO, atmospheric restrained painted light. No text, letters, numbers, kanji, logos, labels, signatures, watermarks, UI, border or frame anywhere. Opaque image. STRICT COMPOSITION CORRECTION: the entire left 45 percent from x=0 through x=45 percent must be nearly uniform very dark navy fog and sparse dim snow only. Keep all architecture, all tentacles, all red lamps, all city lighting and catwalk edges to the RIGHT of x=45 percent. Boss centred around x=60 percent, far below the hero, 85 percent obscured by black water and fog; only thin outlines and dim coral eyes and lights reveal its looming silhouette. Do not brightly light its face, torso or armour. Keep MIO at x=83 percent. Background light must be restrained; no bright overhead ice opening. The left menu reserve is the highest priority.",
+  "refs": [
+   "art/concept/look_board_v1.png",
+   "art/concept/hero_sheet_v2.png",
+   "art/concept/foe_matriarch_v1.png",
+   "art/concept/hero_squidhat_v1.png"
+  ],
+  "sha": "9a2cd71056e99cfa280449e7612e39b9f95dfcb6",
+  "source": "codex-image"
+ },
+ "public/assets/ui/title@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Paint one finished title-screen background for HYOKAI, a 1990s Japanese OVA anime painting. Landscape 16:9, widest landscape canvas available; all important content inside the central 16:9 safe area. Attached image 1 look_board_v1 and image 2 hero_sheet_v2 are references for style, ink line quality, cel shading and colour, NOT composition. Image 3 foe_matriarch_v1 defines the mechanical kraken queen boss; image 4 hero_squidhat_v1 defines MIO and her hat. Match these character designs exactly, while creating a wholly new scene. Scene: a vast frozen vertical shaft beneath polar ice, containing a sunken Japanese research city, dark cold water-blue and ice tones, teal bioluminescence and a few warm amber lanterns. Composition is critical: LEFT 45 percent is dark calm low-detail deep blue-black shadow with soft fog and a little falling marine snow, reserved empty for a menu drawn later; no visible subjects, architecture edges or bright highlights in that left zone. On RIGHT third, MIO stands on a frosted metal catwalk, three-quarter from behind, looking back over her shoulder toward the viewer. Young adult woman with short dark brown hair, dark navy dive suit with teal piping, harness and small twin tanks, wearing the exact bright orange squid hat from references with two large round cartoon eyes, tall rounded squid crown, small side fins, and orange tentacles hanging like hair. Harpoon pistol held in her hand. Her entire hat, face, hand and pistol remain in frame. Far below and behind her in the CENTRE, looming out of dark water, the enormous mechanical kraken queen from image 3 is mostly silhouette, with recognizable crowned humanoid torso, cable hair and long mechanical tentacles rising; restrained hot coral-red glowing eyes and circular lights. Strong sense of abyssal depth and scale. Hand-painted OVA environment, confident dark outlines and clean cel-shaded MIO, atmospheric restrained painted light. No text, letters, numbers, kanji, logos, labels, signatures, watermarks, UI, border or frame anywhere. Opaque image. STRICT COMPOSITION CORRECTION: the entire left 45 percent from x=0 through x=45 percent must be nearly uniform very dark navy fog and sparse dim snow only. Keep all architecture, all tentacles, all red lamps, all city lighting and catwalk edges to the RIGHT of x=45 percent. Boss centred around x=60 percent, far below the hero, 85 percent obscured by black water and fog; only thin outlines and dim coral eyes and lights reveal its looming silhouette. Do not brightly light its face, torso or armour. Keep MIO at x=83 percent. Background light must be restrained; no bright overhead ice opening. The left menu reserve is the highest priority.",
+  "refs": [
+   "art/concept/look_board_v1.png",
+   "art/concept/hero_sheet_v2.png",
+   "art/concept/foe_matriarch_v1.png",
+   "art/concept/hero_squidhat_v1.png"
+  ],
+  "sha": "061ab20d39f3ffef30eed36437fcb868a53c1687",
+  "source": "codex-image"
+ },
  "public/favicon-32.png": {
   "created": "2026-12-11",
   "notes": "HYŌKAI emblem drawn in code",
@@ -1879,5 +1961,14 @@
   "notes": "PWA manifest: landscape, fullscreen (Android); iOS treats it as standalone",
   "sha": "d712b1bcc8e9b2acb429c7036bd41ba9daa2e409",
   "source": "hand-written"
+ },
+ "public/og.jpg": {
+  "created": "2026-12-11",
+  "notes": "title art (Codex GPT Image) with the wordmark set in Chakra Petch / Share Tech Mono (OFL)",
+  "refs": [
+   "public/assets/ui/title.webp"
+  ],
+  "sha": "503c111d1c21b7dca4d09c9ddd76b6b98c5bb0fa",
+  "source": "composite:tools/ui/og.py"
  }
 }
