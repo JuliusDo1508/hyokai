@@ -303,6 +303,76 @@
   "sha": "df9e9beeb5d49a1f3f0a1444fe3ca2c0149c5c48",
   "source": "blender:tools/blender/kite.py"
  },
+ "public/assets/models/pk_ammoBullets.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "1545c444d3f733150a99313fdd2ea3df3fb3c2f1",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_ammoCells.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "5c820cc4fe3c8afd4aa501953edbcb26d6569f9e",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_ammoShells.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "571d45d1d5b58ae9776a8c63142fad710732f3c2",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_armor.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "f55a8b57227dd6b5286f46156e87d8ae14302abd",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_armorBig.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "2189c453f7883f2084c45d930643dc353aefdfbe",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_health.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "522ad70495f57e8422aedb8724d7f19540c153c2",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_healthBig.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "ce4adda834eb238ad672d3e8ae8a91acf1aac02c",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_wBreaker.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "5affd9bd42caf103dab7ddc315181ed0b74f5cea",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_wKestrel.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "91d4f63e2d6409f054f535cd68a98ca51ef100ed",
+  "source": "blender:tools/blender/pickups.py"
+ },
+ "public/assets/models/pk_wLance.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pickup; script written by a Codex worker (gpt-6.1-sol); bounds matched to the original pickup",
+  "sha": "b77493fbea936b1c4466c3f9c861119c408c1d5d",
+  "source": "blender:tools/blender/pickups.py"
+ },
  "public/assets/models/skitter.glb": {
   "created": "2026-12-11",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
