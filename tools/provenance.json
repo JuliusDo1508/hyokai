@@ -94,6 +94,25 @@
   "sha": "47b3919c51401d11437f65d8854e395691b840ce",
   "source": "codex-image"
  },
+ "art/concept/foe_lineup_a_v2.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
+  "notes": "16 foes repainted in their own colours; Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create a finished character concept lineup sheet for HYOKAI, a 1990s Japanese OVA anime high top-down twin-stick shooter set in a sunken half-frozen Japanese research city under polar ice. Use the attached old foe lineup sheets, individual foe sheets, and look board strictly as references for each design's SHAPE, silhouette, proportions, equipment, ink style, cel shading, and presentation. Their old off-white and rust-red colours are obsolete: fully repaint all characters using the exact new identities below. Output one landscape 16:9 image, plain flat light-grey background, four distinct complete full-body figures in ONE horizontal row, three-quarter front view, same visual scale, generous even gaps, no cropping, crisp ink outlines and clean 1990s OVA cel shading. The top surfaces must clearly show each body colour for the game's high camera. No text, labels, lettering, numbers, logo, symbols, callouts, swatches, extra characters, or text-like marks.\\n\\nLeft to right, preserve the old designs:\\n1 GNAT: flying-fish drone, chrome silver #b9c3cc body, cobalt blue #2f5fae back, yellow #f0c53a fin edges.\\n2 TICK: round pufferfish bomb on six crab legs, with its warning lamp; olive khaki #7f8b3b body, dark brown #4a3a22 spots, near-black #1f1f22 spines.\\n3 SPINDLE: floating urchin with collar ring and exactly three claw arms; red-violet #8e2a6e urchin body, deep plum #3a1a48 spines, brass #b08a3e collar ring.\\n4 RAM: monowheel ice sled with ram teeth; fire-engine red #c0262d body, off-white #f1ede4 teeth, yellow #f0c020 and black #1c1c1c hazard stripes on plow edge.\\n\\nShared details on every foe: coral-red #ff4a3d eyes, lamps and lights; gunmetal #3b3f47 and dark #26282d joints/machinery; small frost #dfeef5 patches on top-facing surfaces only. Do not use teal or cyan anywhere. Keep identities unmistakably different: silver/cobalt, olive, red-violet, fire-engine red respectively. Consistent lighting and shadows, no scenery or props beyond the enemy designs.",
+  "refs": [
+   "art/concept/foe_lineup_a_v1.png",
+   "art/concept/foe_lineup_b_v1.png",
+   "art/concept/foe_lineup_c_v1.png",
+   "art/concept/foe_warden_v1.png",
+   "art/concept/foe_skitter_v1.png",
+   "art/concept/foe_kite_v1.png",
+   "art/concept/foe_matriarch_v1.png",
+   "art/concept/look_board_v1.png"
+  ],
+  "sha": "50d09ecb4ad97496ea4f5ba46169558a4965abf6",
+  "source": "codex-image"
+ },
  "art/concept/foe_lineup_b_v1.png": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
@@ -106,6 +125,25 @@
   "sha": "934231a75bf7c7b50a7110420fa4440e121c8c19",
   "source": "codex-image"
  },
+ "art/concept/foe_lineup_b_v2.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
+  "notes": "16 foes repainted in their own colours; Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create a finished character concept lineup sheet for HYOKAI, a 1990s Japanese OVA anime high top-down twin-stick shooter set in a sunken half-frozen Japanese research city under polar ice. Use the attached old foe lineup and look board strictly as references for SHAPE, silhouette, proportions, equipment, crisp ink lines, cel shading, and presentation. Their old off-white and rust-red colours are obsolete: repaint all characters in the exact new identities below. Landscape 16:9, plain flat light-grey background, four distinct complete full-body figures in ONE horizontal row, three-quarter front view, same scale, generous even gaps, no cropping. Top-facing surfaces clearly show their body colours. No text, labels, lettering, numbers, logos, symbols, callouts, swatches, or text-like marks.\\n\\nLeft to right, preserve the old designs:\\n1 DOLL: jellyfish-geisha android with translucent six-panel bell skirt; porcelain white #f2ede6 face and limbs, glossy pale pink-lilac #e7a9c8 jellyfish bell skirt and hair, plum #6b3a5e accents.\\n2 BULWARK: riot diver with submarine-hatch shield and arm cannon; copper #b8693a old diving armour and helmet, brass #c9a24a trim, dark iron #4a4f57 shield with copper rim.\\n3 LANCER: narwhal-horn sniper diver with harpoon rifle; mottled narwhal grey #8e99a3, dark slate #4d5660, ivory #efe6cf horn.\\n4 SENTRY: lighthouse turret with two barrels; lighthouse red #c62f2f and white #f3efe6 horizontal bands, black #1f2226 lantern cage.\\n\\nShared details on every foe: coral-red #ff4a3d eyes, lamps and lights; gunmetal #3b3f47 and dark #26282d joints/machinery; small frost #dfeef5 patches on top-facing surfaces only. No teal or cyan anywhere. Every character must have a clearly distinct dominant palette: lilac/white, copper/brass, grey/slate, red/white. Consistent lighting and shadows. Only these four enemy designs, no scenery or props beyond their equipment. 1990s Japanese OVA anime concept art, clean readable silhouettes.",
+  "refs": [
+   "art/concept/foe_lineup_a_v1.png",
+   "art/concept/foe_lineup_b_v1.png",
+   "art/concept/foe_lineup_c_v1.png",
+   "art/concept/foe_warden_v1.png",
+   "art/concept/foe_skitter_v1.png",
+   "art/concept/foe_kite_v1.png",
+   "art/concept/foe_matriarch_v1.png",
+   "art/concept/look_board_v1.png"
+  ],
+  "sha": "fc4b61dd55ddd1a3cbf33659e72b09672ec96e20",
+  "source": "codex-image"
+ },
  "art/concept/foe_lineup_c_v1.png": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
@@ -116,6 +154,44 @@
    "art/concept/hero_squidhat_v1.png"
   ],
   "sha": "b14f23ce25ea4db833387e78ba1b50a3773eb291",
+  "source": "codex-image"
+ },
+ "art/concept/foe_lineup_c_v2.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
+  "notes": "16 foes repainted in their own colours; Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create a finished character concept lineup sheet for HYOKAI, a 1990s Japanese OVA anime high top-down twin-stick shooter set in a sunken half-frozen Japanese research city under polar ice. Use the attached old foe lineup and look board strictly as references for SHAPE, silhouette, proportions, equipment, crisp ink lines, cel shading, and presentation. Their old off-white and rust-red colours are obsolete: repaint all characters in the exact new identities below. Landscape 16:9, plain flat light-grey background, four distinct complete full-body figures in ONE horizontal row, three-quarter front view, consistent scale, generous even gaps, no cropping. Top-facing surfaces clearly show body colour. No text, labels, lettering, numbers, logos, symbols, callouts, swatches, or text-like marks.\\n\\nLeft to right, preserve the old designs:\\n1 OX: anglerfish mech with inner and outer jaw, lure lamp, and cannon arm; dark anglerfish brown #4b3426, charcoal #2b2725, bone-white #ece4d2 teeth, coral-red lure lamp.\\n2 MORTAR: sea-spider walker with mortar tube; sand tan #c9a36b body, dark tan #8a6a3d legs, black #24262a mortar tube.\\n3 AUGER: drill-nose lobster burrower; cobalt blue #2d58a8 lobster shell, pale blue #a9c3e6 underside, yellow #e8b92a drill with a clear black spiral groove.\\n4 BROOD: clam-shell tracked carrier that releases the gnats; mustard #c99a2e shell, pearl #efe2cf interior, black #1f2023 tracks.\\n\\nShared details on every foe: coral-red #ff4a3d eyes, lamps and lights; gunmetal #3b3f47 and dark #26282d joints/machinery; small frost #dfeef5 patches on top-facing surfaces only. Never use teal or cyan. Ensure each foe has a distinct dominant palette: brown/charcoal, tan, cobalt/pale blue, mustard/pearl. Consistent lighting and shadows, 1990s Japanese OVA anime crisp ink and cel shading. Only four intended enemy designs, no scenery or additional creatures.",
+  "refs": [
+   "art/concept/foe_lineup_a_v1.png",
+   "art/concept/foe_lineup_b_v1.png",
+   "art/concept/foe_lineup_c_v1.png",
+   "art/concept/foe_warden_v1.png",
+   "art/concept/foe_skitter_v1.png",
+   "art/concept/foe_kite_v1.png",
+   "art/concept/foe_matriarch_v1.png",
+   "art/concept/look_board_v1.png"
+  ],
+  "sha": "759f681544670c0bf0d840abd47e28019c47ef18",
+  "source": "codex-image"
+ },
+ "art/concept/foe_lineup_d_v2.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
+  "notes": "16 foes repainted in their own colours; Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create a finished character concept lineup sheet for HYOKAI, a 1990s Japanese OVA anime high top-down twin-stick shooter set in a sunken half-frozen Japanese research city under polar ice. Use the attached individual foe sheets and overall look board strictly as references for SHAPE, silhouette, proportions, equipment, crisp ink lines, cel shading, and presentation. Their old off-white and rust-red colours are obsolete: fully repaint each character in the exact new identity below. Landscape 16:9, plain flat light-grey background, four distinct complete full-body figures in ONE horizontal row, three-quarter front view, consistent scale within the sheet, generous even gaps, no cropping. Ensure the large Matriarch's full eight tentacles fit inside her slot and do not overlap neighboring figures. Top surfaces must clearly show body colours. No text, labels, lettering, numbers, logos, symbols, callouts, swatches, or text-like marks.\\n\\nLeft to right, preserve the supplied designs:\\n1 WARDEN: hard-hat diving-suit android holding a rifle; hazard yellow #e3b324 suit and helmet, black rubber #2a2a2e, brass fittings #b08a3e.\\n2 SKITTER: crab drone with front circular saw; crab orange #e0662a shell, cream #efe3c8 underside, steel #9aa3ad saw.\\n3 KITE: manta drone with wingtip rotors and gun pod; light violet #8b5cc7 top, pearl white #ece8f0 belly, dark violet #3a2f6b wingtips.\\n4 MATRIARCH: kraken queen with android torso, exactly eight tentacles, cable hair, and three pairs of pod-arms; deep maroon #7d1f2a tentacles, ivory porcelain #efe6d6 torso, black #1a1a1f cable hair. Show exactly 8 tentacles even if an attached reference sketch shows a different count.\\n\\nShared details on every foe: coral-red #ff4a3d eyes, lamps and lights; gunmetal #3b3f47 and dark #26282d joints/machinery; small frost #dfeef5 patches on top-facing surfaces only. Never use teal or cyan anywhere. Make all four color identities unmistakably different: yellow, orange, violet, maroon/ivory. Consistent lighting and soft grounding shadows. Only the four enemy designs, no scenery or extra creatures.",
+  "refs": [
+   "art/concept/foe_lineup_a_v1.png",
+   "art/concept/foe_lineup_b_v1.png",
+   "art/concept/foe_lineup_c_v1.png",
+   "art/concept/foe_warden_v1.png",
+   "art/concept/foe_skitter_v1.png",
+   "art/concept/foe_kite_v1.png",
+   "art/concept/foe_matriarch_v1.png",
+   "art/concept/look_board_v1.png"
+  ],
+  "sha": "01064284e111a2a94ea78d0849585189966abd86",
   "source": "codex-image"
  },
  "art/concept/foe_matriarch_v1.png": {
@@ -1844,6 +1920,13 @@
   "prompt": "The Abyssal Line. Seabed rail tunnel, sealed since the ice came in.",
   "sha": "ac436f114cc44459a8438e3f047754a72ccbf4db",
   "source": "elevenlabs-voice"
+ },
+ "public/assets/models/doll.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "jellyfish-geisha android; script written by a Claude worker (claude-opus-5-5) from art/concept/foe_lineup_b_v1.png shapes and the per-foe colour table; joints copied from the original rig",
+  "sha": "440ea88cbf31834b73083b2cebcf967a31462355",
+  "source": "blender:tools/blender/doll.py"
  },
  "public/assets/models/gnat.glb": {
   "created": "2026-12-12",
