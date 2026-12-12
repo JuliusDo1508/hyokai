@@ -63,3 +63,19 @@ Prompts and costs live in `tools/provenance.json`; this file is the story.
   - Gemini 4 Hydrogen sometimes answers "high demand" (503), so calls retry with a growing wait.
   - With ffmpeg's default (RMS) silence detection, a quiet test tone counted as silence and was cut
     to nothing. Peak detection fixed it.
+
+## 2026-12-12 · Touch controls that never get lost
+
+- **The bug, in the original:** on a phone, any key press (a Bluetooth keyboard, say) or a gamepad
+  switched the game to "mouse" mode and hid the touch buttons. The hidden layer could no longer feel
+  the touch that should bring it back, so touch stayed gone until a reload. A touchscreen laptop
+  never got touch controls at all.
+- **A second trap:** after a tap, browsers fire a fake mouse click for older websites. That fake
+  click flipped the game back to mouse mode.
+- **The fix:** a small `DeviceTracker` (`src/input/device.ts`) now makes the decision. Every touch
+  anywhere on the page reports to it first, through a window-level listener, so touch always wins
+  the controls back. Mouse clicks within 0.8 s of a touch are ignored as fake.
+- **Tests:** the project's first TypeScript tests, run with `npm test` using Node's built-in test
+  runner (no new packages).
+- **Browser check:** start with the keyboard, touch, press a key, pause and resume, touch again. The
+  touch buttons came back every time.

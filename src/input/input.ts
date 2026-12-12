@@ -1,6 +1,7 @@
 import { GUN_ORDER, type GunId } from '../data/defs';
 import type { Aim, GameInput } from '../game/game';
 import { abilityIcon, type Ability } from '../ui/art';
+import { DeviceTracker, type Device } from './device';
 
 export interface Settings {
   sens: number;
@@ -31,7 +32,7 @@ export function saveSettings(s: Settings) {
   }
 }
 
-export type Device = 'mouse' | 'touch' | 'pad';
+export type { Device } from './device';
 
 interface Stick {
   id: number;
@@ -44,7 +45,14 @@ interface Stick {
 }
 
 export class Input {
-  device: Device;
+  private tracker: DeviceTracker;
+  get device(): Device {
+    return this.tracker.device;
+  }
+  /** Debug override (?touch). */
+  set device(d: Device) {
+    this.tracker.device = d;
+  }
   enabled = false;
   private keys = new Set<string>();
   private mdx = 0;
@@ -79,12 +87,25 @@ export class Input {
     private canvas: HTMLCanvasElement,
     public settings: Settings,
   ) {
-    this.device = matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse';
+    this.tracker = new DeviceTracker(matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse');
+    // Any touch anywhere wins the device back, even while the touch layer is hidden (it is hidden after a
+    // key press or gamepad input, and a hidden layer cannot receive the touch that would show it again).
+    window.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (e.pointerType === 'mouse') return;
+        const was = this.device;
+        this.tracker.see({ kind: 'pointer', pointerType: e.pointerType, t: e.timeStamp });
+        if (this.enabled) this.touchLayer.classList.add('on');
+        if (was !== 'touch') this.onAny();
+      },
+      { capture: true },
+    );
     window.addEventListener('keydown', (e) => {
       if (e.repeat) return;
       this.keys.add(e.code);
       this.edges.add(e.code);
-      this.device = 'mouse';
+      this.tracker.see({ kind: 'key' });
       this.onAny();
       if (['Space', 'ArrowUp', 'ArrowDown', 'Tab'].includes(e.code)) e.preventDefault();
       if (e.code === 'Escape' || e.code === 'KeyP') this.onPause();
@@ -95,7 +116,8 @@ export class Input {
       this.mouseFire = false;
     });
     canvas.addEventListener('mousedown', (e) => {
-      this.device = 'mouse';
+      if (this.tracker.ignoresMouse(e.timeStamp)) return; // the fake mousedown a browser fires after a tap
+      this.tracker.see({ kind: 'mouse', t: e.timeStamp });
       this.onAny();
       if (!this.enabled) return;
       this.cursor = { x: e.clientX, y: e.clientY, seen: true };
@@ -223,10 +245,6 @@ export class Input {
   private tDown(e: PointerEvent) {
     if (e.pointerType === 'mouse') return;
     e.preventDefault();
-    if (this.device !== 'touch') {
-      this.device = 'touch';
-      this.touchLayer.classList.add('on');
-    }
     this.onAny();
     const t = e.target as HTMLElement;
     this.touchLayer.setPointerCapture?.(e.pointerId);
@@ -446,7 +464,7 @@ export class Input {
     }
     if (padUsed) {
       if (this.device !== 'pad') this.onAny();
-      this.device = 'pad';
+      this.tracker.see({ kind: 'pad' });
       this.touchLayer.classList.remove('on');
     }
     const l = Math.hypot(mx, my);
