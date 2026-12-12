@@ -1777,7 +1777,7 @@ export class Game implements FoeWorld {
     else if (ev === 'blitz') this.evT[room.id] = 16 + room.waves.length * 9;
     else if (ev === 'champion') {
       let best: Foe | null = null;
-      for (const f of this.foes) if (f.room === room.id && f.alive && f.kind !== 'gnat' && f.kind !== 'sentry' && f.kind !== 'tick' && (!best || f.maxHp > best.maxHp)) best = f;
+      for (const f of this.foes) if (f.room === room.id && f.alive && !f.dormant && f.kind !== 'gnat' && f.kind !== 'sentry' && f.kind !== 'tick' && (!best || f.maxHp > best.maxHp)) best = f;
       if (best) {
         best.champion = true;
         best.maxHp *= 3.2;
@@ -1996,7 +1996,7 @@ export class Game implements FoeWorld {
     return true;
   }
 
-  private roomAlive(id: number) {
+  roomAlive(id: number) {
     let n = 0;
     // A mimic still posing as an urn does not hold a room shut; once it wakes it counts.
     for (const f of this.foes) if (f.room === id && f.alive && !f.dormant) n++;

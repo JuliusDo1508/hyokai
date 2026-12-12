@@ -107,7 +107,7 @@ test('foes2: kani, mimic, moray, tako, siren', async (t) => {
       const f = put(g, 'kani', p.x - 2, p.z, room);
       f.phase = 2;
       f.cd = 0;
-      run(g, 0.2);
+      run(g, 2, () => f.state === 'attack');
       assert.equal(f.pattern, 'slam');
       p.x = f.x + 4.8;
       const hp = p.hp;
@@ -120,6 +120,8 @@ test('foes2: kani, mimic, moray, tako, siren', async (t) => {
       p.x = f.x + 2.3;
       p.z = f.z;
       const hp2 = p.hp;
+      run(g, 2, () => f.state === 'attack');
+      assert.equal(f.pattern, 'slam');
       run(g, 1.8);
       assert.ok(p.hp < hp2);
     });
@@ -136,6 +138,41 @@ test('foes2: kani, mimic, moray, tako, siren', async (t) => {
       const back = h1 - f.hp;
       assert.equal(Math.round(front), 8);
       assert.equal(Math.round(back), 26);
+    });
+    await t.test('mimics replace terracotta urns in fighting rooms only, from B1', () => {
+      let seen = 0;
+      for (let seed = 1; seed <= 12; seed++) {
+        const plan = generateFloor(seed * 131, 1);
+        for (const r of plan.rooms) {
+          const n = (r.mimics ?? []).length;
+          seen += n;
+          assert.ok(n <= 2);
+          if (n) assert.ok(r.waves.length && !['start', 'loot', 'boss', 'corridor'].includes(r.kind), r.kind);
+          for (const m of r.mimics ?? []) assert.ok(!plan.props.some((p) => p.key === 'amphora' && Math.hypot(p.x - m.x, p.z - m.z) < 0.01));
+        }
+      }
+      assert.ok(seen > 3, `only ${seen} mimics on 12 B1 floors`);
+    });
+
+    await t.test('a dormant mimic does not hold a lockdown, ignores it, and wakes at 3.5 m or when shot', () => {
+      const { g, room, p } = arena(1);
+      const m = put(g, 'mimic', p.x + 5, p.z, room);
+      Object.assign(m, { state: 'idle', awake: false, dormant: true });
+      assert.equal(g.roomAlive(room.id), 0);
+      m.wake(g); // what a lockdown does
+      assert.ok(m.dormant && !m.awake);
+      run(g, 0.5);
+      assert.ok(m.dormant, 'still asleep at 5 m');
+      assert.equal(g.findTarget && p.target, null);
+      p.x = m.x - 3.2;
+      run(g, 0.1);
+      assert.ok(!m.dormant && m.awake);
+      assert.equal(m.pattern, 'bite');
+      assert.equal(g.roomAlive(room.id), 1);
+      const m2 = put(g, 'mimic', p.x - 6, p.z, room);
+      Object.assign(m2, { state: 'idle', awake: false, dormant: true });
+      m2.damage(g, 5, 1, 0);
+      assert.ok(!m2.dormant && m2.awake);
     });
   } finally {
     await vite.close();

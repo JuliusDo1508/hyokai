@@ -82,6 +82,8 @@ function poseKani(a: Actor, f: Foe, t: number) {
   B.body.rotation.set(-0.08 * hit + 0.1 * slam - 0.04 * Math.min(raise, 1), 0, 0.03 * Math.sin(f.walkPh * TAU * 2) * k);
 }
 
+/** how far the rig's rest pose stands the urn up on its legs (tools/blender/mimic.py LIFT) */
+const MIMIC_LIFT = 0.16;
 const MIMIC_LEGS = [['FL', 1, 1], ['FR', -1, 1], ['BL', 1, -1], ['BR', -1, -1]] as const;
 
 function poseMimic(a: Actor, f: Foe, t: number) {
@@ -89,13 +91,14 @@ function poseMimic(a: Actor, f: Foe, t: number) {
   if (f.dormant || !f.awake) {
     // An urn: legs tucked inside, lid shut, perfectly still.
     for (const [leg] of MIMIC_LEGS) B['leg_' + leg].scale.setScalar(0.001);
+    B.body.position.y -= MIMIC_LIFT;
     return;
   }
   const hop = Math.abs(Math.sin(t * 5.5 + f.homeX));
   const k = clamp(f.moveSp / 1.5, 0, 1);
   const hit = flinch(f);
   const open = f.state === 'attack' ? ease(f.pose) : 0.15 + 0.1 * Math.sin(t * 7);
-  const lift = 0.2 + 0.18 * hop * k;
+  const lift = 0.14 * hop * k;
   B.body.position.y += lift;
   B.body.rotation.set(-0.25 * open + 0.1 * hit + 0.08 * Math.sin(t * 11) * k, 0, 0.06 * Math.sin(t * 5.5 + f.homeX) * k);
   B.lid.rotation.set(-1.25 * open - 0.25 * (f.pose2 > 0.5 && f.state === 'attack' && f.t < MIMIC.burst ? 1 : 0), 0, 0);

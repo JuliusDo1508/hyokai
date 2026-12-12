@@ -34,7 +34,7 @@ export const KANI = {
 export const TAKO = { wind: 0.7, lock: 0.45, shoot: 0.15, retract: 0.3, reach: 8.5, width: 0.5, rescue: 0.3, tick: 0.3 };
 export const MORAY = { sep: 5.5, minSep: 4, maxSep: 7, fence: 0.62, tick: 0.5, slow: 0.8 };
 export const SIREN = { near: 9, far: 14, flee: 6, song: 7, wind: 0.8, every: 5, shield: 40 };
-export const MIMIC = { wake: 3.5, wind: 0.3, lunge: 0.15, burst: 0.6, rounds: 8 };
+export const MIMIC = { wake: 3.5, wind: 0.3, lunge: 0.25, burst: 0.7, rounds: 8 };
 
 // ---- pure rules (unit tested) -------------------------------------------------------------------
 
@@ -459,7 +459,7 @@ function kaniSlam(f: Foe, w: FoeWorld, dt: number, dx: number, dz: number, depth
 function mimicBite(f: Foe, w: FoeWorld, dt: number, dist: number, depth: number, tier: number) {
   const lunge = f.t >= MIMIC.wind && f.t < MIMIC.wind + MIMIC.lunge;
   if (f.t < MIMIC.wind) f.turnTo(w.px - f.x, w.pz - f.z, dt, 10);
-  if (lunge) f.steer(w, dt, w.px, w.pz, 7.5);
+  if (lunge) f.steer(w, dt, w.px, w.pz, 9.5);
   else f.steer(w, dt, f.x, f.z, 0);
   f.pose = clamp(f.t / MIMIC.wind, 0, 1) * clamp((MIMIC.burst + 0.3 - f.t) / 0.3, 0, 1);
   if (f.fired === 0 && f.t >= MIMIC.wind) {
