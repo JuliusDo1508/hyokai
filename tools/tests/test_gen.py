@@ -259,6 +259,19 @@ class ElevenTest(TempRoot):
         self.assertNotIn("credits", entry)
         self.assertIn("credits unknown", entry.get("notes", ""))
 
+    def test_balance_read_failure_does_not_stop_generation(self):
+        from tools.gen import eleven
+        out = self.root / "public" / "s.mp3"
+        busy = fake_response(429, {"detail": {"message": "You have made too many requests."}})
+        with mock.patch("tools.gen.eleven.requests.get", return_value=busy) as get, \
+             mock.patch("tools.gen.eleven.requests.post", return_value=fake_response(200, content=b"A")) as post, \
+             mock.patch("tools.gen.eleven.audio_post.normalize", side_effect=self._normalize_stub), \
+             mock.patch("tools.gen.eleven.time.sleep"):
+            eleven.sfx("x", out, root=self.root)
+        post.assert_called_once()
+        self.assertEqual(get.call_count, 1)  # no polling once the balance is unknown
+        self.assertIn("credits unknown", provenance.load(root=self.root)["public/s.mp3"].get("notes", ""))
+
     def test_credits_from_cost_header_when_present(self):
         from tools.gen import eleven
         out = self.root / "public" / "s.mp3"

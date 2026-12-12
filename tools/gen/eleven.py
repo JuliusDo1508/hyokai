@@ -41,10 +41,20 @@ def credits() -> tuple[int, int]:
     return int(d["character_count"]), int(d["character_limit"])
 
 
-def _charged(resp, before: int) -> int | None:
+def _balance() -> int | None:
+    """Credits used so far, or None if the counter can't be read (it is rate limited too)."""
+    try:
+        return credits()[0]
+    except (requests.RequestException, ApiError, KeyError, ValueError):
+        return None
+
+
+def _charged(resp, before: int | None) -> int | None:
     header = (getattr(resp, "headers", None) or {}).get("character-cost")
     if header is not None:
         return int(header)
+    if before is None:
+        return None
     for i in range(POLLS):
         try:
             now = credits()[0]
@@ -59,7 +69,7 @@ def _charged(resp, before: int) -> int | None:
 
 def _make(path: str, body: dict, out: Path, kind: str, *, model: str, prompt: str, record: bool, root: Path, timeout_s: float) -> Path:
     out = Path(out)
-    before = credits()[0]
+    before = _balance()  # best effort: never block a paid-for generation on the usage counter
     r = requests.post(BASE + path, headers=_headers(), params=FORMAT, json=body, timeout=timeout_s)
     if not r.ok:
         raise ApiError(f"ElevenLabs {path} {r.status_code}: {net.reason(r)}")
