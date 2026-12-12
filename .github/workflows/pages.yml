@@ -1,7 +1,9 @@
 name: Deploy to GitHub Pages
 
 on:
-  # Manual only until the game is ready to go public.
+  # Deploy on every push to main, or by hand from the Actions tab.
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

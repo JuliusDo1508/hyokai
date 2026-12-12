@@ -8,7 +8,7 @@ Market, the Abyssal Line, the Frozen Archive, the Kelp Farm Vault, the Cryo Ward
 HYŌKAI is a reskin of Kevin Ngo's [Hollowcore](https://github.com/kevintngo/hollowcore) (MIT): its code and mechanics are his.
 Every model, texture, sound, voice line, piece of music and UI image players see or hear has been replaced.
 
-**Play:** link coming once the game is published.
+**Play:** https://juliusdo1508.github.io/hyokai/ (best in landscape on phones; CO-OP for up to 3 players)
 
 ## Controls
 
