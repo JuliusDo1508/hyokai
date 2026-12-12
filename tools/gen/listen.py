@@ -1,6 +1,7 @@
 """Claude can't hear, so Gemini listens: describe the clip, then judge it against what was asked for.
 
-Gemini 4 Hydrogen takes audio and is free on the free tier (Gemini 4 Neon is not, on this project).
+These models take audio and are free on the free tier (Gemini 4 Neon is not, on this project).
+The free tier caps each model per day (Gemini 4 Hydrogen: 20), so a model that hits its cap hands over to the next.
 """
 from __future__ import annotations
 
@@ -9,8 +10,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from tools.gen import gemini
+from tools.gen.net import ApiError
 
-LISTEN_MODEL = "gemini-4-hydrogen"
+LISTEN_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-4-hydrogen"]
 SCHEMA = {
     "type": "object",
     "properties": {
@@ -36,8 +38,16 @@ class Verdict:
     issues: list[str] = field(default_factory=list)
 
 
-def listen(path: Path, intent: str, *, model: str = LISTEN_MODEL) -> Verdict:
+def listen(path: Path, intent: str, *, model: str | None = None) -> Verdict:
     blocks = [{"type": "text", "text": PROMPT.format(intent=intent)}, gemini.inline(Path(path))]
     fmt = {"type": "text", "mime_type": "application/json", "schema": SCHEMA}
-    d = json.loads(gemini.text_of(gemini.interact(model, blocks, fmt)))
+    models = [model] if model else LISTEN_MODELS
+    for i, m in enumerate(models):
+        try:
+            reply = gemini.interact(m, blocks, fmt)
+            break
+        except ApiError as e:
+            if " 429:" not in str(e) or i == len(models) - 1:
+                raise  # only a used-up quota moves on to the next model
+    d = json.loads(gemini.text_of(reply))
     return Verdict(ok=bool(d["ok"]), heard=d["heard"], issues=list(d.get("issues", [])))

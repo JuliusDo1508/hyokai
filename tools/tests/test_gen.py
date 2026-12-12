@@ -196,6 +196,33 @@ class RetryTest(TempRoot):
 
 
 class ListenTest(TempRoot):
+    def test_listen_falls_back_when_a_model_hits_its_daily_cap(self):
+        from tools.gen import listen
+        from tools.gen.net import ApiError
+        clip = self.root / "c.mp3"
+        clip.write_bytes(b"ID3fake")
+        good = [{"type": "text", "text": '{"heard": "a thud", "ok": true, "issues": []}'}]
+        calls = []
+        def fake(model, blocks, fmt=None):
+            calls.append(model)
+            if model == listen.LISTEN_MODELS[0]:
+                raise ApiError(f"Gemini {model} 429: limit: 20 requests per day on Free Tier")
+            return good
+        with mock.patch("tools.gen.gemini.interact", side_effect=fake):
+            v = listen.listen(clip, "a thud")
+        self.assertTrue(v.ok)
+        self.assertEqual(calls, listen.LISTEN_MODELS[:2])
+
+    def test_listen_does_not_fall_back_on_other_errors(self):
+        from tools.gen import listen
+        from tools.gen.net import ApiError
+        clip = self.root / "c.mp3"
+        clip.write_bytes(b"ID3fake")
+        with mock.patch("tools.gen.gemini.interact", side_effect=ApiError("Gemini m 400: bad audio")) as it:
+            with self.assertRaises(ApiError):
+                listen.listen(clip, "a thud")
+        self.assertEqual(it.call_count, 1)
+
     def test_listen_parses_verdict(self):
         from tools.gen import listen
         clip = self.root / "a.mp3"
@@ -205,7 +232,7 @@ class ListenTest(TempRoot):
         with mock.patch("tools.gen.gemini.requests.post", return_value=fake_response(200, reply)) as post:
             v = listen.listen(clip, "harpoon pistol shot")
         body = post.call_args.kwargs["json"]
-        self.assertEqual(body["model"], listen.LISTEN_MODEL)
+        self.assertEqual(body["model"], listen.LISTEN_MODELS[0])
         audio = [b for b in body["input"] if b["type"] == "audio"][0]
         self.assertEqual(audio["mime_type"], "audio/mp3")
         self.assertEqual(base64.b64decode(audio["data"]), b"ID3fake")
