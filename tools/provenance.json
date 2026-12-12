@@ -273,6 +273,23 @@
   "sha": "cc8d847b587803726b631095f9a7fda12b30c97a",
   "source": "composite:tools/atlas/faces.py"
  },
+ "public/assets/atlas/world.json": {
+  "created": "2026-12-11",
+  "sha": "d378e23dbd4c131b3f7ab043d00b3297b9262e40",
+  "source": "tools/fx/impacts.py"
+ },
+ "public/assets/atlas/world_0.webp": {
+  "created": "2026-12-11",
+  "notes": "impact sparks and zaps drawn in code",
+  "sha": "f8810c6fcdbb48a87a0a7ed8e23750c0e8360462",
+  "source": "procedural:tools/fx/impacts.py"
+ },
+ "public/assets/atlas/world_0@half.webp": {
+  "created": "2026-12-11",
+  "notes": "impact sparks and zaps drawn in code",
+  "sha": "3afe0ee69394f1d01108222169eea31cbde19239",
+  "source": "procedural:tools/fx/impacts.py"
+ },
  "public/assets/audio/sfx/hornet_1.mp3": {
   "created": "2026-12-11",
   "credits": 8,

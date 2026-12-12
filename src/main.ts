@@ -41,7 +41,8 @@ const params = new URLSearchParams(location.search);
 const CAST_MODELS = ['hero', 'warden', 'skitter', 'kite', 'doll', 'spindle', 'ox', 'matriarch', 'sentry', 'bulwark', 'mortar', 'gnat', 'lancer', 'tick', 'ram', 'auger', 'brood'];
 const PICKUP_MODELS = ['health', 'healthBig', 'armor', 'armorBig', 'ammoBullets', 'ammoShells', 'ammoCells', 'wKestrel', 'wBreaker', 'wLance'].map((k) => 'pk_' + k);
 const DEBUG = params.has('debug');
-const TOPDOWN = !params.has('fps');
+// HYŌKAI is top-down only: the original's first-person mode (?fps) and its gun-view atlases are not shipped.
+const TOPDOWN = true;
 let topDown: TopDown | null = null;
 if (DEBUG) forceZone(params.get('zone'));
 const settings = loadSettings();
@@ -177,7 +178,8 @@ async function boot() {
   faces = f;
   if (hv) views.hornet = hv;
   if (TOPDOWN) {
-    const td = await loadTopDownAtlas(quality.half, atlas.pages.length);
+    // Optional: these flat sprites only stand in if a model fails to load, so a missing atlas must not stop boot
+    const td = await loadTopDownAtlas(quality.half, atlas.pages.length).catch(() => ({ pages: [], anims: {} }));
     tick('VIEW');
     topDown = new TopDown(td.anims);
     topDown.cam = renderer.camera;
