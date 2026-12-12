@@ -2334,6 +2334,41 @@
   "sha": "8fde715ffb74866ee734c075db52a336c8d7833f",
   "source": "blender:tools/blender/warden.py"
  },
+ "public/assets/models/warden@core.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "core zone variant of warden: same rig, new palette and add-ons; script written by a Claude worker (claude-opus-5-5) from art/concept/foe_warden_v2.png",
+  "sha": "21794087c8ae26111cd26929cf25405e17da4a53",
+  "source": "blender:tools/blender/warden.py --variant core"
+ },
+ "public/assets/models/warden@hydro.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "hydro zone variant of warden: same rig, new palette and add-ons; script written by a Claude worker (claude-opus-5-5) from art/concept/foe_warden_v2.png",
+  "sha": "e97cc370342dbcf3eb441196eb6d1ba6506e52a0",
+  "source": "blender:tools/blender/warden.py --variant hydro"
+ },
+ "public/assets/models/warden@labs.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "labs zone variant of warden: same rig, new palette and add-ons; script written by a Claude worker (claude-opus-5-5) from art/concept/foe_warden_v2.png",
+  "sha": "23d7ac1e42a2f79acb15082b662f873a336e16ae",
+  "source": "blender:tools/blender/warden.py --variant labs"
+ },
+ "public/assets/models/warden@servers.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "servers zone variant of warden: same rig, new palette and add-ons; script written by a Claude worker (claude-opus-5-5) from art/concept/foe_warden_v2.png",
+  "sha": "dd716e7b0be73deaa02ac98d8e567f9c0312aa94",
+  "source": "blender:tools/blender/warden.py --variant servers"
+ },
+ "public/assets/models/warden@transit.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "transit zone variant of warden: same rig, new palette and add-ons; script written by a Claude worker (claude-opus-5-5) from art/concept/foe_warden_v2.png",
+  "sha": "7f539b8cdda14b6d9575f0a31dee6d6a7eda6f67",
+  "source": "blender:tools/blender/warden.py --variant transit"
+ },
  "public/assets/props/00.webp": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
