@@ -11,7 +11,8 @@ const PORT = process.env.PORT || 5175;
 const OUT = path.join(__dirname, '..', 'docs', 'screens', 'dungeon');
 fs.mkdirSync(OUT, { recursive: true });
 
-// zone, floor, seed: every zone at a floor it really appears on, plus the two deeper realms.
+// zone, floor, seed[, file label]: every zone, plus the ember realm (floors 4-6, braziers) and the
+// grove realm (floors 7-9).
 const SHOTS = [
   ['market', 1, 4242],
   ['transit', 1, 4242],
@@ -19,6 +20,7 @@ const SHOTS = [
   ['hydro', 3, 4242],
   ['labs', 7, 4242],
   ['core', 8, 4242],
+  ['transit', 5, 4242, 'ember'],
 ];
 const SIZES = [
   [1440, 900, ''],
@@ -150,14 +152,14 @@ async function occlusion(page) {
   try {
     if (what === 'shots' || what === 'all') {
       const only = process.env.ZONE;
-      for (const [zone, floor, seed] of SHOTS) {
-        if (only && only !== zone) continue;
+      for (const [zone, floor, seed, label = zone] of SHOTS) {
+        if (only && only !== label) continue;
         for (const [w, hh, sfx] of SIZES) {
           const touch = w < 1000;
           const page = await open(browser, w, hh, `http://127.0.0.1:${PORT}/?debug&play${touch ? '&touch' : ''}&zone=${zone}&seed=${seed}&floor=${floor}`, touch);
-          await page.screenshot({ path: path.join(OUT, `${zone}${sfx}-${tag}.jpg`), quality: 88, type: 'jpeg' });
+          await page.screenshot({ path: path.join(OUT, `${label}${sfx}-${tag}.jpg`), quality: 88, type: 'jpeg' });
           await page.close();
-          console.log('shot', zone, w);
+          console.log('shot', label, w);
         }
       }
       for (const [w, hh, sfx] of SIZES) {
@@ -170,7 +172,7 @@ async function occlusion(page) {
       }
     }
     if (what === 'occl' || what === 'all') {
-      for (const [zone, floor, seed] of SHOTS) {
+      for (const [zone, floor, seed] of SHOTS.slice(0, 6)) {
         const page = await open(browser, 844, 390, `http://127.0.0.1:${PORT}/?debug&play&touch&zone=${zone}&seed=${seed}&floor=${floor}`, true);
         const at = await occlusion(page);
         console.log('occl', zone, JSON.stringify(at));

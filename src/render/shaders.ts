@@ -374,6 +374,17 @@ void main() {
       }
       rays = 0.;
     }
+    if (uMood > .5) {
+      // Laid flagstones instead of a flat repeat: each 1.5 m slab gets its own tone and a worn bevel,
+      // and grime settles in the grout, more of it toward walls and corners (low ao). The ember and
+      // grove realms already have their own slab pattern, so they take a lighter touch.
+      vec2 tid = floor(w/1.5);
+      float th = fract(sin(dot(tid, vec2(12.9898,78.233)))*43758.5453);
+      float bev = smoothstep(.34,.478,max(tile.x,tile.y));
+      float slab = uRealm < .5 ? 1. : .35;
+      col *= 1. + slab*((th-.5)*.28 - .16*bev*(.4+.6*marble));
+      col *= 1. - grout*.4*(1.-ao);
+    }
     vec2 uv = vSeal*vec2(1.,-1.)+.5 + flow*.021*wet*step(uRealm,.5);
     vec4 badge = texture(uSeal,uv);
     col = mix(col,badge.rgb*(.66+.42*marble),badge.a*.71);
@@ -403,6 +414,11 @@ void main() {
       float along = (w.x+w.z)*1.333;
       float relief = step(.55,fract(along));
       stone *= .67 + .11*relief;
+      if (uMood > .5) {
+        // water stains running down the taller faces from the coping
+        float streak = texture(uNoise, vec2((w.x+w.z)*.41, w.y*.035 + .37)).g;
+        stone *= mix(1., .72 + .42*streak, smoothstep(.2, 1.3, w.y));
+      }
       // the old rim's two gilded courses, plus a coping band near the top of the taller walls
       stone = mix(stone,ore,bandLine(w.y,.61,.05) + bandLine(w.y,.31,.02) + bandLine(w.y,1.36,.03));
     }
@@ -415,7 +431,17 @@ void main() {
     // uPoolLo, and floors darken toward walls and corners (the lightmap's AO carries the wall falloff).
     float pool = smoothstep(.06, .85, lumi(lm.rgb) + lumi(dynL) * .8);
     float k = mix(uPoolLo, 1., pool);
-    if (N.y > .5 && !btop) k *= mix(1., ao, uEdge);
+    // The top-down floor and wall paint strip most of the lamp colour; give it back inside the pools
+    // (same luminance, the lamp's hue) so warm braziers and cold crystals read as coloured light.
+    vec3 lamp = lm.rgb + dynL * .6;
+    vec3 tint = lamp / max(lumi(lamp), 1e-3);
+    col = mix(col, lumi(col) * min(tint, vec3(2.4)), .38 * pool);
+    if (N.y > .5 && !btop) {
+      k *= mix(1., ao, uEdge);
+      // ember realm: the lava beyond the walls spills a low, slowly breathing glow over the room edge
+      if (uRealm > .5 && uRealm < 1.5)
+        col += vec3(.5, .11, .02) * (1. - ao) * (.3 + .08 * sin(uTime * 1.3 + vWorld.x * .7 + vWorld.z * .5)) / max(k, .2);
+    }
     else if (abs(N.y) < .5) {
       // contact shadow where the wall meets the floor; tall faces fade toward the dark above
       k *= mix(.38, 1., smoothstep(.0, .75, vWorld.y));
