@@ -165,6 +165,9 @@ export class Renderer {
       uLight: { value: null },
       uLmSize: { value: new THREE.Vector2(1, 1) },
       uAmbient: { value: new THREE.Vector3(0.1, 0.1, 0.1) },
+      // Light scale for actors (hero, foes, lit sprites): undoes the dungeon exposure so they keep
+      // today's brightness and stand out against the darker floor.
+      uActorK: { value: 1 },
       uFog: { value: new THREE.Vector3(0.05, 0.08, 0.08) },
       uFogDensity: { value: 0.03 },
       uDynPos: { value: dynPos },
@@ -302,6 +305,7 @@ export class Renderer {
         uGrain: { value: 0.045 },
         uExpo: { value: 1 },
         uVig: { value: 0.42 },
+        uBright: { value: 1 },
       },
       depthTest: false,
       depthWrite: false,
@@ -376,7 +380,12 @@ export class Renderer {
     const t = this.theme;
     const pu = this.postMat.uniforms;
     const mood = this.wallH && t ? t.mood.expo : 1;
-    pu.uExpo.value = mood * this.bright;
+    // Brightness splits between exposure and a gamma lift, so a higher setting opens the shadows
+    // without clipping glows; 1 leaves the tuned look untouched.
+    const b = Math.max(0.3, this.bright);
+    pu.uExpo.value = mood * Math.sqrt(b);
+    pu.uBright.value = 1 / Math.sqrt(b);
+    this.U.uActorK.value = Math.min(1.25, 1 / mood);
   }
   private mirrorOnly: THREE.Object3D[] = [];
 

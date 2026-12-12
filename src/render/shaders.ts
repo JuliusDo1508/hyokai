@@ -618,6 +618,7 @@ export const SPRITE_FRAG = `
 precision highp float;
 uniform sampler2D uTex;
 uniform float uMinLight;
+uniform float uActorK;
 varying vec2 vUv;
 varying vec3 vWorld;
 varying vec4 vFx;
@@ -664,7 +665,7 @@ void main() {
     vec3 light = band(lm.rgb * 1.15 + uAmbient * 1.2) * ground;
     vec3 V = normalize(cameraPosition - vWorld);
     light += dynLight(vWorld, normalize(V + vec3(0.0, 0.3, 0.0)), 0.25);
-    light = max(light, vec3(uMinLight));
+    light = max(light, vec3(uMinLight)) * uActorK;
     col *= light;
   }
   col *= vTint.rgb;
@@ -863,6 +864,7 @@ uniform sampler2D uNoise;
 uniform float uTime;
 uniform float uExpo;
 uniform float uVig;
+uniform float uBright;
 ${VIEW_POS}
 varying vec2 vUv;
 
@@ -923,14 +925,19 @@ void main() {
     col *= 1.0 - uInkK * smoothstep(0.018, 0.04, jump) * step(texture(uDepth, uv).r, 0.9999);
   }
   col += (texture(uBloom, uv).rgb * 0.6 + texture(uBloom2, uv).rgb * 0.4) * uBloomK;
-  col *= uExpo;
+  // Dungeon exposure: the dark mood dims mid and low tones, but bright emissives (bullets, telegraphs,
+  // glows, pickups) keep their full strength so they still pop against the darker floor.
+  float pk = max(col.r, max(col.g, col.b));
+  col *= mix(uExpo, max(uExpo, 1.0), smoothstep(0.8, 1.6, pk));
   col = mix(col / (1.0 + col * 0.22) * 1.12, aces(col * 0.9), 0.65);
   col = uLift + col * (uGain - uLift);
   float l = dot(col, vec3(0.299, 0.587, 0.114));
   col = mix(vec3(l), col, uSat);
   float side = 0.6 + 0.8 * max(0.0, dot(c * inversesqrt(max(r2, 1e-5)), uHurtDir));
   col = mix(col, col * vec3(1.25, 0.45, 0.4) + vec3(0.06, 0.0, 0.0), clamp(uHurt * side, 0.0, 1.0) * smoothstep(0.08, 0.5, r2));
-  col *= 1.0 - uVig * smoothstep(0.05, 0.62, r2);
+  col *= 1.0 - uVig * smoothstep(0.05, 0.62, r2) * (1.0 - 0.65 * smoothstep(0.85, 1.6, pk));
+  // Player Brightness: a gamma lift, so shadows open up while glows do not clip.
+  col = pow(max(col, 0.0), vec3(uBright));
   float g = hash(uv * uRes + fract(uFrame * 0.6180339) * 100.0) - 0.5;
   col += g * uGrain * (0.6 + 0.6 * (1.0 - clamp(l, 0.0, 1.0)));
   col = mix(col, uFlash.rgb, uFlash.a);
