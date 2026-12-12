@@ -2269,6 +2269,318 @@
   "sha": "f5bd6c986a69a587352dcb5f44f8ab3f7feb482c",
   "source": "codex-image"
  },
+ "public/assets/tex/core/00.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
+  "prompt": "﻿Create a square 1:1 raw game wall albedo texture, straight-on front-facing elevation of a reactor hall wall section, 3 m wide by 3.2 m tall. Match the attached zone concept for materials and mood and the attached finished texture for painted surface rendering, restrained value range, and detail scale. Dark black basalt blocks set into heavy dark gunmetal steel frames; thin restrained orange-red molten cracks; soot; a little cold frost and grime only along the bottom edge where the wall meets the floor. Bottom edge is the wall base, top edge is the top of the wall. The image must continue seamlessly from left edge to right edge for sideways repetition, but does not repeat vertically. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, depth, or perspective. Mid-dark values, low-to-medium contrast, evenly spread detail, no focal point. No floor, ceiling, wall-top cap, text, writing, letters, numbers, symbols, signage, or logos.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "1352b5df7ec3acbc7f33d608ed40c294727da000",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/00@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
+  "prompt": "﻿Create a square 1:1 raw game wall albedo texture, straight-on front-facing elevation of a reactor hall wall section, 3 m wide by 3.2 m tall. Match the attached zone concept for materials and mood and the attached finished texture for painted surface rendering, restrained value range, and detail scale. Dark black basalt blocks set into heavy dark gunmetal steel frames; thin restrained orange-red molten cracks; soot; a little cold frost and grime only along the bottom edge where the wall meets the floor. Bottom edge is the wall base, top edge is the top of the wall. The image must continue seamlessly from left edge to right edge for sideways repetition, but does not repeat vertically. Flat albedo only: perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, depth, or perspective. Mid-dark values, low-to-medium contrast, evenly spread detail, no focal point. No floor, ceiling, wall-top cap, text, writing, letters, numbers, symbols, signage, or logos.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "132d3d4246f22e94a538c1c662d5fa0d07c95195",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/01.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
+  "prompt": "﻿Raw square 1:1 game texture, Top-down seamless square basalt wall cap slab texture, rough black basalt with soot and a few thin orange-red glowing cracks, restrained mineral grain. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. Seamless in every direction. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "1183ecade7b3e6163032dcfb354c215a8b74b680",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/01@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
+  "prompt": "﻿Raw square 1:1 game texture, Top-down seamless square basalt wall cap slab texture, rough black basalt with soot and a few thin orange-red glowing cracks, restrained mineral grain. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. Seamless in every direction. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "b10adb19d37f5186bc57fe3a8e384b2aa395a363",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/02.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
+  "prompt": "﻿Raw square 1:1 game texture, Top-down seamless square floor texture of black basalt flagstones with mineral crust and thin orange-red glowing seams in joints. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. Seamless in every direction. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "770c18b274201c2c7ca0b6bc5a128b1ca0581f20",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/02@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
+  "prompt": "﻿Raw square 1:1 game texture, Top-down seamless square floor texture of black basalt flagstones with mineral crust and thin orange-red glowing seams in joints. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. Seamless in every direction. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "841a3f9b211722d7715962f878fad5e9bf491a59",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/03.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
+  "prompt": "﻿Raw square 1:1 game texture, Seamless square ceiling texture viewed straight up from below, heavy dark steel girders and heat-stained ducts, soot, evenly distributed. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. Seamless in every direction. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "0df3f60e6099e6c8ad2af81df088edffeea3ec9e",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/03@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
+  "prompt": "﻿Raw square 1:1 game texture, Seamless square ceiling texture viewed straight up from below, heavy dark steel girders and heat-stained ducts, soot, evenly distributed. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. Seamless in every direction. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "0ddc590424f469bf195118cf9f1c0f03deab26c4",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/04.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
+  "prompt": "﻿Raw square 1:1 game texture, Front-facing corridor wall elevation 3 m by 3.2 m, heat-stained riveted dark steel panels and a thick insulated pipe; bottom edge has grime where it meets floor; seamless left to right, no top cap. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "abf94d54da4e9839f65c48afd49f504ea739f568",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/04@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
+  "prompt": "﻿Raw square 1:1 game texture, Front-facing corridor wall elevation 3 m by 3.2 m, heat-stained riveted dark steel panels and a thick insulated pipe; bottom edge has grime where it meets floor; seamless left to right, no top cap. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "c2c7e54a38c00d9ec9fa93ece145968447ebf2a3",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/05.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
+  "prompt": "﻿Raw square 1:1 game texture, Top-down seamless steel grating corridor floor with a faint thin orange-red glow beneath the grid and soot. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "0da634bd08b09784243326dd37e1779bfcb526aa",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/05@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
+  "prompt": "﻿Raw square 1:1 game texture, Top-down seamless steel grating corridor floor with a faint thin orange-red glow beneath the grid and soot. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "ed2f73c16440093dcfee017d4b1aac743f1d6982",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/06.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
+  "prompt": "﻿Raw square 1:1 game texture, Full front face of a massive reactor blast door filling square image edge to edge, dark heat-stained steel, restrained hazard edge markings without symbols, one small coral-red status light; single non-tiled surface. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "0576bee459078670691c70d0a12bac6f259f4c8c",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/06@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
+  "prompt": "﻿Raw square 1:1 game texture, Full front face of a massive reactor blast door filling square image edge to edge, dark heat-stained steel, restrained hazard edge markings without symbols, one small coral-red status light; single non-tiled surface. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "936b844e050b1152b9d008610ee910c3196845d1",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/07.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
+  "prompt": "﻿Raw square 1:1 game texture, Front-facing side of reactor machinery housing, dark steel plates with orange glowing vent slots, bolts and soot; bottom is the floor, seamless left to right. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. Wall layers are straight-on elevation and repeat seamlessly left-to-right only. Top-down floors repeat seamlessly in all directions. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "a8bc393f90fbdceb524aedeaa46a9c05759e2977",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/07@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
+  "prompt": "﻿Raw square 1:1 game texture, Front-facing side of reactor machinery housing, dark steel plates with orange glowing vent slots, bolts and soot; bottom is the floor, seamless left to right. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. Wall layers are straight-on elevation and repeat seamlessly left-to-right only. Top-down floors repeat seamlessly in all directions. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "36dac4956299250fc81be72c8eda360ecfe969e1",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/08.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
+  "prompt": "﻿Raw square 1:1 game texture, Front-facing reactor wall section of black smoker chimney rock, dark mineral columns with thin orange glowing fissures and steel braces; wall bottom at image bottom with grime, seamless left to right. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. Wall layers are straight-on elevation and repeat seamlessly left-to-right only. Top-down floors repeat seamlessly in all directions. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "7eabc725f01eb3c060ca4b946ce94a689098935c",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/08@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
+  "prompt": "﻿Raw square 1:1 game texture, Front-facing reactor wall section of black smoker chimney rock, dark mineral columns with thin orange glowing fissures and steel braces; wall bottom at image bottom with grime, seamless left to right. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. Wall layers are straight-on elevation and repeat seamlessly left-to-right only. Top-down floors repeat seamlessly in all directions. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "ff516689ecc61aa1de428d16345173fa564cddb5",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/09.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
+  "prompt": "﻿Raw square 1:1 game texture, Top-down seamless cracked black basalt reactor floor with restrained orange molten glow in the cracks and mineral crust. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. Wall layers are straight-on elevation and repeat seamlessly left-to-right only. Top-down floors repeat seamlessly in all directions. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "83dfddcbd881e1bee232b35b65105177e345f8e5",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/09@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
+  "prompt": "﻿Raw square 1:1 game texture, Top-down seamless cracked black basalt reactor floor with restrained orange molten glow in the cracks and mineral crust. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. Wall layers are straight-on elevation and repeat seamlessly left-to-right only. Top-down floors repeat seamlessly in all directions. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "757f98fa235d404b401f9a0f60906848a44f1878",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/10.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
+  "prompt": "﻿SQUARE 1:1 canvas, square raw albedo game texture, image must be exactly square. Front-facing straight-on elevation crop of a section of industrial lift shaft wall, 3 m wide by 3.2 m tall. Dark gunmetal steel frame and industrial panels, yellow-black caution stripes running along the very bottom edge where the wall meets floor, soot. Wall fills the whole square image; do not compose a wide banner or panoramic image. Must repeat seamlessly from left edge to right edge only, not vertically. Match attached zone concept materials and mood and attached finished texture painted style, subdued value range, and detail scale. Flat albedo only, perfectly even shadowless lighting: no highlights, reflections, shadows, baked lighting, vignette or perspective. Mid-dark, low-to-medium contrast, evenly distributed detail. Restrained orange-red glow only in tiny seams; cold blue frost far from glow; never bright teal or cyan. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "f2ba550899205dc35038ff6a215f9e6398f81772",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/10@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
+  "prompt": "﻿SQUARE 1:1 canvas, square raw albedo game texture, image must be exactly square. Front-facing straight-on elevation crop of a section of industrial lift shaft wall, 3 m wide by 3.2 m tall. Dark gunmetal steel frame and industrial panels, yellow-black caution stripes running along the very bottom edge where the wall meets floor, soot. Wall fills the whole square image; do not compose a wide banner or panoramic image. Must repeat seamlessly from left edge to right edge only, not vertically. Match attached zone concept materials and mood and attached finished texture painted style, subdued value range, and detail scale. Flat albedo only, perfectly even shadowless lighting: no highlights, reflections, shadows, baked lighting, vignette or perspective. Mid-dark, low-to-medium contrast, evenly distributed detail. Restrained orange-red glow only in tiny seams; cold blue frost far from glow; never bright teal or cyan. No text, letters, numbers, kanji, logos, symbols, or signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "7c5aa03ed3bd290e72507f75fe721b7b00e29b8b",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/11.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
+  "prompt": "﻿Raw square 1:1 game texture, Front-facing pillar face, a dark basalt and steel column with thin orange glowing seams, straight-on flat elevation. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. Wall layers are straight-on elevation and repeat seamlessly left-to-right only. Top-down layers repeat seamlessly in all directions. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "65bbee71810f3a0ad93fadb54b7a1f8d30a4c82e",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/11@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
+  "prompt": "﻿Raw square 1:1 game texture, Front-facing pillar face, a dark basalt and steel column with thin orange glowing seams, straight-on flat elevation. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. Wall layers are straight-on elevation and repeat seamlessly left-to-right only. Top-down layers repeat seamlessly in all directions. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "1be692d2a940c86670785074b21ef948707993ec",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/12.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
+  "prompt": "﻿Raw square 1:1 game texture, Top-down seamless square top of reactor machinery cover block, dark bolted plates, vent grilles with restrained orange glow beneath, soot. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. Wall layers are straight-on elevation and repeat seamlessly left-to-right only. Top-down layers repeat seamlessly in all directions. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "2e495114a9d26591953caf6ac8bc425a000b163f",
+  "source": "codex-image"
+ },
+ "public/assets/tex/core/12@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
+  "prompt": "﻿Raw square 1:1 game texture, Top-down seamless square top of reactor machinery cover block, dark bolted plates, vent grilles with restrained orange glow beneath, soot. Match attached concept materials and mood, and attached finished texture's painted style, mid-dark value range and detail scale. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, baked lighting, vignette, perspective or focal point. Low-to-medium contrast, details distributed evenly. Black basalt, dark gunmetal steel, soot, restrained thin orange-red molten glow; cold blue frost only far from glow, never bright teal or cyan. Wall layers are straight-on elevation and repeat seamlessly left-to-right only. Top-down layers repeat seamlessly in all directions. No text, letters, numbers, kanji, logos, symbols, signage.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "f7aa38c1450e8bd86b0f5027976c0d17d80d094a",
+  "source": "codex-image"
+ },
  "public/assets/tex/hydro/00.webp": {
   "cost_usd": 0.0,
   "created": "2026-12-12",
@@ -2586,11 +2898,11 @@
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
-  "prompt": "Create one square 1:1 seamless game albedo texture, layer 00, for HYOKAI: a sunken, half-frozen Japanese research city under polar ice, painted in a 1990s Japanese anime background-painting style with Subnautica-like cold bioluminescent atmosphere. Use attached references: match the zone concept's cold material palette and the finished market texture's painterly value range and detail scale, but do not copy its colors. This is a raw surface texture, not a scene or illustration. Straight-on front-facing elevation of a wall section 3 m wide by 3.2 m tall, edge-to-edge image. White ceramic wall tiles in subtly varied clinical white and pale grey, a horizontal brushed-steel handrail band, frost creeping upward from the bottom wall-floor edge, a few naturally cracked tiles. Seamless horizontally from left edge to right edge; no vertical repeat needed. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark restrained values, low-to-medium contrast, fine detail distributed evenly, matte painterly surface texture. Accent only a few tiny coral-red warning marks with no glyph shapes. No bright teal or cyan. No text, letters, numbers, kanji, logos, symbols, signage, furniture, people, floor, ceiling, wall-top cap, or focal point.",
+  "prompt": "﻿Create a square 1:1 raw game texture for HYOKAI Cryo Ward, following the attached Cryo Ward concept for material language and cold atmosphere, and matching the attached finished market floor reference for painted texture style, value range, and detail scale (do not copy its colors). Layer 00, lab wall: straight-on, front-facing flat elevation of one wall section exactly 3 m wide and 3.2 m tall. White ceramic wall tiles with a horizontal brushed-steel handrail band, pale frost creeping upward from the bottom edge, a few naturally cracked tiles. The bottom image edge is where wall meets floor; concentrate frost and slight grime there. The top edge is simply the upper wall surface; no ceiling, floor, or wall-top cap. Edges must continue seamlessly from left to right for sideways repetition; do not make it repeat vertically. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, gradients, vignette, or perspective. Mid-dark restrained values and low-to-medium contrast, detail evenly spread with no focal point. Clinical white and pale grey tile, pale blue frost, brushed steel, only tiny coral-red warning marks if any. No bright teal or cyan. No text, letters, numbers, kanji, logos, symbols, signage, or UI. This is a painted material texture, not an illustration or scene.",
   "refs": [
    "art/concept/zone_labs_v1.png"
   ],
-  "sha": "59d8a9c806bfd39c5364d5197fd1da7f540fd9c9",
+  "sha": "ff4ee4ca84605b43e829085797045fa784877ae2",
   "source": "codex-image"
  },
  "public/assets/tex/labs/00@half.webp": {
@@ -2598,11 +2910,11 @@
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
-  "prompt": "Create one square 1:1 seamless game albedo texture, layer 00, for HYOKAI: a sunken, half-frozen Japanese research city under polar ice, painted in a 1990s Japanese anime background-painting style with Subnautica-like cold bioluminescent atmosphere. Use attached references: match the zone concept's cold material palette and the finished market texture's painterly value range and detail scale, but do not copy its colors. This is a raw surface texture, not a scene or illustration. Straight-on front-facing elevation of a wall section 3 m wide by 3.2 m tall, edge-to-edge image. White ceramic wall tiles in subtly varied clinical white and pale grey, a horizontal brushed-steel handrail band, frost creeping upward from the bottom wall-floor edge, a few naturally cracked tiles. Seamless horizontally from left edge to right edge; no vertical repeat needed. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark restrained values, low-to-medium contrast, fine detail distributed evenly, matte painterly surface texture. Accent only a few tiny coral-red warning marks with no glyph shapes. No bright teal or cyan. No text, letters, numbers, kanji, logos, symbols, signage, furniture, people, floor, ceiling, wall-top cap, or focal point.",
+  "prompt": "﻿Create a square 1:1 raw game texture for HYOKAI Cryo Ward, following the attached Cryo Ward concept for material language and cold atmosphere, and matching the attached finished market floor reference for painted texture style, value range, and detail scale (do not copy its colors). Layer 00, lab wall: straight-on, front-facing flat elevation of one wall section exactly 3 m wide and 3.2 m tall. White ceramic wall tiles with a horizontal brushed-steel handrail band, pale frost creeping upward from the bottom edge, a few naturally cracked tiles. The bottom image edge is where wall meets floor; concentrate frost and slight grime there. The top edge is simply the upper wall surface; no ceiling, floor, or wall-top cap. Edges must continue seamlessly from left to right for sideways repetition; do not make it repeat vertically. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, gradients, vignette, or perspective. Mid-dark restrained values and low-to-medium contrast, detail evenly spread with no focal point. Clinical white and pale grey tile, pale blue frost, brushed steel, only tiny coral-red warning marks if any. No bright teal or cyan. No text, letters, numbers, kanji, logos, symbols, signage, or UI. This is a painted material texture, not an illustration or scene.",
   "refs": [
    "art/concept/zone_labs_v1.png"
   ],
-  "sha": "d899644c49a073b237451b78d5f8a00c8577c0d4",
+  "sha": "8a5e452381cea5eff710bca76961acde65f44567",
   "source": "codex-image"
  },
  "public/assets/tex/labs/01.webp": {
@@ -2658,11 +2970,11 @@
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
-  "prompt": "Create one square 1:1 seamless game albedo texture, layer 03, ceiling panels viewed straight from below, for HYOKAI, a frozen Japanese research city under polar ice. Attach both references: use zone concept palette/material mood and match finished market texture's muted painterly value range and detail scale, not its colors. White and pale grey ceiling panels with evenly distributed recessed vent grilles and unlit light-panel surfaces, all flat surface design filling frame. Seamless in every direction. Flat albedo only: perfectly uniform shadowless illumination, no glows, highlights, reflections, vignette, gradients or perspective. Clinical whites, pale grey, restrained frost-blue tint; subdued mid-dark values, low-to-medium contrast and fine even painterly detail. No bright teal/cyan. No text, letters, numbers, kanji, logos, symbols, signage, people or focal point.",
+  "prompt": "﻿Create a square 1:1 raw game texture for HYOKAI Cryo Ward, following the attached Cryo Ward concept for material language and cold atmosphere, and matching the attached finished market floor reference for painted texture style, value range, and detail scale (do not copy its colors). Layer 03, ceiling seen from directly below: a flat, straight-on underside view of repeating white and pale-grey ceiling panels, with integrated vent grilles and several unlit light panels. The whole surface fills the square edge to edge and is seamlessly tileable in every direction; no perspective, no room view, no border, no edge framing. Distribute panels and vents evenly, with no focal point. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, gradients, vignette, glow, or perspective. Mid-dark restrained values and low-to-medium contrast. Clinical white and pale grey panels, subtle pale-blue frost in seams, brushed steel vent details, only tiny coral-red warning marks if any. No bright teal or cyan. No text, letters, numbers, kanji, logos, symbols, signage, or UI. This is a painted material texture, not an illustration or scene.",
   "refs": [
    "art/concept/zone_labs_v1.png"
   ],
-  "sha": "1183ecade7b3e6163032dcfb354c215a8b74b680",
+  "sha": "6a64fbb778fa6f95c01a91fbeadcee13a353e4a8",
   "source": "codex-image"
  },
  "public/assets/tex/labs/03@half.webp": {
@@ -2670,11 +2982,11 @@
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
-  "prompt": "Create one square 1:1 seamless game albedo texture, layer 03, ceiling panels viewed straight from below, for HYOKAI, a frozen Japanese research city under polar ice. Attach both references: use zone concept palette/material mood and match finished market texture's muted painterly value range and detail scale, not its colors. White and pale grey ceiling panels with evenly distributed recessed vent grilles and unlit light-panel surfaces, all flat surface design filling frame. Seamless in every direction. Flat albedo only: perfectly uniform shadowless illumination, no glows, highlights, reflections, vignette, gradients or perspective. Clinical whites, pale grey, restrained frost-blue tint; subdued mid-dark values, low-to-medium contrast and fine even painterly detail. No bright teal/cyan. No text, letters, numbers, kanji, logos, symbols, signage, people or focal point.",
+  "prompt": "﻿Create a square 1:1 raw game texture for HYOKAI Cryo Ward, following the attached Cryo Ward concept for material language and cold atmosphere, and matching the attached finished market floor reference for painted texture style, value range, and detail scale (do not copy its colors). Layer 03, ceiling seen from directly below: a flat, straight-on underside view of repeating white and pale-grey ceiling panels, with integrated vent grilles and several unlit light panels. The whole surface fills the square edge to edge and is seamlessly tileable in every direction; no perspective, no room view, no border, no edge framing. Distribute panels and vents evenly, with no focal point. Flat albedo only, perfectly even shadowless lighting, no highlights, reflections, cast shadows, gradients, vignette, glow, or perspective. Mid-dark restrained values and low-to-medium contrast. Clinical white and pale grey panels, subtle pale-blue frost in seams, brushed steel vent details, only tiny coral-red warning marks if any. No bright teal or cyan. No text, letters, numbers, kanji, logos, symbols, signage, or UI. This is a painted material texture, not an illustration or scene.",
   "refs": [
    "art/concept/zone_labs_v1.png"
   ],
-  "sha": "b10adb19d37f5186bc57fe3a8e384b2aa395a363",
+  "sha": "8fe2ec04d9c90f4c4c060348798b147bca53882a",
   "source": "codex-image"
  },
  "public/assets/tex/labs/04.webp": {
