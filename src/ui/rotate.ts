@@ -10,6 +10,25 @@ export function showRotateHint(s: { w: number; h: number; device: HintDevice; di
 
 const KEY = 'hyokai.rotateHint';
 
+// With site data blocked, even touching sessionStorage throws, so every access goes through these two.
+export function wasDismissed(store: () => Storage): boolean {
+  try {
+    return store().getItem(KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function rememberDismissed(store: () => Storage): void {
+  try {
+    store().setItem(KEY, '1');
+  } catch {
+    // nothing to remember it in: the hint just comes back on the next layout change
+  }
+}
+
+const session = () => window.sessionStorage;
+
 /** Creates the hint element once; call update() whenever the layout or device changes. */
 export function mountRotateHint(): { update: (device: HintDevice) => void } {
   const el = document.createElement('div');
@@ -19,13 +38,13 @@ export function mountRotateHint(): { update: (device: HintDevice) => void } {
   document.body.appendChild(el);
   let timer = 0;
   const dismiss = () => {
-    sessionStorage.setItem(KEY, '1');
+    rememberDismissed(session);
     el.classList.remove('on');
   };
   el.addEventListener('pointerdown', dismiss);
   return {
     update(device) {
-      const on = showRotateHint({ w: window.innerWidth, h: window.innerHeight, device, dismissed: sessionStorage.getItem(KEY) === '1' });
+      const on = showRotateHint({ w: window.innerWidth, h: window.innerHeight, device, dismissed: wasDismissed(session) });
       el.classList.toggle('on', on);
       clearTimeout(timer);
       if (on) timer = window.setTimeout(dismiss, 7000);
