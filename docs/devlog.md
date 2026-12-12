@@ -182,3 +182,26 @@ Prompts and costs live in `tools/provenance.json`; this file is the story.
   calls it fine. Run on the old takes, the new check fails them for exactly what Julius heard.
 - **Phone check:** the market plays at iPhone landscape (844×390) and portrait (390×844) with
   touch, with no console errors. Portrait shows the "rotate for the best view" hint.
+
+## 2026-12-12 · Phase 4 begins: KAI, an older operator, the rest of the cast
+
+- **Hero recast:** Julius made the hero male. **MIO** is now **KAI** (海, "sea", the *kai* of
+  HYŌKAI): a young man in the same navy dive suit and orange squid hat. Codex painted a new
+  turnaround sheet, a face sheet and the 28 HUD faces (calm, hurt, grin and so on).
+- **Voices recast again:** Julius wanted an operator closer to the original game's: an older man
+  with a deep voice.
+  - Code measured the original operator first: about 121–140 Hz, 2.4–2.7 words a second.
+  - Four older ElevenLabs voices auditioned. "Brian" at 0.85 speed matched best (119 Hz, 2.5
+    words a second). Gemini heard him as "deep, raspy, 50s–60s".
+  - KAI is "Liam", heard as a "warm, steady baritone, mid-to-late 20s".
+  - All 45 radio lines were recorded with the pace, pause, pitch and Gemini checks. Each failure
+    got one retake; a line still a touch slow after three takes was kept.
+- **Unused originals retired:** the old first-person gun sprites and the top-down stand-in sheet
+  are gone from the loader, and 79 original files are listed as never shipping, with a test
+  that the game loads none of them.
+- **Models so far:** the kraken queen (8 tentacles from her cable and tail parts), tick (a
+  pufferfish bomb on crab legs), spindle (an urchin turret). Each keeps every joint of the
+  original rig, so the original animation code moves them unchanged.
+- **A save bug in the painters:** one Codex worker tried to save a 3.4 MB image by pasting it
+  into a command line, which is too long. The fix: copy the file the image tool already wrote.
+  It is now in every image brief.
