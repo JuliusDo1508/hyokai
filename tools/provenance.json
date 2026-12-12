@@ -743,6 +743,22 @@
   "sha": "e482dccf21c599fff2a04ff8d69affaf7941dbba",
   "source": "elevenlabs-sfx"
  },
+ "public/assets/audio/sfx/boss_hit_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 6,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A bullet strikes the heavy armoured hull of a giant machine: one deep metallic clang with a short ringing tail. Single sound effect, close up, no music.",
+  "sha": "bc1dff687c51cdf0d495b4d3a9c33da091fa897b",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/boss_wail_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 19,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A giant mechanical kraken roars: a deep distorted metallic whale-like moan with grinding gears and a harsh electronic shriek on top. Single sound effect, close up, no music.",
+  "sha": "1e5f7ecbbc1bb3a1165dce54c1ee8d2227e092be",
+  "source": "elevenlabs-sfx"
+ },
  "public/assets/audio/sfx/break_glass_1.mp3": {
   "created": "2026-12-11",
   "credits": 8,
@@ -789,6 +805,30 @@
   "model": "eleven_text_to_sound_v3",
   "prompt": "Area cleared: a calm rising three-note synth chime with a soft pneumatic release. Single sound, close up, no music, no voice.",
   "sha": "f841bb5a76cf772357a665f1919566f7c8478579",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/doll_alert_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 12,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "An eerie android notices an intruder: a soft, high, glassy chime shimmer like wind bells heard underwater, then a cold electronic hum. Single sound effect, close up, no music.",
+  "sha": "aff93cb3608c459f9279aafe64dbbc055cb4f46c",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/doll_blink_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A short teleport blink: a quick glassy shimmer and a soft bubble pop. Single sound effect, close up, no music.",
+  "sha": "4df319ad945ace337ce51763fe5d58779b7a101d",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/doll_slash_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A fast blade slash: one thin, sharp metallic swish cutting through water. Single sound effect, close up, no music.",
+  "sha": "e10309a34b8a7e2cdcc14f165db3718ac1d2732e",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/door_open_1.mp3": {
@@ -897,11 +937,11 @@
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/hurt_1.mp3": {
-  "created": "2026-12-11",
-  "credits": 5,
+  "created": "2026-12-12",
+  "credits": 6,
   "model": "eleven_text_to_sound_v3",
-  "prompt": "A young woman in a diving suit takes a light hit: one short soft grunt with a dull thud. No music. Single sound, close up, no music, no voice.",
-  "sha": "7ce3928b3369b63a01c6ffda59f3ea4c692dc52f",
+  "prompt": "A young man in a diving suit takes a light hit: one short low grunt with a dull thud. Single sound effect, close up, no music.",
+  "sha": "12ee24d2381e593cbcf29e4a88c67ef4a2e78763",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/hurt_armor_1.mp3": {
@@ -913,11 +953,11 @@
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/hurt_heavy_1.mp3": {
-  "created": "2026-12-11",
-  "credits": 6,
+  "created": "2026-12-12",
+  "credits": 7,
   "model": "eleven_text_to_sound_v3",
-  "prompt": "A young woman takes a heavy hit: a heavy body-impact thud with one short, sharp pained gasp. Single sound, close up, no music, no words.",
-  "sha": "400d9c4f0322291b9bdb13527e4c512696f51b3b",
+  "prompt": "A young man takes a heavy hit: a heavy body-impact thud with one short, sharp pained male groan. Single sound effect, close up, no music.",
+  "sha": "2fcdca7f9adfe36db5277395d5b202ee78956dab",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/implant_1.mp3": {
@@ -1014,6 +1054,14 @@
   "model": "eleven_text_to_sound_v3",
   "prompt": "A heavy robot arm cannon fires one shell: a deep muffled cannon boom with a pressurised water whoosh. Single sound effect, close up, no music.",
   "sha": "da4ff961ced51eae02de7aab94e8b8a53c53d126",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/ox_step_1.mp3": {
+  "created": "2026-12-12",
+  "credits": 7,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "One heavy footstep of a giant robot on a metal floor: a deep thud, a hydraulic hiss and a metal creak. Single sound effect, close up, no music.",
+  "sha": "f77214a5c41bce2c635d76082ef3f5f439fea04d",
   "source": "elevenlabs-sfx"
  },
  "public/assets/audio/sfx/pick_ammo_1.mp3": {
@@ -1357,7 +1405,7 @@
   "credits": 35,
   "model": "eleven_multilingual_v2",
   "prompt": "Spindle. An urchin turret. It spins out spirals. Find the gap, or roll straight through.",
-  "sha": "7d95ac0dda6ea5476351c97070c3b03b10bcf462",
+  "sha": "9dfeeb0d5f12114e5b867ab1e10a6f34b5bd75d1",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/foe_tick.mp3": {
@@ -1374,6 +1422,22 @@
   "model": "eleven_multilingual_v2",
   "prompt": "Wardens. Old diver frames, still on patrol. They fire bolts in fans. Strafe through the gaps.",
   "sha": "084e74fcb7ca45ad204a78ef9fcd7b874d122a14",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/gauntlet.mp3": {
+  "created": "2026-12-12",
+  "credits": 22,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Sentry line. Use the cover and take them one at a time.",
+  "sha": "9ff2f01ad63282b3102b746fbad498897dd55af7",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/gen_one.mp3": {
+  "created": "2026-12-12",
+  "credits": 11,
+  "model": "eleven_multilingual_v2",
+  "prompt": "One generator up. One to go.",
+  "sha": "221f7c57a4af922ff930a6c6318d9f7cc74c1c71",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/holdout.mp3": {
@@ -1400,12 +1464,28 @@
   "sha": "d49d93939238681182ecbf6d972602a6e3bc94ad",
   "source": "elevenlabs-voice"
  },
+ "public/assets/audio/voice/key_drop.mp3": {
+  "created": "2026-12-12",
+  "credits": 13,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Courier's down. Grab the keycard.",
+  "sha": "140d2bceabe6df7ef83bcd7d133ddd8d13f2fcb5",
+  "source": "elevenlabs-voice"
+ },
  "public/assets/audio/voice/lift.mp3": {
   "created": "2026-12-12",
   "credits": 16,
   "model": "eleven_multilingual_v2",
   "prompt": "Lift's online. Go down when you're ready.",
   "sha": "e2fabf21869d4358f363e890d3d4b5c50a546157",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/lift_locked.mp3": {
+  "created": "2026-12-12",
+  "credits": 28,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Lift room's clear, but the lift is still locked. Finish the job first.",
+  "sha": "30431b08a15b763edddcad1e967569f7a965dfd5",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/lowhp.mp3": {
@@ -1416,12 +1496,68 @@
   "sha": "4b99cb8e4bbf8c485915be010d3f4442cc635f67",
   "source": "elevenlabs-voice"
  },
+ "public/assets/audio/voice/obj_generators.mp3": {
+  "created": "2026-12-12",
+  "credits": 35,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Lift's dead on this floor. Two generators feed it. Stand by each one until it spins up.",
+  "sha": "b8ab76a62ff379801e78f6324c633d23888215da",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/obj_keycard.mp3": {
+  "created": "2026-12-12",
+  "credits": 39,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Lift's sealed. A courier drone is carrying the keycard. It won't fight. It'll run. Chase it down.",
+  "sha": "1d3ca6b48aa1357bc50a7ebd9cb31347c7483df8",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/tip_core.mp3": {
+  "created": "2026-12-12",
+  "credits": 36,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Hydrothermal vents. They flare on a cycle. Watch for the glow, and let them walk over it.",
+  "sha": "5d43c9238c7361635203413d45fe7450bfc4393f",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/tip_hydro.mp3": {
+  "created": "2026-12-12",
+  "credits": 34,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Nutrient tanks. Crack one and the gel patches you up, and it gums up anything nearby.",
+  "sha": "4b05c580c9d46967b34d5de995a7ea71b124eb12",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/tip_labs.mp3": {
+  "created": "2026-12-12",
+  "credits": 22,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Cryo pods. Break one next to them and they freeze solid.",
+  "sha": "f7c3beb82b1fa88daab7bc75aebe3aa4f013dc20",
+  "source": "elevenlabs-voice"
+ },
  "public/assets/audio/voice/tip_market.mp3": {
   "created": "2026-12-12",
   "credits": 40,
   "model": "eleven_multilingual_v2",
   "prompt": "Half this floor is flooded. Water carries your eel charge. Hit one in the water and they all feel it.",
   "sha": "4d06040b176b650438dec93805774594bc2714b0",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/tip_servers.mp3": {
+  "created": "2026-12-12",
+  "credits": 51,
+  "model": "eleven_multilingual_v2",
+  "prompt": "The racks are iced over, but they only stop rounds for so long. When one blows, the surge stuns whatever is standing next to it.",
+  "sha": "5f71cb34d1eb92f3369e57d9502a3b8eaa5e3131",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/tip_transit.mp3": {
+  "created": "2026-12-12",
+  "credits": 42,
+  "model": "eleven_multilingual_v2",
+  "prompt": "The line is still live. When the rails light up, get off the tracks. Anything left on them gets run down.",
+  "sha": "fc3f15a8997e3e0e22d058c559a572bcd771e201",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/vault.mp3": {
@@ -1438,6 +1574,14 @@
   "model": "eleven_multilingual_v2",
   "prompt": "The heart's gone quiet. That's it, Kai. Come on home.",
   "sha": "4ccae95aadc49b264ec5b7ba7427fcee847b036a",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/win_reply.mp3": {
+  "created": "2026-12-12",
+  "credits": 5,
+  "model": "eleven_multilingual_v2",
+  "prompt": "On my way up.",
+  "sha": "5aff9320d76c1c812c7cc09a1088440e9a2713ed",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/zone_core.mp3": {
@@ -1824,6 +1968,318 @@
    "public/assets/tex/market/07.webp"
   ],
   "sha": "f5bd6c986a69a587352dcb5f44f8ab3f7feb482c",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/00.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
+  "prompt": "Square seamless raw game texture, direct frontal wall elevation filling image. HYOKAI flooded hydroponic kelp farm beneath polar ice, 1990s Japanese anime background painting, matching provided concept colors and the provided finished floor texture's painted value range and detail scale. Green-grey painted concrete wall, modest brass irrigation pipe runs and valves, distributed kelp stains, frost only along bottom edge where wall meets floor. Mid-dark low-medium contrast, evenly distributed details, flat albedo, perfectly even shadowless lighting, no highlights, no reflections, no vignette, no perspective. Repeats seamlessly left to right; no vertical repetition. No ceiling, floor, wall-top cap. No text, letters, numbers, kanji, logos, symbols, signage. Square 1:1.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "dbcaea26db1c33ac5faedf11c26349ea373f1c75",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/00@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
+  "prompt": "Square seamless raw game texture, direct frontal wall elevation filling image. HYOKAI flooded hydroponic kelp farm beneath polar ice, 1990s Japanese anime background painting, matching provided concept colors and the provided finished floor texture's painted value range and detail scale. Green-grey painted concrete wall, modest brass irrigation pipe runs and valves, distributed kelp stains, frost only along bottom edge where wall meets floor. Mid-dark low-medium contrast, evenly distributed details, flat albedo, perfectly even shadowless lighting, no highlights, no reflections, no vignette, no perspective. Repeats seamlessly left to right; no vertical repetition. No ceiling, floor, wall-top cap. No text, letters, numbers, kanji, logos, symbols, signage. Square 1:1.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "af5336f99c3d111280e748d010439ca6e2038d23",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/01.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
+  "prompt": "﻿Create a square 1:1 seamless game texture, largest square output. This is layer 01, top surface of a wall seen straight down from directly above. Cold flooded hydroponic farm in a sunken, half-frozen Japanese research city, 1990s Japanese anime background-painting material style matching attached market floor texture's painterly detail scale and subdued value range, and attached zone concept's materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark low-to-medium contrast green-grey concrete slab, a narrow recessed irrigation channel crossing the tile, subtle worn algae, restrained frost traces, fine granular concrete wear. Detail distributed evenly. Seamless in every direction, edges match. No bright teal or cyan; no focal point. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "cba64599e7860cf6b1ea842abb4b7ac7407cb310",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/01@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
+  "prompt": "﻿Create a square 1:1 seamless game texture, largest square output. This is layer 01, top surface of a wall seen straight down from directly above. Cold flooded hydroponic farm in a sunken, half-frozen Japanese research city, 1990s Japanese anime background-painting material style matching attached market floor texture's painterly detail scale and subdued value range, and attached zone concept's materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark low-to-medium contrast green-grey concrete slab, a narrow recessed irrigation channel crossing the tile, subtle worn algae, restrained frost traces, fine granular concrete wear. Detail distributed evenly. Seamless in every direction, edges match. No bright teal or cyan; no focal point. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "b8dd461b51db314801cbb279a5ef7f4d715c80b3",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/02.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
+  "prompt": "﻿Square 1:1 seamless game texture, largest square output. Layer 02: floor seen straight down from above, for a flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, detail scale and muted value range; use attached zone concept only for materials and mood. Flat albedo only, perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark low-to-medium contrast green-grey drainage-grated concrete floor, repeating steel drain grates, subtle wet dark patches and small scattered kelp scraps. Evenly distributed detail, seamless on all four edges, pattern repeats seamlessly in every direction. Dark cold palette, restrained green, small warm brass hints only. Never bright teal or cyan. No focal point. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "e2acb5e575b873de57fdbf94f79362e606e535e8",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/02@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
+  "prompt": "﻿Square 1:1 seamless game texture, largest square output. Layer 02: floor seen straight down from above, for a flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, detail scale and muted value range; use attached zone concept only for materials and mood. Flat albedo only, perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark low-to-medium contrast green-grey drainage-grated concrete floor, repeating steel drain grates, subtle wet dark patches and small scattered kelp scraps. Evenly distributed detail, seamless on all four edges, pattern repeats seamlessly in every direction. Dark cold palette, restrained green, small warm brass hints only. Never bright teal or cyan. No focal point. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "f456b166a867588e51e4fc69c20c4e0a09faa401",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/03.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
+  "prompt": "﻿Square 1:1 seamless game texture, largest square output. Layer 03: ceiling seen straight from below for a flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market texture's subdued 1990s Japanese anime background-painting material style, painterly detail scale and value range; attached zone concept for materials and mood. Flat albedo only, perfectly even shadowless lighting; no highlights, shadows, reflections, vignette or perspective. Mid-dark low-to-medium contrast green-grey steel ceiling panels with repeating unlit grow-lamp rails, pipe runs and brackets. Seen vertically from below; detail spread evenly, no focal point, seamless in every direction. Cold palette, tiny restrained brass accents; no bright teal or cyan. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "66497f3e3a71a60b0820468b3c80465e1a809f1d",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/03@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
+  "prompt": "﻿Square 1:1 seamless game texture, largest square output. Layer 03: ceiling seen straight from below for a flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market texture's subdued 1990s Japanese anime background-painting material style, painterly detail scale and value range; attached zone concept for materials and mood. Flat albedo only, perfectly even shadowless lighting; no highlights, shadows, reflections, vignette or perspective. Mid-dark low-to-medium contrast green-grey steel ceiling panels with repeating unlit grow-lamp rails, pipe runs and brackets. Seen vertically from below; detail spread evenly, no focal point, seamless in every direction. Cold palette, tiny restrained brass accents; no bright teal or cyan. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "b1a6fa5d1818bfb49947bf60b5f00fd8a9c2d1c6",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/04.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 04: Front-facing straight-on elevation of a wall section, 3 m wide by 3.2 m tall. Corridor wall: riveted green-grey steel panels with one restrained brass pipe run; frost and grime along bottom edge where wall meets floor. Side edges must continue seamlessly for horizontal repeat; no vertical repeat. Do not draw ceiling, floor or wall-top cap. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "94026af7585ef04b613673fc7a79e47a10c6698e",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/04@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 04: Front-facing straight-on elevation of a wall section, 3 m wide by 3.2 m tall. Corridor wall: riveted green-grey steel panels with one restrained brass pipe run; frost and grime along bottom edge where wall meets floor. Side edges must continue seamlessly for horizontal repeat; no vertical repeat. Do not draw ceiling, floor or wall-top cap. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "e6c22470fa7c824322a92b6de644dfa9487acdc5",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/05.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 05: Top-down view of corridor floor: steel grating over very dark water, subtle kelp wisps beneath; fully seamless in every direction. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "571e8d8d8a1f70cf77f27f8a85b737e9aa8f6481",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/05@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 05: Top-down view of corridor floor: steel grating over very dark water, subtle kelp wisps beneath; fully seamless in every direction. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "879dc2993e8af661661469f8c58918a205c3ad6f",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/06.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 06: Full front face of a heavy watertight steel door filling the whole square edge to edge, not tiled. Green-grey industrial steel with brass hatch wheel, restrained ice along seams and one small coral-red status light. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "a5cb3bd4695d8eaf0ff7fd9e2d2ab532911b5779",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/06@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 06: Full front face of a heavy watertight steel door filling the whole square edge to edge, not tiled. Green-grey industrial steel with brass hatch wheel, restrained ice along seams and one small coral-red status light. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "2d7fdb5690ec06974ee10c0b9e03611018d184e3",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/07.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 07: Side of a kelp grow tank viewed straight-on as a wall section, 3 m wide by 3.2 m tall. Thick glass panel in a green-grey steel frame, green kelp fronds and a few bubbles inside, restrained frost along bottom edge at floor. Horizontal side edges seamless for repeat; no vertical repeat. No floor, ceiling or top cap. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "b38f05584ea7c3cf2a40396f2a558bf0fbc47a2b",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/07@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 07: Side of a kelp grow tank viewed straight-on as a wall section, 3 m wide by 3.2 m tall. Thick glass panel in a green-grey steel frame, green kelp fronds and a few bubbles inside, restrained frost along bottom edge at floor. Horizontal side edges seamless for repeat; no vertical repeat. No floor, ceiling or top cap. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "7a46c006812bb42f82509d0a4615e77f3225669f",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/08.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 08: Front-facing straight-on tank hall wall elevation, 3 m wide by 3.2 m tall. Large round porthole windows into dark green kelp water, green-grey steel plating between windows, subtle waterline near bottom. Horizontal side edges seamless; no vertical repeat; no ceiling, floor or wall-top cap. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "67dcfd5d180561343a05e28f80fc896b5dee9df9",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/08@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 08: Front-facing straight-on tank hall wall elevation, 3 m wide by 3.2 m tall. Large round porthole windows into dark green kelp water, green-grey steel plating between windows, subtle waterline near bottom. Horizontal side edges seamless; no vertical repeat; no ceiling, floor or wall-top cap. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "9ee2eb3f6de2b2edea5130ac462f500256f953f0",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/09.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 09: Top-down seamless tank hall floor: dark wet green-grey tiles beneath shallow standing water, small floating kelp strands scattered evenly, subtle tile variation; seamless in every direction. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "fbb2cf62a8ea3411b44db4991b54627d3bae35d2",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/09@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 09: Top-down seamless tank hall floor: dark wet green-grey tiles beneath shallow standing water, small floating kelp strands scattered evenly, subtle tile variation; seamless in every direction. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "270e3872aa045fde600b62963824cab0e3738ada",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/10.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 10: Front-facing straight-on lift shaft wall elevation, 3 m wide by 3.2 m tall. Industrial green-grey steel frame panels, restrained yellow-black caution stripes only along the bottom edge, frost gathered at base. Horizontal side edges seamless for repeat; no vertical repeat. No ceiling, floor or wall-top cap. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "7f60868e59f6002f90991462d5febe8bcb4a8715",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/10@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 10: Front-facing straight-on lift shaft wall elevation, 3 m wide by 3.2 m tall. Industrial green-grey steel frame panels, restrained yellow-black caution stripes only along the bottom edge, frost gathered at base. Horizontal side edges seamless for repeat; no vertical repeat. No ceiling, floor or wall-top cap. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "6196fff93a926e9502f58c18812a7fa9f8e6e57e",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/11.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 11: Front-facing straight-on pillar face texture, vertical steel column surface with repeating brass pipe clamps and a few kelp strands, subtle frost at base where it meets floor. Cold green-grey steel, distributed texture. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "9fb04800d4e1833cf13469b26357c9818ee466de",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/11@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 11: Front-facing straight-on pillar face texture, vertical steel column surface with repeating brass pipe clamps and a few kelp strands, subtle frost at base where it meets floor. Cold green-grey steel, distributed texture. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "2614aee4f489334208526ddf1d7b6f2c6155bae3",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/12.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 12: Top-down seamless surface of grow tanks: grated lids over dark green water with kelp visible through grates, repeated evenly. Seamless in every direction. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "8300978539b539b12ab7b5fd5166bd4e66cb968f",
+  "source": "codex-image"
+ },
+ "public/assets/tex/hydro/12@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
+  "prompt": "﻿Square 1:1 game texture, largest square output. Layer 12: Top-down seamless surface of grow tanks: grated lids over dark green water with kelp visible through grates, repeated evenly. Seamless in every direction. Cold flooded hydroponic farm in a sunken half-frozen Japanese research city. Match attached market floor texture's 1990s Japanese anime background-painting style, painterly detail scale and muted value range; use attached zone concept for materials and mood. Flat albedo only: perfectly even shadowless lighting, no highlights, shadows, reflections, vignette or perspective. Mid-dark, low-to-medium contrast cold green-grey palette, dark water, restrained kelp green and small warm brass accents; never bright teal or cyan. No focal embellishment beyond specified material features. No text, letters, numbers, kanji, logos, symbols or signage.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "1209a084ac10684f5526b9792d4ad1d036961024",
   "source": "codex-image"
  },
  "public/assets/tex/market/00.webp": {
