@@ -1664,7 +1664,7 @@ export class Game implements FoeWorld {
   }
 
   private updateMayhem(dt: number, wdt: number) {
-    const p = this.players.find(diver => diver.alive) ?? this.local;
+    const p = this.local.alive ? this.local : this.players.find(diver => diver.alive) ?? this.local;
     for (const diver of this.players) {
       diver.arcCd -= dt;
       diver.flareCd -= dt;

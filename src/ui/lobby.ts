@@ -60,7 +60,7 @@ export class Lobby {
           this.open();
           break;
         case 'start':
-          this.command({ type: 'floor', seed: Math.floor(Math.random() * 1e9), depth: 1, retry: false }, 0);
+          this.command({ type: 'floor', seed: 0, depth: 1, retry: false }, 0);
           break;
         default:
           if (validCode(b.value)) this.join(b.value);

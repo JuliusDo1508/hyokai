@@ -326,6 +326,9 @@ async function enterFloor(depth: number) {
   }
   snap = takeSnap(g.player);
   const session = lobby?.session;
+  // Each floor installs a fresh relay, including on a reused Game.
+  g.sound = (n, x, z, v) => audio.play(n, x, z, v ?? 1);
+  g.near = (n, v) => audio.near(n, v ?? 1);
   sync = session?.started ? new Sync(g,session,toTitle) : undefined;
   document.body.classList.toggle('guest',!!session && !session.host);
   document.body.classList.toggle('online',!!session);
@@ -345,8 +348,6 @@ function newGame(seed: number) {
   const session = lobby?.session;
   const g = new Game(atlas, seed, session?.seats, session?.slot);
   g.td = topDown;
-  g.sound = (n, x, z, v) => audio.play(n, x, z, v ?? 1);
-  g.near = (n, v) => audio.near(n, v ?? 1);
   Object.assign(g.views, views);
   return g;
 }

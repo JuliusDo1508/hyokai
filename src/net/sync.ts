@@ -53,8 +53,13 @@ export class Sync {
       } else {
         try {
           this.targets.clear();
+          const previous = g.mode;
           const fireT = g.local.fireT;
           for (const event of readFrame(g, bytes, this.move)) this.play(event);
+          // Asset loads can overlap an event packet. A later authoritative mode
+          // change must still trigger the associated screen and audio locally.
+          const mode = g.mode;
+          if (previous !== mode && mode !== 'play' && !g.events.some((e) => e.type === mode)) g.events.push({ type: mode });
           if (g.local.fireT < fireT && g.local.fireT < 0.1) g.fx.muzzle(g.local.gun, g.stats.shots * 0.618);
           this.lastSnapshot = performance.now();
           this.synced = true;
@@ -68,6 +73,7 @@ export class Sync {
   private play(cue: Cue) {
     const g = this.g;
     if (!Array.isArray(cue)) {
+      if (!cue || typeof cue !== 'object' || typeof cue.type !== 'string') throw Error('Invalid cue');
       g.events.push(cue);
       return;
     }
