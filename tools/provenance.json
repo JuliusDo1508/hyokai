@@ -1905,6 +1905,14 @@
   "sha": "af01afbcd852e096b8686c60b8c990bad533080a",
   "source": "elevenlabs-voice"
  },
+ "public/assets/audio/voice/foe_kani.mp3": {
+  "created": "2026-12-12",
+  "credits": 34,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Kani. Armoured crab. The shell turns bullets. Get behind it, and roll when it slams.",
+  "sha": "89e2bc391ba748346269944da1c6f0976794d77e",
+  "source": "elevenlabs-voice"
+ },
  "public/assets/audio/voice/foe_kite.mp3": {
   "created": "2026-12-12",
   "credits": 31,
@@ -1953,6 +1961,22 @@
   "sha": "50cbf8882b6b8e37de04b21b12840fbd576e47de",
   "source": "elevenlabs-voice"
  },
+ "public/assets/audio/voice/foe_mimic.mp3": {
+  "created": "2026-12-12",
+  "credits": 28,
+  "model": "eleven_multilingual_v2",
+  "prompt": "That urn moved. Mimics hide among the jars. Check before you walk past.",
+  "sha": "37067c8d2c7f4d1b307598d4801ce47160c4c9b9",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_moray.mp3": {
+  "created": "2026-12-12",
+  "credits": 37,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Morays hunt in pairs. Don't touch the lightning between them. Kill one, and the fence drops.",
+  "sha": "e6afcc6430781ea98e8c1bad72d1dda7b09c1626",
+  "source": "elevenlabs-voice"
+ },
  "public/assets/audio/voice/foe_mortar.mp3": {
   "created": "2026-12-12",
   "credits": 36,
@@ -1993,6 +2017,14 @@
   "sha": "8e2988fbd6b646c3c1e02a5fba85009b2505c971",
   "source": "elevenlabs-voice"
  },
+ "public/assets/audio/voice/foe_siren.mp3": {
+  "created": "2026-12-12",
+  "credits": 26,
+  "model": "eleven_multilingual_v2",
+  "prompt": "A siren. Its song shields everything near it. Chase it down first.",
+  "sha": "1f16f1658f5afe226be30c8482837c3b10e54820",
+  "source": "elevenlabs-voice"
+ },
  "public/assets/audio/voice/foe_skitter.mp3": {
   "created": "2026-12-12",
   "credits": 30,
@@ -2007,6 +2039,14 @@
   "model": "eleven_multilingual_v2",
   "prompt": "Spindle. An urchin turret. It spins out spirals. Find the gap, or roll straight through.",
   "sha": "9dfeeb0d5f12114e5b867ab1e10a6f34b5bd75d1",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_tako.mp3": {
+  "created": "2026-12-12",
+  "credits": 38,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Tako. When the line points at you, roll. If it grabs you, roll free, or have someone shoot it.",
+  "sha": "b01eb002ea85f829167a83861de8bbb637771edf",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/foe_talos.mp3": {

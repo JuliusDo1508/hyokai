@@ -1,0 +1,72 @@
+[
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/foe_mimic.mp3",
+    "text": "That urn moved. Mimics hide among the jars. Check before you walk past.",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  },
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/foe_kani.mp3",
+    "text": "Kani. Armoured crab. The shell turns bullets. Get behind it, and roll when it slams.",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  },
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/foe_moray.mp3",
+    "text": "Morays hunt in pairs. Don't touch the lightning between them. Kill one, and the fence drops.",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  },
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/foe_tako.mp3",
+    "text": "Tako. When the line points at you, roll. If it grabs you, roll free, or have someone shoot it.",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  },
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/foe_siren.mp3",
+    "text": "A siren. Its song shields everything near it. Chase it down first.",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  }
+]

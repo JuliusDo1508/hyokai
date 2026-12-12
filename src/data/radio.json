@@ -71,6 +71,26 @@
       "who": "OPERATOR",
       "text": "Mantas bank after firing. Watch for a second volley from the side."
     },
+    "foe_mimic": {
+      "who": "OPERATOR",
+      "text": "That urn moved. Mimics hide among the jars. Check before you walk past."
+    },
+    "foe_kani": {
+      "who": "OPERATOR",
+      "text": "Kani. Armoured crab. The shell turns bullets. Get behind it, and roll when it slams."
+    },
+    "foe_moray": {
+      "who": "OPERATOR",
+      "text": "Morays hunt in pairs. Don't touch the lightning between them. Kill one, and the fence drops."
+    },
+    "foe_tako": {
+      "who": "OPERATOR",
+      "text": "Tako. When the line points at you, roll. If it grabs you, roll free, or have someone shoot it."
+    },
+    "foe_siren": {
+      "who": "OPERATOR",
+      "text": "A siren. Its song shields everything near it. Chase it down first."
+    },
     "foe_poseidon": {
       "who": "OPERATOR",
       "once": "run",
