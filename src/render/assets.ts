@@ -82,17 +82,6 @@ export async function loadWorldAtlas(half: boolean, progress: (pages: number) =>
   return { pages, anims };
 }
 
-export async function loadTopDownAtlas(half: boolean, pageOffset: number): Promise<WorldAtlas> {
-  const data = await json<{ pages: PageInfo[]; anims: Record<string, number[][]> }>(BASE + 'atlas/topdown.json');
-  const pages = await Promise.all(data.pages.map(async (p) => pageTexture(await loadImage(BASE + 'atlas/' + p.file + (half ? '@half' : '') + '.webp'))));
-  const anims: Record<string, Anim> = {};
-  for (const [key, rows] of Object.entries(data.anims)) {
-    const frames: Frame[] = rows.map((r) => ({ page: pageOffset + r[0], u0: r[1], v0: r[2], u1: r[3], v1: r[4], w: r[5], h: r[6], ax: r[7], ay: r[8] }));
-    anims[key] = { frames, dur: 1, loop: false };
-  }
-  return { pages, anims };
-}
-
 export const ZONE_LAYERS = 13;
 
 export function loadZoneTextures(dir: string, half: boolean, progress: () => void): Promise<THREE.DataArrayTexture> {
@@ -217,24 +206,6 @@ export interface GunView {
   pages: THREE.Texture[];
   fire: ViewFrame[];
   reload: ViewFrame[];
-}
-
-let viewIndex: Promise<Record<string, { pages: PageInfo[]; anims: Record<string, number[][]> }>> | null = null;
-const gunCache = new Map<GunId, Promise<GunView>>();
-
-export function loadGunView(gun: GunId, half: boolean): Promise<GunView> {
-  const hit = gunCache.get(gun);
-  if (hit) return hit;
-  const p = (async () => {
-    viewIndex ??= json(BASE + 'atlas/view.json');
-    const idx = (await viewIndex)[gun];
-    const pages = await Promise.all(idx.pages.map(async (pg) => pageTexture(await loadImage(BASE + 'atlas/' + pg.file + (half ? '@half' : '') + '.webp'), false)));
-    const conv = (rows: number[][]): ViewFrame[] =>
-      rows.map((r) => ({ page: r[0], u0: r[1], v0: r[2], u1: r[3], v1: r[4], x0: r[5], y0: r[6], x1: r[7], y1: r[8] }));
-    return { pages, fire: conv(idx.anims.fire), reload: conv(idx.anims.reload) };
-  })();
-  gunCache.set(gun, p);
-  return p;
 }
 
 export interface Faces {

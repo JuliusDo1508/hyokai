@@ -1,7 +1,7 @@
 """Measured checks for a voice line: how fast it is spoken, how long it pauses, how high the voice sits.
 
 Gemini judges what a take sounds like; these numbers catch what it misses. The first voices passed Gemini
-while speaking at half of Hollowcore's pace. Pitch separates the operator (a man) from MIO (a woman).
+while speaking at half of Hollowcore's pace. Each speaker's pitch range keeps the deep older operator apart from KAI, a young man.
 """
 from __future__ import annotations
 

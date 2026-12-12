@@ -98,7 +98,8 @@ I read `rig()` and the touch toggle myself. The rest comes from the code survey.
 ## Proposed setting (working names; finalised at concept-art time)
 - **Working title:** **HYŌKAI 氷海**, read *hyōkai*, meaning "frozen sea". A quick search found no
   game with this name.
-- **Hero:** **MIO**. The operator talks to her over the radio.
+- **Hero:** **KAI** (海, the "kai" of HYŌKAI), a young man. The operator talks to him over the radio.
+  He replaced MIO, a young woman, when Julius made the hero male on 2026-12-12.
 - **Place:** a sunken, half-frozen Japanese research city under polar ice. Subnautica-style
   bioluminescence, kanji neon, shrine and torii motifs, frost and kelp.
 
@@ -204,14 +205,22 @@ The look is locked. Julius delegated the picks ("you decide").
 
 **Colour rules**
 - **Hero:** navy suit, teal glow, orange squid hat. **Teal is hers alone.**
-- **Enemies:** weathered off-white and rust-red enamel, gunmetal joints, barnacles and frost.
-  - They glow hot **coral-red**, never teal.
+- **Enemies** (changed 2026-12-12: Julius found they all looked alike): each kind has **its own
+  colour identity**, like the original cast. The table is in `tools/_cache/foe_colours.py`, for
+  example a hazard-yellow warden, an orange skitter, a violet kite and a red-and-white sentry.
+  - Shared cues: they glow hot **coral-red**, never teal; gunmetal joints; light frost on top.
+  - The three commonest (skitter, warden, kite) also get a variant per zone with the same
+    silhouette and new colours and add-ons (`foe_<kind>_v2.png`).
+  - Models are written by Claude workers from now on, as in the original's making-of. The
+    finished Codex-built ones get a Claude recolour pass, and provenance says so.
 - **World:** cold blue and teal, with one warm or toxic accent per zone.
 
-**Hero**
-- `hero_sheet_v2.png`: front, three-quarter and back views. The model is built from this.
-- `hero_faces_v2.png`: four expressions for the HUD portrait atlas. v2 was picked because it reads
-  as a young woman.
+**Hero** (changed 2026-12-12: Julius made the hero male, KAI replacing MIO)
+- `hero_sheet_v3.png`: KAI's front, three-quarter and back views. Same outfit and hat as MIO's sheet
+  (`hero_sheet_v2.png`, kept for history); the model is rebuilt from v3.
+- `faces_keys_kai_a.png` and `faces_keys_kai_b.png`: the HUD portrait keys.
+- **Voices:** the operator is an older man close to Hollowcore's (Brian); KAI is a young man (Liam).
+  The reasons and measurements are in `tools/jobs/voices.json`.
 
 **Weapons** (`guns_v1.png`)
 

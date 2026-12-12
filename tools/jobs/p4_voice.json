@@ -1,0 +1,450 @@
+[
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/foe_doll.mp3",
+  "text": "Dolls. Jellyfish shells with something inside. When one vanishes, it's about to be right next to you.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/foe_ox.mp3",
+  "text": "That's an Ox. Anglerfish mech. Its shells burst into rings. Keep your distance and use cover.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/foe_spindle.mp3",
+  "text": "Spindle. An urchin turret. It spins out spirals. Find the gap, or roll straight through.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.9
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/foe_matriarch.mp3",
+  "text": "Huge signature. That's a Kraken. Everything down here answers to it.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/foe_matriarch_final.mp3",
+  "text": "This is the source. The Kraken Queen herself. End it.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/foe_sentry.mp3",
+  "text": "Lighthouse sentry. Its beam sweeps the room. Get behind something, or get around it.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/foe_bulwark.mp3",
+  "text": "Bulwark. That hatch-shield blocks anything from the front. Go around it, or wait for it to open up.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/foe_mortar.mp3",
+  "text": "Mortar. Sea-spider artillery. Watch the floor for its marks, and don't be standing there.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/foe_lancer.mp3",
+  "text": "Lancer. Narwhal sniper. When you see the red line, move.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/foe_tick.mp3",
+  "text": "Ticks. Puffer bombs on legs. Drop them at range, or next to their friends.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/foe_ram.mp3",
+  "text": "Ram. When it revs, get out of its lane. Let it hit the wall.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/foe_auger.mp3",
+  "text": "Auger. A drill lobster. It digs. Watch for the silt trail, and move when the floor lights up.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/foe_brood.mp3",
+  "text": "Brood carrier. That clam keeps hatching gnats. Go for the carrier first.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/zone_market.mp3",
+  "text": "Sunken Fish Market. Stalls and crates everywhere. Use them for cover.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/zone_transit.mp3",
+  "text": "The Abyssal Line. Seabed rail tunnel, sealed since the ice came in.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/zone_servers.mp3",
+  "text": "Frozen Archive. Cold and loud. The racks will stop rounds.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/zone_hydro.mp3",
+  "text": "Kelp Farm Vault. Wet floors, short sightlines.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.9
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/zone_labs.mp3",
+  "text": "Cryo Ward. The quarantine seals are open. Careful.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/zone_core.mp3",
+  "text": "That's the Trench Heart. Last stretch, Kai.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/win.mp3",
+  "text": "The heart's gone quiet. That's it, Kai. Come on home.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/win_reply.mp3",
+  "text": "On my way up.",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "listen": "a young man in his twenties on a radio headset, native General American English, calm and determined, natural pace",
+  "speaker": "KAI",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 1.0
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/obj_generators.mp3",
+  "text": "Lift's dead on this floor. Two generators feed it. Stand by each one until it spins up.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/obj_keycard.mp3",
+  "text": "Lift's sealed. A courier drone is carrying the keycard. It won't fight. It'll run. Chase it down.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/lift_locked.mp3",
+  "text": "Lift room's clear, but the lift is still locked. Finish the job first.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/gen_one.mp3",
+  "text": "One generator up. One to go.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/key_drop.mp3",
+  "text": "Courier's down. Grab the keycard.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/gauntlet.mp3",
+  "text": "Sentry line. Use the cover and take them one at a time.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/tip_transit.mp3",
+  "text": "The line is still live. When the rails light up, get off the tracks. Anything left on them gets run down.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/tip_servers.mp3",
+  "text": "The racks are iced over, but they only stop rounds for so long. When one blows, the surge stuns whatever is standing next to it.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/tip_hydro.mp3",
+  "text": "Nutrient tanks. Crack one and the gel patches you up, and it gums up anything nearby.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/tip_labs.mp3",
+  "text": "Cryo pods. Break one next to them and they freeze solid.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ },
+ {
+  "type": "speech",
+  "out": "public/assets/audio/voice/tip_core.mp3",
+  "text": "Hydrothermal vents. They flare on a cycle. Watch for the glow, and let them walk over it.",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+  "speaker": "OPERATOR",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "speed": 0.85
+  }
+ }
+]

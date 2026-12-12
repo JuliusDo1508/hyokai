@@ -6,6 +6,7 @@ import { GUN_ORDER, type GunId } from '../data/defs';
 import { type Foe, STRIDE, tierOf } from './foes';
 import type { Game } from './game';
 import { poseExtra } from './pose_extra';
+import { skinKey } from '../render/skins';
 import { poseMore } from './pose_more';
 import { WRECK_HOLD, Wreck, partCentre } from './wreck';
 
@@ -381,7 +382,7 @@ export class TopDown {
   }
 
   private posed(r: Renderer, f: Foe, t: number): Actor {
-    const a = r.cast!.take(f.kind);
+    const a = r.cast!.take(skinKey(f.kind, r.themeKey, (k) => r.cast!.has(k)));
     a.group.position.set(f.x, f.def.fly ? f.y : 0, f.z);
     a.group.rotation.set(0, Math.PI / 2 - f.face, 0);
     a.group.scale.setScalar(this.modelScale * f.scale * (1 + f.punch * f.punch * 0.05));
@@ -433,7 +434,7 @@ export class TopDown {
       if (a) a.group.visible = false;
       return;
     }
-    a ??= r.cast!.take(f.kind);
+    a ??= r.cast!.take(skinKey(f.kind, r.themeKey, (k) => r.cast!.has(k)));
     a.reset();
     a.paint.uniforms.uDead.value = Math.min(1, f.deadT * 5);
     a.paint.uniforms.uFlash.value = f.flash * f.flash * 0.9;

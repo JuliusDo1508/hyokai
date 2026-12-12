@@ -16,7 +16,7 @@ from tools.tex.zone import process_layers
 
 _NAMES = ["crate", "box", "drum", "drumTop", "vending", "console", "rack", "locker",
           "ticket", "barrier", "plants", "cabinet", "electric", "metal", "pipe", "seat"]
-_AXES = {"drum": "x", "metal": "xy", "pipe": "x"}
+_AXES = {"drum": "x", "metal": "xy", "pipe": "xy"}  # pipes tile around (u = circumference) and along their length (v = metres)
 LAYERS: dict[int, dict] = {i: {"name": n, "axes": _AXES.get(n, "")} for i, n in enumerate(_NAMES)}
 
 

@@ -1,4 +1,4 @@
-"""Gnat: a weathered flying-fish drone, facing game +Z.
+"""Gnat: a chrome flying-fish drone with a cobalt back and yellow fin edges, facing game +Z.
 
 Run: python -m tools.blender.run tools/blender/gnat.py --out public/assets/models/gnat.glb
 The three parts, hierarchy and joint offsets match the original placeholder.
@@ -18,12 +18,10 @@ from tools.blender import kit  # noqa: E402
 from tools.blender.kit import Part, hex_rgb as H  # noqa: E402
 
 K = "gnat"
-ENAMEL, RUST, DARK_RUST = H("e4ddd0"), H("9e3a2c"), H("6b2a20")
-GUNMETAL, JOINT, FROST = H("3b3f47"), H("26282d"), H("dfeef5")
-BEIGE, CORAL = H("c9b79a"), H("ff4a3d")
-# Neutral fin membrane; gloss suggests a translucent sheet without alpha,
-# because vertex alpha is reserved for the game's material selector.
-MEMBRANE = H("cbd0ce")
+# Own identity: chrome silver body, cobalt back, yellow fin edges.
+CHROME, COBALT, YELLOW = H("b9c3cc"), H("2f5fae"), H("f0c53a")
+# Shared enemy cues.
+GUNMETAL, JOINT, FROST, CORAL = H("3b3f47"), H("26282d"), H("dfeef5"), H("ff4a3d")
 X90 = (90, 0, 0)
 
 
@@ -58,26 +56,26 @@ def panel(part, corners, thickness, colour, code="matte"):
 
 def body(root):
     p = Part(K, "body", root, (0, 0, 0))
-    # A long enamel pressure hull. Its broad dorsal facets form the back stripe.
-    p.sphere(0.068, (0, 0, 0.025), ENAMEL,
+    # A long chrome pressure hull. Its broad dorsal facets form the cobalt back.
+    p.sphere(0.068, (0, 0, 0.025), CHROME, "metal",
              squash=(1, 1, 3.45), segs=12, rings=10)
-    rust_rgba = (*[kit.srgb_to_linear(c) for c in RUST], kit.CODES["matte"])
+    back_rgba = (*[kit.srgb_to_linear(c) for c in COBALT], kit.CODES["gloss"])
     for f in p.bm.faces:
         c = f.calc_center_median()
-        if abs(c.x) < 0.028 and c.y > 0.028:
+        if abs(c.x) < 0.032 and c.y > 0.028:
             for loop in f.loops:
-                loop[p.col] = rust_rgba
+                loop[p.col] = back_rgba
 
     # Dark forward shroud, tapered nose, and one large coral eye.
-    p.cyl(0.053, 0.018, (0, 0, 0.231), DARK_RUST, "metal", rot=X90, segs=12)
+    p.cyl(0.053, 0.018, (0, 0, 0.231), COBALT, "metal", rot=X90, segs=12)
     p.cyl(0.052, 0.074, (0, 0, 0.272), GUNMETAL, "metal",
           r2=0.036, rot=X90, segs=12)
     p.cyl(0.037, 0.015, (0, 0, 0.3165), JOINT, "metal", rot=X90, segs=12)
-    p.cyl(0.031, 0.009, (0, 0, 0.3285), RUST, "metal", rot=X90, segs=12)
+    p.cyl(0.031, 0.009, (0, 0, 0.3285), GUNMETAL, "metal", rot=X90, segs=12)
     p.sphere(0.028, (0, 0, 0.333), CORAL, "glow",
              squash=(1, 1, 0.60), segs=12, rings=6)
     # A tiny highlight is separate from the single glowing optic.
-    p.sphere(0.005, (-0.009, 0.010, 0.348), FROST, "gloss",
+    p.sphere(0.005, (-0.009, 0.010, 0.348), CHROME, "gloss",
              squash=(1, 1, 0.25), segs=10, rings=4)
 
     # Narrow tail stock and two lobes, with an open V at the trailing edge.
@@ -86,13 +84,13 @@ def body(root):
     for sx in (-1, 1):
         panel(p, [(0, 0, -0.215), (sx * 0.081, 0, -0.270),
                   (sx * 0.069, 0, -0.227), (sx * 0.014, 0, -0.193)],
-              0.012, RUST)
+              0.012, COBALT, "gloss")
         bar(p, (sx * 0.011, 0.008, -0.207),
-            (sx * 0.072, 0.008, -0.257), 0.007, 0.006, DARK_RUST)
+            (sx * 0.072, 0.008, -0.257), 0.007, 0.006, YELLOW)
 
     # A low dorsal keel makes the fish read in front and oblique views.
     old = set(p.bm.verts)
-    p.box((0.012, 0.050, 0.110), (0, 0.068, -0.055), RUST)
+    p.box((0.012, 0.050, 0.110), (0, 0.068, -0.055), COBALT, "gloss")
     for v in set(p.bm.verts) - old:
         if v.co.y > 0.068:
             v.co.y = 0.100 if v.co.z < -0.055 else 0.067
@@ -102,14 +100,15 @@ def body(root):
         for z in (0.120, 0.145, 0.170):
             p.box((0.007, 0.030, 0.006), (sx * 0.057, 0.002, z),
                   JOINT, "metal", rot=(0, 0, sx * 12))
-        p.box((0.009, 0.015, 0.034), (sx * 0.064, 0.013, -0.014), RUST,
+        p.box((0.009, 0.015, 0.034), (sx * 0.064, 0.013, -0.014), YELLOW,
               rot=(0, 0, sx * 10))
-        p.box((0.007, 0.012, 0.019), (sx * 0.058, -0.024, 0.085), DARK_RUST)
-        p.cyl(0.006, 0.004, (sx * 0.062, 0.022, 0.073), BEIGE, "metal",
+        p.box((0.007, 0.012, 0.019), (sx * 0.058, -0.024, 0.085), GUNMETAL, "metal")
+        p.cyl(0.006, 0.004, (sx * 0.062, 0.022, 0.073), GUNMETAL, "metal",
               rot=(0, 0, 90), segs=10)
-    p.box((0.014, 0.004, 0.022), (0.026, 0.062, 0.043), ENAMEL,
+    # Two small frost patches on the back.
+    p.box((0.014, 0.004, 0.022), (0.026, 0.062, 0.043), FROST,
           rot=(0, 0, -12))
-    p.box((0.012, 0.004, 0.016), (-0.015, 0.061, -0.045), DARK_RUST)
+    p.box((0.012, 0.004, 0.016), (-0.015, 0.061, -0.045), FROST)
     return p.done()
 
 
@@ -119,7 +118,7 @@ def wing(body_ob, side, sx):
              (sx * 0.05000000074505806, 0.03400000184774399, 0.06499999761581421))
     p.cyl(0.018, 0.026, (0.009 * sx, 0, -0.005), JOINT, "metal",
           rot=(0, 0, 90), segs=12)
-    p.cyl(0.012, 0.030, (0.010 * sx, 0, -0.005), RUST, "metal",
+    p.cyl(0.012, 0.030, (0.010 * sx, 0, -0.005), COBALT, "metal",
           rot=(0, 0, 90), segs=12)
 
     # Three tapered, flattened boxes form each stiff pectoral membrane.
@@ -130,7 +129,7 @@ def wing(body_ob, side, sx):
     for a, b, leading_a, leading_b, trailing_a, trailing_b in sections:
         panel(p, [(sx*a, 0, trailing_a), (sx*b, 0, trailing_b),
                   (sx*b, 0, leading_b), (sx*a, 0, leading_a)],
-              0.008, MEMBRANE, "gloss")
+              0.008, CHROME, "metal")
 
     # Ribs fan from the shoulder; dark outlines stay legible from above.
     for end in ((0.073, -0.138), (0.125, -0.134), (0.180, -0.122),
@@ -141,10 +140,10 @@ def wing(body_ob, side, sx):
                  ((0.075, 0.021), (0.180, -0.018)),
                  ((0.180, -0.018), (0.247, -0.063))):
         bar(p, (sx*a[0], 0.006, a[1]), (sx*b[0], 0.006, b[1]),
-            0.007, 0.008, RUST)
-    # Broad pale panels remain quiet; the rust root ties the fins to the hull.
+            0.007, 0.008, YELLOW)
+    # Chrome fin panels; a cobalt root ties the fins to the back.
     bar(p, (sx*0.016, 0.009, 0.012), (sx*0.041, 0.009, -0.094),
-        0.013, 0.006, ENAMEL)
+        0.013, 0.006, COBALT)
     return p.done()
 
 

@@ -16,9 +16,7 @@ import {
   loadDecals,
   loadFloorDecals,
   loadFaces,
-  loadGunView,
   loadPropTextures,
-  loadTopDownAtlas,
   loadWorldAtlas,
   loadZoneTextures,
   surfaceTones,
@@ -31,6 +29,7 @@ import {
   type WorldAtlas,
 } from './render/assets';
 import { Cast } from './render/cast';
+import { variantKeys } from './render/skins';
 import { Renderer, type Quality } from './render/renderer';
 import { PROP_TEX } from './world/props';
 import { Hud } from './ui/hud';
@@ -166,7 +165,7 @@ async function boot() {
     loadFaces()
       .then((x) => (tick('OPERATIVE'), x))
       .catch(() => null),
-    (TOPDOWN ? Promise.resolve(null) : loadGunView('hornet', quality.half)).then((x) => (tick('SIDEARM'), x)),
+    Promise.resolve(null).then((x) => (tick('SIDEARM'), x)),
     loadPropTextures(PROP_TEX.length, quality.half).then((t) => (tick('PROPS'), renderer.setPropTextures(t))),
     loadFloorDecals(quality.half).then((t) => t && renderer.setFloorDecalAtlas(t)),
     zp,
@@ -176,14 +175,13 @@ async function boot() {
   faces = f;
   if (hv) views.hornet = hv;
   if (TOPDOWN) {
-    // Optional: these flat sprites only stand in if a model fails to load, so a missing atlas must not stop boot
-    const td = await loadTopDownAtlas(quality.half, atlas.pages.length).catch(() => ({ pages: [], anims: {} }));
+    // The original's flat stand-in sprites are retired: every character is a model now
     tick('VIEW');
-    topDown = new TopDown(td.anims);
+    topDown = new TopDown({});
     topDown.cam = renderer.camera;
     topDown.canvas = canvas;
     input.topdown = true;
-    renderer.setSpritePages([...atlas.pages, ...td.pages]);
+    renderer.setSpritePages(atlas.pages);
     if (!(DEBUG && params.has('drawn'))) {
       const cast = new Cast(renderer.U);
       await cast.load(`${BASE}models/`, [...CAST_MODELS, ...PICKUP_MODELS]);
@@ -197,13 +195,6 @@ async function boot() {
   hud.onReload = () => input.queue('KeyR');
   hud.onGun = (i) => input.queue('Digit' + (i + 1));
   hud.onPause = () => pause();
-  for (const g of GUN_ORDER) {
-    if (g === 'hornet' || TOPDOWN) continue;
-    void loadGunView(g, quality.half).then((v) => {
-      views[g] = v;
-      if (game) game.views[g] = v;
-    });
-  }
   const auto = DEBUG && (params.has('play') || params.has('floor'));
   if (auto) {
     void startRun(takeSeed(), Number(params.get('floor')) || 1);
@@ -240,6 +231,12 @@ async function enterFloor(depth: number) {
   topDown?.snap();
   const next = depth < FLOORS ? themeFor(depth + 1, g.seed).dir : '';
   if (next) void zoneTex(next);
+  // this zone's foe variants (wearing the base models until they arrive), then the next zone's
+  const cast = renderer.cast;
+  if (cast) {
+    const later = depth < FLOORS ? variantKeys(themeFor(depth + 1, g.seed).key) : [];
+    void cast.load(`${BASE}models/`, variantKeys(theme.key)).then(() => cast.load(`${BASE}models/`, later));
+  }
   for (const [dir, p] of zoneCache) {
     if (dir === theme.dir || dir === next) continue;
     zoneCache.delete(dir);

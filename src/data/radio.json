@@ -2,12 +2,12 @@
   "lines": {
     "intro": {
       "who": "OPERATOR",
-      "text": "Signal's clean, Mio. You're on B1. Hatches seal the moment they spot you. Break each lockdown, then find the lift down.",
+      "text": "Signal's clean, Kai. You're on B1. Hatches seal the moment they spot you. Break each lockdown, then find the lift down.",
       "next": "intro_reply",
       "once": "run"
     },
     "intro_reply": {
-      "who": "MIO",
+      "who": "KAI",
       "text": "Copy. Diving in.",
       "once": "run"
     },
@@ -89,7 +89,7 @@
     },
     "lowhp": {
       "who": "OPERATOR",
-      "text": "Your vitals are dropping, Mio. Find a med kit.",
+      "text": "Your vitals are dropping, Kai. Find a med kit.",
       "once": "always",
       "cooldown": 120
     },
@@ -115,22 +115,22 @@
     },
     "zone_core": {
       "who": "OPERATOR",
-      "text": "That's the Trench Heart. Last stretch, Mio."
+      "text": "That's the Trench Heart. Last stretch, Kai."
     },
     "win": {
       "who": "OPERATOR",
-      "text": "The heart's gone quiet. That's it, Mio. Come on home.",
+      "text": "The heart's gone quiet. That's it, Kai. Come on home.",
       "next": "win_reply",
       "once": "always"
     },
     "win_reply": {
-      "who": "MIO",
+      "who": "KAI",
       "text": "On my way up.",
       "once": "always"
     },
     "dead": {
       "who": "OPERATOR",
-      "text": "Mio? Mio, respond.",
+      "text": "Kai? Kai, respond.",
       "once": "always"
     },
     "obj_generators": {

@@ -182,3 +182,69 @@ Prompts and costs live in `tools/provenance.json`; this file is the story.
   calls it fine. Run on the old takes, the new check fails them for exactly what Julius heard.
 - **Phone check:** the market plays at iPhone landscape (844×390) and portrait (390×844) with
   touch, with no console errors. Portrait shows the "rotate for the best view" hint.
+
+## 2026-12-12 · Phase 4 begins: KAI, an older operator, the rest of the cast
+
+- **Hero recast:** Julius made the hero male. **MIO** is now **KAI** (海, "sea", the *kai* of
+  HYŌKAI): a young man in the same navy dive suit and orange squid hat. Codex painted a new
+  turnaround sheet, a face sheet and the 28 HUD faces (calm, hurt, grin and so on).
+- **Voices recast again:** Julius wanted an operator closer to the original game's: an older man
+  with a deep voice.
+  - Code measured the original operator first: about 121–140 Hz, 2.4–2.7 words a second.
+  - Four older ElevenLabs voices auditioned. "Brian" at 0.85 speed matched best (119 Hz, 2.5
+    words a second). Gemini heard him as "deep, raspy, 50s–60s".
+  - KAI is "Liam", heard as a "warm, steady baritone, mid-to-late 20s".
+  - All 45 radio lines were recorded with the pace, pause, pitch and Gemini checks. Each failure
+    got one retake; a line still a touch slow after three takes was kept.
+- **Unused originals retired:** the old first-person gun sprites and the top-down stand-in sheet
+  are gone from the loader, and 79 original files are listed as never shipping, with a test
+  that the game loads none of them.
+- **Models so far:** the kraken queen (8 tentacles from her cable and tail parts), tick (a
+  pufferfish bomb on crab legs), spindle (an urchin turret). Each keeps every joint of the
+  original rig, so the original animation code moves them unchanged.
+- **A save bug in the painters:** one Codex worker tried to save a 3.4 MB image by pasting it
+  into a command line, which is too long. The fix: copy the file the image tool already wrote.
+  It is now in every image brief.
+
+## 2026-12-12 · Phase 4: every asset is ours
+
+- **Zones:** the five later zones each got 13 painted layers (walls, floors, trims): Abyssal
+  Line (transit), Frozen Archive (servers), Kelp Farm Vault (hydro), Cryo Ward (labs) and
+  Trench Heart (core).
+- **Props and signs:** 8 more prop textures (server rack, ticket gate, barrier, kelp tray,
+  specimen cabinet, electric box, pipe, seat) and 16 sign boards. As on floor 1, Codex painted
+  blank boards and the code sets the Japanese text (出口 exit, 立入禁止 no entry, 培養槽
+  culture tank...).
+- **All 16 foes have their own models now**, each on the original's skeleton so the game's
+  animation code moves them unchanged:
+  - a copper riot diver with a submarine-hatch shield (bulwark);
+  - a narwhal-horn sniper (lancer);
+  - a lighthouse turret (sentry);
+  - an anglerfish brute with a lure lamp (ox);
+  - a four-legged mortar walker;
+  - a drill lobster (auger);
+  - a clam-shell tank that hatches fish drones (brood).
+- **Zone variants:** the three commonest foes (skitter, warden, kite) change colours in each
+  zone: rail crew, shrine guard, overgrown, hazmat, scorched. That makes 15 extra models, all
+  with the same silhouette.
+- **New title screen:** KAI walks toward the camera down a frozen market street, past a red
+  torii gate. The kraken queen is only two red eyes in the ice. The original title showed the
+  hero from behind; this one doesn't copy it.
+- **Muzzle check:** the first sentry had its cannons on side pods 15 cm away from where the
+  game fires its bullets, which shows from the top-down camera. Moving the cannons fixed it,
+  and every later model brief now asks for the muzzle at the game's spawn point. The ox's arm
+  cannon can't reach its spawn point (the original model had the same gap), so it got a throat
+  cannon instead: an anglerfish that shoots from its mouth.
+- **Newer Codex models:** the plan includes GPT-6.3 Astra, but the Codex app the workers start
+  was an old version (0.162.1) that only knew models up to 6.1, and `codex update` failed. We
+  installed 0.177.3 by hand; the old files are kept as `.bak`. The first Astra job rebuilt the
+  brood's two shell halves as ribbed scallop fans, which read as one clam from above.
+- **Phone fix:** on touch screens the boss's name hid behind the HP panel. The bar now sits
+  below the top panels.
+- **Check:** all six zones and the boss load at 844×390 with touch, with 0 original files
+  served and 0 console errors. `npm run build` passes, which means no Hollowcore file is still
+  in use. The 19 game tests and 148 tool tests pass.
+- **Cost:** ElevenLabs used 14,625 of 55,233 credits in total so far, including retakes;
+  nothing was bought. Codex painted on the ChatGPT plan and Claude and Codex workers wrote
+  the model scripts, at no per-image cost. Both hit their 5-hour usage limits once, and the work waited
+  for the reset instead of paying for more.

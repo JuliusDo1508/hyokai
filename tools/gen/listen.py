@@ -14,7 +14,9 @@ from pathlib import Path
 from tools.gen import gemini
 from tools.gen.net import ApiError
 
-LISTEN_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-4-hydrogen"]
+# Free-tier models, tried in order when one hits its daily cap. gemini-4-hydrogen answers in seconds;
+# gemini-3.8-flash took over a minute per clip on 2026-12-12, so it is last.
+LISTEN_MODELS = ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"]
 SCHEMA = {
     "type": "object",
     "properties": {

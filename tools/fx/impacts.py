@@ -1,7 +1,7 @@
 """Draw the two impact effects the top-down game uses, and write them as the world atlas.
 
-  fx_spark - shots hitting walls, enemy shots hitting MIO: an amber-white burst of streaks.
-  fx_zap   - MIO's shots hitting an enemy: a teal-white electric crackle (her energy colour).
+  fx_spark - shots hitting walls, enemy shots hitting KAI: an amber-white burst of streaks.
+  fx_zap   - KAI's shots hitting an enemy: a teal-white electric crackle (his energy colour).
 8 frames each, 20 fps, drawn with Pillow (no AI). Output: public/assets/atlas/world.json + world_0.webp
 (+@half), replacing the 13 first-person sprite pages the original loaded at boot. Row format per frame
 (src/render/assets.ts): [page, u0, v0, u1, v1, width m, height m, anchor x, anchor y].

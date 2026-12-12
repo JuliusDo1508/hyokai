@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { modelKind } from './skins';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { clone as cloneRig } from 'three/examples/jsm/utils/SkeletonUtils.js';
@@ -207,6 +208,7 @@ export function reach(a: Actor, upper: string, lower: string, end: string, targe
 export class Cast {
   readonly group = new THREE.Group();
   private templates: Record<string, THREE.Object3D> = {};
+  private loading = new Set<string>();
   private pool: Record<string, Actor[]> = {};
   private used: Record<string, number> = {};
   private ink: THREE.ShaderMaterial;
@@ -222,13 +224,18 @@ export class Cast {
     });
   }
 
-  async load(base: string, kinds: string[]) {
+  /** Loads models by key: a kind ('warden') or a zone variant ('warden@labs', same rig, see skins.ts). Keys already loaded or loading are skipped. */
+  async load(base: string, keys: string[]) {
     const loader = new GLTFLoader();
     await Promise.all(
-      kinds.map(async (k) => {
-        const gltf = await loader.loadAsync(`${base}${k}.glb`).catch(() => null);
+      keys.map(async (k) => {
+        if (this.templates[k] || this.loading.has(k)) return;
+        this.loading.add(k);
+        const gltf = await loader.loadAsync(`${base}${k}.glb`).catch((e) => (console.warn(`model ${k} failed to load`, e), null));
+        this.loading.delete(k);
         if (!gltf) return;
-        this.templates[k] = this.rig(k, gltf.scene.getObjectByName(k) ?? gltf.scene.children[0]);
+        const kind = modelKind(k);
+        this.templates[k] = this.rig(kind, gltf.scene.getObjectByName(kind) ?? gltf.scene.children[0]);
         this.pool[k] = [];
         this.used[k] = 0;
       }),

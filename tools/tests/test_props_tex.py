@@ -13,6 +13,10 @@ class PropRulesTest(unittest.TestCase):
         self.assertEqual(props.LAYERS[2]["axes"], "x")
         self.assertEqual(props.LAYERS[13]["axes"], "xy")
 
+    def test_pipe_tiles_around_and_along(self):
+        # src/world/props.ts maps a pipe with rep [1, 1]: u runs round the circumference, v along its length in metres
+        self.assertEqual(props.LAYERS[props._NAMES.index("pipe")]["axes"], "xy")
+
     def test_faces_are_not_tiled(self):
         for n in (0, 1, 3, 4, 5, 7):
             self.assertEqual(props.LAYERS[n]["axes"], "", n)

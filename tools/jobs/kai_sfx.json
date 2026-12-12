@@ -1,0 +1,16 @@
+[
+ {
+  "type": "sfx",
+  "out": "public/assets/audio/sfx/hurt_1.mp3",
+  "prompt": "A young man in a diving suit takes a light hit: one short low grunt with a dull thud. Single sound effect, close up, no music.",
+  "seconds": 0.6,
+  "listen": "a short low male grunt with a thud"
+ },
+ {
+  "type": "sfx",
+  "out": "public/assets/audio/sfx/hurt_heavy_1.mp3",
+  "prompt": "A young man takes a heavy hit: a heavy body-impact thud with one short, sharp pained male groan. Single sound effect, close up, no music.",
+  "seconds": 0.7,
+  "listen": "a sharp male groan of pain with an impact"
+ }
+]
