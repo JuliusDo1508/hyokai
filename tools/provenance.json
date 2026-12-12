@@ -248,6 +248,13 @@
   "sha": "27ba19e99e4db59b5c0dec0ccf7bf3a7da519bb9",
   "source": "blender:tools/blender/hero.py"
  },
+ "public/assets/models/kite.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "manta drone; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_kite_v1.png; joints copied from the original rig",
+  "sha": "df9e9beeb5d49a1f3f0a1444fe3ca2c0149c5c48",
+  "source": "blender:tools/blender/kite.py"
+ },
  "public/assets/models/skitter.glb": {
   "created": "2026-12-11",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
