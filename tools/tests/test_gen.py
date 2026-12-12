@@ -166,6 +166,25 @@ class RetryTest(TempRoot):
                 gemini.interact("m", [{"type": "text", "text": "x"}])
         self.assertEqual(post.call_count, gemini.ATTEMPTS)
 
+    def test_interact_waits_out_per_minute_rate_limits(self):
+        from tools.gen import gemini
+        slow = fake_response(429, {"error": {"message": "Rate limit exceeded (limit: 5 requests per minute on Free Tier). Please retry in 53s or upgrade."}})
+        good = fake_response(200, {"steps": [{"type": "model_output", "content": [{"type": "text", "text": "ok"}]}]})
+        with mock.patch("tools.gen.gemini.requests.post", side_effect=[slow, good]) as post, mock.patch("tools.gen.gemini.time.sleep") as sleep:
+            out = gemini.interact("m", [{"type": "text", "text": "x"}])
+        self.assertEqual(out, [{"type": "text", "text": "ok"}])
+        self.assertEqual(post.call_count, 2)
+        self.assertGreaterEqual(sleep.call_args[0][0], 53)
+
+    def test_interact_does_not_wait_out_long_limits(self):
+        from tools.gen import gemini
+        from tools.gen.net import ApiError
+        daily = fake_response(429, {"error": {"message": "Daily limit reached. Please retry in 41000s."}})
+        with mock.patch("tools.gen.gemini.requests.post", return_value=daily) as post, mock.patch("tools.gen.gemini.time.sleep"):
+            with self.assertRaises(ApiError):
+                gemini.interact("m", [{"type": "text", "text": "x"}])
+        self.assertEqual(post.call_count, 1)
+
     def test_interact_does_not_retry_quota_errors(self):
         from tools.gen import gemini
         from tools.gen.net import ApiError
@@ -308,6 +327,22 @@ class RunAdvisoryTest(TempRoot):
         with mock.patch("tools.gen.eleven.sfx") as sfx, mock.patch("tools.gen.listen.listen", side_effect=json.JSONDecodeError("bad", "", 0)):
             run.run_jobs(jobs)
         self.assertEqual(sfx.call_count, 2)
+
+    def test_listen_only_checks_existing_outputs_without_generating(self):
+        from tools.gen import run
+        from tools.gen.listen import Verdict
+        made, missing = self.root / "public" / "made.mp3", self.root / "public" / "missing.mp3"
+        made.parent.mkdir(parents=True, exist_ok=True)
+        made.write_bytes(b"x")
+        jobs = self.root / "jobs.json"
+        jobs.write_text(json.dumps([{"type": "sfx", "out": str(o), "prompt": "x", "listen": "y"} for o in (made, missing)]), encoding="utf8")
+        buf = io.StringIO()
+        with mock.patch("tools.gen.eleven.sfx") as sfx, mock.patch("sys.stdout", buf),              mock.patch("tools.gen.listen.listen", return_value=Verdict(False, "a thud", ["too quiet"])) as heard:
+            run.run_jobs(jobs, listen_only=True)
+        sfx.assert_not_called()
+        heard.assert_called_once()
+        self.assertIn("RETAKE", buf.getvalue())
+        self.assertIn("too quiet", buf.getvalue())
 
     def test_existing_output_without_provenance_is_flagged(self):
         from tools.gen import run
