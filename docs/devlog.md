@@ -99,3 +99,49 @@ Prompts and costs live in `tools/provenance.json`; this file is the story.
   - A retake to fix their relative lengths was blocked by the image tool's moderation, so the first
     sheet stays.
 - **The whole look on one page:** `art/concept/look_board_v1.png`.
+
+## 2026-12-12 · Floor 1 slice, part 1: the market, its cast and its voice
+
+- **Market textures:** all 13 layers (walls, floor, wall caps, door, trims) painted by Codex GPT
+  Image, then made tileable per layer in Python: walls repeat sideways, floors and caps both ways,
+  the door not at all. Each has a full and a `@half` copy for phones.
+- **Cast built from code in Blender:** the warden (a hard-hat diver android), the skitter (a saw
+  crab), the kite (a manta drone), the gnat (a flying-fish drone) and 10 pickups. Each model is a
+  Python script that builds the parts the game moves by name, so the game's pose code works
+  unchanged.
+- **MIO's HUD face:** 8 painted key frames, keyed out and aligned in Python. The small motions
+  (blinks, flinches) are done in code, so 8 paintings are enough.
+- **Signs:** the image model never writes Japanese. Codex paints blank sign boards and Python sets
+  the text in two OFL fonts (Dela Gothic One, M PLUS Rounded 1c) from a checked list:
+
+  | Sign | Text | Meaning |
+  |---|---|---|
+  | ramen stall | ラーメン | ramen |
+  | tea room | 喫茶 | tea room |
+  | market banner | 夜市 | night market |
+  | pharmacy | 薬局 | pharmacy |
+  | arcade | 遊技場 | amusement arcade |
+  | screen ad | 鮮魚 / 氷海市場 | fresh fish / Hyōkai Market |
+  | posters | 安全第一 / 立入禁止 | safety first / no entry |
+  | lift markers | 昇降機 | lift |
+
+- **Hit effects:** amber sparks and teal electric zaps are drawn in code. They replace a 10 MB
+  sprite atlas the top-down game barely used.
+- **Names:** every player-facing name changed. Zones are the Sunken Fish Market, Abyssal Line,
+  Frozen Archive, Kelp Farm Vault, Cryo Ward and the Trench Heart. Guns are the harpoon, needler,
+  icebreaker and coil lance. Abilities are EEL and ABYSS. The boss is the Kraken Queen. All 45
+  radio lines were rewritten for MIO and her operator.
+- **Phones:** a BATTERY picture setting (no reflection pass, no anti-aliasing, 60% resolution), a
+  "rotate for best play" hint and a landscape, fullscreen home-screen app manifest.
+- **Sound:** ElevenLabs made 57 floor-1 sound effects (two variants for the most frequent ones), 13
+  voice lines and 3 music tracks (title, market loop, lift). Voices:
+  - the operator is RYO, a calm, slightly low male voice;
+  - MIO is Satsuki, a young, calm woman's voice from the shared library.
+- **Free-tier walls hit, and how the tools now cope:**
+  - Gemini's free tier allows 5 listening checks a minute and 20 a day per model. The tools wait
+    out the per-minute limit and switch to another free model when one runs out for the day.
+  - ElevenLabs rate-limited its usage counter mid-batch. Generation now carries on and records the
+    cost as unknown instead of stopping.
+  - Codex hit its plan's usage limit for a few hours. Nothing was bought; the workers resume after
+    the reset.
+- **Code-drawn UI:** new implant icons (sea-themed line art) and favicons from the HYŌKAI emblem.
