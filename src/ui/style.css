@@ -2139,3 +2139,86 @@ body.touch.online:not(.upright) .abyss-tip { top:auto; bottom:calc(73px + var(--
   .divers svg { width:24px; }
   .divers button, .link-panel .divers button { letter-spacing:0; }
 }
+
+/* Polish pass (docs/polish-audit.md) */
+/* Title: a readable tagline and hint that stay left of the art and clear of the credit. */
+#title .logo .line {
+  font-size: clamp(12px, 1.6vmin, 15px);
+  color: rgba(134, 255, 190, 0.72);
+  max-width: min(640px, 46vw);
+  line-height: 1.5;
+}
+#title .hint {
+  font-size: clamp(11px, 1.45vmin, 14px);
+  color: rgba(206, 240, 226, 0.72);
+  max-width: min(560px, 50vw);
+}
+/* Touch targets: at least 44 px wherever a finger has to hit them. */
+body.touch .btn,
+body.touch .divers button,
+body.touch .link-panel button,
+body.touch .link-panel input,
+body.touch .link-panel select {
+  min-height: 44px;
+}
+body.touch .settings input[type='range'] {
+  height: 44px;
+}
+@media (max-height: 520px) {
+  #title .logo .line {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    max-width: 56vw;
+  }
+  body.touch #title .btn {
+    padding-block: 0;
+  }
+  body.touch #title .menu {
+    gap: 3px;
+  }
+  #title .hint {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    margin-top: 5px;
+  }
+}
+@media (max-height: 400px) {
+  body.touch #title .hint {
+    display: none;
+  }
+}
+/* Portrait: break the tagline at its separators instead of mid-phrase. */
+@media (orientation: portrait) {
+  #title .logo .line {
+    max-width: 92vw;
+    letter-spacing: 0.16em;
+  }
+  #title .hint {
+    max-width: 92vw;
+  }
+}
+/* Run stats: labels were 45% alpha and hard to read over the dimmed scene. */
+.stats span:nth-child(odd) {
+  color: rgba(134, 255, 190, 0.74);
+}
+/* The rotate hint never sits over a text-heavy screen. */
+body:has(#howto.on, #settings.on, #coop.on) .rotate-hint {
+  opacity: 0;
+  pointer-events: none;
+}
+/* A guardian sits at the north end of its arena, under the boss bar: show its alert banner below the player. */
+body:has(.bossbar.on) .banner {
+  top: 68%;
+}
+body.touch .settings select {
+  min-height: 44px;
+}
+body.touch .settings input[type='checkbox'] {
+  width: 26px;
+  height: 26px;
+}
+@media (max-height: 400px) {
+  body.touch #howto .menu {
+    margin-top: 6px;
+  }
+}
