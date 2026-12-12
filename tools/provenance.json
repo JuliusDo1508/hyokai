@@ -2229,6 +2229,13 @@
   "sha": "f4ebd0c9a23f58acf2bcfcac011cbcae5f0ba28e",
   "source": "blender:tools/blender/matriarch.py"
  },
+ "public/assets/models/mortar.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "four-legged mortar walker; muzzle on the game's shell spawn point in the firing pose; script written by a Claude worker (claude-opus-5-5) from art/concept/foe_lineup_c_v2.png; joints copied from the original rig",
+  "sha": "f989f11f72bbc6f4bf8705155ed544429b1bd398",
+  "source": "blender:tools/blender/mortar.py"
+ },
  "public/assets/models/ox.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
