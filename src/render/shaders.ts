@@ -44,6 +44,30 @@ vec3 applyFog(vec3 col, vec3 p) {
 }
 `;
 
+/**
+ * Actors (hero, foes, lit sprites) under the dungeon mood. uActorK is 1 / the mood's exposure (1 when
+ * the mood is off, which leaves actorTone a no-op); uLmActor undoes the mood's lamp-pool boost, which is
+ * baked into uLight for the floor's sake. Sample the lightmap as lm.rgb * uLmActor, light the paint
+ * without uActorK, then pass the lit colour through actorTone.
+ */
+export const ACTOR_TONE = `
+uniform float uActorK;
+uniform float uLmActor;
+vec3 actorTone(vec3 c) {
+  if (uActorK <= 1.0) return c;
+  float pk = max(c.r, max(c.g, c.b));
+  if (pk < 1e-4) return c;
+  // A soft ceiling that scales all three channels together. In a bright lamp pool a saturated paint
+  // (the kani's red) ran one channel far past 1, where the tone map flattens it while the other two
+  // keep climbing, so it washed out to pale pink. Below 0.75 nothing changes; the peak tends to 1.05.
+  float pc = pk <= 0.75 ? pk : 0.75 + (pk - 0.75) / (1.0 + (pk - 0.75) / 0.3);
+  c *= pc / pk;
+  // Undo the post pass's dungeon exposure so the actor keeps its old brightness. That exposure spares
+  // pixels peaking at 0.8-1.6, so a flat 1 / exposure lift would brighten those twice.
+  return c / mix(1.0 / uActorK, 1.0, smoothstep(0.8, 1.6, pc));
+}
+`;
+
 export const WORLD_VERT = `
 attribute float layer;
 attribute float ceilH;
@@ -644,12 +668,12 @@ export const SPRITE_FRAG = `
 precision highp float;
 uniform sampler2D uTex;
 uniform float uMinLight;
-uniform float uActorK;
 varying vec2 vUv;
 varying vec3 vWorld;
 varying vec4 vFx;
 varying vec4 vTint;
 ${LIGHT_COMMON}
+${ACTOR_TONE}
 
 vec4 bicubic(vec2 uv, vec2 size) {
   vec2 sp = uv * size;
@@ -688,11 +712,11 @@ void main() {
   if (vFx.w > 0.5) {
     vec4 lm = texture(uLight, vWorld.xz / uLmSize);
     float ground = mix(0.68, 1.0, smoothstep(0.0, 0.45, vWorld.y));
-    vec3 light = band(lm.rgb * 1.15 + uAmbient * 1.2) * ground;
+    vec3 light = band(lm.rgb * uLmActor * 1.15 + uAmbient * 1.2) * ground;
     vec3 V = normalize(cameraPosition - vWorld);
     light += dynLight(vWorld, normalize(V + vec3(0.0, 0.3, 0.0)), 0.25);
-    light = max(light, vec3(uMinLight)) * uActorK;
-    col *= light;
+    light = max(light, vec3(uMinLight));
+    col = actorTone(col * light);
   }
   col *= vTint.rgb;
   col = mix(col, vec3(1.0, 0.97, 0.92), vFx.x);

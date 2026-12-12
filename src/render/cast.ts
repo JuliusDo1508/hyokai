@@ -5,7 +5,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { clone as cloneRig } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { CASTS, SHADOW_COMMON } from './keylight';
-import { LIGHT_COMMON } from './shaders';
+import { ACTOR_TONE, LIGHT_COMMON } from './shaders';
 
 const CAST_VERT = `
 #include <common>
@@ -46,7 +46,6 @@ uniform vec3 uKey;
 uniform float uFlash;
 uniform float uMinLight;
 uniform float uGain;
-uniform float uActorK;
 uniform float uDead;
 uniform float uCut;
 varying vec3 vWorld;
@@ -54,6 +53,7 @@ varying vec3 vNormal;
 varying vec4 vCol;
 ${LIGHT_COMMON}
 ${SHADOW_COMMON}
+${ACTOR_TONE}
 void main() {
   if (vWorld.y < -0.004 || vWorld.y > uCut) discard;
   if (!gl_FrontFacing) {
@@ -67,7 +67,7 @@ void main() {
     vec3 N = normalize(vNormal);
     vec4 lm = texture(uLight, vWorld.xz / uLmSize);
     float sh = keyShadow(vWorld, N);
-    vec3 light = max(band(lm.rgb * 1.15 * mix(uShadowK, 1.0, sh) + uAmbient * 1.2), vec3(uMinLight)) * uGain * uActorK;
+    vec3 light = max(band(lm.rgb * uLmActor * 1.15 * mix(uShadowK, 1.0, sh) + uAmbient * 1.2), vec3(uMinLight)) * uGain;
     float lit = smoothstep(-0.03, 0.05, dot(N, uKey)) * smoothstep(0.35, 0.65, sh);
     col = alb * light * mix(vec3(0.46, 0.46, 0.6), vec3(1.0), lit);
     if (vCol.a < 0.9) {
@@ -79,8 +79,11 @@ void main() {
     col += alb * dynLight(vWorld, N, 0.0);
     vec3 Vr = normalize(cameraPosition - vWorld);
     float rim = step(0.6, 1.0 - max(dot(N, Vr), 0.0)) * smoothstep(-0.2, 0.3, N.y);
-    // the dungeon mood (uActorK > 1) adds a little more rim so silhouettes separate from dark floors
-    col += rim * light * (0.3 + (uActorK - 1.0) * 0.8);
+    // The dungeon mood (uActorK > 1) adds a little more rim so silhouettes separate from dark floors.
+    // That extra takes the paint's hue: white on a red shell read as pink.
+    vec3 hue = alb / max(max(alb.r, max(alb.g, alb.b)), 0.2);
+    col += rim * light * (0.3 + (uActorK - 1.0) * 0.8 * hue);
+    col = actorTone(col);
   }
   col = mix(col, vec3(1.0, 0.97, 0.92), uFlash);
   col = mix(col, vec3(0.55, 1.15, 1.05), step(uCut - 0.03, vWorld.y));

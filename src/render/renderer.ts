@@ -165,9 +165,11 @@ export class Renderer {
       uLight: { value: null },
       uLmSize: { value: new THREE.Vector2(1, 1) },
       uAmbient: { value: new THREE.Vector3(0.1, 0.1, 0.1) },
-      // Light scale for actors (hero, foes, lit sprites): undoes the dungeon exposure so they keep
-      // today's brightness and stand out against the darker floor.
+      // Actors (hero, foes, lit sprites) keep today's brightness and stand out against the darker floor:
+      // uActorK is 1 / the dungeon exposure and uLmActor undoes the lamp-pool boost baked into uLight
+      // (see ACTOR_TONE in shaders.ts).
       uActorK: { value: 1 },
+      uLmActor: { value: 1 },
       uFog: { value: new THREE.Vector3(0.05, 0.08, 0.08) },
       uFogDensity: { value: 0.03 },
       uDynPos: { value: dynPos },
@@ -478,6 +480,7 @@ export class Renderer {
     this.U.uLight.value = t;
     (this.U.uLmSize.value as THREE.Vector2).set(plan.w * CELL, plan.h * CELL);
     (this.U.uAmbient.value as THREE.Vector3).fromArray(theme.ambient).multiplyScalar(mood ? 1.6 * mood.amb : 1);
+    this.U.uLmActor.value = mood ? 1 / mood.pool : 1;
     const wu = this.worldMat.uniforms;
     wu.uMood.value = mood ? 1 : 0;
     wu.uEdge.value = mood ? 0.9 : 0;
