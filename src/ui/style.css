@@ -558,6 +558,12 @@ body.touch .hud .arms {
 body.touch .arms .ammo .mag {
   font-size: calc(var(--u) * 2.3);
 }
+/* On touch the vitals and arms panels move to the top, into the boss bar's row: drop the bar below them. */
+@media (orientation: landscape) {
+  body.touch .bossbar {
+    top: calc(var(--u) * 10 + 8px + var(--st));
+  }
+}
 body.touch .arms .ammo {
   margin: 0 0 4px;
 }
