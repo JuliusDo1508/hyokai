@@ -57,6 +57,14 @@ export class Breakage {
     });
   }
 
+  // A replica only removes the obstacle. Damage and secondary explosions belong to the host.
+  remove(i: number) {
+    if (this.broken[i]) return;
+    this.broken[i] = 1;
+    this.w.propHost?.hide(i);
+    this.w.level.removeProp(this.w.plan.props[i]);
+  }
+
   isBroken(i: number) {
     return this.broken[i] === 1;
   }

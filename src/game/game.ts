@@ -231,7 +231,7 @@ export class Game implements FoeWorld {
   chainT = 0;
   score = 0;
   roomEv: RoomEvent[] = [];
-  private evT: number[] = [];
+  evT: number[] = [];
   propHost: { geo: THREE.BufferGeometry | null; hide: (i: number) => void } | null = null;
   private hitStop = 0;
   private stopAt = -1;
@@ -239,7 +239,7 @@ export class Game implements FoeWorld {
   stats = { kills: 0, shots: 0, hits: 0, time: 0, damage: 0, floors: 0, score: 0, chain: 0 };
   readonly rng: Rng;
   private doorStamp = 0;
-  private roomWave: number[] = [];
+  roomWave: number[] = [];
   private roomTimer: number[] = [];
   private exitDoor: (Door & { lift?: string }) | null = null;
   private exitN = { x: 0, z: 0 };
@@ -247,7 +247,7 @@ export class Game implements FoeWorld {
   aboard = 0;
   get coop() { return !!this.local.name; }
   boss: Foe | null = null;
-  private beam: Beam = { on: false, x: 0, y: 0, z: 0, a: 0, len: 0, warn: false };
+  beam: Beam = { on: false, x: 0, y: 0, z: 0, a: 0, len: 0, warn: false };
   private beamSparkT = 0;
   private readonly openAt = (x: number, z: number) => this.level.free(x, z, 0.04);
   private flickers: DynLight[] = [];
@@ -267,7 +267,7 @@ export class Game implements FoeWorld {
   gensNeed = 0;
   keycard = false;
   courier: Foe | null = null;
-  private holdT: number[] = [];
+  holdT: number[] = [];
   private greeted = new Set<number>();
   private wonT = -1;
   floorT = 0;
@@ -618,6 +618,22 @@ export class Game implements FoeWorld {
   isWater(x: number, z: number) {
     const q = this.level.idxAt(x, z);
     return q >= 0 && q < this.plan.water.length && this.plan.water[q] === 1;
+  }
+
+  // The client only advances its local movement, targeting and visual effects.
+  predict(dt: number, inp: GameInput) {
+    const p = this.local;
+    this.frameDt = dt;
+    this.time += dt;
+    this.modeT += dt;
+    if (p.alive && this.mode === 'play') {
+      this.aimFromAbove(inp);
+      this.findTarget(dt, inp.assist);
+      p.move(this.level, inp, dt, () => {}, (x,z) => this.isWater(x,z), true);
+    }
+    this.fx.update(dt);
+    this.updateFlicker();
+    this.markSeen();
   }
 
   update(dt: number, inp: GameInput, remote: ReadonlyMap<number, GameInput> = EMPTY_INPUTS) {

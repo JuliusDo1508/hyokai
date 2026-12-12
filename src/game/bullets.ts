@@ -50,6 +50,7 @@ export function paced(s: BulletSpec, k: number): BulletSpec {
 }
 
 export interface Bullet {
+  id: number;
   x: number;
   y: number;
   z: number;
@@ -101,6 +102,7 @@ const MAX = 700;
 export class Bullets {
   readonly list: Bullet[] = [];
   private pool: Bullet[] = [];
+  private serial = 0;
 
   clear() {
     for (const b of this.list) this.pool.push(b);
@@ -115,6 +117,7 @@ export class Bullets {
     if (this.list.length >= MAX) return null;
     const b = this.pool.pop() ?? ({} as Bullet);
     const kind = s.kind ?? 'orb';
+    b.id = this.serial++ & 65535;
     b.x = x;
     b.y = y;
     b.z = z;

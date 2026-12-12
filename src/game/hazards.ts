@@ -37,8 +37,8 @@ interface VentState {
 }
 
 export class Hazards {
-  private trains: Train[];
-  private vents: VentState[];
+  readonly trains: Train[];
+  readonly vents: VentState[];
 
   constructor(private readonly g: Game) {
     this.trains = g.plan.tracks.map((tr, i) => ({ tr, state: Run.Wait, t: 2.4 + ((i * 0.618) % 1) * 3, dir: i % 2 ? -1 : 1, head: 0, hitPlayer: 0, hit: new Set<Foe>(), fxT: 0 }));

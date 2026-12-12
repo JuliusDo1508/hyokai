@@ -3,6 +3,7 @@ import '@fontsource/chakra-petch/600.css';
 import '@fontsource/chakra-petch/700.css';
 import '@fontsource/share-tech-mono/400.css';
 import './ui/style.css';
+import { Sync } from './net/sync';
 import type { Lobby } from './ui/lobby';
 import type { Command } from './net/session';
 import type * as THREE from 'three';
@@ -10,7 +11,7 @@ import { AudioEngine } from './audio/audio';
 import { Radio, RADIO_LINES } from './audio/radio';
 import { GUN_ORDER, GUNS, type AmmoKind, type GunId } from './data/defs';
 import { FLOORS, forceZone, themeFor } from './data/themes';
-import { ARC_CD, FLARE_CD, Game, type GameEvent, type GameInput } from './game/game';
+import { ARC_CD, FLARE_CD, Game, neutralInput, type GameEvent, type GameInput } from './game/game';
 import type { Player } from './game/player';
 import { TD_GUN_Y, TD_WALL_H, TopDown } from './game/topdown';
 import { Input, loadSettings, type Settings } from './input/input';
@@ -204,6 +205,7 @@ async function boot() {
 }
 
 let lobby: Lobby | undefined;
+let sync: Sync | undefined;
 let joining = false;
 
 async function showLobby() {
@@ -232,6 +234,7 @@ function onCommand(cmd: Command, slot: number) {
   if (!session) return;
   if (cmd.type === 'floor') {
     if (session.host) {
+      if (!session.started) cmd.seed = takeSeed();
       session.started = true;
       session.onSeats();
       session.send(cmd);
@@ -243,6 +246,7 @@ function onCommand(cmd: Command, slot: number) {
 
 function toTitle(reason?: string) {
   lobby?.close();
+  sync = undefined;
   audio.duck(false);
   screens.get('title').querySelector('.hint')!.textContent = reason ?? 'Break the lockdowns, find the lift, dive deeper. Every floor is new.';
   state = 'title';
@@ -287,6 +291,8 @@ async function enterFloor(depth: number) {
     void p.then((t) => t.dispose());
   }
   snap = takeSnap(g.player);
+  const session = lobby?.session;
+  sync = session?.started ? new Sync(g,session,toTitle) : undefined;
   audio.setMusic(theme.music, 2.5);
   g.fade = 0;
   fadeIn = true;
@@ -334,6 +340,8 @@ function pause() {
   pauseMenu = 'pause';
   input.setEnabled(false);
   input.unlock();
+  screens.get('pause').querySelector('.eyebrow')!.textContent = sync ? 'CO-OP · RUN CONTINUES' : 'RUN HELD';
+  screens.get('pause').querySelector('h2')!.textContent = sync ? 'MENU' : 'PAUSED';
   screens.show('pause');
   audio.duck(true);
 }
@@ -505,7 +513,7 @@ function tick(dt: number, raw: number) {
   screens.poll(dt);
   if (state === 'play' || state === 'over' || state === 'implant') radio.update(dt);
   const g = game;
-  if (!g || state !== 'play') {
+  if (!g || (state !== 'play' && !(sync && state === 'pause'))) {
     if (g && (state === 'pause' || state === 'implant' || state === 'over') && !paintedPause) {
       paintedPause = true;
       draw(g);
@@ -513,10 +521,12 @@ function tick(dt: number, raw: number) {
     return;
   }
   paintedPause = false;
-  const inp = input.frame(dt);
+  const inp = state === 'pause' ? neutralInput() : input.frame(dt);
   if (dbg.input) Object.assign(inp, dbg.input);
   if (dbg.god) g.player.ghostT = Math.max(g.player.ghostT, 0.5);
-  g.update(dt, inp);
+  if (sync) sync.tick(dt, inp);
+  else g.update(dt, inp);
+  if (game !== g) return;
   for (const e of g.events) onEvent(e);
   g.events.length = 0;
   if (fadeIn) {
@@ -533,7 +543,7 @@ function tick(dt: number, raw: number) {
   }
   if (deadT >= 0) {
     deadT += dt;
-    if (deadT > 2.4 && state === 'play') {
+    if (deadT > 2.4 && (state === 'play' || (sync && state === 'pause'))) {
       deadT = -1;
       state = 'over';
       input.setEnabled(false);
