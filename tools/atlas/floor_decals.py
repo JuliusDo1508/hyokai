@@ -38,13 +38,14 @@ def _fit(im: Image.Image, longest: int) -> Image.Image:
 
 
 def _strip(im: Image.Image) -> Image.Image:
-    """Scale to the strip's height, then repeat sideways to its length."""
+    """Cut one centred band at the strip's proportions and scale it: the game draws the strip once,
+    so repeating a painted tile would only add seams where its stripes don't line up."""
     w, h = HAZARD
-    seg = im.resize((max(1, round(im.width * h / im.height)), h), Image.LANCZOS)
-    out = Image.new("RGBA", HAZARD, (0, 0, 0, 0))
-    for x in range(0, w, seg.width):
-        out.paste(seg, (x, 0))
-    return out
+    if im.width / im.height < w / h:
+        bh = max(1, round(im.width * h / w))
+        top = (im.height - bh) // 2
+        im = im.crop((0, top, im.width, top + bh))
+    return im.resize(HAZARD, Image.LANCZOS)
 
 
 def _bleed(im: Image.Image) -> Image.Image:

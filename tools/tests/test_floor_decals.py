@@ -48,6 +48,19 @@ class FloorDecalTest(unittest.TestCase):
         r = self.build()["rects"]["hazard"]
         self.assertAlmostEqual(r[4], fd.HAZARD[0] / fd.HAZARD[1], delta=0.05)
 
+    def test_square_hazard_is_cut_as_one_band_not_repeated(self):
+        im = Image.new("RGBA", (400, 400), (230, 40, 40, 255))  # left half red, right half blue
+        im.paste(Image.new("RGBA", (200, 400), (40, 40, 230, 255)), (200, 0))
+        strip = fd.frame("hazard", self._save(im, "decal_hazard.png"))
+        self.assertEqual(strip.size, fd.HAZARD)
+        self.assertGreater(strip.getpixel((40, 90))[0], 150)  # red at the left end
+        self.assertGreater(strip.getpixel((fd.HAZARD[0] - 40, 90))[2], 150)  # blue at the right end: no repeat
+
+    def _save(self, im, name):
+        p = self.art / name
+        im.save(p)
+        return p
+
     def test_missing_frames_are_faint_standins(self):
         fd.build(self.art, self.out)
         page = Image.open(self.out / "floor_decals.webp").convert("RGBA")

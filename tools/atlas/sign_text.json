@@ -3,7 +3,7 @@
     "neon_ramen": {"size": [470, 153], "style": "neon", "lines": [
       {"text": "ラーメン", "en": "ramen", "dir": "h", "box": [0.1, 0.2, 0.9, 0.8], "color": "#ffb43a"}]},
     "neon_tea": {"size": [191, 470], "style": "neon", "lines": [
-      {"text": "喫茶", "en": "tea room, cafe", "dir": "v", "box": [0.16, 0.14, 0.84, 0.86], "color": "#fff1d6"}]},
+      {"text": "喫茶", "en": "tea room, cafe", "dir": "v", "box": [0.40, 0.15, 0.84, 0.83], "color": "#fff1d6"}]},
     "neon_night": {"size": [159, 470], "style": "neon", "lines": [
       {"text": "夜市", "en": "night market", "dir": "v", "box": [0.16, 0.14, 0.84, 0.86], "color": "#ffb43a"}]},
     "neon_pharm": {"size": [210, 470], "style": "neon", "lines": [
@@ -11,8 +11,8 @@
     "neon_game": {"size": [161, 470], "style": "neon", "lines": [
       {"text": "遊技場", "en": "amusement arcade", "dir": "v", "box": [0.16, 0.1, 0.84, 0.9], "color": "#ff9ad5"}]},
     "screen_ad": {"size": [470, 295], "style": "screen", "lines": [
-      {"text": "鮮魚", "en": "fresh fish", "dir": "h", "box": [0.08, 0.1, 0.42, 0.36], "color": "#ffffff"},
-      {"text": "氷海市場", "en": "Hyokai Market (frozen-sea market)", "dir": "h", "box": [0.08, 0.37, 0.42, 0.48], "color": "#ffd27a"}]},
+      {"text": "鮮魚", "en": "fresh fish", "dir": "h", "box": [0.16, 0.24, 0.45, 0.42], "color": "#ffffff"},
+      {"text": "氷海市場", "en": "Hyokai Market (frozen-sea market)", "dir": "h", "box": [0.16, 0.43, 0.44, 0.52], "color": "#ffd27a"}]},
     "poster_a": {"size": [334, 470], "style": "print", "lines": [
       {"text": "安全第一", "en": "safety first", "dir": "h", "box": [0.1, 0.06, 0.9, 0.24], "color": "#2a6b4f"}]},
     "poster_b": {"size": [336, 470], "style": "print", "lines": [

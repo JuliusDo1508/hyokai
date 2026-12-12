@@ -318,6 +318,18 @@
   "sha": "857be2405ddcd5dda6a62a388e3148294a3af788",
   "source": "codex-image"
  },
+ "art/decals/decal_hazard.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production seamless floor hazard-stripe TILE for HYOKAI Sunken Fish Market. Attached zone_market_v1.png is the STYLE REFERENCE ONLY, match hand-painted worn industrial 1990s Japanese OVA anime background materials and its muted amber and navy palette. Square 1:1 canvas, ideally 1024 x 1024 pixels. Perfectly straight overhead orthographic view and flat even lighting. The ENTIRE square must be covered edge to edge by alternating equal-width diagonal amber-yellow and dark navy painted hazard stripes at exactly 45 degrees. Set the diagonal band period so the pattern repeats seamlessly from the LEFT edge to the RIGHT edge: at every vertical position, the color and painted wear pattern touching x=0 must match exactly at x=1024, as if the same image were tiled repeatedly left-to-right. Use broad 45-degree bands. The top edge begins and ends on the same stripe color and phase. No borders or vertical seams. Wear consists only of small scuffs and chips revealing dark navy or muted amber beneath; periodic border wear must match. OPAQUE image, no transparency, no margin, no border, no ground around the stripe pattern, no perspective, no cast shadow, no drop shadow, no text, letters, numbers, kanji, logos, labels, signs or watermarks.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "a2db8f95da5bc3a9d4240a134f06f6ca77fea3e7",
+  "source": "codex-image"
+ },
  "art/decals/decal_litter.png": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
@@ -342,11 +354,204 @@
   "sha": "c370efb4399072665d43f3de011c4fc3fc9f0254",
   "source": "codex-image"
  },
+ "art/decals/decal_oil_splat.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: Death splat of a robot enemy: black machine oil splash spreading irregularly outward with long uneven splatter tendrils and separated droplets, bright hot coral-red glowing coolant streaks with exact target hue #ff4a3d mixed through it, and a few small steel bolts and broken metal fragments lying flat among the splash. No teal or cyan anywhere. Flat floor stain seen exactly from overhead; no robot body. Black and coral, painterly and readable. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "f3badc6406823df353bc341e49b2386de1dad898",
+  "source": "codex-image"
+ },
+ "art/decals/decal_scorch.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: One blast scorch mark, irregular black charcoal soot spreading in radial rays from an uneven central burnt area, a narrow pale frosty cracked perimeter. Dry powdery soot grain, faded broken outer rays. ONLY soot and fine frosty fissures, no slab or floor patch, transparent between rays. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "b53d36c05b761219e99f2c16285a41c80870305d",
+  "source": "codex-image"
+ },
+ "art/decals/decal_spill.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: An irregular shallow spill of pale blue-white coolant or salty brine, thin ice forming along its ragged edges, a few disconnected droplets. Cool pale desaturated blue-white, subtle painted liquid highlights, gentle opacity variations, reads as a flat puddle seen exactly overhead. No bowl or container, no floor and no reflection of architecture. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "c8409cd8330f054f9f9cc9204f7a72273953db05",
+  "source": "codex-image"
+ },
+ "art/decals/decal_stain_oil.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: One irregular dark oily stain, broad asymmetrical black-brown translucent center and a very faint narrow rainbow sheen along portions of its edge, restrained desaturated iridescence. Flat water-thin stain, soft broken painted edges, transparent outside, no floor patch. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "8a400680fe9c7b8ecbbeb3690b63ce2e7f29fcff",
+  "source": "codex-image"
+ },
+ "art/decals/decal_stain_rust.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: One orange-brown rust stain spreading asymmetrically from a small concentrated point into irregular feathery mineral streaks and thin washed-out halos. Flat diffuse residue, pigment strongest at source and fading to transparency at outer edges. No rusty object, bolt or surrounding floor. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "3891bbf2d231a1941a33cc41393f34c94bd0518f",
+  "source": "codex-image"
+ },
+ "art/signs/sign_neon_game.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create a single isolated game prop for HYOKAI's Sunken Fish Market. Attached image 1 is STYLE AND MATERIAL REFERENCE ONLY: match its 1990s Japanese OVA anime background painting, hand-painted cel outlines and textured brushwork, cold blue-grey materials, frost and rusty weathering, restrained warm amber accents. Do not reproduce its scene or text. Straight-on orthographic front elevation, flat even lighting, NO perspective, entire object visible, object fills most of canvas. Genuine transparent RGBA background with no wall, scene, floor, cast shadow, backdrop or checkerboard painted into image. Absolutely NO text, letters, numbers, kanji, kana, lettering, logos, labels, watermarks, glyphs or decorative symbols anywhere. All lettering will be added in code later.  Critical cutout requirement: transparent pixels outside object silhouette must have alpha exactly zero. No glow, haze, vignette, halo, or shadow outside the object. Object itself opaque. Portrait 2:3 canvas, ideally 1024x1536 pixels. Sign itself exactly 1:3 width:height, centred with transparent sides. Tall vertical backplate with a row of small round bulb sockets down BOTH edges, bulbs off and dark, rusty cold blue-grey metal with edge frost. Large completely empty uninterrupted face for later lettering. Canvas is 1024 by 1536 portrait, with transparent margins left and right; full sign visible. Correction: canvas MUST be exactly 1024x1536 pixels, aspect ratio 2:3 portrait. Do not return a 1:3 tall cropped canvas. Sign itself is narrow 1:3 and should occupy about 440x1320 pixels centred, with wide transparent side margins.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "ba4ecde1fa7a378a5f073743b578b69aa1be512e",
+  "source": "codex-image"
+ },
+ "art/signs/sign_neon_night.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create a single isolated game prop for HYOKAI's Sunken Fish Market. Attached image 1 is STYLE AND MATERIAL REFERENCE ONLY: match its 1990s Japanese OVA anime background painting, hand-painted cel outlines and textured brushwork, cold blue-grey materials, frost and rusty weathering, restrained warm amber accents. Do not reproduce its scene or text. Straight-on orthographic front elevation, flat even lighting, NO perspective, entire object visible, object fills most of canvas. Genuine transparent RGBA background with no wall, scene, floor, cast shadow, backdrop or checkerboard painted into image. Absolutely NO text, letters, numbers, kanji, kana, lettering, logos, labels, watermarks, glyphs or decorative symbols anywhere. All lettering will be added in code later.  Critical cutout requirement: transparent pixels outside object silhouette must have alpha exactly zero. No glow, haze, vignette, halo, or shadow outside the object. Object itself opaque. Portrait 2:3 canvas, ideally 1024x1536 pixels. Sign itself exactly 1:3 width:height, centred with transparent sides. A tall narrow sheet-metal box backplate, scalloped top edge, two slim cable runs along its outer edges, rivets and frosted rusty border. Completely empty uninterrupted dark blue-grey face for later lettering. Preserve the full 1024x1536 canvas with transparent margins; sign metal body about 440x1320 pixels. Correction: output aspect ratio MUST be 2:3 portrait, NOT a 1:3 tightly cropped canvas. The narrow sign stands in the CENTRE of a much wider transparent canvas, wide empty transparent strips on both sides. Canvas 1024 wide 1536 high; sign occupies only central 440 pixels in width. No artwork may touch the canvas edges.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "0ba62668ae0a2780cf0ac08c62391e3ae7c3c8d8",
+  "source": "codex-image"
+ },
+ "art/signs/sign_neon_pharm.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create a single isolated game prop for HYOKAI's Sunken Fish Market. Attached image 1 is STYLE AND MATERIAL REFERENCE ONLY: match its 1990s Japanese OVA anime background painting, hand-painted cel outlines and textured brushwork, cold blue-grey materials, frost and rusty weathering, restrained warm amber accents. Do not reproduce its scene or text. Straight-on orthographic front elevation, flat even lighting, NO perspective, entire object visible, object fills most of canvas. Genuine transparent RGBA background with no wall, scene, floor, cast shadow, backdrop or checkerboard painted into image. Absolutely NO text, letters, numbers, kanji, kana, lettering, logos, labels, watermarks, glyphs or decorative symbols anywhere. All lettering will be added in code later.  Critical cutout requirement: transparent pixels outside object silhouette must have alpha exactly zero. No glow, haze, vignette, halo, or shadow outside the object. Object itself opaque. Portrait 2:3 canvas, ideally 1024x1536 pixels. Sign itself exactly 1:2.2 width:height, centred with transparent sides. A tall vertical lightbox backplate with a frosted white panel edge in a rusty blue-grey metal frame, small empty round recessed emblem space at top with NOTHING inside it. Completely empty plain face for later lettering. No cross or medical symbols. Canvas is 1024 by 1536 portrait. Centre a roughly 580 by 1276 lightbox, transparent margins on sides.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "95235b1efd68e6da0eae54e7edef2850713a9357",
+  "source": "codex-image"
+ },
+ "art/signs/sign_neon_ramen.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create a single isolated game prop for HYOKAI's Sunken Fish Market. Attached image 1 is STYLE AND MATERIAL REFERENCE ONLY: match its 1990s Japanese OVA anime background painting, hand-painted cel outlines and textured brushwork, cold blue-grey materials, frost and rusty weathering, restrained warm amber accents. Do not reproduce its scene or text. Straight-on orthographic front elevation, flat even lighting, NO perspective, entire object visible, object fills most of canvas. Genuine transparent RGBA background with no wall, scene, floor, cast shadow, backdrop or checkerboard painted into image. Absolutely NO text, letters, numbers, kanji, kana, lettering, logos, labels, watermarks, glyphs or decorative symbols anywhere. All lettering will be added in code later. Landscape 3:2 canvas, ideally 1536x1024 pixels. The sign box itself is exactly 3:1 width:height, centred with generous transparent area above and below. A long horizontal neon-sign backplate: dark rusty metal box with rivets, two mounting brackets on top, a few small unlit glass tube holders confined to the border. Face is completely plain dark blue-grey and empty, a large uninterrupted area for later lettering. No glass tubes forming shapes. Critical cutout correction: transparent pixels outside the hardware silhouette must have alpha exactly zero. No glow, haze, vignette, halo, or shadow outside the sign. Main metal panel opaque. Keep the rectangular main sign face 3:1, with brackets above it. Transparent canvas.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "26e70e2a69bee5a29bb6818f19d0dec2b2fcf53c",
+  "source": "codex-image"
+ },
+ "art/signs/sign_neon_tea.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create a single isolated game prop for HYOKAI's Sunken Fish Market. Attached image 1 is STYLE AND MATERIAL REFERENCE ONLY: match its 1990s Japanese OVA anime background painting, hand-painted cel outlines and textured brushwork, cold blue-grey materials, frost and rusty weathering, restrained warm amber accents. Do not reproduce its scene or text. Straight-on orthographic front elevation, flat even lighting, NO perspective, entire object visible, object fills most of canvas. Genuine transparent RGBA background with no wall, scene, floor, cast shadow, backdrop or checkerboard painted into image. Absolutely NO text, letters, numbers, kanji, kana, lettering, logos, labels, watermarks, glyphs or decorative symbols anywhere. All lettering will be added in code later.  Critical cutout requirement: transparent pixels outside object silhouette must have alpha exactly zero. No glow, haze, vignette, halo, or shadow outside the object. Object itself opaque. Portrait 2:3 canvas, ideally 1024x1536 pixels. The sign itself is exactly 1:2.5 width:height, centred with transparent sides. A tall vertical neon backplate on a small wall bracket, dark lacquered wood-and-metal frame, lightly frosted edges and rusty hardware. Completely empty uninterrupted dark face for later lettering. Correction: deliver a full 1024 by 1536 portrait canvas, NOT a tightly cropped tall image. Make the main sign frame about 520 pixels wide and 1300 pixels high (width to height exactly 1:2.5), centred. Small bracket contained beside it, ample fully transparent margin on left and right, all snow and icicles inside canvas. Keep face blank.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "c44c244e423dd0c49fa1b9c0fc1d615ad9a0a4f9",
+  "source": "codex-image"
+ },
+ "art/signs/sign_poster_a.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create a single isolated game prop for HYOKAI's Sunken Fish Market. Attached image 1 is STYLE AND MATERIAL REFERENCE ONLY: match its 1990s Japanese OVA anime background painting, hand-painted cel outlines and textured brushwork, cold blue-grey materials, frost and rusty weathering, restrained warm amber accents. Do not reproduce its scene or text. Straight-on orthographic front elevation, flat even lighting, NO perspective, entire object visible, object fills most of canvas. Genuine transparent RGBA background with no wall, scene, floor, cast shadow, backdrop or checkerboard painted into image. Absolutely NO text, letters, numbers, kanji, kana, lettering, logos, labels, watermarks, glyphs or decorative symbols anywhere. All lettering will be added in code later.  Critical cutout requirement: transparent pixels outside object silhouette must have alpha exactly zero. No glow, haze, vignette, halo, or shadow outside the object. Object itself opaque. Portrait 2:3 canvas, ideally 1024x1536 pixels. Paper itself exactly 1:1.4 width:height, centred. Faded water-stained paper safety poster with small pieces of worn tape attaching its corners, isolated without wall. Printed anime illustration in lower two-thirds: a friendly diver in an old sealed diving helmet giving a clear thumbs-up with one hand. Muted amber suit, cold blue-grey diving helmet and blue-grey underwater background illustration entirely within paper. Empty pale band across the entire top THIRD, absolutely blank for later lettering. No badges or symbols. Output canvas MUST be 1024 by 1536 portrait, preserving transparent margins around entire paper and tape. CRITICAL: isolate only the paper sheet and its four pieces of tape; everything outside their exact silhouette must be fully transparent alpha zero. Do not draw beige, white, grey, gradient or shadow backdrop. Paper has a pale blank top band; diver illustration begins in lower two thirds.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "ce137d25a0c06587b7b6412fdf86726546595fab",
+  "source": "codex-image"
+ },
+ "art/signs/sign_poster_b.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create a single isolated game prop for HYOKAI's Sunken Fish Market. Attached image 1 is STYLE AND MATERIAL REFERENCE ONLY: match its 1990s Japanese OVA anime background painting, hand-painted cel outlines and textured brushwork, cold blue-grey materials, frost and rusty weathering, restrained warm amber accents. Do not reproduce its scene or text. Straight-on orthographic front elevation, flat even lighting, NO perspective, entire object visible, object fills most of canvas. Genuine transparent RGBA background with no wall, scene, floor, cast shadow, backdrop or checkerboard painted into image. Absolutely NO text, letters, numbers, kanji, kana, lettering, logos, labels, watermarks, glyphs or decorative symbols anywhere. All lettering will be added in code later.  Critical cutout requirement: transparent pixels outside object silhouette must have alpha exactly zero. No glow, haze, vignette, halo, or shadow outside the object. Object itself opaque. Portrait 2:3 canvas, ideally 1024x1536 pixels. Paper itself exactly 1:1.4 width:height, centred. Faded water-stained warning poster with worn taped corners, isolated without wall. Printed anime illustration in lower two-thirds: a helmeted diver stopped in front of a large solid physical barrier. Beside the diver one simple hollow amber triangle outline, absolutely NOTHING inside, skull-free. This empty triangle is the ONLY permitted symbolic shape and is explicitly requested; no other icons or marks. Muted amber and cold blue-grey palette. Empty pale band across entire top THIRD, absolutely blank for later lettering. Output canvas MUST be 1024 by 1536 portrait. Isolated paper sheet and tape only, with everything beyond their silhouette fully transparent alpha zero. No background or shadow. Correction: exact canvas size 1024x1536 portrait, 2:3 aspect ratio. Keep the entire paper and all tape fully inside that canvas; leave transparent margin around all edges. The paper itself is about 760x1064 pixels (1:1.4), centered. Do not output 1060x1484.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "9b44058a376b53498cbd759b3db7a108d8d1709c",
+  "source": "codex-image"
+ },
+ "art/signs/sign_screen_ad.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Create a single isolated game prop for HYOKAI's Sunken Fish Market. Attached image 1 is STYLE AND MATERIAL REFERENCE ONLY: match its 1990s Japanese OVA anime background painting, hand-painted cel outlines and textured brushwork, cold blue-grey materials, frost and rusty weathering, restrained warm amber accents. Do not reproduce its scene or text. Straight-on orthographic front elevation, flat even lighting, NO perspective, entire object visible, object fills most of canvas. Genuine transparent RGBA background with no wall, scene, floor, cast shadow, backdrop or checkerboard painted into image. Absolutely NO text, letters, numbers, kanji, kana, lettering, logos, labels, watermarks, glyphs or decorative symbols anywhere. All lettering will be added in code later.  Critical cutout requirement: transparent pixels outside object silhouette must have alpha exactly zero. No glow, haze, vignette, halo, or shadow outside the object. Object itself opaque. Landscape 3:2 canvas, ideally 1536x1024 pixels. Screen housing itself exactly 1.6:1 width:height, centred. A wall-mounted video screen in a chunky industrial rusty cold blue-grey bezel with frosted corners. Screen artwork: glowing cool-blue scene of one stylised fresh fish resting on crushed ice with a few ice crystals, fish placed in lower-right portion; leave upper-left THIRD of the screen completely empty and calm blue for later lettering. Restrained blue internal screen glow only, no backdrop halo. No interface icons or marks. Output canvas MUST be 1536 by 1024 landscape, 3:2; entire screen bezel visible with slim transparent margins.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "97b39593ef262d1ef83898995dc2b193eb816256",
+  "source": "codex-image"
+ },
  "public/apple-touch-icon.png": {
   "created": "2026-12-11",
   "notes": "HYŌKAI emblem drawn in code",
   "sha": "12b798856b367417ace0c7e173adfd979f2996e2",
   "source": "procedural:tools/ui/favicons.py"
+ },
+ "public/assets/atlas/decals.json": {
+  "created": "2026-12-11",
+  "sha": "d5acda5c10c50777749b4da8b9282ef66b87ef85",
+  "source": "tools/atlas/signs.py"
+ },
+ "public/assets/atlas/decals_0.webp": {
+  "created": "2026-12-11",
+  "notes": "lettering set in code from tools/atlas/sign_text.json (M PLUS Rounded 1c, Dela Gothic One, OFL); backboards by Codex GPT Image; other-zone keys are stand-in plates",
+  "refs": [
+   "art/signs/sign_neon_ramen.png",
+   "art/signs/sign_neon_tea.png",
+   "art/signs/sign_neon_night.png",
+   "art/signs/sign_neon_pharm.png",
+   "art/signs/sign_neon_game.png",
+   "art/signs/sign_screen_ad.png",
+   "art/signs/sign_poster_a.png",
+   "art/signs/sign_poster_b.png"
+  ],
+  "sha": "bd44b3a05d58b4a753abf927287e7b6dcbc6c37e",
+  "source": "composite:tools/atlas/signs.py"
+ },
+ "public/assets/atlas/decals_0@half.webp": {
+  "created": "2026-12-11",
+  "notes": "lettering set in code from tools/atlas/sign_text.json (M PLUS Rounded 1c, Dela Gothic One, OFL); backboards by Codex GPT Image; other-zone keys are stand-in plates",
+  "refs": [
+   "art/signs/sign_neon_ramen.png",
+   "art/signs/sign_neon_tea.png",
+   "art/signs/sign_neon_night.png",
+   "art/signs/sign_neon_pharm.png",
+   "art/signs/sign_neon_game.png",
+   "art/signs/sign_screen_ad.png",
+   "art/signs/sign_poster_a.png",
+   "art/signs/sign_poster_b.png"
+  ],
+  "sha": "d4d5133650a4cdcc996df255e8e6e0bdd3bbeacf",
+  "source": "composite:tools/atlas/signs.py"
  },
  "public/assets/atlas/faces.json": {
   "created": "2026-12-11",
@@ -365,37 +570,49 @@
  },
  "public/assets/atlas/floor_decals.json": {
   "created": "2026-12-11",
-  "sha": "2cb735d31552050142db1e14fb6a79056ef239f4",
+  "sha": "654cf82d6011d09b3cf4f731d461ce6173b5360c",
   "source": "tools/atlas/floor_decals.py"
  },
  "public/assets/atlas/floor_decals.webp": {
   "created": "2026-12-11",
-  "notes": "decals painted by Codex GPT Image, cropped and packed in code; faint stand-ins for hazard, oil_splat, scorch, spill, stain_dry, stain_oil, stain_rust",
+  "notes": "decals painted by Codex GPT Image, cropped and packed in code; faint stand-ins for stain_dry",
   "refs": [
    "art/decals/decal_arrow.png",
    "art/decals/decal_crack_a.png",
    "art/decals/decal_crack_b.png",
    "art/decals/decal_drain.png",
    "art/decals/decal_footprints.png",
+   "art/decals/decal_hazard.png",
    "art/decals/decal_litter.png",
-   "art/decals/decal_manhole.png"
+   "art/decals/decal_manhole.png",
+   "art/decals/decal_oil_splat.png",
+   "art/decals/decal_scorch.png",
+   "art/decals/decal_spill.png",
+   "art/decals/decal_stain_oil.png",
+   "art/decals/decal_stain_rust.png"
   ],
-  "sha": "7ba2d24a4dd5d5df105d7923937f14f908a4f0cb",
+  "sha": "6a14abf0ad54ce96b41e425fd795c38d3b5eb4f5",
   "source": "composite:tools/atlas/floor_decals.py"
  },
  "public/assets/atlas/floor_decals@half.webp": {
   "created": "2026-12-11",
-  "notes": "decals painted by Codex GPT Image, cropped and packed in code; faint stand-ins for hazard, oil_splat, scorch, spill, stain_dry, stain_oil, stain_rust",
+  "notes": "decals painted by Codex GPT Image, cropped and packed in code; faint stand-ins for stain_dry",
   "refs": [
    "art/decals/decal_arrow.png",
    "art/decals/decal_crack_a.png",
    "art/decals/decal_crack_b.png",
    "art/decals/decal_drain.png",
    "art/decals/decal_footprints.png",
+   "art/decals/decal_hazard.png",
    "art/decals/decal_litter.png",
-   "art/decals/decal_manhole.png"
+   "art/decals/decal_manhole.png",
+   "art/decals/decal_oil_splat.png",
+   "art/decals/decal_scorch.png",
+   "art/decals/decal_spill.png",
+   "art/decals/decal_stain_oil.png",
+   "art/decals/decal_stain_rust.png"
   ],
-  "sha": "1c5e63f6872c54325ae26d83f809fe0bfac2a187",
+  "sha": "c5f66ef8ea94da4d4307685e1256bcd782adeda0",
   "source": "composite:tools/atlas/floor_decals.py"
  },
  "public/assets/atlas/world.json": {
