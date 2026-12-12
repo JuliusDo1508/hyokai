@@ -2145,6 +2145,13 @@
   "sha": "ac436f114cc44459a8438e3f047754a72ccbf4db",
   "source": "elevenlabs-voice"
  },
+ "public/assets/models/auger.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "cobalt drill lobster with a screw drill; vent on the game's shot spawn point; script written by a Claude worker (claude-opus-5-5) from art/concept/foe_lineup_c_v2.png; joints copied from the original rig",
+  "sha": "4762b133ab6ce949c809607d0c7b11e5834f2f3e",
+  "source": "blender:tools/blender/auger.py"
+ },
  "public/assets/models/bulwark.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
