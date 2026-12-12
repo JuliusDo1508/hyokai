@@ -2569,6 +2569,13 @@
   "sha": "31085bf33319f80f14f845b19120b4c36c8ea26d",
   "source": "blender:tools/blender/spindle.py"
  },
+ "public/assets/models/tako.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "tako, an octopus grappler (foes2); script written by a Claude worker (claude-opus-5-5)",
+  "sha": "399c446b5147aa55f76ad70509895821a29a49c5",
+  "source": "blender:tools/blender/tako.py"
+ },
  "public/assets/models/tick.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",

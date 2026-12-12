@@ -221,6 +221,90 @@ test('foes2: kani, mimic, moray, tako, siren', async (t) => {
       for (const f of n) assert.ok(f.mate && f.mate.mate === f);
       void plan;
     });
+    const IN = { mx: 0, my: 0, dyaw: 0, dpitch: 0, fire: false, dash: false, reload: false, weapon: null, cycle: 0, assist: 0, autoFire: false };
+    // a tako d metres from the diver with a clear line between them (rooms have pillars)
+    const takoNear = (g, room, p, d = 6) => {
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2;
+        const x = p.x + Math.cos(a) * d;
+        const z = p.z + Math.sin(a) * d;
+        if (!g.level.free(x, z, 0.6)) continue;
+        let ok = true;
+        for (let s = 0.5; s < d; s += 0.25) if (!g.level.free(p.x + Math.cos(a) * s, p.z + Math.sin(a) * s, 0.3)) ok = false;
+        if (ok && g.level.los(x, 1, z, p.x, 1, p.z)) return put(g, 'tako', x, z, room);
+      }
+      throw new Error('no clear spot');
+    };
+    const lashAt = (g, f, p) => {
+      g.inView = () => true; // no camera headless
+      f.cd = 0;
+      run(g, 3, () => f.state === 'attack' && f.pattern === 'lash');
+      assert.equal(f.pattern, 'lash');
+    };
+    await t.test('tako: the lash grabs a diver standing on the line; pull, light damage, release within 1.5 s with knockback, 3 s immunity', () => {
+      const { g, room, p } = arena(4);
+      const f = takoNear(g, room, p);
+      lashAt(g, f, p);
+      const hp = p.hp;
+      run(g, 1.5, () => p.grabT > 0);
+      assert.ok(p.grabT > 0, 'grabbed');
+      assert.equal(f.pattern, 'hold');
+      const d0 = Math.hypot(p.x - f.x, p.z - f.z);
+      let maxT = 0;
+      run(g, 2, () => { maxT = Math.max(maxT, p.grabT); return p.grabT === 0; });
+      assert.equal(p.grabT, 0, 'released');
+      assert.ok(maxT <= 1.5 + 1 / 60 + 1e-9, `held ${maxT}`);
+      assert.ok(p.hp < hp && hp - p.hp < 40, `took ${hp - p.hp}`);
+      assert.ok(p.grabCd > 2.9);
+      const d1 = Math.hypot(p.x - f.x, p.z - f.z);
+      run(g, 0.2);
+      const d2 = Math.hypot(p.x - f.x, p.z - f.z);
+      assert.ok(d2 > d1 + 0.5, `knocked back: ${d0.toFixed(2)} -> ${d1.toFixed(2)} -> ${d2.toFixed(2)}`);
+      // no grab again while immune
+      f.cd = 0;
+      for (let i = 0; i < 2.5 * 60; i++) { g.update(1 / 60, IN); assert.equal(p.grabT, 0); }
+    });
+
+    await t.test('tako: rolling through the telegraph dodges; a grabbed diver cannot fire, rolls free after 0.5 s', () => {
+      const { g, room, p } = arena(4);
+      const f = takoNear(g, room, p);
+      lashAt(g, f, p);
+      // roll just before the tentacle shoots out
+      run(g, 1, () => f.t >= 0.6);
+      g.update(1 / 60, { ...IN, dash: true, mx: 0, my: 1 });
+      run(g, 0.5);
+      assert.equal(p.grabT, 0, 'the roll dodged it');
+      // now stand still and get caught
+      run(g, 1.5);
+      lashAt(g, f, p);
+      run(g, 1.5, () => p.grabT > 0);
+      assert.ok(p.grabT > 0);
+      const shots = g.bullets.list.length;
+      for (let i = 0; i < 12; i++) g.update(1 / 60, { ...IN, fire: true, autoFire: true });
+      assert.equal(g.bullets.list.filter((b) => b.mine).length, shots === 0 ? 0 : g.bullets.list.filter((b) => b.mine).length);
+      assert.ok(!g.bullets.list.some((b) => b.mine), 'no shots while held');
+      g.update(1 / 60, { ...IN, dash: true });
+      assert.ok(p.grabT > 0, 'locked for the first 0.5 s');
+      run(g, 0.5);
+      g.update(1 / 60, { ...IN, dash: true, mx: 1 });
+      assert.equal(p.grabT, 0, 'rolled free');
+      assert.ok(p.grabCd > 2.9);
+    });
+
+    await t.test('tako: shooting it hard enough frees the diver (co-op rescue)', () => {
+      const { g, room, p } = arena(4);
+      const f = takoNear(g, room, p);
+      lashAt(g, f, p);
+      run(g, 1.5, () => p.grabT > 0);
+      assert.ok(p.grabT > 0);
+      f.damage(g, f.maxHp * 0.15, 1, 0);
+      g.update(1 / 60, IN);
+      assert.ok(p.grabT > 0, 'a little damage is not enough');
+      f.damage(g, f.maxHp * 0.2, 1, 0);
+      g.update(1 / 60, IN);
+      assert.equal(p.grabT, 0, 'freed');
+      assert.ok(f.stunT > 0);
+    });
   } finally {
     await vite.close();
   }
