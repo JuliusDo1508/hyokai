@@ -604,6 +604,102 @@
   "sha": "3891bbf2d231a1941a33cc41393f34c94bd0518f",
   "source": "codex-image"
  },
+ "art/signs/sign_banner_a.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create one isolated game asset: A centered tall vertical red cloth shrine banner, proportions 1:2.5 on a transparent 2:3 canvas, hanging straight from a simple horizontal wooden pole. Red fabric with a clean empty center, narrow white border band, frost dusting the lower hem and lightly frayed cloth. Match the warm vermilion shrine accent against cold blue icy servers-zone surroundings, in 1990s Japanese anime background painting as attached HYOKAI concept. Front view, flat even light, no perspective or cast shadow. Absolutely no text, letters, glyphs, numbers, kanji, kana, logos, icons, or symbols. True transparent background.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "c1c2c1d1a2cc5099d061f0c7efee808aa226aec2",
+  "source": "codex-image"
+ },
+ "art/signs/sign_banner_b.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create one isolated game asset: A centered tall vertical white cloth shrine banner, proportions 1:2.4 on a transparent 2:3 canvas, hanging straight from a simple wooden pole. White fabric center completely empty, red edging along both sides, light frost on cloth and pole, softly aged and slightly weathered. Cool blue-green icy facility palette with a restrained red shrine accent, 1990s Japanese anime background painting matching attached HYOKAI servers-zone concept. Straight-on front view, even flat lighting, no perspective or cast shadow. Absolutely no text, letters, glyphs, numbers, kanji, kana, logos, symbols, or ornament marks. True transparent background.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "c30faec046522778f7ad7d22f500cc88b337ee5e",
+  "source": "codex-image"
+ },
+ "art/signs/sign_hazard.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create one isolated game asset: A centered long hazard board, proportions 4:1 on a transparent 3:1 canvas, straight-on flat front view. Yellow-and-black diagonal stripes fill exactly the left and right quarters; the middle half is a plain empty yellow panel reserved for later lettering. Aged metal edges, frost and small rust stains, cold industrial materials matching both attached HYOKAI transit and core zone concepts, 1990s Japanese anime background-painting style. Even flat lighting, no perspective or shadow. Absolutely no text, letters, glyphs, numbers, kanji, kana, logos, symbols or marks beyond the specified hazard stripes. True transparent background.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "93d5863e4466caac5e1826c11cf9b87423afcfe0",
+  "source": "codex-image"
+ },
+ "art/signs/sign_hydro_grow.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create one isolated game asset: A centered wide green-painted riveted metal wall sign panel, proportions 1.6:1 on transparent 3:2 canvas, straight-on flat front view. Illustrate a few simple dark green kelp fronds growing only along the bottom third; leave the entire top third clean and empty for later lettering. Rivets around the edges, worn green enamel, frost and rust spots, subtle amber and aquatic teal rim accents; match attached HYOKAI hydroponics-zone concept in 1990s Japanese anime background painting. Even light, no perspective or shadow. No text, letters, glyphs, numbers, kanji, kana, logos, icons, or symbols. True transparent background.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "896645a12eb62bc6dc8b12f7857204f15f1a2d13",
+  "source": "codex-image"
+ },
+ "art/signs/sign_hydro_tank.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create one isolated game asset: A centered wide brass-framed gauge panel, proportions 1.5:1 on transparent 3:2 canvas, straight-on orthographic front view. The right third contains one round pressure gauge with a single needle and simple tick marks only, no numerals; the left area is a broad empty dark plate reserved for lettering. Aged brass, dark green industrial backing, frost, restrained warm amber and aquatic teal glow matching attached HYOKAI hydro zone concept, 1990s Japanese anime background painting. Flat even lighting, no perspective or shadow. No text, letters, glyphs, numbers, kanji, kana, logos, symbols or extra indicators. True transparent background.",
+  "refs": [
+   "art/concept/zone_hydro_v1.png"
+  ],
+  "sha": "c54d69c3b4e0125a7d2490d01ead3c8c53a24d64",
+  "source": "codex-image"
+ },
+ "art/signs/sign_lab_bio.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create one isolated game asset: A centered tall laminated laboratory warning poster, proportions 1:1.3 on a transparent 2:3 canvas, straight-on flat front view. Yellow-and-black diagonal striped border, pale blank band across the top fifth, and one simple outlined warning triangle shape in the lower half with nothing inside it. Icy hospital white and pale blue palette, worn laminate with frost and small rusted clips, 1990s Japanese anime background painting matching attached HYOKAI labs-zone concept. Even light, no perspective or shadow. Absolutely no text, glyphs, letters, numbers, kanji, kana, logos, icons or symbols other than the specified empty triangle and border stripes. True transparent background.",
+  "refs": [
+   "art/concept/zone_labs_v1.png"
+  ],
+  "sha": "48ccc9a22b5dda1db6aaa2b423c30caccdf3e2c2",
+  "source": "codex-image"
+ },
+ "art/signs/sign_lab_clean.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create one isolated game asset: A centered horizontal white enamel laboratory area sign, proportions 2.2:1 on a transparent 3:2 canvas, straight-on flat front view. Simple clean empty white centre with a green stripe along the top edge and another along the bottom edge. White medical enamel, small rust flecks, fine frost on outer rim, cool clinical blue-white palette matching attached HYOKAI labs-zone concept, 1990s Japanese anime background painting. Flat even illumination, no perspective or shadow. Absolutely no text, glyphs, letters, numbers, kanji, kana, logos, symbols or extra marks. True transparent background.",
+  "refs": [
+   "art/concept/zone_labs_v1.png"
+  ],
+  "sha": "fb4091848da7e9b42d0ff3cf99f707a406f85400",
+  "source": "codex-image"
+ },
+ "art/signs/sign_lab_screen.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create one isolated game asset: A centered horizontal medical monitor, screen proportions 1.25:1 on transparent 3:2 canvas, straight-on front view. White aged bezel with frost; screen shows one simple heartbeat line and several frost-blue bar graphs only. Reserve a completely empty dark band across the top fifth of the display. Cool white and cyan palette, little rust at fasteners, 1990s Japanese anime background painting matching attached HYOKAI labs-zone concept. Even flat light, no perspective or shadow. No text, letters, glyphs, numbers, kanji, kana, logos, symbols or character-like marks. True transparent background.",
+  "refs": [
+   "art/concept/zone_labs_v1.png"
+  ],
+  "sha": "5c3a9dd3514bcd6ba4149189d26e73c4558268c4",
+  "source": "codex-image"
+ },
  "art/signs/sign_neon_game.png": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
@@ -700,6 +796,102 @@
   "sha": "97b39593ef262d1ef83898995dc2b193eb816256",
   "source": "codex-image"
  },
+ "art/signs/sign_screen_code.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create one isolated game asset: A centered horizontal wall monitor, screen proportions 1.4:1 on a transparent 3:2 canvas, straight-on orthographic front view. Frosted industrial bezel with chipped paint, cold blue glowing screen displaying abstract scrolling data bars and rectangular blocks only, no writing; leave a clear empty dark band across the top quarter. Blue teal server-room palette, frost on bezel, aged 1990s Japanese anime background painting matching attached HYOKAI servers-zone concept. Even flat light, no perspective or shadow. No text, glyphs, letters, numbers, kanji, kana, logos, symbols, or character-like marks. True transparent background.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "0b9bf615ad871a4ea97945fddbddacf12bbaac77",
+  "source": "codex-image"
+ },
+ "art/signs/sign_screen_core.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create one isolated game asset: A centered heavy industrial monitor, screen proportions 1.45:1 on transparent 3:2 canvas, straight-on orthographic front view. Soot-stained thick metal bezel with frost along edges. The screen shows a single orange temperature graph rising into a red zone, using only a plain line, grid and color fields; reserve a completely empty dark band across the top fifth. Match the orange furnace glow against cold blue-black core-zone palette from attached HYOKAI concept, 1990s Japanese anime background painting. Flat even light, no perspective or shadow. Absolutely no text, labels, numbers, letters, kanji, kana, logos, symbols or extra markings. True transparent background.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "1f3f5a7c7bca69fa52751202fd520f596e075a93",
+  "source": "codex-image"
+ },
+ "art/signs/sign_screen_map.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create one isolated game asset: A centered horizontal wall monitor, screen proportions 1.45:1 on transparent 3:2 canvas, straight-on front view. Frosted industrial bezel and softly glowing cold-blue schematic floor plan on the screen made exclusively of simple lines and rectangles; leave the top-left corner area completely empty. Aged icy server equipment, cold blue teal palette, 1990s Japanese anime background painting matching attached HYOKAI servers concept. Flat even lighting, no perspective or shadow. No text, glyphs, letters, numbers, kanji, kana, logos, icons, symbols, or other markings. True transparent background.",
+  "refs": [
+   "art/concept/zone_servers_v1.png"
+  ],
+  "sha": "be95f334ab4a68957b3bc4765334cb0dc9c66e5d",
+  "source": "codex-image"
+ },
+ "art/signs/sign_stencil.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create one isolated game asset: A centered rectangular patch of weathered dark steel wall plate with rivets, paint drips and frost, proportions 1.8:1 on a transparent 3:2 canvas. Straight-on flat front view. Its centre is broad, bare, clean empty metal reserved for later stencilled lettering; keep all drips and rivets away from the centre. Match the cold blue transit ice and soot-dark core steel of the two attached HYOKAI zone concepts, in 1990s Japanese anime background-painting style. Even flat lighting, no perspective or cast shadow. Absolutely no text, glyphs, letters, numbers, kanji, kana, logos, icons, symbols or stencil marks. True transparent background.",
+  "refs": [
+   "art/concept/zone_core_v1.png"
+  ],
+  "sha": "ae55d50514260664d8000789bf8fdba56268afc8",
+  "source": "codex-image"
+ },
+ "art/signs/sign_transit_exit.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create one isolated game asset: A centered horizontal yellow backlit station exit sign box, sign proportions 2.5:1 on a 3:2 canvas, isolated with transparent margins, straight-on flat orthographic front view. Dark aged metal frame, softly glowing warm yellow face, a single simple solid black arrow shape pointing left at the far left end; all remaining yellow face is empty. Fine rust, frost crystals at frame edges, transit-zone cold blue-gray ambient palette with warm yellow lamp, 1990s Japanese anime background-painting style matching attached HYOKAI submerged polar city concept. Even light, no perspective, no shadows. No text, letters, numbers, kanji, kana, logos, symbols, or marks except the specified arrow. True transparent background.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "1b441d5a8994727da4cc2b10ced1c038a0fd4513",
+  "source": "codex-image"
+ },
+ "art/signs/sign_transit_map.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create one isolated game asset: Centered framed horizontal transit route map panel, proportions 1.55:1 on 3:2 transparent canvas, straight-on flat front view. Show only a tidy colored schematic of a few winding route lines with round station dots; reserve an entirely empty pale band across the top fifth. Frosted glass, thin dark frame, aged transit hardware, cold blue-gray palette and 1990s Japanese anime background-painting style matching attached HYOKAI transit zone. Even lighting, no perspective, no shadow. No labels, text, glyphs, letters, numbers, kanji, kana, logos, icons, symbols, or marks beyond the requested abstract lines and round dots. Transparent background.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "16766c8145290528b9bef7bbc94749bb532fbd0c",
+  "source": "codex-image"
+ },
+ "art/signs/sign_transit_name.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "A centered long horizontal white enamel station name board, 5:1 board on 3:2 transparent canvas, straight-on flat front view. Empty white center, navy stripe bottom, rusty mounting rails top and bottom, light frost. Cold blue-gray 1990s Japanese anime painted background style matching this polar research transit concept, flat lighting and no perspective. Absolutely no text or letters or symbols. Transparent background.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "22c84d6635a86a68c74a34bf89e55e940a914763",
+  "source": "codex-image"
+ },
+ "art/signs/sign_transit_platform.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Create one isolated game asset: Centered hanging horizontal platform sign, proportions 1.6:1 on 3:2 transparent canvas. Straight-on flat front view, dark navy enamel panel with thin white border and a clean empty navy face, yellow stripe along bottom, two short hanging chains above. Frost, slight rust and chipped enamel; match cold transit zone blues and 1990s Japanese anime background painting in attached HYOKAI concept. Even flat lighting, no perspective or shadow. Absolutely no text, glyphs, letters, numbers, kanji, kana, logos, icons, symbols, or markings. Transparent background.",
+  "refs": [
+   "art/concept/zone_transit_v1.png"
+  ],
+  "sha": "ae9093db7574ccfd4dec077bbc0c7fdc401d9bd9",
+  "source": "codex-image"
+ },
  "public/apple-touch-icon.png": {
   "created": "2026-12-11",
   "notes": "HYŌKAI emblem drawn in code",
@@ -707,12 +899,12 @@
   "source": "procedural:tools/ui/favicons.py"
  },
  "public/assets/atlas/decals.json": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "sha": "d5acda5c10c50777749b4da8b9282ef66b87ef85",
   "source": "tools/atlas/signs.py"
  },
  "public/assets/atlas/decals_0.webp": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "notes": "lettering set in code from tools/atlas/sign_text.json (M PLUS Rounded 1c, Dela Gothic One, OFL); backboards by Codex GPT Image; other-zone keys are stand-in plates",
   "refs": [
    "art/signs/sign_neon_ramen.png",
@@ -722,13 +914,29 @@
    "art/signs/sign_neon_game.png",
    "art/signs/sign_screen_ad.png",
    "art/signs/sign_poster_a.png",
-   "art/signs/sign_poster_b.png"
+   "art/signs/sign_poster_b.png",
+   "art/signs/sign_transit_name.png",
+   "art/signs/sign_transit_exit.png",
+   "art/signs/sign_transit_map.png",
+   "art/signs/sign_transit_platform.png",
+   "art/signs/sign_screen_code.png",
+   "art/signs/sign_screen_map.png",
+   "art/signs/sign_banner_a.png",
+   "art/signs/sign_banner_b.png",
+   "art/signs/sign_hydro_grow.png",
+   "art/signs/sign_hydro_tank.png",
+   "art/signs/sign_lab_bio.png",
+   "art/signs/sign_lab_clean.png",
+   "art/signs/sign_lab_screen.png",
+   "art/signs/sign_screen_core.png",
+   "art/signs/sign_stencil.png",
+   "art/signs/sign_hazard.png"
   ],
-  "sha": "bd44b3a05d58b4a753abf927287e7b6dcbc6c37e",
+  "sha": "dd69dc0cf3ac090bc45635c89d88376cf5bd9f0c",
   "source": "composite:tools/atlas/signs.py"
  },
  "public/assets/atlas/decals_0@half.webp": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "notes": "lettering set in code from tools/atlas/sign_text.json (M PLUS Rounded 1c, Dela Gothic One, OFL); backboards by Codex GPT Image; other-zone keys are stand-in plates",
   "refs": [
    "art/signs/sign_neon_ramen.png",
@@ -738,9 +946,25 @@
    "art/signs/sign_neon_game.png",
    "art/signs/sign_screen_ad.png",
    "art/signs/sign_poster_a.png",
-   "art/signs/sign_poster_b.png"
+   "art/signs/sign_poster_b.png",
+   "art/signs/sign_transit_name.png",
+   "art/signs/sign_transit_exit.png",
+   "art/signs/sign_transit_map.png",
+   "art/signs/sign_transit_platform.png",
+   "art/signs/sign_screen_code.png",
+   "art/signs/sign_screen_map.png",
+   "art/signs/sign_banner_a.png",
+   "art/signs/sign_banner_b.png",
+   "art/signs/sign_hydro_grow.png",
+   "art/signs/sign_hydro_tank.png",
+   "art/signs/sign_lab_bio.png",
+   "art/signs/sign_lab_clean.png",
+   "art/signs/sign_lab_screen.png",
+   "art/signs/sign_screen_core.png",
+   "art/signs/sign_stencil.png",
+   "art/signs/sign_hazard.png"
   ],
-  "sha": "d4d5133650a4cdcc996df255e8e6e0bdd3bbeacf",
+  "sha": "829840b34262b50a87207c3d6600c5d18e9496f3",
   "source": "composite:tools/atlas/signs.py"
  },
  "public/assets/atlas/faces.json": {
