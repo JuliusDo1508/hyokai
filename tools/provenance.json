@@ -2224,6 +2224,32 @@
   "sha": "7fc0d216b5d11c350aa5a32fb5ade8779285efc1",
   "source": "codex-image"
  },
+ "public/assets/props/06.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 rack, tiled 'none'",
+  "prompt": "Use case: stylized-concept\nAsset type: square raw game prop texture, later floor of HYOKAI, a sunken half-frozen Japanese research city beneath polar ice\nInput images: Image 1 (zone_servers_v1.png) is the color and material reference for the server zone; Image 2 (00.webp) is the finished fish-crate prop texture reference for painterly style, value range, and chunky detail.\nPrimary request: Paint the front face of a tall server rack, filling the entire square edge to edge.\nStyle/medium: 1990s Japanese anime background-painting style, hand-painted game texture matching the supplied fish crate: medium-dark values, chunky readable brush detail, restrained muted colors.\nComposition/framing: flat, straight-on front view, face fills the whole square, no surroundings, no border, no perspective.\nMaterials/textures: rows of dark drive bays and vent grilles; tiny green and muted blue status LED specks; cable bundles running along both sides; crusty frost and ice gathered at the bottom. Steel is worn and cold.\nLighting/mood: perfectly even shadowless lighting; no highlights or reflections.\nColor palette: dark blue-grey and charcoal steel, muted green and small subdued blue LEDs, pale grey-white frost; never bright teal or cyan.\nConstraints: texture face edge-to-edge; no background, drop shadow, text, letters, numbers, kanji, logos, or symbols of any kind.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "0b70c038b7df113e36d32f259a34d0395395e09f",
+  "source": "codex-image"
+ },
+ "public/assets/props/06@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 rack, tiled 'none'",
+  "prompt": "Use case: stylized-concept\nAsset type: square raw game prop texture, later floor of HYOKAI, a sunken half-frozen Japanese research city beneath polar ice\nInput images: Image 1 (zone_servers_v1.png) is the color and material reference for the server zone; Image 2 (00.webp) is the finished fish-crate prop texture reference for painterly style, value range, and chunky detail.\nPrimary request: Paint the front face of a tall server rack, filling the entire square edge to edge.\nStyle/medium: 1990s Japanese anime background-painting style, hand-painted game texture matching the supplied fish crate: medium-dark values, chunky readable brush detail, restrained muted colors.\nComposition/framing: flat, straight-on front view, face fills the whole square, no surroundings, no border, no perspective.\nMaterials/textures: rows of dark drive bays and vent grilles; tiny green and muted blue status LED specks; cable bundles running along both sides; crusty frost and ice gathered at the bottom. Steel is worn and cold.\nLighting/mood: perfectly even shadowless lighting; no highlights or reflections.\nColor palette: dark blue-grey and charcoal steel, muted green and small subdued blue LEDs, pale grey-white frost; never bright teal or cyan.\nConstraints: texture face edge-to-edge; no background, drop shadow, text, letters, numbers, kanji, logos, or symbols of any kind.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "330f909c4a3cf79a6ef6fe00d9b75069b99dacf2",
+  "source": "codex-image"
+ },
  "public/assets/props/07.webp": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
@@ -2250,6 +2276,136 @@
   "sha": "35dfee13fe3241f4770a28c38a8fe6a090751901",
   "source": "codex-image"
  },
+ "public/assets/props/08.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 ticket, tiled 'none'",
+  "prompt": "Use case: stylized-concept\nAsset type: square raw game prop texture, later floor of HYOKAI, a sunken half-frozen Japanese research city beneath polar ice\nInput images: Image 1 (zone_transit_v1.png) is the transit-zone color and material reference; Image 2 (00.webp) is the finished fish-crate prop texture reference for painterly style, value range, and chunky detail.\nPrimary request: Paint the front face of a station ticket-gate machine, filling the entire square edge to edge.\nStyle/medium: 1990s Japanese anime background-painting style, hand-painted game texture matching the fish crate; medium-dark values, chunky readable detail.\nComposition/framing: flat, straight-on front view, close crop, machine face fills the square, no surroundings or perspective.\nMaterials/textures: aged off-white enamel casing; a dark card-reader panel near the top; a small blank dark screen; a simple coin-slot shape; scuffs and gathered frost at the bottom.\nLighting/mood: perfectly even shadowless lighting; no highlights or reflections.\nColor palette: muted off-white, cold grey, dark charcoal, restrained blue-grey shadows; never bright teal or cyan.\nConstraints: no background, border, drop shadow, perspective, text, letters, numbers, kanji, logos, or symbols of any kind; use only plain shapes and color blocks.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "f2ec9fcc8f59273853f96bfd67f345bd0a14e821",
+  "source": "codex-image"
+ },
+ "public/assets/props/08@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 ticket, tiled 'none'",
+  "prompt": "Use case: stylized-concept\nAsset type: square raw game prop texture, later floor of HYOKAI, a sunken half-frozen Japanese research city beneath polar ice\nInput images: Image 1 (zone_transit_v1.png) is the transit-zone color and material reference; Image 2 (00.webp) is the finished fish-crate prop texture reference for painterly style, value range, and chunky detail.\nPrimary request: Paint the front face of a station ticket-gate machine, filling the entire square edge to edge.\nStyle/medium: 1990s Japanese anime background-painting style, hand-painted game texture matching the fish crate; medium-dark values, chunky readable detail.\nComposition/framing: flat, straight-on front view, close crop, machine face fills the square, no surroundings or perspective.\nMaterials/textures: aged off-white enamel casing; a dark card-reader panel near the top; a small blank dark screen; a simple coin-slot shape; scuffs and gathered frost at the bottom.\nLighting/mood: perfectly even shadowless lighting; no highlights or reflections.\nColor palette: muted off-white, cold grey, dark charcoal, restrained blue-grey shadows; never bright teal or cyan.\nConstraints: no background, border, drop shadow, perspective, text, letters, numbers, kanji, logos, or symbols of any kind; use only plain shapes and color blocks.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "e279aae07b02c36b93a588050e8452d5172fcec2",
+  "source": "codex-image"
+ },
+ "public/assets/props/09.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 barrier, tiled 'none'",
+  "prompt": "Use case: stylized-concept\nAsset type: square raw game prop texture, later floor of HYOKAI, a sunken half-frozen Japanese research city beneath polar ice\nInput images: Image 1 (zone_transit_v1.png) is the transit-zone color and material reference; Image 2 (00.webp) is the finished fish-crate prop texture reference for painterly style, value range, and chunky detail.\nPrimary request: Paint the face of a concrete jersey road barrier, filling the entire square.\nStyle/medium: 1990s Japanese anime background-painting style, hand-painted game texture matching the fish crate; medium-dark values, chunky readable detail.\nComposition/framing: flat, straight-on face, cropped edge to edge, no perspective or surroundings. The bottom fifth is a vertical band of plain grey concrete base. The upper four fifths are the sloped barrier face.\nMaterials/textures: two broad diagonal yellow-and-black hazard stripes cross the sloped upper face; chipped worn paint and patches of frost. Keep the bottom-left corner area (left 30% and lower half) reading as plain concrete with only a little paint.\nLighting/mood: perfectly even shadowless lighting; no highlights or reflections.\nColor palette: muted concrete grey, aged mustard yellow, charcoal black, pale frost; never bright teal or cyan.\nConstraints: no background, border, drop shadow, perspective, text, letters, numbers, kanji, logos, or symbols of any kind.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "d58084854d0a85eee5e3ceac6771caaddd86212b",
+  "source": "codex-image"
+ },
+ "public/assets/props/09@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 barrier, tiled 'none'",
+  "prompt": "Use case: stylized-concept\nAsset type: square raw game prop texture, later floor of HYOKAI, a sunken half-frozen Japanese research city beneath polar ice\nInput images: Image 1 (zone_transit_v1.png) is the transit-zone color and material reference; Image 2 (00.webp) is the finished fish-crate prop texture reference for painterly style, value range, and chunky detail.\nPrimary request: Paint the face of a concrete jersey road barrier, filling the entire square.\nStyle/medium: 1990s Japanese anime background-painting style, hand-painted game texture matching the fish crate; medium-dark values, chunky readable detail.\nComposition/framing: flat, straight-on face, cropped edge to edge, no perspective or surroundings. The bottom fifth is a vertical band of plain grey concrete base. The upper four fifths are the sloped barrier face.\nMaterials/textures: two broad diagonal yellow-and-black hazard stripes cross the sloped upper face; chipped worn paint and patches of frost. Keep the bottom-left corner area (left 30% and lower half) reading as plain concrete with only a little paint.\nLighting/mood: perfectly even shadowless lighting; no highlights or reflections.\nColor palette: muted concrete grey, aged mustard yellow, charcoal black, pale frost; never bright teal or cyan.\nConstraints: no background, border, drop shadow, perspective, text, letters, numbers, kanji, logos, or symbols of any kind.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "b71234abfb01f4ef9cb1c1769002c04e256d68c2",
+  "source": "codex-image"
+ },
+ "public/assets/props/10.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 plants, tiled 'none'",
+  "prompt": "Use case: stylized-concept\nAsset type: square seamless-looking raw game prop texture for HYOKAI, a sunken half-frozen Japanese research city beneath polar ice\nInput images: Image 1 (zone_hydro_v1.png) is the hydro-zone color and material reference; Image 2 (00.webp) is the finished fish-crate prop texture reference for painterly style, value range, and chunky detail.\nPrimary request: Paint a hydroponic tray densely filled with green kelp and sea-lettuce, seen directly from above, foliage filling the square evenly.\nStyle/medium: 1990s Japanese anime background-painting style, hand-painted game texture matching the fish crate; medium-dark values and chunky, readable foliage shapes.\nComposition/framing: directly top-down flat texture, dense foliage reaches every edge; any horizontal band across the middle must also remain dense foliage; no visible tray rim or background.\nMaterials/textures: layered curling kelp ribbons and broad sea-lettuce leaves, a few tiny restrained water glints between leaves, subtly cold damp surface; seamless-looking distribution.\nLighting/mood: perfectly even shadowless lighting; no highlights or reflections, only a few small muted water glints.\nColor palette: deep forest green, olive, muted leaf green with sparse pale frost hints; never bright teal or cyan.\nConstraints: no text, letters, numbers, kanji, logos, symbols, border, empty area, or drop shadow.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "6198a2e636479f92b7e5e7393bcb8d6df7555e4c",
+  "source": "codex-image"
+ },
+ "public/assets/props/10@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 plants, tiled 'none'",
+  "prompt": "Use case: stylized-concept\nAsset type: square seamless-looking raw game prop texture for HYOKAI, a sunken half-frozen Japanese research city beneath polar ice\nInput images: Image 1 (zone_hydro_v1.png) is the hydro-zone color and material reference; Image 2 (00.webp) is the finished fish-crate prop texture reference for painterly style, value range, and chunky detail.\nPrimary request: Paint a hydroponic tray densely filled with green kelp and sea-lettuce, seen directly from above, foliage filling the square evenly.\nStyle/medium: 1990s Japanese anime background-painting style, hand-painted game texture matching the fish crate; medium-dark values and chunky, readable foliage shapes.\nComposition/framing: directly top-down flat texture, dense foliage reaches every edge; any horizontal band across the middle must also remain dense foliage; no visible tray rim or background.\nMaterials/textures: layered curling kelp ribbons and broad sea-lettuce leaves, a few tiny restrained water glints between leaves, subtly cold damp surface; seamless-looking distribution.\nLighting/mood: perfectly even shadowless lighting; no highlights or reflections, only a few small muted water glints.\nColor palette: deep forest green, olive, muted leaf green with sparse pale frost hints; never bright teal or cyan.\nConstraints: no text, letters, numbers, kanji, logos, symbols, border, empty area, or drop shadow.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "c038b28b6a708b8a9dd7a0ca9a8d5d053fa539db",
+  "source": "codex-image"
+ },
+ "public/assets/props/11.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 cabinet, tiled 'none'",
+  "prompt": "Use case: stylized-concept\nAsset type: square raw game prop texture, later floor of HYOKAI, a sunken half-frozen Japanese research city beneath polar ice\nInput images: Image 1 (zone_labs_v1.png) is the lab-zone color and material reference; Image 2 (00.webp) is the finished fish-crate prop texture reference for painterly style, value range, and chunky detail.\nPrimary request: Paint the front of a tall laboratory specimen cabinet, filling the entire square edge to edge.\nStyle/medium: 1990s Japanese anime background-painting style, hand-painted game texture matching the fish crate; medium-dark values with chunky readable brush detail.\nComposition/framing: flat, straight-on front view, cabinet fills frame, no surroundings or perspective.\nMaterials/textures: worn white enamel frame around two tall frosted-glass doors; behind the frosted glass, faint soft blurred horizontal shelves with vague jar silhouettes, no labels; one simple steel handle; frost gathered along the bottom.\nLighting/mood: perfectly even shadowless lighting, no highlights or reflections.\nColor palette: subdued cold white enamel, slate blue-grey glass shadows, soft grey jars and frost; never bright teal or cyan.\nConstraints: no background, border, drop shadow, perspective, text, letters, numbers, kanji, logos, or symbols of any kind.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "d2abb98fea0a8be332ee494ab11f7dd8d0520a72",
+  "source": "codex-image"
+ },
+ "public/assets/props/11@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 cabinet, tiled 'none'",
+  "prompt": "Use case: stylized-concept\nAsset type: square raw game prop texture, later floor of HYOKAI, a sunken half-frozen Japanese research city beneath polar ice\nInput images: Image 1 (zone_labs_v1.png) is the lab-zone color and material reference; Image 2 (00.webp) is the finished fish-crate prop texture reference for painterly style, value range, and chunky detail.\nPrimary request: Paint the front of a tall laboratory specimen cabinet, filling the entire square edge to edge.\nStyle/medium: 1990s Japanese anime background-painting style, hand-painted game texture matching the fish crate; medium-dark values with chunky readable brush detail.\nComposition/framing: flat, straight-on front view, cabinet fills frame, no surroundings or perspective.\nMaterials/textures: worn white enamel frame around two tall frosted-glass doors; behind the frosted glass, faint soft blurred horizontal shelves with vague jar silhouettes, no labels; one simple steel handle; frost gathered along the bottom.\nLighting/mood: perfectly even shadowless lighting, no highlights or reflections.\nColor palette: subdued cold white enamel, slate blue-grey glass shadows, soft grey jars and frost; never bright teal or cyan.\nConstraints: no background, border, drop shadow, perspective, text, letters, numbers, kanji, logos, or symbols of any kind.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "66709b7be4d367c087e0eaa2754cb85107ddc2b1",
+  "source": "codex-image"
+ },
+ "public/assets/props/12.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 electric, tiled 'none'",
+  "prompt": "Use case: stylized-concept\nAsset type: square raw game prop texture for HYOKAI, a sunken half-frozen Japanese research city beneath polar ice; this industrial panel must fit all zones\nInput images: Image 1 (zone_core_v1.png) is a general city industrial color and material reference for an all-zones prop; Image 2 (00.webp) is the finished fish-crate prop texture reference for painterly style, value range, and chunky detail.\nPrimary request: Paint the front face of an industrial electrical panel, filling the entire square edge to edge.\nStyle/medium: 1990s Japanese anime background-painting style, hand-painted game texture matching the fish crate; medium-dark values and chunky readable detail.\nComposition/framing: flat, straight-on close front view, panel door fills the square, no surroundings or perspective.\nMaterials/textures: grey-green painted steel door with worn paint, a recessed simple handle, vent grille at the bottom, a small dark inspection window, and a yellow-and-black warning stripe band with plain stripes only; scratches and frost.\nLighting/mood: perfectly even shadowless lighting; no highlights or reflections.\nColor palette: muted grey-green and charcoal steel, aged yellow and black stripes, pale grey frost; never bright teal or cyan.\nConstraints: no background, border, drop shadow, perspective, text, letters, numbers, kanji, logos, warning symbols, or symbols of any kind.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "40af9233c339e2fb383395d2ba6a4270a50e1fb4",
+  "source": "codex-image"
+ },
+ "public/assets/props/12@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 electric, tiled 'none'",
+  "prompt": "Use case: stylized-concept\nAsset type: square raw game prop texture for HYOKAI, a sunken half-frozen Japanese research city beneath polar ice; this industrial panel must fit all zones\nInput images: Image 1 (zone_core_v1.png) is a general city industrial color and material reference for an all-zones prop; Image 2 (00.webp) is the finished fish-crate prop texture reference for painterly style, value range, and chunky detail.\nPrimary request: Paint the front face of an industrial electrical panel, filling the entire square edge to edge.\nStyle/medium: 1990s Japanese anime background-painting style, hand-painted game texture matching the fish crate; medium-dark values and chunky readable detail.\nComposition/framing: flat, straight-on close front view, panel door fills the square, no surroundings or perspective.\nMaterials/textures: grey-green painted steel door with worn paint, a recessed simple handle, vent grille at the bottom, a small dark inspection window, and a yellow-and-black warning stripe band with plain stripes only; scratches and frost.\nLighting/mood: perfectly even shadowless lighting; no highlights or reflections.\nColor palette: muted grey-green and charcoal steel, aged yellow and black stripes, pale grey frost; never bright teal or cyan.\nConstraints: no background, border, drop shadow, perspective, text, letters, numbers, kanji, logos, warning symbols, or symbols of any kind.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "879e9c2dffd0568a8d23181f4e7e6f40f5da625c",
+  "source": "codex-image"
+ },
  "public/assets/props/13.webp": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
@@ -2274,6 +2430,58 @@
    "public/assets/tex/market/07.webp"
   ],
   "sha": "f5bd6c986a69a587352dcb5f44f8ab3f7feb482c",
+  "source": "codex-image"
+ },
+ "public/assets/props/14.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 14 pipe, tiled 'xy'",
+  "prompt": "Use case: stylized-concept\nAsset type: square seamless raw game prop texture for HYOKAI, a sunken half-frozen Japanese research city beneath polar ice; this pipe must fit all zones\nInput images: Image 1 (zone_core_v1.png) is a general city industrial color and material reference for an all-zones prop; Image 2 (00.webp) is the finished fish-crate prop texture reference for painterly style, value range, and chunky detail.\nPrimary request: Paint the surface of a thick insulated pipe as a flat unrolled texture, repeating seamlessly around and along the pipe in every direction.\nStyle/medium: 1990s Japanese anime background-painting style, hand-painted game texture matching the fish crate; medium-dark values and chunky readable detail.\nComposition/framing: a flat square close-up of the pipe surface with no visible background or border; seamless tile in both horizontal and vertical directions, with no distinct edge features.\nMaterials/textures: dark grey-green painted steel, a horizontal weld seam, a pipe clamp band, a few small rust spots, and restrained frost patches; arrange the seam and clamp so their edges tile cleanly on all four sides without breaks.\nLighting/mood: perfectly even shadowless lighting; no highlights or reflections.\nColor palette: dark muted grey-green, charcoal seams, small dull rust-brown marks, pale grey frost; never bright teal or cyan.\nConstraints: no background, perspective, drop shadow, text, letters, numbers, kanji, logos, symbols, or strong directional gradient.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "7dd98d141db5cde1e5a45b504a6319555cdaa2e3",
+  "source": "codex-image"
+ },
+ "public/assets/props/14@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 14 pipe, tiled 'xy'",
+  "prompt": "Use case: stylized-concept\nAsset type: square seamless raw game prop texture for HYOKAI, a sunken half-frozen Japanese research city beneath polar ice; this pipe must fit all zones\nInput images: Image 1 (zone_core_v1.png) is a general city industrial color and material reference for an all-zones prop; Image 2 (00.webp) is the finished fish-crate prop texture reference for painterly style, value range, and chunky detail.\nPrimary request: Paint the surface of a thick insulated pipe as a flat unrolled texture, repeating seamlessly around and along the pipe in every direction.\nStyle/medium: 1990s Japanese anime background-painting style, hand-painted game texture matching the fish crate; medium-dark values and chunky readable detail.\nComposition/framing: a flat square close-up of the pipe surface with no visible background or border; seamless tile in both horizontal and vertical directions, with no distinct edge features.\nMaterials/textures: dark grey-green painted steel, a horizontal weld seam, a pipe clamp band, a few small rust spots, and restrained frost patches; arrange the seam and clamp so their edges tile cleanly on all four sides without breaks.\nLighting/mood: perfectly even shadowless lighting; no highlights or reflections.\nColor palette: dark muted grey-green, charcoal seams, small dull rust-brown marks, pale grey frost; never bright teal or cyan.\nConstraints: no background, perspective, drop shadow, text, letters, numbers, kanji, logos, symbols, or strong directional gradient.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "2bf1de034d5fdde269262cb72f9b0de45b23829d",
+  "source": "codex-image"
+ },
+ "public/assets/props/15.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 15 seat, tiled 'none'",
+  "prompt": "Use case: stylized-concept\nAsset type: square raw game prop texture for HYOKAI, a sunken half-frozen Japanese research city beneath polar ice\nInput images: Image 1 (zone_transit_v1.png) is the transit-zone color and material reference; Image 2 (00.webp) is the finished fish-crate prop texture reference for painterly style, value range, and chunky detail.\nPrimary request: Paint only the surface material of a moulded plastic seat shell, filling the whole square evenly; the game will cut seat shapes from this texture.\nStyle/medium: 1990s Japanese anime background-painting style, hand-painted game texture matching the fish crate, medium-dark values and fine restrained surface detail.\nComposition/framing: flat uniform material sample edge to edge; no seat outline, no object silhouette, no background, no border, no perspective.\nMaterials/textures: worn faded coral-orange plastic with fine scuffs and a little frost, subtly aged and cold.\nLighting/mood: perfectly even shadowless lighting; no highlights or reflections.\nColor palette: one even subdued faded coral-orange base color with small muted grey-white frost marks; never bright teal or cyan.\nConstraints: no text, letters, numbers, kanji, logos, symbols, shape outlines, drop shadow, or strong color variation.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "5fcd9f9dfc6f30c3e77bff5e5720ac832d2f2ae9",
+  "source": "codex-image"
+ },
+ "public/assets/props/15@half.webp": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge; layer 15 seat, tiled 'none'",
+  "prompt": "Use case: stylized-concept\nAsset type: square raw game prop texture for HYOKAI, a sunken half-frozen Japanese research city beneath polar ice\nInput images: Image 1 (zone_transit_v1.png) is the transit-zone color and material reference; Image 2 (00.webp) is the finished fish-crate prop texture reference for painterly style, value range, and chunky detail.\nPrimary request: Paint only the surface material of a moulded plastic seat shell, filling the whole square evenly; the game will cut seat shapes from this texture.\nStyle/medium: 1990s Japanese anime background-painting style, hand-painted game texture matching the fish crate, medium-dark values and fine restrained surface detail.\nComposition/framing: flat uniform material sample edge to edge; no seat outline, no object silhouette, no background, no border, no perspective.\nMaterials/textures: worn faded coral-orange plastic with fine scuffs and a little frost, subtly aged and cold.\nLighting/mood: perfectly even shadowless lighting; no highlights or reflections.\nColor palette: one even subdued faded coral-orange base color with small muted grey-white frost marks; never bright teal or cyan.\nConstraints: no text, letters, numbers, kanji, logos, symbols, shape outlines, drop shadow, or strong color variation.",
+  "refs": [
+   "art/concept/zone_market_v1.png",
+   "public/assets/tex/market/07.webp"
+  ],
+  "sha": "da1d9e91693a8840a3c3dd04eae573dbfcbb019a",
   "source": "codex-image"
  },
  "public/assets/tex/core/00.webp": {
