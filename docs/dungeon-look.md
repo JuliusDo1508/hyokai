@@ -119,9 +119,21 @@ No new images. The top-down floor is mostly procedural, with the zone texture ad
 - Exposure and vignette spare bright pixels: exposure blends back to 1 for source peaks 0.8…1.6, and
   the vignette loses 65 % of its strength there. Bullets, telegraphs, glows and pickups keep most of
   their strength (a bullet core near 1.3 keeps about 94 %), and all of it above 1.6.
-- Actors (hero, foes, lit sprites) get `uActorK` = 1/expo, capped at 1.25, plus a little more rim
-  (0.3 → about 0.3 + 0.8 × (uActorK − 1)). They keep their old brightness while the world around them
-  is darker, so contrast improves (`fight-*-after.jpg`).
+- Actors (hero, foes, lit sprites) keep their old brightness while the world around them is darker,
+  so contrast improves (`fight-*-after.jpg`). `actorTone()` (`ACTOR_TONE` in `shaders.ts`) does it,
+  with `uActorK` = 1/expo, capped at 1.25:
+  - Actors sample the lightmap without the pool boost (`uLmActor` = 1/pool), because that boost is
+    for the floor.
+  - A soft ceiling scales all three channels together above a peak of 0.75 (the peak tends to 1.05).
+  - The lift is 1/expo where the post pass applies the exposure, and fades to 1 where it spares the
+    pixel (peak 0.8…1.6).
+  - The rim gets a little stronger (0.3 → 0.3 + 0.8 × (uActorK − 1)), and that extra takes the paint's
+    hue.
+
+  Before this, a flat `uActorK` lift multiplied the pool-boosted light, and the post pass spared the
+  same bright pixels the exposure it was meant to cancel. In a lamp pool the kani's red ran far past 1
+  and washed out to pale pink (`docs/screens/next/kani_lamp-*-before.jpg` / `-after.jpg`). With the
+  mood off, nothing changes.
 - The HUD is untouched.
 
 ## Brightness setting (`src/input/input.ts`, `src/ui/screens.ts`, `src/main.ts`, `src/ui/style.css`)
