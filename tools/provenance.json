@@ -255,6 +255,13 @@
   "sha": "82cd936b1003fa6a052aff3c075299a0304b5be3",
   "source": "blender:tools/blender/skitter.py"
  },
+ "public/assets/models/warden.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "hard-hat diver android; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_warden_v1.png; joints copied from the original rig",
+  "sha": "d2587ba75bb152f6ca4da5aad4ef42d49b6d84f3",
+  "source": "blender:tools/blender/warden.py"
+ },
  "public/assets/tex/market/02.webp": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
