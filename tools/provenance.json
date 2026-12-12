@@ -258,6 +258,12 @@
   "sha": "7d6ddffc1ed09184fbb0c70637bb631b8f443500",
   "source": "codex-image"
  },
+ "public/apple-touch-icon.png": {
+  "created": "2026-12-11",
+  "notes": "HYŌKAI emblem drawn in code",
+  "sha": "12b798856b367417ace0c7e173adfd979f2996e2",
+  "source": "procedural:tools/ui/favicons.py"
+ },
  "public/assets/atlas/faces.json": {
   "created": "2026-12-11",
   "sha": "cce7aa669f640c5eff649e04d343d50370cb2d1f",
@@ -290,6 +296,158 @@
   "sha": "3afe0ee69394f1d01108222169eea31cbde19239",
   "source": "procedural:tools/fx/impacts.py"
  },
+ "public/assets/audio/sfx/arc_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 7,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Electric eel attack: a crackling lightning arc chaining between targets, sharp electric zaps with a wet sizzle. Single sound, close up, no music, no voice.",
+  "sha": "f9d3fb4f69f193c0dcfdef69a1ee36da09a08fc9",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/break_glass_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 8,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A vending machine's glass front shatters: glass breaking and cans clattering on the floor. Single sound, close up, no music, no voice.",
+  "sha": "e36987c9d5150526708affb887913bad9f678d73",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/break_metal_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 10,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A metal locker is wrecked: a heavy crash, a dented clang and rattling sheet metal. Single sound, close up, no music, no voice.",
+  "sha": "9073155deabfc84e6166343e789c7766da0ffc8e",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/break_soft_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 6,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A sack bursts: a dull soft thump and a rustling spill. Single sound, close up, no music, no voice.",
+  "sha": "e768d0e653d71cc05dc3740800d1784d5d3ff356",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/break_wood_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 7,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A wooden fish crate is smashed: splintering wood and ice chips scattering. Single sound, close up, no music, no voice.",
+  "sha": "27a9ef0b7289a211d9b1ef649332808930c74fbb",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/breaker_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 10,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Frost scatter-gun blast: a heavy deep pressurised boom with a burst of cracking, shattering ice shards and a cold hiss tail. Single sound, close up, no music, no voice.",
+  "sha": "ad872c0f1cf8645964c12313f30f645edaf13b61",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/clear_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 9,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Area cleared: a calm rising three-note synth chime with a soft pneumatic release. Single sound, close up, no music, no voice.",
+  "sha": "f841bb5a76cf772357a665f1919566f7c8478579",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/door_open_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 9,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A heavy frozen steel bulkhead door slides open: a pneumatic hiss, ice cracking off the seams, a mechanical grind. Single sound, close up, no music, no voice.",
+  "sha": "e3f7960c3042f6a610fc051b4123422f6d4c5627",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/door_shut_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 6,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A heavy steel bulkhead door slams shut: a deep metallic boom and a pressurised hiss as it seals. Single sound, close up, no music, no voice.",
+  "sha": "564a144cf51ff1cb19c2e35e886f260c1b4ed583",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/drone_die_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 13,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A small flying drone is destroyed: its rotor whine drops in pitch, a small pop, debris falls with a splash. Single sound, close up, no music, no voice.",
+  "sha": "f0a63157e5f66ef5202f4fbd9753ed3f40a8f6cb",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/empty_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Dry fire: a gun trigger clicks on an empty chamber, one hollow metallic click, nothing fires. Single sound, close up, no music, no voice.",
+  "sha": "1a1a0947945134aaa021963afe8d9ff61331e23c",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/explode_big_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 21,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A fuel drum explodes inside a frozen station: a big deep boom, shattering ice and metal debris raining down, a rumbling tail. Single sound, close up, no music, no voice.",
+  "sha": "7ad4dcd5125c1a92029e2ae833191fd9fe20c9ce",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/explode_small_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 10,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A small robot explodes: a sharp crunchy blast with metal debris and a hiss of steam. Single sound, close up, no music, no voice.",
+  "sha": "7daa24bd2b88503e1e1a088959562f103aa4a4dd",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/flare_throw_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 8,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A flare is thrown: a whoosh, a pop as it ignites, then a fierce hissing burn. Single sound, close up, no music, no voice.",
+  "sha": "94efaad98822ba4d8b51883fded08444c2ee02b6",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/hit_robot_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A dart round hits an armoured robot: a hard metallic ping with a short electric fizz. Single sound, close up, no music, no voice.",
+  "sha": "ed6a64cbb4a0f4961761054c548b3935a2d06f26",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/hit_robot_2.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A dart round hits an armoured robot: a hard metallic ping with a short electric fizz. Single sound, close up, no music, no voice.",
+  "sha": "c2610c56047f89c45e7b47eb6b59d397775a6d88",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/hit_tick_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Video game hit marker: one tiny, very short, crisp click. Single sound, close up, no music, no voice.",
+  "sha": "8c9baac85015e00bd685ad7227c525c5dad64570",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/hit_wall_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A small dart round hits a frozen concrete wall: a sharp crack with a few ice chips tinkling. Single sound, close up, no music, no voice.",
+  "sha": "edc308e082ab6bb8f40358fd4c69950eed55efd8",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/hit_wall_2.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A small dart round hits a frozen concrete wall: a sharp crack with a few ice chips tinkling. Single sound, close up, no music, no voice.",
+  "sha": "51df880bc1f54b788acd89a1549b86e56fea036b",
+  "source": "elevenlabs-sfx"
+ },
  "public/assets/audio/sfx/hornet_1.mp3": {
   "created": "2026-12-11",
   "credits": 8,
@@ -298,6 +456,414 @@
   "prompt": "Compact harpoon pistol firing once: a sharp pressurised-gas thump with a bright metallic twang, then a short muffled underwater tail. Single shot, close up, no music, no voice.",
   "sha": "138e7568cb7638f3fc20ef3c448de3bb9c01e942",
   "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/hornet_2.mp3": {
+  "created": "2026-12-11",
+  "credits": 8,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Compact harpoon pistol firing once: a sharp pressurised-gas thump with a bright metallic twang, then a short muffled underwater tail. Single sound, close up, no music, no voice.",
+  "sha": "eead2e420e61eff93819b48b8b88a5d8fc23f6db",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/hurt_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A young woman in a diving suit takes a light hit: one short soft grunt with a dull thud. No music. Single sound, close up, no music, no voice.",
+  "sha": "7ce3928b3369b63a01c6ffda59f3ea4c692dc52f",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/hurt_armor_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "An armour plate absorbs a hit: a sharp metallic clang with a brief electric shield fizz. Single sound, close up, no music, no voice.",
+  "sha": "a3500fbbc51f86b7bcd3e395e9f9acdd52e122b9",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/hurt_heavy_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 6,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A young woman takes a heavy hit: one sharp pained gasp with a heavy body-impact thud. No music. Single sound, close up, no music, no voice.",
+  "sha": "8817f353287636271f6659ca96914dd2948b64ac",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/implant_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 12,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A cybernetic implant is installed: a surgical injector hiss, a click into place and a rising electronic power-up tone. Single sound, close up, no music, no voice.",
+  "sha": "5317368f74caa03a8be2526970bfef2e2e7b4567",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/kestrel_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Needle SMG firing a single shot: a fast, tight pneumatic snap with a thin metallic flechette whistle, very short and dry. Single sound, close up, no music, no voice.",
+  "sha": "ad5ae350cd4eec340b53abcce5b4bb89c7712fab",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/kestrel_2.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Needle SMG firing a single shot: a fast, tight pneumatic snap with a thin metallic flechette whistle, very short and dry. Single sound, close up, no music, no voice.",
+  "sha": "f952e6cfdef09b071778b815b9c17023711426eb",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/kill_confirm_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Video game kill confirm: a short crisp two-note digital chime, bright and icy. Single sound, close up, no music, no voice.",
+  "sha": "188dcb6207ab79ad893f432afdc254ca9d0c650a",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/kite_shot_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A small flying drone fires a quick needle: a thin high zip with a faint electronic chirp. Single sound, close up, no music, no voice.",
+  "sha": "74fd0af7ef65c6772810e210cdb72c0a7ba48782",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/lift_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 28,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "An old industrial freight elevator starts descending: a heavy clunk, chains and motor hum, the cabin rattles downward, cold water dripping. Single sound, close up, no music, no voice.",
+  "sha": "af917b5ca8db0a31551fb701cd6831b4c3feee59",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/lockdown_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 12,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Lockdown: a short urgent electronic alarm with heavy bolts locking into place. Single sound, close up, no music, no voice.",
+  "sha": "e85ea5fbba09c2d138ee02bf894bf36537b36ba7",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/od_ready_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 6,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Special power fully charged: one deep resonant sonar ping with a rising shimmer. Single sound, close up, no music, no voice.",
+  "sha": "82d33f078a30a26c5dfa924d86731a49a1e46bd8",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/overdrive_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 23,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Massive special attack unleashed: a deep sonar pulse boom, then a huge wave of crackling electricity and rushing water. Single sound, close up, no music, no voice.",
+  "sha": "f0fee48a71ef14191542e899aded27ff769983f1",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/pick_ammo_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Ammo pickup: darts and magazines rattle into a pouch, a quick metallic clatter. Single sound, close up, no music, no voice.",
+  "sha": "7b2da7de9beeab4cc971f026ca7312d521d032c5",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/pick_armor_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Armour pickup: an armour plate snaps onto a suit with a solid clunk and a short rising electric hum. Single sound, close up, no music, no voice.",
+  "sha": "e95b07ad2a88386db911d79abd00f2d9118eeee8",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/pick_health_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 6,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Health pickup: a soft hiss of a medical injector and a gentle rising two-note chime. Single sound, close up, no music, no voice.",
+  "sha": "6629ef06adefa6e6ff1c07e92ddfffa56c2f7997",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/pick_power_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 6,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Power-up pickup: a quick rising sparkly synth arpeggio with a bubble pop. Single sound, close up, no music, no voice.",
+  "sha": "0de856bccacd95223fbede83d6fff7c3574412f0",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/pick_weapon_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 8,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Weapon pickup: a heavy gun is picked up and cocked, a satisfying metallic slide clack. Single sound, close up, no music, no voice.",
+  "sha": "a9698d4f217aa7b60b80cf47600f2849d61d7c05",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/reload_big_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 11,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "SMG reload: a long magazine slides out, a new one slams in, then the bolt is racked with a sharp metallic clack. Single sound, close up, no music, no voice.",
+  "sha": "4d48f71b334f4f198695de11797dd0836b9d8e4d",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/reload_drum_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 15,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Heavy shotgun reload: a frosty drum magazine is twisted out and a new one locks in with a heavy clunk and a ratchet, then a cold hiss. Single sound, close up, no music, no voice.",
+  "sha": "fd10d66f03ed57b10abb5e13e80d93a499a0b8bd",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/reload_mag_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 6,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Compact pistol reload: a dart magazine clicks out and a new one snaps in, two crisp metallic clicks. Single sound, close up, no music, no voice.",
+  "sha": "344a8a52605dec68cae12607b26c9f8c1409c025",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/robot_die_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 12,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A robot is destroyed: a sparking electrical crackle, then metal parts clattering onto a wet floor and a dying servo whine. Single sound, close up, no music, no voice.",
+  "sha": "5c6967133451bd04e03963ea71cf11fc71a61a1f",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/roll_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A quick combat dodge roll on a wet floor: body tumbling, a fabric swish and a small splash. Single sound, close up, no music, no voice.",
+  "sha": "460cd9621bb0e32900966086d3fbad27c2b38f03",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/skitter_chitter_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 7,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Crab robot alerted: fast metallic leg clicks and an eerie chittering electronic squeal. Single sound, close up, no music, no voice.",
+  "sha": "d4baec10e7971c3b2d536aa1ec81b019dae1dc7b",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/skitter_leap_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 7,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A small crab robot leaps to attack: a quick clatter of metal legs, a servo whine and a circular saw blade revving up. Single sound, close up, no music, no voice.",
+  "sha": "5b28a76a416e38187d251b07c92df949ce1a8f50",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/splash_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "One footstep of a dive boot splashing into shallow icy water, a small splash. Single sound, close up, no music, no voice.",
+  "sha": "03116ab7269d71a4959bc7f04ce8aa74b508572c",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/splash_2.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "One footstep of a dive boot splashing into shallow icy water, a small splash. Single sound, close up, no music, no voice.",
+  "sha": "5a738dc3031c8c0f7ca8fba033d4d366f7f683eb",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/step_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "One footstep of a dive boot on a frozen concrete floor, a light crunch of thin ice. Single sound, close up, no music, no voice.",
+  "sha": "29ffa50e111b64d06c8222c45f995f16c64f093f",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/step_2.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "One footstep of a dive boot on a frozen concrete floor, a light crunch of thin ice. Single sound, close up, no music, no voice.",
+  "sha": "54134c68b359d97e807292116c87ac3d900fdd33",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/storm_charge_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 10,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "An electrical charge builds up: a rising high-voltage hum and crackle about to discharge. Single sound, close up, no music, no voice.",
+  "sha": "f503337d83f5244a4949033cb935e41474f6df76",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/swap_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Weapon swap: a gun is holstered and another is drawn, quick fabric rustle and one metallic clack. Single sound, close up, no music, no voice.",
+  "sha": "fafd7aab2c488ca5398bd3685df65b09393210f4",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/teleport_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 8,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Enemy reinforcements arrive: a rising warbling electronic whoosh with a bubbling surge of water. Single sound, close up, no music, no voice.",
+  "sha": "17281fca00ab03b49290d338e71a45374f960e01",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/thunder_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 16,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Electric storm in a flooded hall: a loud crackling electrical thunderclap echoing off metal walls. Single sound, close up, no music, no voice.",
+  "sha": "9f0ff66760d03b319bdb977629144f11354a154f",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/ui_ok_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Menu confirm: one short bright two-tone digital blip. Single sound, close up, no music, no voice.",
+  "sha": "2e747f170e475611168e3002604327a87748488b",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/ui_tap_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "Menu focus sound: one soft short glassy tick, cold and clean. Single sound, close up, no music, no voice.",
+  "sha": "775de84ebbe2e0264bd7c65b43fd35403ddfdeb5",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/warden_alert_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 7,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A robot in a diving helmet spots an intruder: a heavy valve hiss and a low distorted electronic alarm blip. Single sound, close up, no music, no voice.",
+  "sha": "95811e31589f8d72750692a5d4ef682ceb3a3fc7",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/warden_shot_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A robotic deep-sea diver soldier fires an energy bolt: a deep bubbling pulse shot with a muffled thump. Single sound, close up, no music, no voice.",
+  "sha": "c526e68e9033c30001339705496248fd8483ff13",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/sfx/zap_1.mp3": {
+  "created": "2026-12-11",
+  "credits": 5,
+  "model": "eleven_text_to_sound_v3",
+  "prompt": "A short electric shock through water: one sharp crackling zap with a sizzle. Single sound, close up, no music, no voice.",
+  "sha": "be9f0d96260d721dcda6cdb0ff55b3ba91489b53",
+  "source": "elevenlabs-sfx"
+ },
+ "public/assets/audio/voice/dash.mp3": {
+  "created": "2026-12-11",
+  "credits": 27,
+  "model": "eleven_v3",
+  "prompt": "If you can't dodge it, roll through it. You're untouchable mid-roll.",
+  "sha": "989b19c51fafa1458919fb8e0d9b72860657c0b5",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/dead.mp3": {
+  "created": "2026-12-11",
+  "credits": 7,
+  "model": "eleven_v3",
+  "prompt": "Mio? Mio, respond.",
+  "sha": "febc23a8ee4b7f4a441e1e7a2c71455422a16e7c",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_gnat.mp3": {
+  "created": "2026-12-11",
+  "credits": 34,
+  "model": "eleven_v3",
+  "prompt": "Gnats. Flying-fish drones, a whole school. Weak on their own, so thin them out fast.",
+  "sha": "d564d307aed311c08c3b5891699d33baf544c25d",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_kite.mp3": {
+  "created": "2026-12-11",
+  "credits": 31,
+  "model": "eleven_v3",
+  "prompt": "Kites. Manta drones. They fly, and they fire quick needles. Don't stand still.",
+  "sha": "15bf5cf8abe90efcf8f9de242dc9d4ae90029a8a",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_skitter.mp3": {
+  "created": "2026-12-11",
+  "credits": 30,
+  "model": "eleven_v3",
+  "prompt": "Skitters. Saw-crabs. Fast and fragile, and they come in packs. Keep moving.",
+  "sha": "06d7315da66ff52d02979b0a23bb980fb622e142",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_warden.mp3": {
+  "created": "2026-12-11",
+  "credits": 37,
+  "model": "eleven_v3",
+  "prompt": "Wardens. Old diver frames, still on patrol. They fire bolts in fans. Strafe through the gaps.",
+  "sha": "b6d40ee89616839ac2ad5737f3723af2f6f1c2e5",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/holdout.mp3": {
+  "created": "2026-12-11",
+  "credits": 32,
+  "model": "eleven_v3",
+  "prompt": "That terminal can drop every unit in the room. Stay in the ring while it charges.",
+  "sha": "41bb8e7b26dfbd1fdb6cc9238daed41a88bf398c",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/intro.mp3": {
+  "created": "2026-12-11",
+  "credits": 48,
+  "model": "eleven_v3",
+  "prompt": "Signal's clean, Mio. You're on B1. Hatches seal the moment they spot you. Break each lockdown, then find the lift down.",
+  "sha": "c6527a2cf5af33288d4ce24dcf9a7ad2ee19e589",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/intro_reply.mp3": {
+  "created": "2026-12-11",
+  "credits": 6,
+  "model": "eleven_v3",
+  "prompt": "Copy. Diving in.",
+  "sha": "d6cd83adfe3e8b8a014ff3351589216621d7f8e2",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/lift.mp3": {
+  "created": "2026-12-11",
+  "credits": 16,
+  "model": "eleven_v3",
+  "prompt": "Lift's online. Go down when you're ready.",
+  "sha": "c6c9dd4ec845c24b93e96f73ae9d5d870cd85375",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/lowhp.mp3": {
+  "created": "2026-12-11",
+  "credits": 18,
+  "model": "eleven_v3",
+  "prompt": "Your vitals are dropping, Mio. Find a med kit.",
+  "sha": "08f91ae819251412c46fb5fff0357dd5043d851b",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/tip_market.mp3": {
+  "created": "2026-12-11",
+  "credits": 40,
+  "model": "eleven_v3",
+  "prompt": "Half this floor is flooded. Water carries your eel charge. Hit one in the water and they all feel it.",
+  "sha": "6646abb2f58c91afb892467676deb9375abf25af",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/vault.mp3": {
+  "created": "2026-12-11",
+  "credits": 26,
+  "model": "eleven_v3",
+  "prompt": "Vault. Elite guard, and an implant cache at the back. Your call.",
+  "sha": "02f666ef127c794ad4d563cd744cba7d0b868fbc",
+  "source": "elevenlabs-voice"
  },
  "public/assets/models/gnat.glb": {
   "created": "2026-12-11",
@@ -709,6 +1275,18 @@
   ],
   "sha": "dcac1de7e01867ba4e82917ce7e5782a494576a6",
   "source": "codex-image"
+ },
+ "public/favicon-32.png": {
+  "created": "2026-12-11",
+  "notes": "HYŌKAI emblem drawn in code",
+  "sha": "2bc214b558d89cddd02a237f0196293fc69c1bbe",
+  "source": "procedural:tools/ui/favicons.py"
+ },
+ "public/favicon.svg": {
+  "created": "2026-12-11",
+  "notes": "HYŌKAI emblem drawn in code",
+  "sha": "ca51124d4fd92f33e3c0302a7ddd92796c1cce51",
+  "source": "procedural:tools/ui/favicons.py"
  },
  "public/manifest.webmanifest": {
   "created": "2026-12-11",
