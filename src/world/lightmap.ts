@@ -185,3 +185,40 @@ export function sampleLight(lm: Lightmap, x: number, z: number, out: [number, nu
   out[2] = lm.data[k + 2];
   return out;
 }
+
+/**
+ * Distance in world units from each lightmap texel to the nearest solid cell (a room wall), for the
+ * top-down look's room-edge falloff. Two-pass chamfer over the lightmap grid; render-only, the baked
+ * light that gameplay samples is not touched.
+ */
+export function wallDistance(plan: FloorPlan): Float32Array {
+  const W = plan.w * CELL * LM_RES;
+  const H = plan.h * CELL * LM_RES;
+  const d = new Float32Array(W * H);
+  const S = CELL * LM_RES;
+  for (let j = 0; j < H; j++)
+    for (let i = 0; i < W; i++) d[j * W + i] = plan.cell[Math.floor(j / S) * plan.w + Math.floor(i / S)] === C.Solid ? 0 : 1e9;
+  const R2 = Math.SQRT2;
+  for (let j = 0; j < H; j++)
+    for (let i = 0; i < W; i++) {
+      const k = j * W + i;
+      let v = d[k];
+      if (i > 0) v = Math.min(v, d[k - 1] + 1);
+      if (j > 0) v = Math.min(v, d[k - W] + 1);
+      if (i > 0 && j > 0) v = Math.min(v, d[k - W - 1] + R2);
+      if (i < W - 1 && j > 0) v = Math.min(v, d[k - W + 1] + R2);
+      d[k] = v;
+    }
+  for (let j = H - 1; j >= 0; j--)
+    for (let i = W - 1; i >= 0; i--) {
+      const k = j * W + i;
+      let v = d[k];
+      if (i < W - 1) v = Math.min(v, d[k + 1] + 1);
+      if (j < H - 1) v = Math.min(v, d[k + W] + 1);
+      if (i < W - 1 && j < H - 1) v = Math.min(v, d[k + W + 1] + R2);
+      if (i > 0 && j < H - 1) v = Math.min(v, d[k + W - 1] + R2);
+      d[k] = v;
+    }
+  for (let k = 0; k < d.length; k++) d[k] /= LM_RES;
+  return d;
+}

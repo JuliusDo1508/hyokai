@@ -97,6 +97,10 @@ uniform float uPatch;
 uniform float uPatchWet;
 uniform float uBump;
 uniform float uRelief;
+uniform float uMood;
+uniform float uEdge;
+uniform float uPoolLo;
+uniform float uSea;
 varying vec2 vUv;
 varying float vLayer;
 varying vec3 vWorld;
@@ -195,6 +199,12 @@ void main() {
       col = mix(col,vec3(.92,.66,.29),bandLine(d,.1,.035)+bandLine(d,.37,.022));
     }
     col += dynLight(vWorld,N,0.)*.14;
+    if (uMood > .5) {
+      // Flooded rock around the rooms sinks into the dark the further it is from a room; the stone
+      // lip on top of the wall stays a little lighter so the room's outline still reads.
+      col *= uSea * mix(1., .38, smoothstep(.35, 2.6, vDeep));
+      if (d < .46) col *= .82;
+    }
     gl_FragColor = vec4(applyFog(col, vWorld), 1.0);
     return;
   }
@@ -276,7 +286,8 @@ void main() {
     Lt *= 0.5;
   }
   vec3 light = band(Lt + uAmbient * (0.6 + 0.4 * ao));
-  light += dynLight(vWorld, Np, 0.0);
+  vec3 dynL = dynLight(vWorld, Np, 0.0);
+  light += dynL;
   vec3 col = albedo * light * mix(0.6, 1.0, ao);
   vec3 V = normalize(cameraPosition - vWorld);
   float gloss = (N.y > 0.5 ? 0.22 : 0.1) + 0.6 * waterK;
@@ -392,11 +403,25 @@ void main() {
       float along = (w.x+w.z)*1.333;
       float relief = step(.55,fract(along));
       stone *= .67 + .11*relief;
-      stone = mix(stone,ore,bandLine(w.y,.61,.05) + bandLine(w.y,.31,.02));
+      // the old rim's two gilded courses, plus a coping band near the top of the taller walls
+      stone = mix(stone,ore,bandLine(w.y,.61,.05) + bandLine(w.y,.31,.02) + bandLine(w.y,1.36,.03));
     }
     col = mix(vec3(lumi(col)),stone,.76);
     col += vec3(.08,.24,.29)*caustics(w.xz+w.y*.6)*.5;
     if (uFrozen>.5) col = mix(col, vec3(.53,.76,1.), btop ? .49 : .24);
+  }
+  if (uMood > .5 && vLayer != 6.) {
+    // Dungeon mood: baked lamps and live lights keep their pools, everything else falls toward
+    // uPoolLo, and floors darken toward walls and corners (the lightmap's AO carries the wall falloff).
+    float pool = smoothstep(.06, .85, lumi(lm.rgb) + lumi(dynL) * .8);
+    float k = mix(uPoolLo, 1., pool);
+    if (N.y > .5 && !btop) k *= mix(1., ao, uEdge);
+    else if (abs(N.y) < .5) {
+      // contact shadow where the wall meets the floor; tall faces fade toward the dark above
+      k *= mix(.38, 1., smoothstep(.0, .75, vWorld.y));
+      k *= 1. - .35 * smoothstep(.9, 2.4, vWorld.y);
+    }
+    col *= k;
   }
   gl_FragColor = vec4(applyFog(col, vWorld), 1.0);
 }
@@ -836,6 +861,8 @@ uniform vec2 uLmSize;
 uniform vec3 uAmbient;
 uniform sampler2D uNoise;
 uniform float uTime;
+uniform float uExpo;
+uniform float uVig;
 ${VIEW_POS}
 varying vec2 vUv;
 
@@ -896,13 +923,14 @@ void main() {
     col *= 1.0 - uInkK * smoothstep(0.018, 0.04, jump) * step(texture(uDepth, uv).r, 0.9999);
   }
   col += (texture(uBloom, uv).rgb * 0.6 + texture(uBloom2, uv).rgb * 0.4) * uBloomK;
+  col *= uExpo;
   col = mix(col / (1.0 + col * 0.22) * 1.12, aces(col * 0.9), 0.65);
   col = uLift + col * (uGain - uLift);
   float l = dot(col, vec3(0.299, 0.587, 0.114));
   col = mix(vec3(l), col, uSat);
   float side = 0.6 + 0.8 * max(0.0, dot(c * inversesqrt(max(r2, 1e-5)), uHurtDir));
   col = mix(col, col * vec3(1.25, 0.45, 0.4) + vec3(0.06, 0.0, 0.0), clamp(uHurt * side, 0.0, 1.0) * smoothstep(0.08, 0.5, r2));
-  col *= 1.0 - 0.42 * smoothstep(0.14, 0.8, r2);
+  col *= 1.0 - uVig * smoothstep(0.05, 0.62, r2);
   float g = hash(uv * uRes + fract(uFrame * 0.6180339) * 100.0) - 0.5;
   col += g * uGrain * (0.6 + 0.6 * (1.0 - clamp(l, 0.0, 1.0)));
   col = mix(col, uFlash.rgb, uFlash.a);
