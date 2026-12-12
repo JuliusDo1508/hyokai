@@ -2278,6 +2278,41 @@
   "sha": "13ce6855fa0ee2154c989856a96cc809e572875f",
   "source": "blender:tools/blender/skitter.py"
  },
+ "public/assets/models/skitter@core.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "core zone variant of skitter: same rig, new palette and add-ons; script written by a Claude worker (claude-opus-5-5) from art/concept/foe_skitter_v2.png",
+  "sha": "179940c09171370a044ad531c43e01fbb329420a",
+  "source": "blender:tools/blender/skitter.py --variant core"
+ },
+ "public/assets/models/skitter@hydro.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "hydro zone variant of skitter: same rig, new palette and add-ons; script written by a Claude worker (claude-opus-5-5) from art/concept/foe_skitter_v2.png",
+  "sha": "5485b55933f8f546bd24aac6e675d6859e983816",
+  "source": "blender:tools/blender/skitter.py --variant hydro"
+ },
+ "public/assets/models/skitter@labs.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "labs zone variant of skitter: same rig, new palette and add-ons; script written by a Claude worker (claude-opus-5-5) from art/concept/foe_skitter_v2.png",
+  "sha": "612430614ff3f1836a4f594af96a15523cd35c26",
+  "source": "blender:tools/blender/skitter.py --variant labs"
+ },
+ "public/assets/models/skitter@servers.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "servers zone variant of skitter: same rig, new palette and add-ons; script written by a Claude worker (claude-opus-5-5) from art/concept/foe_skitter_v2.png",
+  "sha": "0982eff4978d8d291e6ae7f710d841e71e4bb307",
+  "source": "blender:tools/blender/skitter.py --variant servers"
+ },
+ "public/assets/models/skitter@transit.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "transit zone variant of skitter: same rig, new palette and add-ons; script written by a Claude worker (claude-opus-5-5) from art/concept/foe_skitter_v2.png",
+  "sha": "53586368fd0b2ca65383847afa02ac15f3d8a84a",
+  "source": "blender:tools/blender/skitter.py --variant transit"
+ },
  "public/assets/models/spindle.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
