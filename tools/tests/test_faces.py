@@ -60,6 +60,25 @@ class FacesTest(unittest.TestCase):
             "idle": [0, 1, 2, 3, 4, 5, 6, 7], "hurt": [8, 9, 10, 11, 12, 13],
             "low": [14, 15, 16, 17, 18, 19, 20, 21], "grin": [22, 23, 24, 25, 26, 27]}})
 
+    def test_keys_are_aligned_to_one_framing(self):
+        """Painted cells drift in size and position; every key must end up framed the same."""
+        s = 400
+        im = Image.new("RGBA", (s * 2, s * 2), (0, 0, 0, 0))
+        boxes = [(120, 100, 280, 400), (150, 160, 270, 400), (60, 40, 340, 400), (130, 120, 290, 400)]
+        for i, (x0, y0, x1, y1) in enumerate(boxes):
+            ox, oy = (i % 2) * s, (i // 2) * s
+            im.paste((200, 120, 90, 255), (ox + x0, oy + y0, ox + x1, oy + y1))
+        im.putpixel((5, 5), (255, 0, 0, 255))  # a stray speck must not count as the subject
+        path = self.root / "drift.png"
+        im.save(path)
+        keys = faces.load_keys([path], ["k0", "k1", "k2", "k3"])
+        tops = [k.getchannel("A").getbbox()[1] for k in keys.values()]
+        bottoms = [k.getchannel("A").getbbox()[3] for k in keys.values()]
+        centres = [(lambda b: (b[0] + b[2]) / 2)(faces.subject_box(k)) for k in keys.values()]
+        self.assertLessEqual(max(tops) - min(tops), 2, tops)
+        self.assertEqual(set(bottoms), {256})
+        self.assertLessEqual(max(centres) - min(centres), 2, centres)
+
     def test_write_outputs(self):
         out = faces.write(faces.load_keys([self.a, self.b], KEYS), self.root / "atlas")
         self.assertTrue((self.root / "atlas" / "faces.webp").exists())

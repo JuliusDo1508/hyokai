@@ -39,15 +39,35 @@ def key_out(img: Image.Image) -> Image.Image:
     return Image.fromarray(out, "RGBA")
 
 
+TOP_MARGIN = 6  # px of headroom above the hat in every frame
+KEEP = 0.8  # keep the top 80% of the portrait (hat to collar): the HUD box is small, so the face needs the room
+MIN_RUN = 4  # rows/columns need this many solid pixels to count as the subject (ignores stray specks)
+
+
+def subject_box(img: Image.Image) -> tuple[int, int, int, int]:
+    """Bounding box (l, t, r, b) of the portrait itself, ignoring isolated specks in the transparency."""
+    solid = np.asarray(img.getchannel("A")) > 128
+    rows = np.flatnonzero(solid.sum(axis=1) >= MIN_RUN)
+    cols = np.flatnonzero(solid.sum(axis=0) >= MIN_RUN)
+    if not len(rows) or not len(cols):
+        return (0, 0, img.width, img.height)
+    return (int(cols[0]), int(rows[0]), int(cols[-1]) + 1, int(rows[-1]) + 1)
+
+
+def _frame(img: Image.Image) -> Image.Image:
+    """Same framing for every key: subject scaled to one height, centred, cut line on the bottom edge."""
+    l, t, r, b = subject_box(img)
+    subj = img.crop((l, t, r, t + round((b - t) * KEEP)))
+    k = min((CELL - TOP_MARGIN) / subj.height, CELL / subj.width)
+    subj = subj.resize((max(1, round(subj.width * k)), max(1, round(subj.height * k))), Image.LANCZOS)
+    out = Image.new("RGBA", (CELL, CELL), (0, 0, 0, 0))
+    out.alpha_composite(subj, ((CELL - subj.width) // 2, CELL - subj.height))
+    return out
+
+
 def _cells(sheet: Image.Image) -> list[Image.Image]:
     w, h = sheet.width // 2, sheet.height // 2
-    cells = []
-    for i in range(4):
-        c = sheet.crop(((i % 2) * w, (i // 2) * h, (i % 2) * w + w, (i // 2) * h + h))
-        s = min(c.size)
-        c = c.crop(((c.width - s) // 2, (c.height - s) // 2, (c.width - s) // 2 + s, (c.height - s) // 2 + s))
-        cells.append(key_out(c.resize((CELL, CELL), Image.LANCZOS)))
-    return cells
+    return [_frame(key_out(sheet.crop(((i % 2) * w, (i // 2) * h, (i % 2) * w + w, (i // 2) * h + h)))) for i in range(4)]
 
 
 def load_keys(sheets: Sequence[Path], names: Sequence[str] = NAMES) -> dict[str, Image.Image]:

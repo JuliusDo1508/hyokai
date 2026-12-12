@@ -1,4 +1,30 @@
 {
+ "art/concept/faces_keys_a.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept.\nCreate one square 1:1 PNG sprite sheet for the HUD portrait animation of MIO in HYOKAI. It is a borderless 2x2 grid containing exactly four front-facing head-and-shoulders portraits, one in each equal square quadrant.\nAttached reference 1, hero_faces_v2.png, is the exact identity and 1990s Japanese OVA anime rendering reference: match her face, brown bob hair and bangs, orange squid hat, high diving-suit collar, hoses, shoulder straps and teal detailing exactly. Attached reference 2, squid-stickman-youtube-avatar.png, is supporting reference for the orange squid hat only, not the stickman face or drawing style.\nUse true transparent alpha background throughout every cell, with no backdrop, floor, shadow, outline glow, grid lines or borders. No magenta or purple anywhere on MIO: render suit in deep navy and charcoal with neutral gray shoulder armor and teal accents; bruises if present are muted brown-red.\nLOCKED FRAMING: all four cells must be exact same registration, size, lighting and front-facing pose, and match the source sheet framing. Entire squid hat and all hanging orange tentacles visible, small margin above its tip, centred, cut immediately below shoulders. Within each quadrant hat tip at 2% of cell height, portrait centred at 50% of cell width, shoulders cut at 100% cell height. Same head size, same hat silhouette, same shoulder and collar position in every cell. Expression changes only; no tilting, turning, moving, zooming or scaling. Match this framing across both key sheets.\nNo text, letters, numbers, kanji, logos, labels, watermarks or any graphic symbols anywhere.\nSheet A expressions, reading order:\nTop-left: calm neutral, both human eyes open, mouth closed.\nTop-right: precisely the same calm neutral face as top-left, but both human eyes gently closed in a blink; otherwise identical, including closed mouth, brows, hat, hair and clothing.\nBottom-left: determined and fierce, both human eyes open and focused, strong inward lowered eyebrows, closed firm mouth.\nBottom-right: confident open grin, eyes open, self-assured eyebrows, mouth open in a confident smile with visible teeth.\nThe cartoon eyes on the squid hat remain identical and open in all cells.\nCORRECTION: remove every violet, lavender and purple tint from the armor and suit. Shoulder armor must be achromatic steel gray, RGB channels equal, with white highlights. Suit must be charcoal black, with teal accents only. Keep a clear transparent margin of 3% of cell height above the entire hat tip; no edge cropping. Make the lower-right grin visibly open-mouthed.",
+  "refs": [
+   "art/concept/hero_faces_v2.png",
+   "squid-stickman-youtube-avatar.png"
+  ],
+  "sha": "2c5e125f127f8aa4e488104d8c5262b60b862215",
+  "source": "codex-image"
+ },
+ "art/concept/faces_keys_b.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept.\nCreate one square 1:1 PNG sprite sheet for the HUD portrait animation of MIO in HYOKAI. It is a borderless 2x2 grid containing exactly four front-facing head-and-shoulders portraits, one in each equal square quadrant.\nAttached reference 1, hero_faces_v2.png, is the exact identity and 1990s Japanese OVA anime rendering reference: match her face, brown bob hair and bangs, orange squid hat, high diving-suit collar, hoses, shoulder straps and teal detailing exactly. Attached reference 2, squid-stickman-youtube-avatar.png, is supporting reference for the orange squid hat only, not the stickman face or drawing style.\nUse true transparent alpha background throughout every cell, with no backdrop, floor, shadow, outline glow, grid lines or borders. No magenta or purple anywhere on MIO: render suit in deep navy and charcoal with neutral gray shoulder armor and teal accents; bruises if present are muted brown-red.\nLOCKED FRAMING: all four cells must be exact same registration, size, lighting and front-facing pose, and match the source sheet framing. Entire squid hat and all hanging orange tentacles visible, small margin above its tip, centred, cut immediately below shoulders. Within each quadrant hat tip at 2% of cell height, portrait centred at 50% of cell width, shoulders cut at 100% cell height. Same head size, same hat silhouette, same shoulder and collar position in every cell. Expression changes only; no tilting, turning, moving, zooming or scaling. Match this framing across both key sheets.\nNo text, letters, numbers, kanji, logos, labels, watermarks or any graphic symbols anywhere.\nSheet B expressions, reading order:\nTop-left: hurt, wincing, one human eye shut and other open, teeth clenched, small scratch on one cheek.\nTop-right: pained grimace, both human eyes squeezed closed, recovering from the hit, mouth tense with clenched teeth, same small cheek scratch.\nBottom-left: exhausted at low health: sweat droplets, muted brown-red bruise and a small cut, heavy-lidded human eyes, mouth slightly open as she breathes hard.\nBottom-right: precisely the same exhausted face as bottom-left, but both human eyes closed for a blink; otherwise identical including sweat droplets, bruise, cut, brows and slightly open breathing mouth.\nThe cartoon eyes on the squid hat remain identical and open in all cells.\nCOLOR EMPHASIS: remove every violet, lavender and purple tint from the armor and suit. Shoulder armor must be achromatic steel gray, RGB channels equal, with white highlights. Suit must be charcoal black, with teal accents only. Keep a clear transparent margin of 3% of cell height above the entire hat tip; no edge cropping.\nCORRECTION: the previous attempt put the upper hat tip against the top edge. Reduce ALL portraits uniformly within their cells so each complete hat has a clearly visible 20-pixel transparent gap above its tip and 20-pixel side gaps at a 1024x1024 sheet size. Preserve equal scale and centre registration in all cells, including both bottom exhausted portraits. No purple tint even on the upper-left shoulder armor, only neutral gray. Otherwise preserve all requested expressions and identity.",
+  "refs": [
+   "art/concept/hero_faces_v2.png",
+   "squid-stickman-youtube-avatar.png"
+  ],
+  "sha": "b0e1fba1453c3c2dff0fae565cce0b9e25db57b1",
+  "source": "codex-image"
+ },
  "art/concept/foe_kite_v1.png": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
@@ -232,6 +258,21 @@
   "sha": "7d6ddffc1ed09184fbb0c70637bb631b8f443500",
   "source": "codex-image"
  },
+ "public/assets/atlas/faces.json": {
+  "created": "2026-12-11",
+  "sha": "cce7aa669f640c5eff649e04d343d50370cb2d1f",
+  "source": "tools/atlas/faces.py"
+ },
+ "public/assets/atlas/faces.webp": {
+  "created": "2026-12-11",
+  "notes": "key portraits by Codex GPT Image (prompts in the sheets' provenance); motion made in code",
+  "refs": [
+   "art/concept/faces_keys_a.png",
+   "art/concept/faces_keys_b.png"
+  ],
+  "sha": "cc8d847b587803726b631095f9a7fda12b30c97a",
+  "source": "composite:tools/atlas/faces.py"
+ },
  "public/assets/audio/sfx/hornet_1.mp3": {
   "created": "2026-12-11",
   "credits": 8,
@@ -240,6 +281,13 @@
   "prompt": "Compact harpoon pistol firing once: a sharp pressurised-gas thump with a bright metallic twang, then a short muffled underwater tail. Single shot, close up, no music, no voice.",
   "sha": "138e7568cb7638f3fc20ef3c448de3bb9c01e942",
   "source": "elevenlabs-sfx"
+ },
+ "public/assets/models/gnat.glb": {
+  "created": "2026-12-11",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "flying-fish drone; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_lineup_a_v1.png; joints copied from the original rig",
+  "sha": "c118f6e9f20a5fec65ccfb8c53b13091fb4359e3",
+  "source": "blender:tools/blender/gnat.py"
  },
  "public/assets/models/hero.glb": {
   "created": "2026-12-11",
