@@ -47,6 +47,44 @@
   "sha": "43f6a23b441781583b7a45061531f08f45c2ff8e",
   "source": "codex-image"
  },
+ "art/concept/guns_v1.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept\nCreate a landscape 16:9 underwater sci-fi WEAPON DESIGN SHEET, ideally 1792x1008. Exactly FOUR separate complete weapons, clean strict side views, all barrels pointing RIGHT, stacked top to bottom in four evenly spaced rows on a plain uniform light grey background. No human figure, hands or other props. All weapons drawn to the SAME PHYSICAL SCALE, so the 30cm pistol is visibly less than half as long as the 70cm lance, and both 55cm weapons have equal overall length. Align their leftmost ends at a common left margin; keep generous blank space and full silhouettes within the canvas.\nAttached image hero_squidhat_v1.png is a STYLE reference only for crisp 1990s Japanese OVA anime line quality, cel shading, naval equipment color treatment; do not copy its character, hat or composition. HYOKAI is a high top-down browser twin-stick bullet-hell game in a sunken half-frozen Japanese research city under polar ice, with Subnautica-like teal bioluminescence. These weapons need chunky readable silhouettes because they appear tiny from above.\nTOP ROW: compact harpoon PISTOL, overall about 30cm. Stubby barrel with a clearly visible loaded barbed bolt tip projecting right, small gas canister UNDER the barrel, orange grip panel, compact pistol shape, no stock.\nSECOND ROW: compact needle SMG, overall about 55cm. Short boxy body, prominent drum magazine loaded with glowing teal darts, folding shoulder stock. Visibly distinct from the pistol.\nTHIRD ROW: ice-breaker SCATTER GUN, overall about 55cm. Wide double bore with two distinct barrel openings at the right end, chunky pump grip beneath barrel, frost-crusted cooling fins, shoulder stock. Make the frost visible as pale icy blue-white crust on the fins. Strongly distinct heavy shotgun silhouette.\nBOTTOM ROW: COIL LANCE, overall about 70cm. Long rail barrel pointing right, exactly three large COPPER COIL RINGS spaced along the rail, glowing teal energy core, shoulder stock. Longest weapon on sheet.\nMaterials and palette: gunmetal and dark navy paint, orange grip/accent panels, teal illuminated parts, warm copper only on lance coils, pale frost on scatter gun. Crisp clean outlines and hard cel shadows, restrained highlights, same illustration style for all four. No scenery, no dramatic perspective or foreshortening.\nAbsolutely NO text, letters, numbers, kanji, labels, captions, measurement marks, logos, signatures or watermarks anywhere.",
+  "refs": [
+   "art/concept/hero_squidhat_v1.png"
+  ],
+  "sha": "ac0e96bcc74a240bd35e9a55e3b49fcd89c576d0",
+  "source": "codex-image"
+ },
+ "art/concept/hero_faces_v1.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept\nCreate a square 1:1 image, 1024x1024, containing an exact 2x2 grid of head-and-shoulders HUD portraits for HYOKAI. Four equal square cells, identical framing and scale, same woman MIO directly facing viewer in every cell. Each cell has a dark navy-to-teal gradient backdrop. Thin unobtrusive grid separation only; no frames that obscure the subject. Include the ENTIRE tall squid hat and shoulders within each cell, do not crop the hat tip or shoulder-length tentacles.\nAttached references: image 1 hero_squidhat_v1.png is for 1990s Japanese OVA anime line quality, crisp cel shading and color treatment, not composition; image 2 hero_sheet_v2.png establishes the SAME woman's face, hair, costume, proportions and hat; image 3 squid-stickman-youtube-avatar.png is the exact orange squid hat shape reference, NOT its stickman face/body.\nMIO is a young adult woman about 20, soft feminine face, large expressive eyes with lashes, small nose, short dark-brown bob haircut with side-swept bangs, slim athletic shoulders. Navy insulated dive suit collar, black harness and teal glowing trim. Keep identical facial identity across all four portraits. Orange squid hat: tall tapered orange mantle, two small triangular upper fins, two huge round white cartoon eyes with dark pupils on hat front, exactly six soft rounded orange shoulder-length tentacles, three on each side of the woman's face, matching avatar. Hat cartoon eyes stay the same in all four cells; expressions change on MIO's HUMAN face.\nTop-left: calm neutral face, relaxed mouth and brows. Top-right: determined fierce expression, focused eyes and lowered brows, set jaw. Bottom-left: hurt and wincing, one eye squinted, a small scratch on ONE cheek. Bottom-right: confident grin, lively eyes, self-assured smile. Clearly distinguish all four expressions. Restrained teal bioluminescent light; clean colored cel highlights; navy, orange and teal palette. No weapons or scenery.\nAbsolutely NO text, letters, numbers, kanji, labels, logos, signatures or watermarks anywhere.",
+  "refs": [
+   "art/concept/hero_squidhat_v1.png",
+   "squid-stickman-youtube-avatar.png"
+  ],
+  "sha": "2253ebd220f2d47937a0a13c77f0daa7410c69c6",
+  "source": "codex-image"
+ },
+ "art/concept/hero_sheet_v2.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept\nCreate a landscape 3:2 character model sheet, 1536x1024, for HYOKAI, a high top-down browser twin-stick bullet-hell game set in a sunken half-frozen Japanese research city under polar ice. Plain uniform light grey background. Exactly three full-body views side by side: front, three-quarter, back, all at identical scale, height, body proportions and costume, aligned feet, generous separation. Relaxed A-pose, arms slightly away from body, hands empty. No props held.\nReferences attached: image 1 hero_squidhat_v1.png is the STYLE reference for crisp 1990s Japanese OVA anime line quality, cel shading, palette and dive equipment, NOT its composition; image 2 squid-stickman-youtube-avatar.png is the exact squid HAT design reference, NOT the stickman's face or body.\nMIO is clearly a young adult woman about 20: soft feminine face, large expressive eyes with visible lashes, small nose, short dark-brown bob haircut with side-swept bangs, slim athletic build. Dark navy insulated cold-water dive suit, glowing teal trim lines, black harness straps, pouch belt, knee pads, chunky dark boots, gloves, two small air tanks on her back. A compact harpoon pistol is holstered on her anatomical RIGHT thigh (viewer's left in front view, viewer's right in back view). Match these details across all three rotations.\nHat matches the avatar: vivid orange tall tapered mantle with two small triangular upper side fins; exactly two huge round white cartoon eyes with dark pupils on its FRONT only; exactly six soft rounded orange tentacles hanging from brim around her face to shoulder length like hair, three each side, consistent across rotations. Back view shows the back of the hat, not front-facing eyes. Maintain recognizable hat volume and tentacle length. Full hat and boots visible, no cropping.\nClean readable modeling reference, subtle teal bioluminescent accents, restrained hard cel highlights, no scenery. Absolutely NO text, letters, numbers, kanji, logos, labels, signatures, watermarks, arrows or measurement marks anywhere.\nCritical correction for this regeneration: exactly TWO air cylinders total, a single pair mounted centrally on the back; there must be NO extra outer cylinders or duplicate tank tops. In the front view the SINGLE pistol holster is on the LEFT SIDE OF THE IMAGE, on MIO's anatomical RIGHT leg. In back view the same single holster is on the RIGHT SIDE OF THE IMAGE. Keep her anatomical right-thigh holster consistent in the three-quarter view too. No duplicate holsters. All three bodies have the same female face and proportions; use a clear three-quarter body rotation for the middle view.",
+  "refs": [
+   "art/concept/hero_squidhat_v1.png",
+   "squid-stickman-youtube-avatar.png"
+  ],
+  "sha": "42d60691cfa6a3235f51080452f2705d1290a95a",
+  "source": "codex-image"
+ },
  "art/concept/hero_squidhat_v1.png": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
