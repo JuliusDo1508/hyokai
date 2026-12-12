@@ -336,6 +336,15 @@ export function buildWorld(plan: FloorPlan, theme: Theme, opts: WorldOpts = {}):
           -2,
           edgeMask(isBlock, cx, cz) | (alongZ ? 256 : 0),
         );
+        // Where this block stands taller than a neighbouring block, close the step between them.
+        for (let d = 0; d < 4; d++) {
+          const nxc = cx + DIRS[d][0];
+          const nzc = cz + DIRS[d][1];
+          if (!isBlock(nxc, nzc)) continue;
+          const nq = idx(nxc, nzc);
+          const nh = Math.min(blockH[nq], top);
+          if (bh > nh + 0.01) strip(nq, nxc, nzc, d ^ 1, nh, bh, L.block, L.block);
+        }
       } else if (top !== Infinity) {
         const x0 = cx * CELL;
         const z0 = cz * CELL;
@@ -361,6 +370,16 @@ export function buildWorld(plan: FloorPlan, theme: Theme, opts: WorldOpts = {}):
           edgeMask((x, z) => isRock(x, z), cx, cz),
           depth ? [depth[cz * (w + 1) + cx], depth[(cz + 1) * (w + 1) + cx], depth[(cz + 1) * (w + 1) + cx + 1], depth[cz * (w + 1) + cx + 1]] : undefined,
         );
+        // Block sides are only built from open cells. Where a raised block borders this flooded cell,
+        // close its side above the water, or the hole shows the black clear colour.
+        for (let d = 0; d < 4; d++) {
+          const nxc = cx + DIRS[d][0];
+          const nzc = cz + DIRS[d][1];
+          if (!isBlock(nxc, nzc)) continue;
+          const nq = idx(nxc, nzc);
+          const bh = Math.min(blockH[nq], top);
+          if (bh > SEA_LEVEL) strip(nq, cx, cz, d, SEA_LEVEL, bh, L.block, L.block);
+        }
       }
     }
   }

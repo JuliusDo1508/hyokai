@@ -96,8 +96,11 @@ export function ruins(plan: FloorPlan, frozen: boolean, time: THREE.IUniform) {
     for (const y of [SEA_LEVEL + 0.37, top - 0.09]) add('shaft', gold, [x, y, z], [0.57, 0.11, 0.57]);
     if (whole) {
       add('shaft', pale, [x, top + 0.04, z], [0.66, 0.18, 0.66]);
-      add('cube', marble, [x, top + 0.21, z], [1.4, 0.16, 1.4]);
-      add('cube', gold, [x, top + 0.32, z], [1.46, 0.07, 1.46]);
+      // Gold band under a marble abacus: from the top-down camera the cap reads as carved stone
+      // with a gilded rim, not as a flat unshaded gold tile.
+      add('cube', gold, [x, top + 0.165, z], [1.54, 0.07, 1.54]);
+      add('cube', marble, [x, top + 0.28, z], [1.4, 0.16, 1.4]);
+      add('cube', pale, [x, top + 0.365, z], [1.04, 0.02, 1.04]);
     }
   }
 

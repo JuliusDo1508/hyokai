@@ -322,6 +322,7 @@ void main() {
     vec2 flow = rippleSlope(w*.64);
     float rays = caustics(w + flow*.23);
     vec3 frost = texture(uTide,w*.052 + .003*sin(w.yx*4.)).rgb;
+    frost.g = mix(.5, frost.g, smoothstep(.0, .16, frost.r));
     float veins = 1.-smoothstep(.006,.052,frost.r);
     float surf = texture(uNoise,w*.095+flow*.13+uTime*.009).g;
     float marble = texture(uNoise,w*.057).r;
@@ -341,6 +342,9 @@ void main() {
     }
     if (uRealm>.5) {
       vec3 slabs = texture(uTide, w*.087+.004*sin(w.yx*3.)).rgb;
+      // The per-cell tone (g) jumps at cell borders and the 256 px texture magnifies that jump into
+      // stair steps; fade it to neutral near each border (r = distance to the edge) so cells blend.
+      slabs.g = mix(.5, slabs.g, smoothstep(.0, .16, slabs.r));
       float crack = 1.-smoothstep(.0,.032,slabs.r);
       float seam = max(crack,grout*.44);
       float pool = smoothstep(.59,.78,marble*.57+slabs.g*.43);
