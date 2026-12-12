@@ -50,6 +50,8 @@ attribute float ceilH;
 attribute float wet;
 attribute float alt;
 attribute float deep;
+attribute vec2 seal;
+varying vec2 vSeal;
 varying vec2 vUv;
 varying float vLayer;
 varying vec3 vWorld;
@@ -65,6 +67,7 @@ void main() {
   vWet = wet;
   vAlt = alt;
   vDeep = deep;
+  vSeal = seal;
   vec4 wp = modelMatrix * vec4(position, 1.0);
   vWorld = wp.xyz;
   vNormal = mat3(modelMatrix) * normal;
@@ -77,6 +80,12 @@ precision highp float;
 precision highp sampler2DArray;
 uniform sampler2DArray uTex;
 uniform sampler2D uRefl;
+uniform sampler2D uTide;
+uniform sampler2D uSeal;
+uniform float uRealm;
+uniform float uFrozen;
+uniform vec4 uWakes[3];
+varying vec2 vSeal;
 uniform sampler2D uNoise;
 uniform mat4 uReflMat;
 uniform float uReflOn;
@@ -137,25 +146,55 @@ vec2 rippleSlope(vec2 w) {
   vec2 b = texture(uNoise, w * 0.73 + uTime * vec2(-0.013, 0.023)).bg - 0.5;
   return a * 0.22 + b * 0.16;
 }
+float caustics(vec2 p) {
+  vec2 q = p * vec2(.084,.104);
+  q += .019*sin(p.yx*1.75 + uTime*.94) + .012*cos(p.xy*3.2 - uTime*.8);
+  float a = texture(uTide,q+vec2(.027,.014)*uTime).r;
+  float b = texture(uTide,q.yx*1.13-vec2(.018,.026)*uTime).r;
+  return (1.-smoothstep(.015,.14,a))*(.3+.7*b) + (1.-smoothstep(.02,.09,b))*(.2+.55*a);
+}
+float bandLine(float x, float centre, float width) {
+  return 1.-smoothstep(width,width+.016,abs(x-centre));
+}
 void main() {
   vec3 N = normalize(vNormal);
   if (vWet < -0.5 && vWet > -1.5) {
     vec3 rim = rimOf(vUv, int(vAlt + 0.5));
     float d = rim.x * 3.0;
     vec2 w = vWorld.xz;
-    vec3 paint = texture(uTex, vec3(w / 3.0, vLayer)).rgb;
-    vec3 broad = texture(uTex, vec3(w / 9.0, vLayer), 8.0).rgb;
-    float n1 = texture(uNoise, w * 0.031).r;
-    float n2 = texture(uNoise, w * 0.13 + 0.41).g;
-    float coping = 1.0 - smoothstep(0.3, 0.34, d);
-    vec3 alb = mix(broad * (0.84 + 0.32 * n1), paint, coping * 0.8);
-    vec3 lr = d < 2.9 ? texture(uLight, (w + rim.yz * (d + 0.35)) / uLmSize).rgb : vec3(0.0);
-    float spill = coping * 0.8 + (1.0 - coping) * 0.4 * exp(-d / 0.8);
-    vec3 light = band(uAmbient * 1.25 + lr * spill) + dynLight(vWorld, N, 0.0);
-    float bevel = 1.0 - smoothstep(0.035, 0.07, d);
-    vec3 col = alb * light * (1.0 + 0.7 * bevel);
-    col *= 1.0 - 0.3 * (smoothstep(0.3, 0.34, d) - smoothstep(0.36, 0.48, d));
-    col *= mix(1.0, 0.16, smoothstep(0.4, 7.5, vDeep * 3.0)) * (0.93 + 0.14 * n2);
+    float n1 = texture(uNoise, w*.092+uTime*vec2(.009,.012)).r;
+    float n2 = texture(uNoise, w*.26+uTime*vec2(-.024,.017)).g;
+    float shallow = exp(-vDeep*1.25);
+    vec3 col = mix(vec3(.012,.052,.12),vec3(.012,.37,.46),clamp(shallow*.6 + n1*.44 + n2*.12,0.,1.));
+    col += vec3(.11,.4,.46)*caustics(w)*(.24+shallow*.62);
+    float edge = d-.56 + .15*(n2-.5) + .07*sin(w.x*3.+w.y*3.+uTime*2.);
+    col += vec3(.36,.9,.93)*bandLine(edge,0.,.04)*(.3+n1);
+    col += vec3(.1,.45,.5)*bandLine(edge,.22,.022)*n2;
+    if (uFrozen>.5) {
+      float floe = smoothstep(.57,.62,n1*.76+n2*.24);
+      col = mix(col * vec3(1.45,.67,1.27) + vec3(.04,.02,.11), vec3(.49,.74,1.)*(.5+n2*.5), floe);
+    }
+    if (uRealm > .5 && uRealm < 1.5) {
+      vec3 basalt = texture(uTide,w*.08 + .021*vec2(n1,n2) + uTime*vec2(.003,-.005)).rgb;
+      float fire = (1.-smoothstep(.015,.27,basalt.r))*.78 + smoothstep(.38,.8,n1)*.65;
+      col = mix(vec3(.076,.011,.024),vec3(.83,.055,.012),n1);
+      col += vec3(1.35,.23,.008)*fire + vec3(1.,.68,.08)*smoothstep(.89,1.3,fire);
+      col *= .67 + .4*n2;
+    } else if (uRealm>1.5) {
+      float vein = caustics(w*.54 + vec2(.14,-.22)*uTime);
+      col = mix(vec3(.028,.009,.084),vec3(.42,.035,.42),n1*n1);
+      col += vec3(.42,.14,.57) * (vein*.21+shallow*.7+n2*n2*.15);
+      col += vec3(.65,.19,.58)*bandLine(edge,0.,.055);
+    }
+    if (d < .46) {
+      float along = abs(rim.y)>.85 ? w.y : w.x;
+      float cut = smoothstep(.0,.032,abs(fract(along/1.5+.5)-.5));
+      col = mix(vec3(.13,.23,.31),vec3(.45,.62,.64),n1*.74+n2*.3);
+      col *= .52+.48*cut;
+      if(uRealm>.5) col *= uRealm<1.5 ? vec3(.83,.32,.34) : vec3(.52,.58,.83);
+      col = mix(col,vec3(.92,.66,.29),bandLine(d,.1,.035)+bandLine(d,.37,.022));
+    }
+    col += dynLight(vWorld,N,0.)*.14;
     gl_FragColor = vec4(applyFog(col, vWorld), 1.0);
     return;
   }
@@ -263,6 +302,98 @@ void main() {
       col = mix(col, col * 0.3 + refl * 0.95, k);
     }
   }
+  if (vLayer == 6.) {
+    // Bronze double gates. The same crest is carried from the floor to the lintel.
+    vec2 uv = vUv - .5;
+    vec2 border = .5 - abs(uv);
+    float edge = min(border.x,border.y);
+    vec3 bronze = vec3(.94,.57,.16);
+    vec3 enamel = uRealm < .5 ? vec3(.028,.16,.19) : uRealm < 1.5 ? vec3(.24,.046,.028) : vec3(.11,.07,.23);
+    float relief = step(.52,fract(uv.x*16.))*.18;
+    col = enamel * (.6+relief+texture(uNoise,vUv*1.9).r*.5);
+    float trim = bandLine(edge,.042,.02) + bandLine(edge,.105,.009) + bandLine(abs(uv.x),.018,.008);
+    col = mix(col,bronze,clamp(trim,0.,1.));
+    vec4 motif = texture(uSeal,uv*vec2(1.5,-1.5)+.5);
+    col = mix(col,motif.rgb,motif.a * (1.-smoothstep(.32,.34,length(uv))));
+    col *= .82 + .28*sin(vUv.y*3.14);
+  } else if (N.y > .5 && !btop) {
+    vec2 w = vWorld.xz;
+    float wet = max(waterK,.17);
+    vec2 flow = rippleSlope(w*.64);
+    float rays = caustics(w + flow*.23);
+    vec3 frost = texture(uTide,w*.052 + .003*sin(w.yx*4.)).rgb;
+    float veins = 1.-smoothstep(.006,.052,frost.r);
+    float surf = texture(uNoise,w*.095+flow*.13+uTime*.009).g;
+    float marble = texture(uNoise,w*.057).r;
+    vec2 tile = abs(fract(w/1.5)-.5);
+    float grout = smoothstep(.478,.496,max(tile.x,tile.y));
+    col = mix(col,vec3(lumi(col)) * vec3(.32,.82,.95),.55);
+    col = col * (1.-wet*.35) + vec3(.005,.23,.32)*wet*(.45+surf);
+    col += vec3(.0,.08,.11)*(.4+marble);
+    col *= 1.-grout*.21;
+    if (uFrozen>.5) {
+      float snow = smoothstep(.54,.78,marble*.5+surf*.36+frost.b*.14);
+      vec3 shelf = mix(vec3(.115,.245,.59),vec3(.48,.71,.98),frost.g*.48+marble*.53);
+      shelf = mix(shelf,vec3(.78,.91,1.),snow*.73);
+      col = mix(col,shelf,.86);
+      col += vec3(.47,.58,.73)*veins*(.4+surf);
+      rays *= .25;
+    }
+    if (uRealm>.5) {
+      vec3 slabs = texture(uTide, w*.087+.004*sin(w.yx*3.)).rgb;
+      float crack = 1.-smoothstep(.0,.032,slabs.r);
+      float seam = max(crack,grout*.44);
+      float pool = smoothstep(.59,.78,marble*.57+slabs.g*.43);
+      float lum = clamp(lumi(col),.07,.54);
+      if(uRealm < 1.5) {
+        col = mix(vec3(.046,.022,.044),vec3(.29,.127,.106),slabs.g*.45+lum+surf*.23);
+        col *= .74 + .51*marble + .15*surf;
+        col += vec3(.88,.155,.01)*seam*(.1+.9*pool)*(.38+.52*surf);
+        col += vec3(.31,.088,.0)*wet*pool*.44;
+      } else {
+        col = mix(vec3(.068,.042,.14),vec3(.18,.32,.36),lum+.46*slabs.g);
+        col = mix(col,vec3(.046,.225,.176),pool*.77);
+        col *= .81+.46*marble;
+        col += vec3(.16,.65,.39)*seam*(.15+pool*.42);
+        col += vec3(.22,.042,.22)*pow(surf,3.);
+      }
+      rays = 0.;
+    }
+    vec2 uv = vSeal*vec2(1.,-1.)+.5 + flow*.021*wet*step(uRealm,.5);
+    vec4 badge = texture(uSeal,uv);
+    col = mix(col,badge.rgb*(.66+.42*marble),badge.a*.71);
+    col += vec3(.14,.38,.35) * rays * (.21+.36*wet) * (.43+surf);
+    for (int i=0;i<3;i++) {
+      vec4 wake = uWakes[i];
+      if (wake.w<.5) continue;
+      float d = length(w-wake.xy+flow*.25);
+      float wave = fract(d*1.65-uTime*(.75+wake.z*.53));
+      float ring = (1.-smoothstep(.02,.13,abs(wave-.5))) * (1.-smoothstep(.24,1.2+wake.z*1.2,d));
+      col += vec3(.34,.77,.8) * ring * (.39+wake.z*.46);
+    }
+  } else if (btop || (abs(N.y)<.5 && vLayer != 6.)) {
+    vec3 w = vWorld;
+    float patina = texture(uNoise,w.xz*.155+w.y*.09).r;
+    vec3 stone = mix(vec3(.17,.29,.36),vec3(.53,.69,.7),patina);
+    vec3 ore = vec3(.96,.65,.24);
+    if(uRealm>.5) {
+      stone *= uRealm<1.5 ? vec3(.79,.32,.29) : vec3(.49,.53,.74);
+      ore = uRealm<1.5 ? vec3(1.25,.39,.028) : vec3(.82,.69,.33);
+    }
+    if (btop) {
+      float edge = rimOf(vUv,bm & 255).x * 3.;
+      stone *= .76+.3*patina;
+      stone = mix(stone,ore,bandLine(edge,.2,.04)+bandLine(edge,.37,.017));
+    } else {
+      float along = (w.x+w.z)*1.333;
+      float relief = step(.55,fract(along));
+      stone *= .67 + .11*relief;
+      stone = mix(stone,ore,bandLine(w.y,.61,.05) + bandLine(w.y,.31,.02));
+    }
+    col = mix(vec3(lumi(col)),stone,.76);
+    col += vec3(.08,.24,.29)*caustics(w.xz+w.y*.6)*.5;
+    if (uFrozen>.5) col = mix(col, vec3(.53,.76,1.), btop ? .49 : .24);
+  }
   gl_FragColor = vec4(applyFog(col, vWorld), 1.0);
 }
 `;
@@ -296,6 +427,7 @@ export const PROP_FRAG = `
 precision highp float;
 precision highp sampler2DArray;
 uniform sampler2DArray uTex;
+uniform float uFrozen;
 uniform float uTime;
 uniform float uInk;
 varying vec2 vUv;
@@ -336,6 +468,10 @@ void main() {
   if (vGlow > 0.0) {
     float hum = 0.95 + 0.05 * sin(uTime * 6.0 + vWorld.x * 2.3 + vWorld.z);
     col = mix(col, alb * 1.15 * hum, vGlow);
+  }
+  if (uFrozen>.5) {
+    float rime = smoothstep(.45,1.5,vWorld.y + .55*N.y + .24*sin(vWorld.x*9.+vWorld.z*6.));
+    col = mix(col,vec3(.37,.66,.98)*(.78+.26*N.y+lum*.33),rime*.57);
   }
 #endif
   gl_FragColor = vec4(applyFog(col, vWorld), 1.0);
@@ -591,7 +727,7 @@ const VIEW_POS = `
 uniform sampler2D uDepth;
 uniform mat4 uProjInv;
 vec3 viewPos(vec2 uv) {
-  float d = texture(uDepth, uv).r;
+  float d = textureLod(uDepth, uv, 0.0).r;
   vec4 p = uProjInv * vec4(uv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0);
   return p.xyz / p.w;
 }
@@ -658,7 +794,7 @@ void main() {
     vec2 uv = vUv + uDir * float(i);
     float z = zAt(uv);
     float w = exp(-float(i * i) / 8.0) * max(0.0, 1.0 - abs(z - z0) * 6.0 / max(-z0, 0.5));
-    acc += texture(uAO, uv).r * w;
+    acc += textureLod(uAO, uv, 0.0).r * w;
     wsum += w;
   }
   gl_FragColor = vec4(acc / max(wsum, 1e-4), 0.0, 0.0, 1.0);

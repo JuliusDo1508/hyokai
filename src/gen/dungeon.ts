@@ -25,7 +25,7 @@ import {
 const W = 64;
 const H = 64;
 
-const COST: Record<EnemyKind, number> = { skitter: 1, kite: 1.5, warden: 2, doll: 3, spindle: 3.5, ox: 6, matriarch: 99, sentry: 2.5, bulwark: 4, mortar: 3.5, gnat: 2.5, lancer: 3, tick: 1.5, ram: 4, auger: 3.5, brood: 6.5 };
+const COST: Record<EnemyKind, number> = { medusa: 1.5, manta: 1.8, skitter: 1, kite: 1.5, warden: 2, doll: 3, spindle: 3.5, ox: 6, matriarch: 99, sentry: 2.5, bulwark: 4, mortar: 3.5, gnat: 2.5, lancer: 3, tick: 1.5, ram: 4, auger: 3.5, brood: 6.5 };
 
 export const SIGN_LIGHT: Record<string, [number, number, number] | null> = {
   neon_ramen: [1.0, 0.5, 0.18],
@@ -333,6 +333,14 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
   if (restRoom) restRoom.kind = 'loot';
   const vaultRoom = wantVault ? annex(true) : null;
   if (vaultRoom) vaultRoom.role = 'vault';
+  // Trials are leaves off the main path, never a required floor objective.
+  if (depth % 3 !== 0) {
+    for (const trial of ['champion', 'storm'] as const) {
+      const side = annex(true) ?? annex(false);
+      if (!side) return null;
+      side.trial = trial;
+    }
+  }
 
   for (const r of rooms) {
     for (let z = r.z; z < r.z + r.h; z++) {
@@ -552,7 +560,7 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
   // neighbours are joined besides, so the floor has loops and little of it is walked twice. These are only
   // worth having short, so one that would have to wind is left out.
   {
-    const special = (r: Room) => r.kind === 'boss' || r === restRoom || r === vaultRoom || (r === startRoom && degree(r.id) === 1);
+    const special = (r: Room) => r.kind === 'boss' || r.trial || r === restRoom || r === vaultRoom || (r === startRoom && degree(r.id) === 1);
     const pairs: { a: number; b: number; g: number }[] = [];
     for (let a = 0; a < n; a++) {
       for (let b = a + 1; b < n; b++) {
@@ -687,7 +695,7 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
     if (r.kind === 'combat' && !r.role && r.w >= 9 && r.h >= 8) r.kind = 'hall';
   }
   const fromStart = bfs(startRoom.id);
-  const plain = () => real.filter((r) => (r.kind === 'combat' || r.kind === 'hall') && !r.role);
+  const plain = () => real.filter((r) => (r.kind === 'combat' || r.kind === 'hall') && !r.role && !r.trial);
   if (!restRoom) {
     // nowhere to hang a rest room: the smallest fighting room stands in for it
     const c = plain()
@@ -766,7 +774,7 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
         const q = idx(x, z);
         ceil[q] = r.ceil;
         floorTex[q] = st.floor;
-        if (st.water) water[q] = 1;
+        if (st.water || r.kind === 'start' || r.kind === 'boss' || (theme.key === 'transit' && r.style !== 1)) water[q] = 1;
       }
     }
     if (r.kind !== 'start' && r.kind !== 'loot') furnish(r, st);
@@ -1168,7 +1176,9 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
 
   function furnish(r: Room, st: RoomStyle) {
     if (r.kind === 'boss') {
-      dress(r, st);
+      // A court with open sightlines across the centre for the guardian's patterns.
+      shape(r, 'chamfer');
+      ensureCover(r, st, undefined, 'quad');
       return;
     }
     if (r.role === 'holdout' || r.role === 'generator') {
@@ -1355,7 +1365,7 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
       }
     }
     const st = theme.styles[r.style];
-    const nSigns = r.kind === 'loot' ? 1 : Math.min(4, 1 + Math.floor(big / 25));
+    const nSigns = theme.key === 'labs' || theme.key === 'core' ? 1 : 0;
     const walls = wallSpots(r);
     rng.shuffle(walls);
     let used = 0;
@@ -1572,7 +1582,7 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
     // each zone's own piece of furniture goes in first, so every fight there has it to hand
     const fights = r.kind !== 'loot' && r.kind !== 'start';
     const own: string[] = !fights ? [] : theme.key === 'labs' ? ['cryo', 'cryo'] : theme.key === 'hydro' ? ['tank'] : [];
-    const nWall = st.wallProps.length ? Math.min(4, 1 + Math.floor(area / 22)) : 0;
+    const nWall = st.wallProps.length && theme.key === 'labs' ? 1 : 0;
     let placedWall = 0;
     for (const w of wallCells(r)) {
       if (placedWall >= nWall) break;
@@ -1593,12 +1603,12 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
       taken[w.q] = 1;
       placedWall++;
     }
-    const nCover = r.kind === 'boss' ? 6 : Math.min(6, 1 + Math.floor(area / 13));
+    const nCover = r.kind === 'boss' ? 3 : Math.min(5, 1 + Math.floor(area / 15));
     let placed = 0;
     for (let i = cells.length - 1; i >= 0 && placed < nCover; i--) {
       const q = cells[i];
       if (taken[q]) continue;
-      const key = own.pop() ?? rng.pick(st.props);
+      const key = own.pop() ?? rng.pick(['amphora', 'amphora', 'plinth', 'plinth', 'drum', ...st.props.slice(0, 1)]);
       const v = rng.int(0, propKit(key).n - 1);
       const f = propFoot(key, v);
       const rot = rng.int(0, 3) * (Math.PI / 2) + rng.range(-0.12, 0.12);
@@ -1615,7 +1625,7 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
       cells.splice(i, 1);
       placed++;
     }
-    const nClutter = st.clutter.length ? rng.int(1, Math.min(4, 1 + Math.floor(area / 18))) : 0;
+    const nClutter = theme.key === 'labs' && st.clutter.length ? rng.int(1, Math.min(4, 1 + Math.floor(area / 18))) : 0;
     for (let i = 0; i < nClutter; i++) {
       const q = rng.pick(r.cells);
       if (cell[q] !== C.Open || taken[q]) continue;
@@ -1631,7 +1641,7 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
   }
 
   const roster = (): EnemyKind[] => {
-    const k: EnemyKind[] = ['skitter', 'warden'];
+    const k: EnemyKind[] = ['skitter', 'warden', 'medusa', 'manta'];
     if (depth >= 1) k.push('kite');
     if (depth >= 2) k.push('doll', 'spindle', 'gnat', 'sentry', 'tick');
     if (depth >= 3) k.push('ox', 'bulwark', 'ram', 'auger');
@@ -1639,7 +1649,7 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
     return k;
   };
   const weights = (k: EnemyKind): number =>
-    ({ skitter: 1.2, warden: 1.4, kite: 0.9, doll: depth >= 4 ? 1 : 0.6, spindle: depth >= 4 ? 0.8 : 0.45, ox: depth >= 5 ? 0.6 : 0.35, matriarch: 0, sentry: 0.5, bulwark: depth >= 5 ? 0.7 : 0.5, mortar: 0.5, gnat: 0.7, lancer: 0.45, tick: depth >= 5 ? 0.45 : 0.3, ram: depth >= 5 ? 0.6 : 0.45, auger: depth >= 5 ? 0.6 : 0.4, brood: depth >= 6 ? 0.4 : 0.3 })[k];
+    ({ medusa: 1.05, manta: 1.05, skitter: 1.2, warden: 1.1, kite: 0.75, doll: depth >= 4 ? 1 : 0.6, spindle: depth >= 4 ? 0.8 : 0.45, ox: depth >= 5 ? 0.6 : 0.35, matriarch: 0, sentry: 0.5, bulwark: depth >= 5 ? 0.7 : 0.5, mortar: 0.5, gnat: 0.7, lancer: 0.45, tick: depth >= 5 ? 0.45 : 0.3, ram: depth >= 5 ? 0.6 : 0.45, auger: depth >= 5 ? 0.6 : 0.4, brood: depth >= 6 ? 0.4 : 0.3 })[k];
 
   const fillWave = (budget: number, cellsPool: number[], elite: number): Spawn[] => {
     const kinds = roster();
@@ -1699,7 +1709,7 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
       pickups.push({ kind: rng.pick(['health', 'ammoBullets', 'ammoShells', 'armor'] as PickupKind[]), x, z });
     }
     const elite = depth >= 4 ? 0.06 + depth * 0.015 : 0;
-    let budget = 3 + depth * 1.35 + area / 16;
+    let budget = 4 + depth * 1.42 + area / 15;
     if (r.kind === 'hall') budget *= 1.3;
     if (r.kind === 'exit') budget *= 1.45;
     if (r.kind === 'boss') budget = 4 + depth;
@@ -1725,6 +1735,15 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
       // they keep coming until the machine is done: three packs, which the game sends round and round
       for (let w = 0; w < 3; w++) r.waves.push(fillWave(budget * 0.42 + depth * 0.2, rng.shuffle(spawnCells.slice()), elite));
       continue;
+    }
+    if (r.trial) {
+      const wave = fillWave(budget * 0.65, spawnCells, elite);
+      if (wave[0]) wave[0].kind = r.trial === 'champion' ? 'warden' : 'medusa';
+      if (wave.length) {
+        r.waves.push(wave, fillWave(budget * 0.64, rng.shuffle(spawnable(r)), elite));
+        continue;
+      }
+      r.trial = undefined;
     }
     if (r.role === 'vault') {
       // what it is all for sits in plain sight at the back; the guard is heavier than the room's size would earn
@@ -1788,7 +1807,7 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
   for (const c of corridorRooms) {
     const open = c.cells.filter((q) => cell[q] === C.Open && !closets.includes(q));
     if (open.length < 5 || !rng.chance(0.4 + depth * 0.04)) continue;
-    const kinds = (depth >= 3 ? ['skitter', 'warden', 'kite', 'tick'] : ['skitter', 'warden', 'kite']) as EnemyKind[];
+    const kinds = (depth >= 3 ? ['skitter', 'manta', 'medusa', 'tick'] : ['skitter', 'manta', 'medusa']) as EnemyKind[];
     const pack = 1 + (wide.has(c.id) ? 1 : 0) + (depth >= 4 && rng.chance(0.5) ? 1 : 0);
     const wave: Spawn[] = [];
     const mid = Math.floor(open.length / 2);
@@ -1814,6 +1833,11 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
     taken[q] = 1;
   };
   const nearest = real.filter((r) => r.kind === 'combat' || r.kind === 'hall').sort((p, q) => d(p, startRoom) - d(q, startRoom))[0];
+  if (depth === 1 && nearest?.waves[0]?.length) {
+    const first = nearest.waves[0].filter(s => !s.courier && s.kind !== 'sentry');
+    if (first[0]) first[0].kind = 'medusa';
+    if (first[1]) first[1].kind = 'manta';
+  }
   const supply = real.find((r) => r.kind === 'loot') ?? nearest;
   if (depth === 1) {
     putGun(startRoom, 'wKestrel', (startLift.q % W) + 0.5 + startLift.nx * 2.5, Math.floor(startLift.q / W) + 0.5 + startLift.nz * 2.5);
@@ -1835,8 +1859,8 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
     }
   }
 
-  const sx = ((startLift.q % W) + 0.5) * CELL - startLift.nx * 0.85;
-  const sz = (Math.floor(startLift.q / W) + 0.5) * CELL - startLift.nz * 0.85;
+  const sx = ((startLift.q % W) + 0.5) * CELL + startLift.nx * CELL;
+  const sz = (Math.floor(startLift.q / W) + 0.5) * CELL + startLift.nz * CELL;
   const ex = ((exitLift.q % W) + 0.5) * CELL;
   const ez = (Math.floor(exitLift.q / W) + 0.5) * CELL;
   return {

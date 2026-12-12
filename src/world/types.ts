@@ -24,7 +24,7 @@ export type RoomRole = 'holdout' | 'generator' | 'vault' | 'gauntlet' | 'courier
 /** What unlocks the lift on a floor, besides clearing the room it is in. */
 export type FloorObjective = 'lift' | 'generators' | 'keycard' | 'boss';
 
-export type EnemyKind = 'warden' | 'skitter' | 'kite' | 'ox' | 'doll' | 'spindle' | 'matriarch' | 'sentry' | 'bulwark' | 'mortar' | 'gnat' | 'lancer' | 'tick' | 'ram' | 'auger' | 'brood';
+export type EnemyKind = 'warden' | 'skitter' | 'kite' | 'ox' | 'doll' | 'spindle' | 'matriarch' | 'sentry' | 'bulwark' | 'mortar' | 'gnat' | 'lancer' | 'tick' | 'ram' | 'auger' | 'brood' | 'medusa' | 'manta';
 
 export interface Spawn {
   kind: EnemyKind;
@@ -52,6 +52,7 @@ export interface Room {
   cx: number;
   cz: number;
   role?: RoomRole;
+  trial?: 'champion' | 'storm';
   /** where the uplink or generator stands, for the rooms that have one */
   hold?: { x: number; z: number };
 }

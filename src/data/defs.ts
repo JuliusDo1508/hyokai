@@ -61,6 +61,8 @@ export interface FoeDef {
 }
 
 export const DEBRIS: Record<EnemyKind, string[]> = {
+  medusa: ['#eb64af', '#9236ba', '#ffe3a4'],
+  manta: ['#115882', '#7afff2', '#ffd372'],
   warden: ['#e4e0d5', '#2b2c32', '#e4e0d5', '#f2c11b'],
   skitter: ['#57623b', '#373e27', '#a3a7ae'],
   kite: ['#ece8df', '#2c2d32', '#ec741c'],
@@ -80,6 +82,8 @@ export const DEBRIS: Record<EnemyKind, string[]> = {
 };
 
 export const FOES: Record<EnemyKind, FoeDef> = {
+  medusa: { hp: 34, speed: 2.1, radius: 0.45, pain: 0.42, cooldown: [2.1, 3], range: [3, 7], fly: 1.45, cy: 0, half: 0.6, sight: 23, alert: 'spindle_alert', die: 'drone_die', score: 95 },
+  manta: { hp: 48, speed: 4.2, radius: 0.51, pain: 0.3, cooldown: [1.6, 2.4], range: [4, 10], fly: 1.2, cy: 0, half: 0.46, sight: 26, alert: 'skitter_chitter', die: 'drone_die', score: 120 },
   warden: { hp: 60, speed: 2.6, radius: 0.42, pain: 0.55, cooldown: [1.6, 2.8], range: [5, 13], cy: 1.15, half: 0.95, sight: 26, alert: 'warden_alert', die: 'robot_die', score: 100 },
   skitter: { hp: 26, speed: 6.4, radius: 0.4, pain: 0.35, cooldown: [0.9, 1.4], range: [0, 3.4], cy: 0.42, half: 0.4, sight: 20, alert: 'skitter_chitter', die: 'robot_die', score: 60 },
   kite: { hp: 38, speed: 3.6, radius: 0.4, pain: 0.6, cooldown: [1.4, 2.4], range: [6, 15], cy: 0, half: 0.45, fly: 2.3, sight: 28, alert: 'warden_alert', die: 'drone_die', score: 90 },
@@ -102,7 +106,27 @@ export interface ImplantDef {
   id: string;
   name: string;
   text: string;
+  pair?: string;
+  synergy?: string;
 }
+
+// One crew-wide prize per floor. The same prize stacks across floors.
+export const TRIALS = {
+  champion: { id: 'valor', name: 'VALOR', text: '+8% gun damage', color: '#ffc472', title: 'CHAMPION' },
+  storm: { id: 'vigor', name: 'VIGOR', text: '+15 max health', color: '#aeffda', title: 'STORM' },
+};
+
+// Relics change the way a move works. Each can be claimed once per dive.
+export const RELICS: ImplantDef[] = [
+  { id: 'riptide', name: 'RIPTIDE', text: 'End each roll with a shock that hits nearby enemies for 24.', pair: 'tempest', synergy: 'A shock hit also cuts 1s off EEL.' },
+  { id: 'tempest', name: 'TEMPEST', text: 'EEL jumps to two more enemies and loses less power per jump.', pair: 'riptide', synergy: 'A shock hit also cuts 1s off EEL.' },
+  { id: 'trident', name: 'TRIDENT', text: 'Every fourth shot fires a spread at no extra ammo cost.', pair: 'ice', synergy: 'Each fourth shot also freezes.' },
+  { id: 'ice', name: 'FROSTBITE', text: 'The first shot of a full magazine hits 50% harder and freezes normal foes.', pair: 'trident', synergy: 'Each fourth shot also freezes.' },
+  { id: 'shell', name: 'NAUTILUS', text: 'Gain 12 armor now and 8 after each lockdown.', pair: 'pearl', synergy: 'Shatter an urn to restore 8 health.' },
+  { id: 'pearl', name: 'BLACK PEARL', text: 'Kills charge ABYSS twice as fast.', pair: 'shell', synergy: 'Shatter an urn to restore 8 health.' },
+  { id: 'ember', name: 'SUNSPARK', text: 'Every kill takes 1.5s off FLARE. A ready flare adds 20% to gun damage.', pair: 'undertow', synergy: 'Catching a foe adds 12% ABYSS.' },
+  { id: 'undertow', name: 'UNDERTOW', text: 'FLARE pulls nearby foes into the fire and briefly stuns them.', pair: 'ember', synergy: 'Catching a foe adds 12% ABYSS.' },
+];
 
 export const IMPLANTS: ImplantDef[] = [
   { id: 'reflex', name: 'REFLEX BOOSTER', text: 'Roll recharges 35% faster.' },

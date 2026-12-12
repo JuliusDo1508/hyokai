@@ -1,21 +1,23 @@
 import { connect, signallingOnline } from './transport';
+import { diverId, type DiverId } from '../data/divers';
 import { cleanName, validListing, type Listing, type Seat } from './protocol';
 
 const TIMEOUT = 15000;
-const timeoutText = 'Connection timed out. Check the code or try another network.';
+const timeoutText = 'Connection timed out. Check the code and that both players have the same version open. Try another network if direct connections are blocked.';
 type Failure = (reason: string) => void;
 
 export class Directory {
-  private room = connect('open');
+  private room = connect('open', () => this.unavailable('Local server disconnected.'));
   private adverts = this.room.makeAction<Listing>('list');
   private entries = new Map<string, { item: Listing; time: number }>();
   private timer: number;
   private offline = performance.now();
+  private closed = false;
   listing?: Listing;
 
   constructor(
     private display: (items: Listing[]) => void,
-    fail: Failure,
+    private fail: Failure,
   ) {
     this.adverts.onMessage((item, { peerId }) => {
       if (!validListing(item)) return;
@@ -27,12 +29,12 @@ export class Directory {
       this.entries.delete(peerId);
       this.refresh();
     });
-    this.room.ready.catch(() => fail('Lobby discovery unavailable.'));
+    this.room.ready.catch(() => this.unavailable('Lobby discovery unavailable.'));
     this.timer = window.setInterval(() => {
       if (signallingOnline()) this.offline = performance.now();
       else if (performance.now() - this.offline > TIMEOUT && !this.listing?.started) {
         this.offline = performance.now();
-        fail('Public signalling unavailable. Check your connection.');
+        this.unavailable('Discovery offline. You can still join by code.');
       }
       this.announce();
       this.refresh();
@@ -43,23 +45,29 @@ export class Directory {
     if (this.listing) void this.adverts.send(this.listing).catch(() => {});
   }
 
+  private unavailable(message: string) {
+    if (!this.closed && !this.listing) this.fail(message);
+  }
+
   refresh() {
     for (const [id, e] of this.entries) if (performance.now() - e.time > 10000) this.entries.delete(id);
     this.display(Array.from(this.entries.values(), (e) => e.item));
   }
 
   close() {
+    this.closed = true;
     clearInterval(this.timer);
     void this.room.leave().catch(() => {});
   }
 }
 
 export type Command =
-  | { type: 'hello'; name: string }
+  | { type: 'hello'; name: string; diver: DiverId }
   | { type: 'reject'; started: boolean }
   | { type: 'seats'; seats: Seat[]; slot: number; max: number }
   | { type: 'floor'; depth: number; seed: number; retry: boolean }
   | { type: 'choices'; ids: string[] }
+  | { type: 'resume' }
   | { type: 'pick'; id: string }
   | { type: 'beat' };
 
@@ -68,6 +76,9 @@ export class Session {
   private control;
   private data;
   private peers = new Map<string, number>();
+  private connecting = new Set<string>();
+  private joiningSince = performance.now();
+  rejected = false;
   private hostId = '';
   private last = new Map<string, number>();
   private timer: number;
@@ -85,14 +96,20 @@ export class Session {
     readonly host: boolean,
     public max: number,
     private fail: Failure,
+    private diver: DiverId = 'hero',
   ) {
-    this.room = connect('game-' + code);
+    this.room = connect('game-' + code, () => {
+      this.rejected = false;
+      this.error('Local server disconnected.');
+    });
     this.control = this.room.makeAction<Command>('crew');
     this.data = this.room.makeAction<Uint8Array>('frame');
-    const start = performance.now();
-    if (host) this.seats.push({ slot: 0, name });
+    if (host) this.seats.push({ slot: 0, name, diver });
     this.room.onPeerJoin(({ peerId }) => {
-      if (!host && !this.hostId) this.send({ type: 'hello', name }, peerId);
+      if (!host && !this.hostId) {
+        this.connecting.add(peerId);
+        if (!this.rejected) this.send({ type: 'hello', name, diver }, peerId);
+      }
     });
     this.room.onPeerLeave(({ peerId }) => this.drop(peerId));
     this.room.ready.catch(() => this.error('Unable to open game room.'));
@@ -107,25 +124,45 @@ export class Session {
     });
     this.timer = window.setInterval(() => {
       const now = performance.now();
-      if (!host && !this.hostId && now - start > TIMEOUT) return this.error(timeoutText);
-      if (host && !this.started && !this.peers.size && !signallingOnline() && now - start > TIMEOUT)
-        return this.error('Cannot reach signalling relays.');
+      if (this.rejected) return;
+      if (!host && !this.hostId && now - this.joiningSince > TIMEOUT)
+        return this.error(signallingOnline() ? timeoutText : 'Cannot reach the lobby service. Check your network, then retry.');
+      // Keep the host code alive while relays reconnect. Retry lost handshakes.
+      if (!host && !this.hostId) for (const id of this.connecting) this.send({ type: 'hello', name, diver }, id);
       for (const [peer, time] of this.last) if (now - time > TIMEOUT) this.drop(peer);
       if (this.peers.size) this.send({ type: 'beat' });
     }, 2000);
   }
 
+  // A full room may free a seat. Reuse the established data channel on Retry
+  // instead of tearing it down and racing signalling for the same room.
+  retryAdmission() {
+    if (!this.rejected || this.closed) return;
+    this.rejected = false;
+    this.joiningSince = performance.now();
+    this.onSeats();
+    for (const id of this.connecting) this.send({ type: 'hello', name: this.name, diver: this.diver }, id);
+  }
+
   private receive(c: Command, id: string) {
+    if (this.rejected) return;
+    if (this.host && c.type === 'hello' && this.peers.has(id)) {
+      this.send({ type: 'seats', seats: this.seats, slot: this.peers.get(id)!, max: this.max }, id);
+      return;
+    }
     if (this.host && c.type === 'hello' && !this.peers.has(id)) {
       const name = cleanName(c.name);
       if (!name) return;
       const slot = [1, 2].find((i) => i < this.max && !this.seats.some((s) => s.slot === i));
       if (this.started || slot === undefined) return this.send({ type: 'reject', started: this.started }, id);
       this.peers.set(id, slot);
-      this.seats.push({ slot, name });
+      this.seats.push({ slot, name, diver: diverId(c.diver) });
       this.roster();
     } else if (!this.host && (!this.hostId || id === this.hostId)) {
-      if (c.type === 'reject' && !this.hostId) return this.error(c.started ? 'This game has started.' : 'This game is full.');
+      if (c.type === 'reject' && !this.hostId) {
+        this.rejected = true;
+        return this.error(c.started ? 'This game has started.' : 'This game is full.');
+      }
       if (c.type === 'seats') {
         if (
           ![2, 3].includes(c.max) ||
@@ -139,10 +176,11 @@ export class Session {
         )
           return;
         this.hostId = id;
+        this.connecting.clear();
         this.peers.set(id, 0);
         this.slot = c.slot;
         this.max = c.max;
-        this.seats = c.seats;
+        this.seats = c.seats.map(s => ({ slot:s.slot, name:s.name, diver:diverId(s.diver) }));
         this.onSeats();
       }
     }
@@ -154,7 +192,7 @@ export class Session {
     } else if (c.type === 'floor' && Number.isInteger(c.depth) && c.depth > 0 && c.depth <= 9 && Number.isSafeInteger(c.seed)) {
       this.started = true;
       this.onCommand(c, slot);
-    } else if (c.type === 'choices' && Array.isArray(c.ids) && c.ids.length === 3) this.onCommand(c, slot);
+    } else if (c.type === 'resume' || (c.type === 'choices' && Array.isArray(c.ids) && c.ids.length === 3)) this.onCommand(c, slot);
   }
 
   private roster() {
@@ -163,6 +201,7 @@ export class Session {
   }
 
   private drop(id: string) {
+    this.connecting.delete(id);
     if (this.closed || !this.peers.has(id)) return;
     if (!this.host) return this.error('Host left');
     const slot = this.peers.get(id);

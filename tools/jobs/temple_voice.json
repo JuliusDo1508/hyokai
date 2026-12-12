@@ -1,0 +1,86 @@
+[
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/foe_medusa.mp3",
+    "text": "Pink jellyfish. Watch the bell flash, then slip between the pulses.",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  },
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/foe_manta.mp3",
+    "text": "Mantas bank after firing. Watch for a second volley from the side.",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  },
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/foe_poseidon.mp3",
+    "text": "Poseidon! When he raises the trident, move out of the three circles.",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  },
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/zone_market.mp3",
+    "text": "The Drowned Agora. The old market is completely submerged. Look for the gold route on your sonar.",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  },
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/zone_transit.mp3",
+    "text": "Tidal Causeway. Those rails still run straight through the ruins. Watch for the warning lights.",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  },
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/zone_hydro.mp3",
+    "text": "Temple of Tides. These flooded courts belonged to the god of the sea.",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  }
+]

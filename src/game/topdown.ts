@@ -7,6 +7,7 @@ import { type Foe, STRIDE, tierOf } from './foes';
 import type { Game } from './game';
 import { poseExtra } from './pose_extra';
 import { skinKey } from '../render/skins';
+import { poseSea } from '../render/seaCast';
 import { poseMore } from './pose_more';
 import { WRECK_HOLD, Wreck, partCentre } from './wreck';
 
@@ -215,6 +216,9 @@ function beamAngle(f: Foe) {
   return f.beamA + (f.t > 0.8 ? Math.min(1, (f.t - 0.8) / (2.2 - hard * 0.4)) * 1.8 * dir : 0);
 }
 
+/** Procedural guardian models from render/seaCast that replace the matriarch on their floors. */
+const guardian = (f: Foe) => (f.poseidon ? 'poseidon' : f.talos ? 'talos' : null);
+
 function written(f: Foe): number | null {
   if (f.state === 'spawn') return ease((f.t - 0.08) / 0.47);
   if (f.state === 'blink') return f.t < 0.28 ? 1 - ease(f.t / 0.28) : ease((f.t - 0.28) / 0.2);
@@ -306,11 +310,12 @@ const _g = new THREE.Vector3();
 
 export class TopDown {
   pitch = 0;
-  dist = 21;
+  dist = 24;
   fov = 30;
   private frames: Record<string, Frame> = {};
   private lookX = 0;
   private lookZ = 0;
+  private arena = 0;
   private placed = false;
   private faceLeft = false;
   hold: { x: number; z: number } | null = null;
@@ -323,6 +328,9 @@ export class TopDown {
   canvas: HTMLCanvasElement | null = null;
   private runPh = 0;
   private runK = 0;
+  private settle = 0;
+  private rolling = false;
+  private rollTwist = 0;
   private hipYaw = 0;
   private backRun = false;
   private mvx = 0;
@@ -346,7 +354,7 @@ export class TopDown {
   }
 
   foe(r: Renderer, f: Foe, t: number, free?: (x: number, z: number) => boolean): boolean {
-    if (r.cast?.has(f.kind)) {
+    if (r.cast?.has(guardian(f) ?? f.kind)) {
       const k = written(f);
       if (k !== null) {
         if (k <= 0) return true;
@@ -382,13 +390,14 @@ export class TopDown {
   }
 
   private posed(r: Renderer, f: Foe, t: number): Actor {
-    const a = r.cast!.take(skinKey(f.kind, r.themeKey, (k) => r.cast!.has(k)));
+    const a = r.cast!.take(guardian(f) ?? skinKey(f.kind, r.themeKey, (k) => r.cast!.has(k)));
     a.group.position.set(f.x, f.def.fly ? f.y : 0, f.z);
     a.group.rotation.set(0, Math.PI / 2 - f.face, 0);
     a.group.scale.setScalar(this.modelScale * f.scale * (1 + f.punch * f.punch * 0.05));
     a.paint.uniforms.uFlash.value = f.flash * f.flash * (f.kind === 'matriarch' ? 0.32 : 0.9);
     a.group.updateMatrixWorld(true);
-    if (f.kind === 'warden') this.poseWarden(a, f, t);
+    if (guardian(f) || f.kind === 'manta' || f.kind === 'medusa') poseSea(a, f, t);
+    else if (f.kind === 'warden') this.poseWarden(a, f, t);
     else if (f.kind === 'skitter') this.poseSkitter(a, t + f.x * 0.37);
     else if (f.kind === 'kite') this.poseKite(a, t + f.z * 0.53);
     else if (f.kind === 'doll') this.poseDoll(a, f, t);
@@ -397,7 +406,7 @@ export class TopDown {
     else if (f.kind === 'matriarch') this.poseMatriarch(a, f, t);
     else if (!poseMore(a, f, t)) poseExtra(a, f, t);
     a.group.updateMatrixWorld(true);
-    if (f.kind === 'matriarch') {
+    if (f.kind === 'matriarch' && !guardian(f)) {
       const pods = (f.pods ??= []);
       let i = 0;
       for (const sd of LR) {
@@ -434,7 +443,7 @@ export class TopDown {
       if (a) a.group.visible = false;
       return;
     }
-    a ??= r.cast!.take(skinKey(f.kind, r.themeKey, (k) => r.cast!.has(k)));
+    a ??= r.cast!.take(guardian(f) ?? skinKey(f.kind, r.themeKey, (k) => r.cast!.has(k)));
     a.reset();
     a.paint.uniforms.uDead.value = Math.min(1, f.deadT * 5);
     a.paint.uniforms.uFlash.value = f.flash * f.flash * 0.9;
@@ -454,10 +463,21 @@ export class TopDown {
       this.runK += (Math.min(1, sp / 5.5) - this.runK) * Math.min(1, dt * 10);
       this.dt = dt;
       if (p.dashT <= 0) this.runPh = (this.runPh + (moved < 3 ? moved : 0) / lerp(WALK_STRIDE, RUN_STRIDE, this.runK)) % 1;
-      const a = r.cast.take('hero');
+      const a = r.cast.take(r.cast.has(p.diver) ? p.diver : 'hero');
       const roll = p.alive ? p.rollU : -1;
+      this.settle = this.rolling && roll < 0 ? 1 : Math.max(0, this.settle - dt * 6);
+      this.rolling = roll >= 0;
       a.group.position.set(p.x, 0, p.z);
-      a.group.rotation.set(0, (roll >= 0 ? Math.atan2(-p.dashX, -p.dashZ) : p.shownYaw()) + Math.PI, 0);
+      let facing = p.shownYaw();
+      if (roll >= 0) {
+        const drive = Math.atan2(-p.dashX, -p.dashZ);
+        const gap = facing - drive;
+        // Keep the same twist direction through the wrap at ±π when rolling backward.
+        if (roll < 0.6) this.rollTwist = Math.atan2(Math.sin(gap), Math.cos(gap));
+        else this.rollTwist += Math.atan2(Math.sin(gap - this.rollTwist), Math.cos(gap - this.rollTwist));
+        facing = drive + this.rollTwist * ease((roll - 0.6) / 0.4);
+      }
+      a.group.rotation.set(0, facing + Math.PI, 0);
       a.group.scale.setScalar(this.modelScale);
       a.paint.uniforms.uFlash.value = p.hurtT > 0.8 ? 0.45 : 0;
       for (const k of GUN_ORDER) a.bone[k]?.scale.setScalar(k === p.gun ? 1 : 0);
@@ -469,7 +489,7 @@ export class TopDown {
       if (!p.alive) this.poseFallen(a, g.mode === 'dead' ? g.modeT : 1);
       else if (roll >= 0) this.poseRoll(a, roll);
       else this.poseRin(a, p.vx, p.vz);
-      this.swayHat(a, g.time, p.alive ? this.runK : 0);
+      this.swayHat(a, g.time, p.alive ? this.runK - this.settle * 0.75 : 0);
       const G = g.fx.gun;
       G.on = p.alive && !!this.muzzle;
       if (G.on && this.muzzle) {
@@ -482,7 +502,8 @@ export class TopDown {
         G.dy = _d.y;
         G.dz = _d.z;
       }
-      r.shadows.add(p.x, p.z, 0.8, 0.72);
+      const weight = roll >= 0 ? Math.sin(roll * Math.PI) : this.settle * 0.5;
+      r.shadows.add(p.x, p.z, 0.8 + 0.13 * weight, 0.72 + 0.16 * weight);
       return;
     }
     if (!p.alive) return;
@@ -526,13 +547,15 @@ export class TopDown {
       f[2] = lerp(i === 0 ? 0.15 : -0.17, -w * sh + _m.z * fz, k);
       _tilt[i] = fp * k * (fwd < 0 ? -0.5 : 1);
     }
-    const sink = 0.045 + k * (0.012 + 0.035 * (0.5 + 0.5 * Math.cos(4 * Math.PI * (ph - beta / 2))));
+    const recovery = ease(this.settle);
+    const breath = (1 - k) * Math.sin(this.lastT * 2.8);
+    const sink = 0.045 + 0.09 * recovery + 0.008 * breath + k * (0.012 + 0.042 * (0.5 + 0.5 * Math.cos(4 * Math.PI * (ph - beta / 2))));
     const swing = -0.13 * k * fwd * Math.cos(2 * Math.PI * ph);
     B.hips.rotation.y = hy + swing;
     runLegs(a, sink, _feet, lerp(0.15, hy, k), lerp(-0.45, hy, k), _tilt, hy);
     const tw = HOLD[this.gun].twist * (1 - this.low * 0.5);
-    const lean = 0.07 + k * 0.11 * fwd;
-    B.chest.rotation.set(lean, tw - hy - swing, 0);
+    const lean = 0.07 + k * 0.14 * fwd + 0.18 * recovery + 0.016 * breath;
+    B.chest.rotation.set(lean, tw - hy - swing, 0.045 * k * Math.sin(ph * Math.PI * 2));
     B.head.rotation.set(0.1 - lean * 0.5, -tw * 0.8, 0);
     a.group.updateMatrixWorld(true);
     this.arms(a, sink - 0.045);
@@ -570,7 +593,7 @@ export class TopDown {
     return out;
   }
 
-  /** The squid hat's six tentacles (hat_t0..hat_t5) swing gently, and trail back while running. */
+  /** The shared six joints carry Kai's tentacles, Reef's fins or Pearl's gills. */
   private swayHat(a: Actor, t: number, runK: number) {
     for (let i = 0; i < 6; i++) {
       const b = a.bone['hat_t' + i];
@@ -581,21 +604,25 @@ export class TopDown {
 
   private poseRoll(a: Actor, u: number) {
     const B = a.bone;
-    const tuck = Math.sin(Math.min(1, u * 1.12) * Math.PI);
-    stance(a, 0.045 + 0.4 * tuck, [0.11, 0.085 + 0.42 * tuck, 0.1 + 0.14 * tuck], [-0.11, 0.085 + 0.38 * tuck, 0.02 + 0.12 * tuck], 0, 0);
-    B.chest.rotation.set(0.07 + 0.85 * tuck, 0, 0);
-    B.head.rotation.set(0.1 + 0.55 * tuck, 0, 0);
+    const tuck = ease(u / 0.28) * (1 - ease((u - 0.64) / 0.34));
+    const land = ease((u - 0.68) / 0.18) * (1 - 0.55 * ease((u - 0.86) / 0.14));
+    stance(a, 0.045 + 0.41 * tuck + 0.2 * land,
+      [0.11, 0.085 + 0.42 * tuck, 0.1 + 0.18 * tuck],
+      [-0.11, 0.085 + 0.34 * tuck, 0.02 + 0.1 * tuck - 0.1 * land]);
+    B.chest.rotation.set(0.07 + 0.85 * tuck + 0.35 * land, -0.36 * tuck, 0.27 * tuck);
+    B.head.rotation.set(0.1 + 0.55 * tuck, 0.24 * tuck, -0.16 * tuck);
     a.group.updateMatrixWorld(true);
     const q = a.group.quaternion;
     reach(a, 'upperarm_R', 'forearm_R', 'hand_R', at(a, -0.05, 1.12 - 0.3 * tuck, 0.3 - 0.05 * tuck), pole(a, -0.7, -0.7, 0));
     setWorldQuat(B.hand_R, q);
     reach(a, 'upperarm_L', 'forearm_L', 'hand_L', at(a, 0.04, 1.1 - 0.3 * tuck, 0.28 - 0.05 * tuck), pole(a, 0.7, -0.7, 0));
     setWorldQuat(B.hand_L, q);
-    const e = u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
+    const e = ease((u - 0.065) / 0.79);
     const s = a.group.scale.x;
-    const pv = (0.55 - 0.08 * tuck) * s;
+    const pv = (0.56 - 0.07 * tuck - 0.085 * land) * s;
     _qr.setFromAxisAngle(AX, e * Math.PI * 2);
     a.group.quaternion.multiply(_qr);
+    a.group.rotateZ(-0.22 * tuck);
     _m.set(0, pv, 0).applyQuaternion(a.group.quaternion);
     a.group.position.y += pv - _m.y;
     a.group.position.x -= _m.x;
@@ -840,15 +867,11 @@ export class TopDown {
 
   camera(g: Game, v: FrameView, aspect = 16 / 9) {
     const p = g.player;
-    const ax = this.aimX - p.x;
-    const az = this.aimZ - p.z;
-    const wide = Math.min(1, aspect / 1.6);
-    let lx = Math.max(-3 * wide, Math.min(3 * wide, ax * 0.3 * wide));
-    let lz = az < 0 ? Math.max(-1.5, az * 0.15) : Math.min(3.2, az * 0.35);
-    if (!p.alive) lx = lz = 0;
-    const tx = this.hold ? this.hold.x : p.x + lx;
-    const tz = this.hold ? this.hold.z : p.z + lz;
-    const dist = Math.min(this.dist * 1.45, this.dist * Math.max(1, Math.sqrt(1.6 / Math.max(0.5, aspect))));
+    const fighting = g.boss?.alive && g.boss.awake && !this.hold ? 1 : 0;
+    this.arena = this.placed ? this.arena + (fighting - this.arena) * (1 - Math.exp(-3 * g.frameDt)) : fighting;
+    const tx = this.hold?.x ?? p.x;
+    const tz = this.hold?.z ?? p.z - this.arena * 1.55;
+    const dist = (this.dist + this.arena*7) * Math.min(1.45, Math.max(1, Math.sqrt(1.6 / Math.max(0.5, aspect))));
     if (!this.placed || this.hold) {
       this.lookX = tx;
       this.lookZ = tz;
@@ -876,6 +899,8 @@ export class TopDown {
   }
 
   snap() {
+    this.rolling = false;
+    this.settle = 0;
     this.placed = false;
   }
 

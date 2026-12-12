@@ -1,0 +1,100 @@
+[
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/temple_4.mp3",
+    "text": "The Cinder Quay. That glow below the bridges? That's molten rock. We're under the sea bed now.",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  },
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/temple_5.mp3",
+    "text": "The Brass Kilns. A whole army was cast here. The records say only one of them ever woke up.",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  },
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/temple_6.mp3",
+    "text": "The forge is still burning, Kai. Something down there keeps feeding it.",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  },
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/foe_talos.mp3",
+    "text": "Talos. The last bronze sentinel. Watch his hands. Move when the ground lights up.",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  },
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/temple_7.mp3",
+    "text": "The Moonlit Grove. No sun, no sky. So tell me, Kai... how are those trees still growing?",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  },
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/temple_8.mp3",
+    "text": "The Orchard of Woe. I can hear the divers we lost. Every one of them is calling your name.",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  },
+  {
+    "type": "speech",
+    "out": "public/assets/audio/voice/temple_9.mp3",
+    "text": "The Trench Heart. Whatever you hear down there, remember my voice. I'll bring you home.",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "listen": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    }
+  }
+]

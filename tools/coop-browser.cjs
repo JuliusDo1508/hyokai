@@ -6,10 +6,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const each = (fn) => Promise.all(pages.map(fn));
 const pages = [],
   errors = [];
-const shot = (p, name) => p.screenshot({ path: 'docs/screens/coop_' + name + '.png' });
+const base = process.env.GAME_URL || 'http://localhost:5173/';
+const out = process.env.SHOT_DIR || 'docs/screens';
+const shot = (p, name) => p.screenshot({ path: out + '/coop_' + name + '.png' });
 const wait = (page, fn, arg) => page.waitForFunction(fn, arg, { timeout: 25000 });
 (async () => {
-  fs.mkdirSync('docs/screens', { recursive: true });
+  fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch({
     channel: 'chrome',
     args: [
@@ -35,12 +37,14 @@ const wait = (page, fn, arg) => page.waitForFunction(fn, arg, { timeout: 25000 }
       });
     }
     const [a, b, c] = pages;
+    const divers = ['hero', 'reef', 'pearl'];
     await each(async (p, i) => {
-      await p.goto('http://localhost:5173/?debug&seed=71223' + (i === 2 ? '&touch' : ''));
+      await p.goto(base + '?debug&seed=71223' + (i === 2 ? '&touch' : ''));
       await p.waitForSelector('#title.on', { timeout: 90000 });
       await p.click('[data-act=coop]');
       await p.fill('#diver', ['KAI', 'MINNOW', 'CORAL'][i]);
       await p.locator('#diver').blur();
+      await p.click('#coop [data-diver=' + divers[i] + ']');
     });
     if (process.argv.includes('--lobbies')) {
       await a.selectOption('[aria-label=Players]', '2');
@@ -77,6 +81,7 @@ const wait = (page, fn, arg) => page.waitForFunction(fn, arg, { timeout: 25000 }
       return;
     }
     await a.click('button[value=host]');
+    assert.equal(await a.isDisabled('button[value=start]'), true);
     const code = await a.locator('.waiting h2').innerText();
     console.log('host', code);
     await b.fill('#join-code', code);
@@ -91,6 +96,12 @@ const wait = (page, fn, arg) => page.waitForFunction(fn, arg, { timeout: 25000 }
     await shot(a, 'crew');
     await a.click('button[value=start]');
     await each((p) => wait(p, () => window.__hc.state === 'play'));
+    const checkDivers = async () => {
+      for (const picks of await each(p => p.evaluate(() => __hc.game.players.map(v => v.diver)))) {
+        if (String(picks) !== String(divers)) throw Error('Diver mismatch ' + picks);
+      }
+    };
+    await checkDivers();
     console.log('play', await each((p) => p.evaluate(() => [__hc.game.seed, __hc.game.player.slot, __hc.game.players.length])));
     // Put the crew in the same open room for a controlled combat fixture.
     await a.evaluate(() => {
@@ -114,7 +125,7 @@ const wait = (page, fn, arg) => page.waitForFunction(fn, arg, { timeout: 25000 }
     const net = () =>
       a.evaluate(async () =>
         Promise.all(
-          Object.values(__hc.session.room.getPeers()).map(async ({ connection }) => {
+          Object.values(__hc.session.room.getPeers?.() ?? {}).map(async ({ connection }) => {
             const stats = await connection.getStats();
             return [...stats.values()]
               .filter((s) => s.type === 'data-channel')
@@ -203,6 +214,20 @@ const wait = (page, fn, arg) => page.waitForFunction(fn, arg, { timeout: 25000 }
     await each((p) => wait(p, () => __hc.game.players[1].alive && __hc.game.players[1].hp === 30));
     console.log('revived on all pages');
     await a.evaluate(() => {
+      const g = __hc.game;
+      const r = g.plan.rooms[window.combat];
+      for (const f of g.foes) if (f.room === r.id) f.state = 'dead';
+      g.clearRoom(r);
+    });
+    await each((p) => p.waitForSelector('#implant.relic.on'));
+    const relics = await each((p, i) => p.locator('#implant .card').nth(i).getAttribute('data-act'));
+    await shot(c, 'relic');
+    await shot(a, 'offering');
+    await each((p,i) => p.keyboard.press(String(i+1)));
+    await each((p) => wait(p, (ids) => __hc.state === 'play' && __hc.game.depth === 1 &&
+      __hc.game.players.every((v,i) => v.imp(ids[i]) === 1), relics.map(s => s.slice(8))));
+    console.log('relics synchronized on B1', relics);
+    await a.evaluate(() => {
       const g = __hc.game,
         d = g.exitDoor,
         n = g.exitN;
@@ -268,7 +293,8 @@ const wait = (page, fn, arg) => page.waitForFunction(fn, arg, { timeout: 25000 }
         ids.map((s) => s.slice(8)),
       ),
     );
-    console.log('pause, team wipe and floor retry verified');
+    await checkDivers();
+    console.log('pause, team wipe, diver picks and floor retry verified');
     await c.close();
     await wait(a, () => __hc.game.players.length === 2);
     await wait(b, () => __hc.game.players.length === 2);
@@ -276,7 +302,7 @@ const wait = (page, fn, arg) => page.waitForFunction(fn, arg, { timeout: 25000 }
     await a.click('[data-act=quit]');
     await wait(b, () => __hc.state === 'title' && document.querySelector('#title .hint').textContent === 'Host left');
     console.log('client departure and host loss verified');
-    await b.goto('http://localhost:5173/?debug&play&seed=71223');
+    await b.goto(base + '?debug&play&seed=71223');
     await wait(b, () => window.__hc?.state === 'play' && __hc.game.time > 0.8);
     assert.equal(await b.evaluate(() => __hc.game.players.length), 1);
     console.log('solo debug play verified, errors', errors);

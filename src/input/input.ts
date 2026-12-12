@@ -81,6 +81,7 @@ export class Input {
   private aimBase: HTMLDivElement;
   private aimKnob: HTMLDivElement;
   onPause: () => void = () => {};
+  onRoute: () => void = () => {};
   onAny: () => void = () => {};
 
   constructor(
@@ -109,6 +110,7 @@ export class Input {
       this.onAny();
       if (['Space', 'ArrowUp', 'ArrowDown', 'Tab'].includes(e.code)) e.preventDefault();
       if (e.code === 'Escape' || e.code === 'KeyP') this.onPause();
+      if (this.enabled && e.code === 'Tab') this.onRoute();
     });
     window.addEventListener('keyup', (e) => this.keys.delete(e.code));
     window.addEventListener('blur', () => {
@@ -459,6 +461,7 @@ export class Input {
       if (edge(5)) flare = true;
       if (edge(1)) over = true;
       if (edge(9)) this.onPause();
+      if (edge(12)) this.onRoute();
       this.padPrev = gp.buttons.map((b) => b.pressed);
       break;
     }

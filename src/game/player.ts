@@ -24,13 +24,15 @@ export type GunState = 'ready' | 'reload' | 'lower' | 'raise';
 const tmp = { x: 0, z: 0 };
 
 export class Player {
-  constructor(readonly slot = 0, public name = '') {}
+  constructor(readonly slot = 0, public name = '', readonly diver: import('../data/divers').DiverId = 'hero') {}
 
   view: TopDown | null = null;
   flow!: FlowField;
   target: Foe | null = null;
   targetT = 0;
   od = 0;
+  volley = 0;
+  freezing = false;
   arcCd = 0;
   flareCd = 0;
   boost: BoostKind | null = null;
@@ -57,6 +59,10 @@ export class Player {
   dashZ = 0;
   ghostT = 0;
   rolled = false;
+  caughtShot = false;
+  get perfectWindow() {
+    return !this.caughtShot && this.dashT >= ROLL - 0.16 && this.ghostT > 0;
+  }
   get rollU() {
     return this.dashT > 0 ? Math.min(1, 1 - this.dashT / ROLL) : -1;
   }
@@ -154,7 +160,9 @@ export class Player {
       this.dashZ = l > 0.2 ? wz / l : fz;
       this.dashT = ROLL;
       this.dashCd = 0.8 * Math.pow(0.65, this.imp('reflex'));
-      this.ghostT = 0.3;
+      // A roll cannot shorten overdrive or convert its protection into free charge.
+      this.caughtShot = this.ghostT > 0;
+      this.ghostT = Math.max(this.ghostT, 0.3);
       this.rolled = true;
       sfx('roll', 0.9);
     }
@@ -162,7 +170,9 @@ export class Player {
     if (this.dashT > 0) {
       this.dashT -= dt;
       const u = 1 - Math.max(0, this.dashT) / ROLL;
-      const ds = (14.5 - 9 * u) * (1 + 0.15 * this.imp('servo'));
+      const drive = Math.sin(Math.PI * Math.min(1, u * 1.3));
+      // Wind up, drive through the shoulder, then brake. Mean speed stays 10.
+      const ds = (4.8 + 11.7 * drive * drive + 1.4 * (1 - u)) * (1 + 0.15 * this.imp('servo'));
       this.vx = this.dashX * ds;
       this.vz = this.dashZ * ds;
     } else {

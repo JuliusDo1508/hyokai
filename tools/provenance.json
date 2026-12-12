@@ -1857,6 +1857,14 @@
   "sha": "5b0b4a4be15e42f62faa4837731c647e260e2b0a",
   "source": "elevenlabs-voice"
  },
+ "public/assets/audio/voice/foe_manta.mp3": {
+  "created": "2026-12-12",
+  "credits": 26,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Mantas bank after firing. Watch for a second volley from the side.",
+  "sha": "5433098d0ff86167d584e975023e7b19c909a61b",
+  "source": "elevenlabs-voice"
+ },
  "public/assets/audio/voice/foe_matriarch.mp3": {
   "created": "2026-12-12",
   "credits": 27,
@@ -1873,6 +1881,14 @@
   "sha": "9b2521483b3d29b5f74a1a6a0d00ab1617db1941",
   "source": "elevenlabs-voice"
  },
+ "public/assets/audio/voice/foe_medusa.mp3": {
+  "created": "2026-12-12",
+  "credits": 27,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Pink jellyfish. Watch the bell flash, then slip between the pulses.",
+  "sha": "50cbf8882b6b8e37de04b21b12840fbd576e47de",
+  "source": "elevenlabs-voice"
+ },
  "public/assets/audio/voice/foe_mortar.mp3": {
   "created": "2026-12-12",
   "credits": 36,
@@ -1887,6 +1903,14 @@
   "model": "eleven_multilingual_v2",
   "prompt": "That's an Ox. Anglerfish mech. Its shells burst into rings. Keep your distance and use cover.",
   "sha": "91dd965d832a83fae28a005152d19cdaa7ffdd5a",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_poseidon.mp3": {
+  "created": "2026-12-12",
+  "credits": 27,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Poseidon! When he raises the trident, move out of the three circles.",
+  "sha": "f085058b1680aa85feaa4dd33028a05c124b7971",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/foe_ram.mp3": {
@@ -1919,6 +1943,14 @@
   "model": "eleven_multilingual_v2",
   "prompt": "Spindle. An urchin turret. It spins out spirals. Find the gap, or roll straight through.",
   "sha": "9dfeeb0d5f12114e5b867ab1e10a6f34b5bd75d1",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_talos.mp3": {
+  "created": "2026-12-12",
+  "credits": 32,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Talos. The last bronze sentinel. Watch his hands. Move when the ground lights up.",
+  "sha": "360be542f6cbfea39b7786c053ae2d8b462ca98e",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/foe_tick.mp3": {
@@ -2025,6 +2057,54 @@
   "sha": "1d3ca6b48aa1357bc50a7ebd9cb31347c7483df8",
   "source": "elevenlabs-voice"
  },
+ "public/assets/audio/voice/temple_4.mp3": {
+  "created": "2026-12-12",
+  "credits": 38,
+  "model": "eleven_multilingual_v2",
+  "prompt": "The Cinder Quay. That glow below the bridges? That's molten rock. We're under the sea bed now.",
+  "sha": "b2ff77418b8b342138777e2d55f7476db14e9f6a",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/temple_5.mp3": {
+  "created": "2026-12-12",
+  "credits": 36,
+  "model": "eleven_multilingual_v2",
+  "prompt": "The Brass Kilns. A whole army was cast here. The records say only one of them ever woke up.",
+  "sha": "20d9b9ab53e0498e2ce3675563680f47b4045dc6",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/temple_6.mp3": {
+  "created": "2026-12-12",
+  "credits": 28,
+  "model": "eleven_multilingual_v2",
+  "prompt": "The forge is still burning, Kai. Something down there keeps feeding it.",
+  "sha": "c671fbaadc4e8b684467c59a4a8c371bff3ac203",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/temple_7.mp3": {
+  "created": "2026-12-12",
+  "credits": 35,
+  "model": "eleven_multilingual_v2",
+  "prompt": "The Moonlit Grove. No sun, no sky. So tell me, Kai... how are those trees still growing?",
+  "sha": "86b8020e7932d7bc123bf0c1d4cf34b60473fc3f",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/temple_8.mp3": {
+  "created": "2026-12-12",
+  "credits": 36,
+  "model": "eleven_multilingual_v2",
+  "prompt": "The Orchard of Woe. I can hear the divers we lost. Every one of them is calling your name.",
+  "sha": "5e8a4a12a00a4e3d7fb00ca21cf0fb7416cf5a19",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/temple_9.mp3": {
+  "created": "2026-12-12",
+  "credits": 35,
+  "model": "eleven_multilingual_v2",
+  "prompt": "The Trench Heart. Whatever you hear down there, remember my voice. I'll bring you home.",
+  "sha": "6575637c64e97abe72afc4cb07606fb4338dbaa1",
+  "source": "elevenlabs-voice"
+ },
  "public/assets/audio/voice/tip_core.mp3": {
   "created": "2026-12-12",
   "credits": 36,
@@ -2107,10 +2187,10 @@
  },
  "public/assets/audio/voice/zone_hydro.mp3": {
   "created": "2026-12-12",
-  "credits": 18,
+  "credits": 28,
   "model": "eleven_multilingual_v2",
-  "prompt": "Kelp Farm Vault. Wet floors, short sightlines.",
-  "sha": "a67bbf2dc2b9912fdc244ffc82b848dacefe5203",
+  "prompt": "Temple of Tides. These flooded courts belonged to the god of the sea.",
+  "sha": "9764c4f610dbdc25cb5dc1586e319bdea41f2321",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/zone_labs.mp3": {
@@ -2123,10 +2203,10 @@
  },
  "public/assets/audio/voice/zone_market.mp3": {
   "created": "2026-12-12",
-  "credits": 28,
+  "credits": 39,
   "model": "eleven_multilingual_v2",
-  "prompt": "Sunken Fish Market. Stalls and crates everywhere. Use them for cover.",
-  "sha": "023335cb233516c1aa1032d64090fd5ebc0a9a05",
+  "prompt": "The Drowned Agora. The old market is completely submerged. Look for the gold route on your sonar.",
+  "sha": "499531015d056d90f7a4877b1a71634c0862e821",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/zone_servers.mp3": {
@@ -2139,10 +2219,10 @@
  },
  "public/assets/audio/voice/zone_transit.mp3": {
   "created": "2026-12-12",
-  "credits": 27,
+  "credits": 38,
   "model": "eleven_multilingual_v2",
-  "prompt": "The Abyssal Line. Seabed rail tunnel, sealed since the ice came in.",
-  "sha": "ac436f114cc44459a8438e3f047754a72ccbf4db",
+  "prompt": "Tidal Causeway. Those rails still run straight through the ruins. Watch for the warning lights.",
+  "sha": "8a07a61df3938fa94b46a196dfb351da141b2cef",
   "source": "elevenlabs-voice"
  },
  "public/assets/models/auger.glb": {
@@ -2257,6 +2337,13 @@
   "sha": "a20e206c2b37c2b4da96f6d371fa3f69380e35f3",
   "source": "blender:tools/blender/ox.py"
  },
+ "public/assets/models/pearl.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "axolotl diver variation on the player rig, created by Claude via Orca",
+  "sha": "5acebb91f26558f54927808bfe2ba8083617307c",
+  "source": "blender:tools/blender/divers.py"
+ },
  "public/assets/models/pk_ammoBullets.glb": {
   "created": "2026-12-11",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
@@ -2333,6 +2420,13 @@
   "notes": "ice sled with a toothed ram plow and drive wheel; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_lineup_a_v1.png; joints copied from the original rig; recoloured to its own colour identity by a Claude worker (claude-opus-5-5), shapes and joints unchanged",
   "sha": "8195e4411b03c369cc8efcc0409d3aec3e225e73",
   "source": "blender:tools/blender/ram.py"
+ },
+ "public/assets/models/reef.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "shark diver variation on the player rig, created by Claude via Orca",
+  "sha": "a83adbd527aa7da3b0fed9a57a98dd20d96f7a46",
+  "source": "blender:tools/blender/divers.py"
  },
  "public/assets/models/sentry.glb": {
   "created": "2026-12-12",

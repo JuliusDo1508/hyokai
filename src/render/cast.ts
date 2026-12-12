@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { modelKind } from './skins';
+import { seaModels } from './seaCast';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { clone as cloneRig } from 'three/examples/jsm/utils/SkeletonUtils.js';
@@ -152,6 +153,7 @@ export class Actor {
 
   reset() {
     for (const k in this.bone) {
+      this.bone[k].scale.setScalar(1);
       this.bone[k].quaternion.identity();
       this.bone[k].position.copy(this.rest[k]);
     }
@@ -222,6 +224,11 @@ export class Cast {
       vertexColors: true,
       side: THREE.BackSide,
     });
+    for (const [kind, make] of Object.entries(seaModels)) {
+      this.templates[kind] = this.rig(kind, make());
+      this.pool[kind] = [];
+      this.used[kind] = 0;
+    }
   }
 
   /** Loads models by key: a kind ('warden') or a zone variant ('warden@labs', same rig, see skins.ts). Keys already loaded or loading are skipped. */
@@ -234,7 +241,7 @@ export class Cast {
         const gltf = await loader.loadAsync(`${base}${k}.glb`).catch((e) => (console.warn(`model ${k} failed to load`, e), null));
         this.loading.delete(k);
         if (!gltf) return;
-        const kind = modelKind(k);
+        const kind = k === 'reef' || k === 'pearl' ? 'hero' : modelKind(k);
         this.templates[k] = this.rig(kind, gltf.scene.getObjectByName(kind) ?? gltf.scene.children[0]);
         this.pool[k] = [];
         this.used[k] = 0;

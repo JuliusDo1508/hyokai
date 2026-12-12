@@ -2,7 +2,19 @@
 
 The game runs from a static site. Choose **DESCEND** for solo or **CO-OP** to host for two or three players. A public room appears in **OPEN LOBBIES**. Private rooms require the five-character code. Join before the host starts. The host controls retries and must stay connected. Esc only opens your own menu during co-op.
 
-## Checks on the multiplayer branch
+## Temple update
+
+Current protocol peers must all use the same build. `npm run dev` and the static build use WebRTC.
+`npm run dev:lan` serves separate local WebSocket rooms for browsers on the same host and port.
+In either mode, choose CO-OP and have the host wait for the roster before starting.
+
+`tools/coop-browser.cjs` accepts `GAME_URL` and `SHOT_DIR`. Run once normally and once with
+`--lobbies` to cover private admission, validation, full rooms, late retry and timeout behavior.
+The combat fixture checks each diver's choice on B1 and verifies that the party resumes on the same floor,
+then checks the separate implant menu before B2. These are real browser connections with scripted combat
+on one computer, including a touch viewport. Separate devices and restrictive networks still need a field test.
+
+## Historical checks on the multiplayer branch
 
 - `npm test` passed 25 tests, including a full floor-nine snapshot round trip with a three-player boss. `npm run build` and `python -m tools.check_ship` passed.
 - The solo baseline at `7574ff8` used seed 71223 and scripted movement, firing, rolls, reload and abilities. All four SHA-256 checkpoints at frames 60, 120, 240 and 360 matched after refactoring, after scaling and on the final gameplay revision `ad97695`. The run finished with three kills and 330 points. The separate `?debug&play` smoke test also entered gameplay without console errors.
@@ -19,7 +31,7 @@ Host-side WebRTC data-channel counters over a 7.19-second floor-one combat sampl
 | 1 | 12.27 | 1.37 | 13.64 |
 | 2 | 12.27 | 1.39 | 13.66 |
 
-Both Nostr and MQTT completed three three-peer connection trials. The shipped adapter in `src/net/transport.ts` uses Trystero 0.27.0 with three public Nostr relays and public STUN only. No credentials or backend are required. The next acceptance check is a real device on another network, ideally using mobile data against home Wi-Fi. Some network pairs cannot connect without TURN. Public relay availability can change.
+Both Nostr and MQTT completed three three-peer connection trials. The online adapter in `src/net/transport.ts` uses Trystero with five public Nostr relays and public STUN only. The next acceptance check is a real device on another network, ideally using mobile data against home Wi-Fi. Some network pairs cannot connect without TURN. Public relay availability can change.
 
 ## Reproduction
 

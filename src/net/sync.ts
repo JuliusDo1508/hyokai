@@ -104,6 +104,14 @@ export class Sync {
     } else this.targets.set(object, { x, z });
   };
 
+  resume() {
+    this.lastSnapshot = performance.now();
+    this.pending = undefined;
+    this.input.clear();
+    this.changed.clear();
+    this.untilSend = 0;
+  }
+
   tick(dt: number, input: GameInput) {
     const g = this.g;
     if (!this.session.host) {

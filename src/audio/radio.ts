@@ -1,6 +1,8 @@
 import table from '../data/radio.json';
 import type { AudioEngine } from './audio';
 
+import { DIVERS, type DiverId } from '../data/divers';
+
 interface Line {
   who: string;
   text: string;
@@ -27,6 +29,7 @@ export class Radio {
     private audio: AudioEngine,
     private show: (who: string, text: string, dur: number) => void,
     private hide: () => void,
+    private diver: () => DiverId = () => 'hero',
   ) {}
 
   newRun() {
@@ -66,10 +69,13 @@ export class Radio {
     const L = LINES[name];
     this.busyUntil = Infinity;
     const epoch = this.epoch;
-    void (L.voice === false ? this.audio.blip() : this.audio.radio(name)).then((dur) => {
+    const pilot = DIVERS[this.diver()].name;
+    const text = L.text.replace(/\bKai\b/g, pilot[0] + pilot.slice(1).toLowerCase());
+    // Use the caption-only radio cue when a recorded line would call the wrong diver.
+    void (L.voice === false || text !== L.text ? this.audio.blip() : this.audio.radio(name)).then((dur) => {
       if (epoch !== this.epoch) return;
-      const d = dur || Math.max(1.8, L.text.length * 0.055);
-      this.show(L.who, L.text, d);
+      const d = dur || Math.max(1.8, text.length * 0.055);
+      this.show(L.who === 'KAI' ? pilot : L.who, text, d);
       this.busyUntil = this.t + d + 0.7;
       if (L.next) this.queue.unshift({ name: L.next, at: this.t + d + 0.35, until: Infinity });
     });
@@ -77,6 +83,10 @@ export class Radio {
 
   clear() {
     this.epoch++;
+    for (const q of this.queue) {
+      this.heard.delete(q.name);
+      this.heardRun.delete(q.name);
+    }
     this.queue.length = 0;
     this.busyUntil = 0;
     this.audio.stopRadio();

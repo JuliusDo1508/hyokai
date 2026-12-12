@@ -230,6 +230,9 @@ export class Bullets {
           break;
         }
         for (const target of w.targets) {
+          // After intercepting one shot the rest of this roll is intangible,
+          // including subsequent pellets from the same frame.
+          if (target.ghostT > 0 && !target.perfectWindow) continue;
           const ddx = nx - ox;
           const ddz = nz - oz;
           const l2 = ddx * ddx + ddz * ddz;

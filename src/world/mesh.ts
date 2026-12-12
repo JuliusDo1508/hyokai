@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { SEA_LEVEL } from '../render/ruins';
 import { L, type Theme } from '../data/themes';
 import { C, CELL, CORRIDOR_H, type FloorPlan } from './types';
 
@@ -11,9 +12,10 @@ class Builder {
   wet: number[] = [];
   alt: number[] = [];
   deep: number[] = [];
+  seal: number[] = [];
   idx: number[] = [];
 
-  quad(p: number[][], n: number[], uv: number[][], layer: number, ceilH: number, wet: number, alt = -1, deep: number[] = [0, 0, 0, 0]) {
+  quad(p: number[][], n: number[], uv: number[][], layer: number, ceilH: number, wet: number, alt = -1, deep: number[] = [0, 0, 0, 0], seal?: { x:number; z:number; size:number }) {
     const base = this.pos.length / 3;
     for (let i = 0; i < 4; i++) {
       this.pos.push(p[i][0], p[i][1], p[i][2]);
@@ -24,6 +26,8 @@ class Builder {
       this.wet.push(wet);
       this.alt.push(alt);
       this.deep.push(deep[i]);
+      if (seal) this.seal.push((p[i][0]-seal.x)/seal.size, (p[i][2]-seal.z)/seal.size);
+      else this.seal.push(2,2);
     }
     this.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
   }
@@ -38,6 +42,7 @@ class Builder {
     g.setAttribute('wet', new THREE.Float32BufferAttribute(this.wet, 1));
     g.setAttribute('alt', new THREE.Float32BufferAttribute(this.alt, 1));
     g.setAttribute('deep', new THREE.Float32BufferAttribute(this.deep, 1));
+    g.setAttribute('seal', new THREE.Float32BufferAttribute(this.seal, 2));
     g.setIndex(this.idx);
     g.computeBoundingSphere();
     return g;
@@ -186,6 +191,11 @@ export function buildWorld(plan: FloorPlan, theme: Theme, opts: WorldOpts = {}):
   const isBlock = (x: number, z: number) => x >= 0 && z >= 0 && x < w && z < h && cell[idx(x, z)] === C.Block;
   const isRock = (x: number, z: number) => x < 0 || z < 0 || x >= w || z >= h || cell[idx(x, z)] === C.Solid;
   const depth = top !== Infinity ? rockDepth(plan) : null;
+  const seals = plan.rooms.map(r => {
+    if (r.kind === 'corridor' || r.hold) return;
+    if (r.kind === 'start') return { x: plan.start.x - 4 * Math.sin(plan.start.yaw), z: plan.start.z - 4 * Math.cos(plan.start.yaw), size: 6.8 };
+    return { x:r.cx, z:r.cz, size:r.kind === 'boss' ? 12 : 6 };
+  });
   const surf = (q: number): Surf => {
     if (floorTex[q] === 255) return { wall: L.elev, wallUp: L.elev, floor: L.cFloor, ceil: L.ceil, alt: -1 };
     const r = region[q] >= 0 ? plan.rooms[region[q]] : null;
@@ -261,6 +271,8 @@ export function buildWorld(plan: FloorPlan, theme: Theme, opts: WorldOpts = {}):
           ch,
           wet,
           s.alt,
+          undefined,
+          seals[region[q]],
         );
         if (top === Infinity) b.quad(
           [
@@ -288,7 +300,7 @@ export function buildWorld(plan: FloorPlan, theme: Theme, opts: WorldOpts = {}):
           const nc = inb ? cell[nq] : C.Solid;
           if (nc === C.Solid) {
             const pillar = inb && region[nq] >= 0;
-            strip(q, cx, cz, d, 0, ch, pillar ? L.pillar : s.wall, pillar ? L.pillar : s.wallUp);
+            strip(q, cx, cz, d, 0, top === Infinity ? ch : SEA_LEVEL, pillar ? L.pillar : s.wall, pillar ? L.pillar : s.wallUp);
           } else if (nc === C.Block) {
             const bh = Math.min(blockH[nq], top);
             strip(q, cx, cz, d, 0, Math.min(bh, ch), L.block, L.block);
@@ -331,10 +343,10 @@ export function buildWorld(plan: FloorPlan, theme: Theme, opts: WorldOpts = {}):
         const z1 = z0 + CELL;
         b.quad(
           [
-            [x0, top, z0],
-            [x0, top, z1],
-            [x1, top, z1],
-            [x1, top, z0],
+            [x0, SEA_LEVEL, z0],
+            [x0, SEA_LEVEL, z1],
+            [x1, SEA_LEVEL, z1],
+            [x1, SEA_LEVEL, z0],
           ],
           [0, 1, 0],
           [
@@ -403,6 +415,7 @@ export function buildDecals(plan: FloorPlan, rects: Record<string, DecalRect>, m
   const glow: number[] = [];
   const idx: number[] = [];
   for (const d of plan.decals) {
+    if (Number.isFinite(maxY) && (d.key === 'lift_down' || d.key === 'lift_up')) continue;
     const r = rects[d.key];
     if (!r) continue;
     const y = Math.min(d.y, maxY - d.h / 2 - 0.12);

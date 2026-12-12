@@ -10,7 +10,7 @@ export const cleanName = (v: unknown) =>
         .trim()
         .slice(0, 16)
     : '';
-export type Seat = { slot: number; name: string };
+export type Seat = { slot: number; name: string; diver?: import('../data/divers').DiverId };
 export type Listing = { code: string; name: string; count: number; max: number; started: boolean };
 
 export function validListing(v: Partial<Listing> | null): v is Listing {

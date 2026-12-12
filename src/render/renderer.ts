@@ -29,6 +29,9 @@ import { CASTS, KEY_DIR, KeyLight } from './keylight';
 import { FloorDecals, type FloorDecalAtlas } from './floordecals';
 import { DebrisMesh } from './debris';
 import { Motes } from './motes';
+import { ruins } from './ruins';
+import { sealTexture, tideTexture } from './tide';
+import { realmFor } from '../data/themes';
 import { Shadows } from './shadows';
 import { placeFloorDecals } from '../world/floordecals';
 import { SpriteRenderer } from './sprites';
@@ -95,6 +98,7 @@ export class Renderer {
   readonly camUp = new THREE.Vector3(0, 1, 0);
   readonly U: Record<string, THREE.IUniform>;
   readonly key: KeyLight;
+  readonly wakes = Array.from({length:3}, () => new THREE.Vector4());
   private worldMat: THREE.ShaderMaterial;
   private propMat: THREE.ShaderMaterial;
   private glowMat: THREE.ShaderMaterial;
@@ -203,6 +207,11 @@ export class Renderer {
         uReflOn: { value: 0 },
         uWallLift: { value: 1 },
         uRipple: { value: 1 },
+        uFrozen: { value: 0 },
+        uRealm: { value: 0 },
+        uSeal: { value: null },
+        uTide: { value: tideTexture() },
+        uWakes: { value: this.wakes },
         uGrime: { value: new THREE.Vector3(1, 1, 1) },
         uPatch: { value: 2 },
         uPatchWet: { value: 0 },
@@ -213,7 +222,7 @@ export class Renderer {
     this.propMat = new THREE.ShaderMaterial({
       vertexShader: PROP_VERT,
       fragmentShader: PROP_FRAG,
-      uniforms: { ...this.U, uTex: { value: null }, uInk: { value: 0.62 } },
+      uniforms: { ...this.U, uTex: { value: null }, uInk: { value: 0.62 }, uFrozen: this.worldMat.uniforms.uFrozen },
     });
     this.glowMat = new THREE.ShaderMaterial({
       vertexShader: GLOW_VERT,
@@ -352,8 +361,11 @@ export class Renderer {
   private mirrorOnly: THREE.Object3D[] = [];
 
   setFloor(plan: FloorPlan, theme: Theme, lm: Lightmap, zoneTex: THREE.DataArrayTexture, decals: Decals, opts: WorldOpts = {}) {
+    const oldRuins = this.floorObjs.find(o => o instanceof THREE.InstancedMesh);
+    if (oldRuins instanceof THREE.InstancedMesh) oldRuins.material.dispose();
     for (const o of this.floorObjs) {
       this.scene.remove(o);
+      if (o instanceof THREE.InstancedMesh) o.dispose();
       if (o instanceof THREE.Mesh && o.geometry !== this.doorGeo) o.geometry.dispose();
     }
     this.floorObjs = [];
@@ -362,6 +374,14 @@ export class Renderer {
 
     this.worldMat.uniforms.uTex.value = zoneTex;
     this.wallH = opts.wallH ?? 0;
+    const realm = realmFor(plan.depth);
+    const frozen = realm === 0 && theme.key === 'servers';
+    this.worldMat.uniforms.uRealm.value = realm;
+    this.worldMat.uniforms.uSeal.value?.dispose();
+    this.worldMat.uniforms.uSeal.value = sealTexture(realm);
+    this.motes.mat.uniforms.uRealm.value = realm;
+    this.worldMat.uniforms.uFrozen.value = frozen ? 1 : 0;
+    if (this.wallH) this.floorObjs.push(...ruins(plan, frozen, this.U.uTime));
     if (this.wallH) this.camera.layers.enable(XRAY);
     else this.camera.layers.disable(XRAY);
     const world = new THREE.Mesh(buildWorld(plan, theme, opts), this.worldMat);
@@ -422,13 +442,16 @@ export class Renderer {
     (pu.uLift.value as THREE.Vector3).fromArray(theme.grade.lift);
     (pu.uGain.value as THREE.Vector3).fromArray(theme.grade.gain);
     if (this.wallH) (pu.uGain.value as THREE.Vector3).multiplyScalar(1.15);
-    this.worldMat.uniforms.uRipple.value = this.wallH ? 0.3 : 1;
+    this.worldMat.uniforms.uRipple.value = this.wallH ? 0.75 : 1;
     (this.worldMat.uniforms.uGrime.value as THREE.Vector3).fromArray(theme.grime);
     this.worldMat.uniforms.uPatch.value = theme.patch > 0 ? this.patchLevel(theme.patch) : 2;
     this.worldMat.uniforms.uPatchWet.value = theme.patchWet ? 1 : 0;
     pu.uSat.value = theme.grade.sat * (this.wallH ? 1.08 : 1);
     pu.uMist.value = theme.mist;
-    this.floorDecals.setFloor(placeFloorDecals(plan, theme.key));
+    const marks = placeFloorDecals(plan, theme.key);
+    // The old painted arrows could point away from a selected sonar objective.
+    const weathering = new Set(['crack_a', 'crack_b', 'stain_dry', 'footprints', 'scorch']);
+    this.floorDecals.setFloor(this.wallH ? marks.filter((mark) => weathering.has(mark.key)) : marks);
     (pu.uMistCol.value as THREE.Vector3).fromArray(theme.mistCol);
     let wet = theme.wet;
     for (let i = 0; i < plan.water.length; i++) if (plan.water[i]) wet = 1;
@@ -701,6 +724,7 @@ function doorGeometry(): THREE.BufferGeometry {
   g.setAttribute('layer', new THREE.Float32BufferAttribute(new Array(n).fill(L.door), 1));
   g.setAttribute('ceilH', new THREE.Float32BufferAttribute(new Array(n).fill(DOOR_H), 1));
   g.setAttribute('wet', new THREE.Float32BufferAttribute(new Array(n).fill(0), 1));
+  g.setAttribute('seal', new THREE.Float32BufferAttribute(new Array(n*2).fill(2), 2));
   g.setAttribute('alt', new THREE.Float32BufferAttribute(new Array(n).fill(-1), 1));
   return g;
 }

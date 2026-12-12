@@ -1,4 +1,7 @@
 import type { Screens } from './screens';
+import { picker, selected } from './divers';
+import { DIVERS } from '../data/divers';
+import { lan, signallingOnline } from '../net/transport';
 import { Directory, Session, type Command } from '../net/session';
 import { cleanName, newCode, validCode, type Listing } from '../net/protocol';
 
@@ -28,6 +31,7 @@ export class Lobby {
   private max = 3;
   private isPublic = true;
   private code = '';
+  private monitor?: number;
 
   constructor(
     private screens: Screens,
@@ -48,7 +52,8 @@ export class Lobby {
           this.join(this.code);
           break;
         case 'again':
-          this.retry();
+          if (this.session?.rejected) this.session.retryAdmission();
+          else this.retry();
           break;
         case 'leave':
           this.open();
@@ -60,6 +65,7 @@ export class Lobby {
           this.open();
           break;
         case 'start':
+          if (!this.session?.host || this.session.started || this.session.seats.length < 2) return;
           this.command({ type: 'floor', seed: 0, depth: 1, retry: false }, 0);
           break;
         default:
@@ -79,6 +85,7 @@ export class Lobby {
       <section class="link-panel">
         <header><h2>CO-OP</h2><label>DIVER NAME <input id="diver" maxlength="16" autocomplete="off"></label>
         <button value="back">BACK</button></header>
+        ${picker()}
         <div class="link-grid">
         <div><h3>HOST GAME</h3>
         <div class="link-row"><select aria-label="Players"><option value="2">2 PLAYERS</option><option value="3">3 PLAYERS</option></select>
@@ -87,7 +94,7 @@ export class Lobby {
         <h3>JOIN WITH CODE</h3><div class="link-row"><input id="join-code" aria-label="Game code" maxlength="5" placeholder="ABCDE" autocapitalize="characters" autocomplete="off"><button value="join">JOIN</button></div>
         </div>
         <div><h3>OPEN LOBBIES <button value="refresh">REFRESH</button></h3><div class="listings"></div></div>
-        </div><footer aria-live="polite">Direct peer connection · Share a private code only with friends.</footer>
+        </div><footer aria-live="polite">${lan ? 'Local network · Everyone must open the same LAN server.' : 'Online · Share your code and wait for your crew before descending.'}</footer>
       </section>`;
     const name = this.el.querySelector<HTMLInputElement>('#diver')!;
     name.value = this.name;
@@ -119,7 +126,9 @@ export class Lobby {
     try {
       this.directory = new Directory(
         (items) => this.list(items),
-        (reason) => this.error(reason),
+        (reason) => {
+          if (this.listing) this.el.querySelector('footer')!.textContent = reason;
+        },
       );
     } catch {
       this.error('WebRTC unavailable. Use HTTPS and a supported browser.');
@@ -160,7 +169,7 @@ export class Lobby {
       this.join(host ? newCode() : code, host);
     };
     try {
-      const s = (this.session = new Session(code, this.name, host, this.max, (reason) => this.error(reason)));
+      const s = (this.session = new Session(code, this.name, host, this.max, (reason) => this.error(reason), selected));
       const roster = () => {
         if (s !== this.session) return;
         if (host && this.directory) {
@@ -168,22 +177,40 @@ export class Lobby {
           this.directory.announce();
         }
         this.changed();
+        clearInterval(this.monitor);
         if (s.started) return;
         this.el.innerHTML = `<section class="link-panel waiting">
           <h3>GAME CODE</h3><h2>${code}</h2>
           <div class="crew"></div>
+          <footer aria-live="polite"></footer>
           <div class="link-row"><button value="leave">LEAVE</button>
-          ${host ? '<button class="launch" value="start">DESCEND</button>' : '<span>' + (s.seats.length ? 'Waiting for host' : 'Connecting…') + '</span>'}</div>
+          ${host ? '<button class="launch" value="start" ' + (s.seats.length < 2 ? 'disabled' : '') + '>DESCEND</button>' : '<span>' + (s.seats.length ? 'Waiting for host' : 'Connecting…') + '</span>'}</div>
           </section>`;
         const crew = this.el.querySelector('.crew')!;
+        const status = this.el.querySelector('footer')!;
+        const update = () => {
+          status.textContent = s.seats.length >= 2
+            ? (host ? 'Crew connected. Starting locks the room.' : 'Connected. Only the host can start the dive.')
+            : !signallingOnline() ? 'Connecting to the lobby service…'
+            : host ? 'Share this code. At least one friend must join first.' : 'Looking for the host…';
+        };
+        update();
+        if (s.seats.length < 2) this.monitor = window.setInterval(update, 1500);
         for (let i = 0; i < s.max; i++) {
           const row = document.createElement('div');
           const seat = s.seats.find((p) => p.slot === i);
           row.textContent =
             '0' + (i + 1) + '   ' + (seat?.name ?? '—') + (seat && !i ? '   HOST' : '') + (seat && i === s.slot ? '   YOU' : '');
+          if (seat) {
+            const character = DIVERS[seat.diver ?? 'hero'];
+            const badge = document.createElement('span');
+            badge.style.color = character.color;
+            badge.textContent = ' · ' + character.name;
+            row.appendChild(badge);
+          }
           crew.append(row);
         }
-        this.el.querySelector('button')?.focus();
+        this.el.focus();
       };
       s.onCommand = this.command;
       s.onSeats = roster;
@@ -198,7 +225,9 @@ export class Lobby {
       this.title(reason);
       return;
     }
-    this.close();
+    if (this.session?.rejected) {
+      clearInterval(this.monitor);
+    } else this.close();
     this.screens.show('coop');
     this.el.innerHTML =
       '<section class="link-panel waiting"><h3>CONNECTION</h3><p></p><div class="link-row"><button value="leave">BACK</button><button class="launch" value="again">RETRY</button></div></section>';
@@ -206,6 +235,7 @@ export class Lobby {
   }
 
   close() {
+    clearInterval(this.monitor);
     this.listing = false;
     this.session?.close();
     this.directory?.close();

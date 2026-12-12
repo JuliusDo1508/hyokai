@@ -7,7 +7,7 @@ test('host snapshot restores floor combat, loadouts, active hazards and boss on 
   const vite = await createServer({
     configFile: false,
     appType: 'custom',
-    server: { middlewareMode: true, hmr: false, watch: null },
+    server: { middlewareMode: true, hmr: false, ws: false, watch: null },
     optimizeDeps: { noDiscovery: true },
   });
   try {
@@ -46,6 +46,8 @@ test('host snapshot restores floor combat, loadouts, active hazards and boss on 
     p.od = 0.7;
     p.mag.hornet = 4;
     p.implants.servo = 2;
+    p.implants.riptide = 1;
+    p.implants.tempest = 1;
     host.plan.doors[0].open = 0.42;
     host.boss.awake = true;
     host.boss.state = 'attack';
@@ -63,6 +65,9 @@ test('host snapshot restores floor combat, loadouts, active hazards and boss on 
       if (obj === guest.local) assert.equal(ack, 12);
     };
     assert.deepEqual(readFrame(guest, bytes, move), cues);
+    assert.equal(guest.local.imp('riptide'), 1);
+    assert.equal(guest.local.imp('tempest'), 1);
+    assert.equal(guest.players[0].imp('riptide'), 0);
     assert.equal(guest.local.x, 42.12);
     assert.equal(guest.local.hp, p.hp);
     assert.equal(guest.local.arcCd, p.arcCd);

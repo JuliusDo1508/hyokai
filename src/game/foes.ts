@@ -45,6 +45,15 @@ const tmp = { x: 0, z: 0 };
 const TAU = Math.PI * 2;
 export const STRIDE: Partial<Record<EnemyKind, number>> = { warden: 2.1, doll: 2.6, skitter: 2.4, ox: 2.35, bulwark: 1.9, mortar: 1.6, lancer: 2.8, tick: 0.9, auger: 1.4 };
 
+/** Talos (the B6 guardian) timings, shared with its forge poses in render/seaCast. */
+export const TALOS_HAMMER_HIT = 1.3;
+export const TALOS_FURNACE_LOCK = 0.8;
+export const TALOS_SLAG = [0.6, 1.1, 1.6, 2.1];
+export const TALOS_RUSH_WIND = 0.95;
+const TALOS_RUSH_RUN = 1.1;
+export const talosForgeDur = (phase: number) => 0.45 + (phase >= 1 ? 2 : 1) + 0.9;
+const TALOS_CYCLE = ['hammer', 'furnace', 'rush', 'slag', 'forge', 'hammer', 'rush', 'quake'];
+
 export const tierOf = (depth: number) => (depth <= 3 ? 0 : depth <= 6 ? 1 : 2);
 
 function fan(w: FoeWorld, x: number, y: number, z: number, base: number, n: number, spread: number, spec: BulletSpec) {
@@ -159,6 +168,14 @@ export class Foe {
 
   get alive() {
     return this.state !== 'dead';
+  }
+
+  get poseidon() {
+    return this.kind === 'matriarch' && this.depth === 3;
+  }
+
+  get talos() {
+    return this.kind === 'matriarch' && this.depth === 6;
   }
 
   get cy() {
@@ -607,7 +624,28 @@ export class Foe {
     };
     const lead = clamp((depth - 2) * 0.12, 0, 0.6);
     let dur = 1.0;
-    if (k === 'warden') {
+    if (k === 'medusa') {
+      dur = 1.45;
+      this.steer(w, dt, this.x, this.z, 0);
+      this.pose = Math.min(1, this.t / 0.65) * Math.max(0, 1 - (this.t - 0.68) * 3);
+      fireAt(tier ? [0.68, 1.14] : [0.68], () => {
+        const n = 8 + 2 * tier;
+        ring(w, this.x, this.y, this.z, n, this.face + (this.fired - 1) * Math.PI / n,
+          { speed: 3.6, accel: 2, maxSpeed: 8, dmg: 4 + tier, color: 3, r: 0.15 });
+        w.sfx('orb', this.x, this.z, 0.65);
+        w.fx.flash(this.x, this.y, this.z, 1, 0.17, 0.55, 4, 0.14);
+      });
+    } else if (k === 'manta') {
+      dur = 1.28;
+      const bank = Math.sin(Math.PI * clamp((this.t - 0.32) / 0.7, 0, 1));
+      this.pose = bank * this.strafe;
+      this.moveBy(w, -Math.sin(this.face) * this.pose * dt * 7, Math.cos(this.face) * this.pose * dt * 7);
+      fireAt([0.32, 1.02], () => {
+        fan(w, mx, this.y, mz, aim(10, lead), 2 + tier, 0.31 + 0.1 * tier,
+          { speed: 10, dmg: 4 + tier, color: 1, kind: 'bolt', turn: -this.strafe * 0.22 });
+        w.sfx('kite_shot', this.x, this.z, 0.6);
+      });
+    } else if (k === 'warden') {
       const times = tier === 0 ? [0.4, 0.64] : tier === 1 ? [0.4, 0.6, 0.8] : [0.38, 0.54, 0.7, 0.86];
       dur = times[times.length - 1] + 0.4;
       this.steer(w, dt, this.x, this.z, 0);
@@ -1020,7 +1058,8 @@ export class Foe {
   }
 
   private boss(w: FoeWorld, dt: number, dx: number, dz: number, dist: number) {
-    this.y = 0.35 + Math.sin(w.time * 0.8) * 0.15;
+    // Talos stands on the floor; the floating guardians bob.
+    this.y = this.talos ? 0 : 0.35 + Math.sin(w.time * 0.8) * 0.15;
     this.face = Math.atan2(dz, dx);
     const frac = this.hp / this.maxHp;
     const phase = frac < 0.34 ? 2 : frac < 0.67 ? 1 : 0;
@@ -1051,6 +1090,10 @@ export class Foe {
         if (this.phase >= 2) opts.push('homing', 'spiral', 'pyre');
         let p = opts[Math.floor(Math.random() * opts.length)];
         if (p === this.pattern) p = opts[Math.floor(Math.random() * opts.length)];
+        if (this.poseidon) {
+          const tide = ['trident', 'tide', 'trident', 'ring', 'tide', 'spiral'];
+          p = tide[this.made++ % tide.length];
+        } else if (this.talos) p = TALOS_CYCLE[this.made++ % TALOS_CYCLE.length];
         this.pattern = p;
         this.setState('attack');
         this.spinT = 0;
@@ -1085,11 +1128,46 @@ export class Foe {
       if (this.fired <= i && this.t >= time) {
         this.fired = i + 1;
         fn();
-        w.fx.flash(this.x, chestY, this.z, 0.75, 0.6, 1.3, 7, 0.1);
+        if (this.talos) w.fx.flash(this.x, chestY, this.z, 1.6, 0.7, 0.2, 7, 0.12);
+        else w.fx.flash(this.x, chestY, this.z, 0.75, 0.6, 1.3, 7, 0.1);
       }
     };
     let dur = 1.0;
-    if (this.pattern === 'fan') {
+    if (this.talos && this.forge(w, dt, dmg, toP, ox, oz, chestY, at)) dur = this.talosDur;
+    else if (this.pattern === 'trident') {
+      // Lock the three strike locations in before the flash so a sidestep works.
+      dur = 2.05;
+      at(0.25, () => {
+        this.beamA = toP;
+        w.sfx('storm_charge', this.x, this.z, 0.9);
+        for (const tine of [-1, 0, 1]) {
+          const x = w.px - Math.sin(toP) * tine * 3.4;
+          const z = w.pz + Math.cos(toP) * tine * 3.4;
+          if (!w.level.free(x, z, 0.1)) continue;
+          w.warn(x, z, 1.35, 0.95, 'strike');
+          w.later(0.95, () => {
+            if (this.alive && this.state === 'attack' && this.pattern === 'trident')
+              w.strike(x, z, dmg + 3);
+          });
+        }
+      });
+      at(1.25, () => {
+        for (const side of [-1, 0, 1]) fan(w, ox, chestY, oz, this.beamA + side * 0.62,
+          1 + this.phase, 0.22, { speed: 8, kind: 'bolt', color: 1, dmg });
+      });
+    } else if (this.pattern === 'tide') {
+      dur = 2.5;
+      for (let i = 0; i < 3; i++) at(0.45 + 0.64 * i, () => {
+        if (i === 0) this.beamA = toP;
+        const count = 5 + this.phase;
+        for (let n = -count; n <= count; n++) {
+          if (Math.abs(n - (i % 2 ? 1 : -1)) <= 1) continue;
+          w.bullet(this.x, chestY, this.z, this.beamA + n * 0.22,
+            { speed: 4.5 + i, accel: 1.4, maxSpeed: 9, dmg, color: 4, r: 0.23 });
+        }
+        w.sfx('orb', this.x, this.z, 1);
+      });
+    } else if (this.pattern === 'fan') {
       const volleys = this.phase >= 1 || hard > 0.5 ? [0.45, 0.75, 1.05] : [0.5, 0.85];
       dur = volleys[volleys.length - 1] + 0.45;
       volleys.forEach((tv, i) =>
@@ -1200,9 +1278,9 @@ export class Foe {
       at(0.15, () => w.sfx('quake_rise', this.x, this.z, 0.9));
       at(1.05, () => {
         w.slam(this.x, this.z, 15, dmg + 6);
-        ring(w, this.x, 0.8, this.z, 18 + this.phase * 4, Math.random() * TAU, { speed: 4 + hard, dmg, color: 4, r: 0.22 }, 2, 3, r0);
+        ring(w, this.x, 0.8, this.z, 18 + this.phase * 4, Math.random() * TAU, { speed: 4 + hard, dmg, color: this.talos ? 2 : 4, r: 0.22 }, 2, 3, r0);
       });
-      at(1.6, () => ring(w, this.x, 0.8, this.z, 14 + this.phase * 4, Math.random() * TAU, { speed: 3.4 + hard, dmg, color: 5, r: 0.26 }, 2, 3, r0));
+      at(1.6, () => ring(w, this.x, 0.8, this.z, 14 + this.phase * 4, Math.random() * TAU, { speed: 3.4 + hard, dmg, color: this.talos ? 0 : 5, r: 0.26 }, 2, 3, r0));
     } else if (this.pattern === 'pyre') {
       dur = 2.1;
       at(0.35, () => {
@@ -1251,6 +1329,179 @@ export class Foe {
     }
   }
 
+  private talosDur = 1;
+  private marks: number[] = [];
+  private laneLen = 0;
+
+  /**
+   * Talos's forge attacks. Each one shows a body telegraph (raised fists, open
+   * furnace, lowered horns, fists to the floor) plus ground marks that are
+   * locked in before anything lands. Returns false for shared patterns (quake).
+   */
+  private forge(w: FoeWorld, dt: number, dmg: number, toP: number, ox: number, oz: number, chestY: number,
+    at: (time: number, fn: () => void) => void): boolean {
+    const p = this.pattern;
+    if (p === 'hammer') {
+      // Twin Hammerfall: marks lock at 0.3 s, fists land on them a full second later.
+      this.talosDur = TALOS_HAMMER_HIT + 0.85;
+      const marks = this.marks;
+      at(0.3, () => {
+        marks.length = 0;
+        const lead = this.phase >= 1 ? 0.8 : 0;
+        const spots = [[w.px, w.pz], [w.px + w.pvx * lead, w.pz + w.pvz * lead]];
+        if (this.phase >= 1 && Math.hypot(spots[1][0] - w.px, spots[1][1] - w.pz) < 3) {
+          spots[1][0] = w.px - Math.sin(toP) * 3.4 * this.strafe;
+          spots[1][1] = w.pz + Math.cos(toP) * 3.4 * this.strafe;
+        }
+        for (const [x, z] of spots.slice(0, this.phase >= 1 ? 2 : 1)) {
+          if (!w.level.free(x, z, 0.1)) continue;
+          marks.push(x, z);
+          w.warn(x, z, 1.6, TALOS_HAMMER_HIT - 0.3, 'fire');
+        }
+        w.sfx('quake_rise', this.x, this.z, 1);
+      });
+      at(TALOS_HAMMER_HIT, () => {
+        for (let i = 0; i + 1 < marks.length; i += 2) {
+          const x = marks[i],
+            z = marks[i + 1];
+          w.burst(x, z, dmg + 6);
+          w.fx.explode(x, 0.1, z, { r: 1.3, burn: 2.2, foes: false, shake: 0.016 });
+          ring(w, x, 0.6, z, 10 + 2 * this.phase, Math.random() * TAU, { speed: 3.8, dmg: dmg * 0.6, color: 2, r: 0.2 }, 2, 2, 0.8);
+        }
+        w.sfx('quake', this.x, this.z, 1);
+      });
+    } else if (p === 'furnace') {
+      // Furnace Breath: doors open and the heart swells, then three molten
+      // fans sweep out with a gap that alternates sides.
+      this.talosDur = 2.4;
+      at(0.1, () => w.sfx('pyre', this.x, this.z, 1));
+      at(TALOS_FURNACE_LOCK - 0.1, () => (this.beamA = toP));
+      for (let i = 0; i < 3; i++)
+        at(TALOS_FURNACE_LOCK + 0.4 * i, () => {
+          const count = 6 + this.phase;
+          const gap = i === 1 ? 2 : -2;
+          for (let n = -count; n <= count; n++) {
+            if (Math.abs(n - gap) <= 1) continue;
+            w.bullet(ox, chestY - 0.1, oz, this.beamA + n * 0.15,
+              { speed: 5 + i * 0.8, accel: 1.2, maxSpeed: 9.5, dmg, color: i === 1 ? 1 : 0, kind: 'slug', r: 0.26 });
+          }
+          w.sfx('fire_burst', this.x, this.z, 1);
+        });
+    } else if (p === 'slag') {
+      // Slag Rain: each hurled lump marks its landing spot for its whole flight.
+      this.talosDur = TALOS_SLAG[TALOS_SLAG.length - 1] + 0.9;
+      const flight = 1.15;
+      TALOS_SLAG.forEach((tv, i) =>
+        at(tv, () => {
+          const n = 1 + (this.phase >= 1 ? 1 : 0) + (this.phase >= 2 ? 1 : 0);
+          for (let k = 0; k < n; k++) {
+            const a = Math.random() * TAU;
+            const d = k === 0 ? 0 : 2.2 + Math.random() * 2.8;
+            const tx = w.px + w.pvx * 0.5 + Math.cos(a) * d;
+            const tz = w.pz + w.pvz * 0.5 + Math.sin(a) * d;
+            if (!w.level.free(tx, tz, 0.2) || Math.hypot(tx - this.x, tz - this.z) < 2) continue;
+            const hx = this.x + Math.cos(toP + (i % 2 ? 0.9 : -0.9)) * 1.4;
+            const hz = this.z + Math.sin(toP + (i % 2 ? 0.9 : -0.9)) * 1.4;
+            const far = Math.max(1, Math.hypot(tx - hx, tz - hz));
+            w.warn(tx, tz, 1.1, flight, 'fire');
+            w.bullet(hx, chestY + 0.8, hz, Math.atan2(tz - hz, tx - hx), {
+              speed: far / flight, dmg, color: 2, kind: 'slug', r: 0.32, lob: 3.8, life: flight + 1,
+              burst: { at: flight, n: 6 + this.phase * 2, speed: 3.6, r: 0.17, dmg: dmg * 0.5, color: 0 },
+            });
+            w.later(flight, () => w.erupt(tx, tz, dmg));
+          }
+          w.sfx('ox_shot', this.x, this.z, 0.9);
+        }),
+      );
+    } else if (p === 'rush') {
+      // Bull Rush: horns lowered, lane of fire marks, then a straight charge
+      // that scorches the floor behind it and shatters on a wall.
+      const wind = TALOS_RUSH_WIND;
+      this.talosDur = wind + TALOS_RUSH_RUN + 0.75;
+      if (this.t < wind) {
+        if (this.t < wind - 0.35) this.beamA = toP;
+        this.face = this.beamA;
+        this.pose = 0;
+        this.pose2 = 0;
+        this.spinT = 0;
+        at(0.05, () => w.sfx('boss_wail', this.x, this.z, 0.8));
+        at(wind - 0.35, () => {
+          const ca = Math.cos(this.beamA),
+            sa = Math.sin(this.beamA);
+          this.laneLen = 0;
+          for (let d = this.radius + 0.6; d < 17; d += 1.3) {
+            const x = this.x + ca * d,
+              z = this.z + sa * d;
+            if (!w.level.free(x, z, this.radius * 0.8)) break;
+            this.laneLen = d;
+            w.warn(x, z, 1.2, 0.35 + d * 0.035, 'fire');
+          }
+        });
+        return true;
+      }
+      this.face = this.beamA;
+      const ca = Math.cos(this.beamA),
+        sa = Math.sin(this.beamA);
+      if (this.pose2 === 0 && this.t < wind + TALOS_RUSH_RUN) {
+        const sp = 15 + this.phase * 1.5;
+        const want = sp * dt;
+        const x0 = this.x,
+          z0 = this.z;
+        this.moveBy(w, ca * want, sa * want);
+        const moved = (this.x - x0) * ca + (this.z - z0) * sa;
+        this.pose = Math.min(1, this.pose + dt * 8);
+        this.spinT += moved;
+        this.laneLen -= moved;
+        if (Math.random() < dt * 20) w.fx.dust(this.x - ca, this.z - sa, 1, 0.4, 2.2, -ca, -sa);
+        while (this.spinT > 1.5) {
+          this.spinT -= 1.5;
+          const tx = this.x - ca * 1.2,
+            tz = this.z - sa * 1.2;
+          w.warn(tx, tz, 0.8, 0.5, 'fire');
+          w.later(0.5, () => w.erupt(tx, tz, dmg * 0.7));
+        }
+        if (!this.struck && Math.hypot(w.px - this.x, w.pz - this.z) < this.radius + 0.7) {
+          this.struck = true;
+          w.hurtPlayer(dmg + 9, this.x - ca, this.z - sa);
+        }
+        if (moved < want * 0.45 || this.laneLen < -1.5) {
+          this.pose2 = 1;
+          w.crash(this.x + ca * this.radius, this.z + sa * this.radius, this.beamA);
+          w.fx.shake(0.014, 0.45);
+          ring(w, this.x, 0.8, this.z, 14 + this.phase * 4, Math.random() * TAU, { speed: 4.2, dmg: dmg * 0.7, color: 2, r: 0.22 }, 2, 3, 1.2);
+        }
+      } else {
+        this.pose = Math.max(0, this.pose - dt * 3);
+        if (this.pose2 === 0) this.pose2 = 0.001;
+      }
+    } else if (p === 'forge') {
+      // Anvil Cross: fists hit the floor and lines of eruptions run outward;
+      // in later phases a second cross fills the gaps of the first.
+      this.talosDur = talosForgeDur(this.phase);
+      const arms = this.phase >= 1 ? 5 : 4;
+      const waves = this.phase >= 1 ? 2 : 1;
+      for (let v = 0; v < waves; v++)
+        at(0.45 + v, () => {
+          if (v === 0) this.beamA = toP;
+          for (let i = 0; i < arms; i++) {
+            const a = this.beamA + ((i + v * 0.5) * TAU) / arms;
+            for (let k = 1; k <= 9; k++) {
+              const d = 1.9 + k * 1.3;
+              const tx = this.x + Math.cos(a) * d,
+                tz = this.z + Math.sin(a) * d;
+              if (!w.level.free(tx, tz, 0.1)) break;
+              const tw = 0.55 + k * 0.08;
+              w.warn(tx, tz, 0.8, tw, 'fire');
+              w.later(tw, () => w.erupt(tx, tz, dmg));
+            }
+          }
+          w.fx.shake(0.01, 0.3);
+          w.sfx(v === 0 ? 'quake' : 'pyre', this.x, this.z, 1);
+        });
+    } else return false;
+    return true;
+  }
+
   private roomRef(w: FoeWorld): Room | undefined {
     return w.level.rooms[this.room];
   }
@@ -1258,7 +1509,8 @@ export class Foe {
   private summon(w: FoeWorld) {
     const room = this.roomRef(w);
     if (!room) return;
-    const kinds: EnemyKind[] = this.phase >= 2 ? ['doll', 'doll', 'skitter'] : ['skitter', 'skitter', 'skitter'];
+    const kinds: EnemyKind[] = this.poseidon ? ['medusa', 'manta', 'skitter']
+      : this.phase >= 2 ? ['doll', 'doll', 'skitter'] : ['skitter', 'skitter', 'skitter'];
     if (w.depth >= 6) kinds.push(this.phase >= 2 ? 'warden' : 'skitter');
     let made = 0;
     for (let i = 0; i < 40 && made < kinds.length; i++) {

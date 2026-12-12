@@ -1,5 +1,7 @@
-import { GUN_ORDER, GUNS } from '../data/defs';
-import { FLOORS } from '../data/themes';
+import { GUN_ORDER, GUNS, TRIALS } from '../data/defs';
+import { FLOORS, guardianName, themeFor } from '../data/themes';
+import { RadarRoute } from './route';
+import { emblem } from './divers';
 import { ARC_CD, FLARE_CD, PICK_TEXT, type Game, type GameEvent } from '../game/game';
 import { BLEED, REVIVE, REVIVE_RADIUS } from '../game/team';
 import type { Faces } from '../render/assets';
@@ -38,6 +40,17 @@ export class Hud {
   private faceHold = 0;
   private radar: CanvasRenderingContext2D;
   private radarSize = 0;
+  private route = new RadarRoute();
+  private heading?: number;
+  private radarHeading?: number;
+  private guideRadius = 0;
+  private guideAlpha = 0;
+  private portraitId = '';
+  private abyssHint = 0;
+  private charged = false;
+  private detour?: Game['trials'][number];
+  private target?: ReturnType<Game['trialTarget']>;
+  private switches = 0;
   private lastHp = 100;
   private banners: Banner[] = [];
   private bannerT = 0;
@@ -55,7 +68,16 @@ export class Hud {
           <div class="floor num">B1</div>
           <div class="zone"><span class="tag zname">SUNKEN FISH MARKET</span><span class="obj">FIND THE LIFT DOWN</span><span class="scoreline"><span class="tag">SCORE</span><span class="num score">000000</span></span></div>
         </div>
-        <div class="panel radar"><canvas></canvas><span class="north">N</span></div>
+        <div class="radar">
+          <div class="panel"><canvas></canvas><span class="north">N</span></div>
+          <button type="button" class="paths" hidden></button>
+          <div class="options" hidden></div>
+        </div>
+        <div class="gate-tag" hidden></div>
+        <div class="abyss-tip" hidden></div>
+        <svg class="guide" viewBox="0 0 28 28" fill="none" stroke="#ffe6a0" stroke-width="3" aria-hidden="true">
+          <path d="M4 14L14 6L24 14"/><path d="M6 21L14 15L22 21" opacity=".68"/>
+        </svg>
         <div class="panel pausebtn"><i></i><i></i></div>
         <div class="lockinfo panel"></div>
         <div class="bossbar"><div class="nm"><span class="tag bname">KRAKEN ECHO</span><span class="tag bpct"></span></div><div class="track"><i></i></div></div>
@@ -130,6 +152,12 @@ export class Hud {
       banner: q('.banner'),
       feed: q('.feed'),
       north: q('.radar .north'),
+      map: q('.radar'),
+      paths: q('.radar .paths'),
+      options: q('.radar .options'),
+      gate: q('.gate-tag'),
+      abyss: q('.abyss-tip'),
+      guide: q('.guide'),
       score: q('.where .score'),
       chain: q('.chainbox'),
       chainN: q('.chainbox .cn'),
@@ -144,6 +172,11 @@ export class Hud {
     });
     this.face = (q('.portrait canvas') as HTMLCanvasElement).getContext('2d')!;
     this.radar = (q('.radar canvas') as HTMLCanvasElement).getContext('2d')!;
+    this.el.map.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      this.cycleRoute();
+    });
     GUN_ORDER.forEach((g, i) => {
       const c = document.createElement('span');
       c.className = 'chip';
@@ -178,6 +211,89 @@ export class Hud {
 
   show(on: boolean) {
     this.root.classList.toggle('on', on);
+  }
+
+  resetFloor() {
+    this.heading = this.radarHeading = undefined;
+    this.guideAlpha = this.abyssHint = 0;
+    this.charged = false;
+    this.detour = undefined;
+    this.target = undefined;
+    this.switches = 0;
+    this.bannerT = 0;
+    this.banners.length = 0;
+    this.el.banner.classList.remove('show');
+    this.el.feed.replaceChildren();
+  }
+
+  cycleRoute() {
+    if (!this.el.paths.hidden) this.switches++;
+  }
+
+  explainAbyss() {
+    this.abyssHint = 3.4;
+  }
+
+  // Each diver can scout a different route. Only an actual clear commits the crew.
+  private trackTrial(g: Game, locked: boolean) {
+    const { map, paths, options, gate } = this.el;
+    const available = g.trials.length && !g.trials.some((r) => r.state === 'clear');
+    if (!available || (this.detour && !g.trials.includes(this.detour))) {
+      this.target = this.detour = undefined;
+    }
+    paths.hidden = locked || !available || !g.player.alive;
+    map.classList.toggle('selectable', !paths.hidden);
+    gate.hidden = true;
+    options.hidden = true;
+    if (g.liftOnline && !locked && g.depth < FLOORS && g.mode === 'play') {
+      const { x, z } = g.plan.exit;
+      const at = g.td?.screenOf(x, 3.95, z);
+      if (at && at.x > 82 && at.x < innerWidth - 82 && at.y > 90 && at.y < innerHeight - 62) {
+        gate.textContent = '↓  B' + (g.depth+1) + '  ↓\n' + themeFor(g.depth+1, g.seed).name;
+        gate.style.color = '#86ffbe';
+        gate.style.transform = `translate(${at.x}px,${at.y}px) translate(-50%,-100%)`;
+        gate.hidden = false;
+      }
+    }
+    const taps = this.switches;
+    this.switches = 0;
+    if (paths.hidden) return;
+    if (taps) {
+      const next = ((this.detour ? g.trials.indexOf(this.detour) + 1 : 0) + taps) % (g.trials.length + 1);
+      this.detour = g.trials[next - 1];
+      this.target = this.detour && g.trialTarget(this.detour);
+      options.replaceChildren(...g.trials.map((r) => {
+        const prize = TRIALS[r.trial];
+        const row = h('<div><b></b><span></span></div>');
+        row.firstElementChild!.textContent = prize.title;
+        row.lastElementChild!.textContent = prize.text;
+        if (r === this.detour) row.style.color = prize.color;
+        return row;
+      }));
+    }
+    const key = this.device === 'touch' ? 'TAP' : this.device === 'pad' ? 'D↑' : 'TAB';
+    const action = !this.detour ? 'TRIALS' : this.detour === g.trials.at(-1) ? 'MAIN' : 'SWITCH';
+    paths.textContent = key + ' · ' + action;
+    options.hidden = !this.detour;
+    // Preview a nearby trial on its door even if the main objective is selected.
+    let nearest = 10;
+    for (const room of g.trials) {
+      const door = g.plan.doors[room.doors[0]];
+      if (!door) continue;
+      const x = (door.cx + 0.5) * CELL;
+      const z = (door.cz + 0.5) * CELL;
+      const distance = Math.hypot(x - g.player.x, z - g.player.z);
+      if (distance >= nearest || !g.level.seen[g.level.idx(door.cx,door.cz)]) continue;
+      const at = g.td?.screenOf(x, 2.1, z);
+      if (!at || at.x < 76 || at.x > innerWidth - 76 || at.y < 84 || at.y > innerHeight - 64) continue;
+      nearest = distance;
+      const prize = TRIALS[room.trial];
+      gate.textContent = prize.title + ' TRIAL\n' + prize.text;
+      gate.style.color = prize.color;
+      gate.style.transform = `translate(${at.x}px,${at.y}px) translate(-50%,-100%)`;
+      gate.hidden = false;
+    }
+    return this.detour && TRIALS[this.detour.trial];
   }
 
   setUpright(on: boolean) {
@@ -290,7 +406,7 @@ export class Hud {
     const text = out ? 'OUT · BACK NEXT FLOOR' :
       rescue ? (rescue===me ? 'REVIVING' : 'REVIVING '+rescue.name) + ' · ' + (REVIVE-rescue.reviveT).toFixed(1)+' s' :
       !me.alive ? 'DOWNED · '+Math.ceil(BLEED-me.downT)+' s' :
-      g.liftOnline ? g.aboard+'/'+living+' ON LIFT' :
+      g.liftOnline && g.depth < FLOORS ? g.aboard+'/'+living+' ON LIFT' :
       g.players.some(p=>!p.alive && p.downT<BLEED) ? 'STAND BY A DOWNED DIVER FOR 3 s' : '';
     this.prompt.hidden = !text || g.mode!=='play';
     this.prompt.textContent = text;
@@ -302,7 +418,6 @@ export class Hud {
     const el = this.el;
     el.floor.textContent = `B${g.depth}`;
     el.zone.textContent = `${g.theme.name}  ${g.depth}/${FLOORS}`;
-    el.obj.textContent = g.objective.toUpperCase();
     const hpk = Math.max(0, p.hp / p.maxHp);
     el.hpFill.style.width = `${hpk * 100}%`;
     el.hpLag.style.width = `${Math.max(0, this.lastHp / p.maxHp) * 100}%`;
@@ -317,7 +432,7 @@ export class Hud {
     const ks = [1 - cds[0] / ARC_CD, 1 - cds[1] / FLARE_CD, g.player.od];
     this.slots.forEach((s, i) => {
       if (s.key.textContent !== keys[i]) s.key.textContent = keys[i];
-      const t = cds[i] > 0 ? String(Math.ceil(cds[i])) : '';
+      const t = i === 2 ? (ks[i] >= 1 ? '' : Math.floor(ks[i]*100)+'%') : cds[i] > 0 ? String(Math.ceil(cds[i])) : '';
       if (s.cdn.textContent !== t) s.cdn.textContent = t;
       const k = ks[i] >= 1 ? 1 : Math.floor(Math.max(0, ks[i]) * 400) / 400;
       if (k === s.k) return;
@@ -325,6 +440,17 @@ export class Hud {
       s.root.style.setProperty('--k', String(k));
       s.root.classList.toggle('ready', k >= 1);
     });
+    if (!this.charged && p.od >= 1) this.explainAbyss();
+    if (this.charged && p.od < 1) this.abyssHint = 0;
+    this.charged = p.od >= 1;
+    this.abyssHint -= dt;
+    el.abyss.hidden = this.abyssHint <= 0 || !p.alive;
+    if (!el.abyss.hidden) {
+      const key = this.device === 'touch' ? 'TAP' : keys[2];
+      el.abyss.textContent = this.charged
+        ? key + '  ·  ABYSS READY\nClear shots · 1.8s invulnerable · Zap up to 8 foes'
+        : 'ABYSS  ·  ' + Math.floor(100*p.od) + '%  ·  Charge with kills, perfect rolls or urns\nClear shots · 1.8s invulnerable · Zap up to 8 foes';
+    }
     el.score.textContent = String(g.score).padStart(6, '0');
     const chainOn = g.chain >= 2 && g.chainT > 0;
     el.chain.classList.toggle('on', chainOn);
@@ -358,7 +484,18 @@ export class Hud {
     }
     el.cross.classList.toggle('target', target);
     const lock = g.lockInfo();
-    if (lock && !g.boss?.alive) {
+    const bossOn = !!g.boss?.alive && g.boss.awake;
+    const trial = this.trackTrial(g, !!lock || bossOn);
+    const task = !p.alive && g.coop ? (p.downT < BLEED ? 'Wait for rescue' : 'Rejoin at next floor')
+      : bossOn ? 'Defeat ' + guardianName(g.depth)
+      : lock?.hold ? (lock.hold.inside ? 'Hold the ring' : 'Enter the ring')
+      : lock && g.courier?.alive && g.courier.awake ? 'Stop the key courier'
+      : lock ? (lock.left ? 'Clear the room' : 'Prepare for next wave')
+      : trial ? 'Find ' + trial.title + ' trial'
+      : g.liftOnline && g.coop && g.depth < FLOORS ? 'Gather at the lift' : g.objective;
+    if (trial) el.zone.textContent = 'OPTIONAL · ' + trial.text.toUpperCase();
+    el.obj.textContent = task.toUpperCase();
+    if (lock && !bossOn) {
       el.lock.classList.add('on');
       const blitz = g.blitzLeft();
       const foes = `${lock.left} HOSTILE${lock.left === 1 ? '' : 'S'}`;
@@ -367,14 +504,24 @@ export class Hud {
       el.lock.classList.toggle('hurry', lock.hold ? !lock.hold.inside : blitz > 0 && blitz < 8);
     } else el.lock.classList.remove('on');
     const b = g.boss;
-    const bossOn = !!b && b.alive && b.awake;
     const champ = bossOn ? null : g.foes.find((f) => f.champion && f.alive && f.state !== 'spawn' && f.awake);
     el.boss.classList.toggle('on', bossOn || !!champ);
     const big = bossOn ? b : champ;
     if (big) {
       const k = Math.max(0, big.hp / big.maxHp);
       el.bossFill.style.width = `${k * 100}%`;
-      el.bossName.textContent = bossOn ? (g.depth >= FLOORS ? 'THE KRAKEN QUEEN' : 'KRAKEN ECHO') : `CHAMPION  ${big.kind.toUpperCase()}`;
+      el.bossName.textContent = bossOn ? guardianName(g.depth).toUpperCase() : `CHAMPION  ${big.kind.toUpperCase()}`;
+      if (big.poseidon && big.state === 'attack') {
+        if (big.pattern === 'trident' && big.t < 1.2) el.bossName.textContent += '  ·  DODGE THE MARKS';
+        if (big.pattern === 'tide' && big.t < 1.9) el.bossName.textContent += '  ·  FIND THE GAP';
+      }
+      if (big.talos && big.state === 'attack') {
+        if (big.pattern === 'hammer' && big.t < 1.3) el.bossName.textContent += '  ·  DODGE THE MARKS';
+        if (big.pattern === 'rush' && big.t < 1.4) el.bossName.textContent += '  ·  SIDESTEP';
+        if (big.pattern === 'furnace') el.bossName.textContent += '  ·  FIND THE GAP';
+        if (big.pattern === 'slag') el.bossName.textContent += '  ·  KEEP MOVING';
+        if (big.pattern === 'forge') el.bossName.textContent += '  ·  AVOID THE CROSS';
+      }
       el.bossPct.textContent = `${Math.ceil(k * 100)}%`;
     }
     if (this.radioT > 0) {
@@ -393,10 +540,18 @@ export class Hud {
       this.bannerT = this.banners.length ? 1.4 : 2.0;
     }
     this.drawFace(g, dt);
-    this.drawRadar(g);
+    this.drawRadar(g, lock, dt);
   }
 
   private drawFace(g: Game, dt: number) {
+    const id = g.player.diver;
+    if (id !== this.portraitId) {
+      this.portraitId = id;
+      this.el.portrait.querySelector('svg')?.remove();
+      this.face.canvas.style.display = id === 'hero' ? '' : 'none';
+      if (id !== 'hero') this.el.portrait.insertAdjacentHTML('beforeend', emblem(id));
+    }
+    if (id !== 'hero') return;
     const F = this.faces;
     if (!F) return;
     const p = g.player;
@@ -423,7 +578,7 @@ export class Hud {
     }
   }
 
-  private drawRadar(g: Game) {
+  private drawRadar(g: Game, lock: ReturnType<Game['lockInfo']>, dt: number) {
     const cv = this.radar.canvas;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const size = Math.round(cv.clientWidth * dpr);
@@ -442,7 +597,6 @@ export class Hud {
     c.clearRect(0, 0, S, S);
     c.save();
     c.translate(S / 2, S / 2);
-    c.rotate(p.yaw);
     c.scale(k, k);
     c.translate(-p.x, -p.z);
     const cx0 = Math.floor((p.x - range * 1.5) / CELL);
@@ -511,21 +665,74 @@ export class Hud {
       c.arc(f.x, f.z, r, 0, Math.PI * 2);
       c.fill();
     }
+    const room = lock ? g.plan.rooms.find(r => r.state === 'locked') : undefined;
+    // If the remaining enemies are behind cover, guide the player around it.
+    // Do not draw an arrow into a live exchange or expose a hidden foe.
+    const remaining = room && lock && lock.left <= 3 && !room.hold && room.kind !== 'boss'
+      ? g.foes.filter(f => f.room === room.id && f.alive && !f.hidden && f.state !== 'spawn') : [];
+    const hunt = remaining.length > 0 && !remaining.some(f =>
+      Math.hypot(f.x - p.x, f.z - p.z) < 9 && lv.los(p.x, 1.15, p.z, f.x, 1.15, f.z));
+    const marks = room
+      ? room.hold ? [{...room.hold, col:'#ffb54d'}]
+        : hunt ? remaining.map(f => ({x:f.x, z:f.z, col:f.courier ? '#f070ff' : '#ff727d'}))
+        : g.markers().filter(m => g.level.regionAt(m.x, m.z) === room.id)
+      : this.target ? [this.target] : g.markers();
+    let visible = false;
+    const guide = this.el.guide.style;
+    const guideToRoom = !!room && ((lock?.hold && !lock.hold.inside) || hunt);
+    const goals = !lock || guideToRoom ? marks.filter(m => !m.optional) : [];
+    const path = this.route.to(g.plan, p, goals, g.breakage, room?.id);
+    if (path.length) {
+      // Project the next step onto the floor so the cue turns at corners.
+      // Avoid the diver silhouette, boss fights and the middle of a firefight.
+      const step = path.find(q => Math.hypot(q.x - p.x, q.z - p.z) >= 2.7) ?? path.at(-1);
+      if (step && p.alive && g.td && g.mode === 'play' && !p.target && !(g.boss?.alive && g.boss.awake)) {
+        const d = Math.hypot(step.x - p.x, step.z - p.z);
+        const ahead = 2.85 / Math.max(0.01, d);
+        const origin = g.td.screenOf(p.x, 0.15, p.z);
+        const at = g.td.screenOf(p.x + (step.x - p.x) * ahead, 0.15, p.z + (step.z - p.z) * ahead);
+        if (origin && at && d > 1.35) {
+          const dx = at.x - origin.x, dy = origin.y - at.y;
+          const angle = Math.atan2(dx, dy);
+          const radius = Math.hypot(dx,dy);
+          const k = 1 - Math.exp(-dt * 10);
+          if (this.heading === undefined || this.guideAlpha < 0.03) {
+            this.heading = angle;
+            this.guideRadius = radius;
+          }
+          // Follow the shortest arc even when the bearing crosses due south.
+          const turn = angle - this.heading;
+          this.heading += Math.atan2(Math.sin(turn), Math.cos(turn)) * k;
+          this.guideRadius += (radius - this.guideRadius) * k;
+          const x = origin.x + Math.sin(this.heading) * this.guideRadius;
+          const y = origin.y - Math.cos(this.heading) * this.guideRadius;
+          guide.transform = `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${this.heading}rad)`;
+          visible = true;
+        }
+      }
+      c.beginPath();
+      c.moveTo(p.x,p.z);
+      for (const q of path) {
+        c.lineTo(q.x,q.z);
+        if (Math.max(Math.abs(q.x-p.x),Math.abs(q.z-p.z)) > range) break;
+      }
+      c.lineWidth = 1.7 * dpr / k;
+      c.strokeStyle = '#ffda83';
+      c.setLineDash([3 * dpr / k, 2 * dpr / k]);
+      c.stroke();
+    }
+    this.guideAlpha += (Number(visible) - this.guideAlpha) * (1 - Math.exp(-dt * 16));
+    guide.opacity = String(this.guideAlpha);
+    guide.visibility = this.guideAlpha < 0.025 ? 'hidden' : 'visible';
     c.restore();
-    // objectives: a diamond where they are, or a pip on the rim pointing the way when they are off the map
-    const cs = Math.cos(p.yaw);
-    const sn = Math.sin(p.yaw);
     const rim = S * 0.455;
     const pulse = 0.75 + 0.25 * Math.sin(performance.now() / 180);
-    const marks = g.markers();
     if (g.coop) for (const mate of g.players) {
       if (mate !== p && mate.downT < BLEED) marks.push({x:mate.x,z:mate.z,col:mate.alive ? DIVER_COLORS[mate.slot] : '#ff5468'});
     }
     for (const m of marks) {
-      const dx = (m.x - p.x) * k;
-      const dz = (m.z - p.z) * k;
-      let sx = dx * cs - dz * sn;
-      let sy = dx * sn + dz * cs;
+      let sx = (m.x - p.x) * k;
+      let sy = (m.z - p.z) * k;
       const d = Math.hypot(sx, sy);
       const off = d > rim;
       if (off) {
@@ -553,7 +760,15 @@ export class Hud {
       c.fill();
       c.restore();
     }
-    c.fillStyle = '#e9f4ec';
+    c.save();
+    c.translate(S/2, S/2);
+    // Only the map marker is damped. Combat still uses the player's immediate aim.
+    this.radarHeading ??= p.yaw;
+    const delta = p.yaw - this.radarHeading;
+    this.radarHeading += Math.atan2(Math.sin(delta), Math.cos(delta)) * (1 - Math.exp(-dt * 16));
+    c.rotate(-this.radarHeading);
+    c.translate(-S/2, -S/2);
+    c.fillStyle = '#ffffff';
     c.beginPath();
     c.moveTo(S / 2, S / 2 - 6 * dpr);
     c.lineTo(S / 2 + 4.5 * dpr, S / 2 + 5 * dpr);
@@ -561,11 +776,7 @@ export class Hud {
     c.lineTo(S / 2 - 4.5 * dpr, S / 2 + 5 * dpr);
     c.closePath();
     c.fill();
-    const n = this.el.north.style;
-    n.left = `${50 + 41 * Math.sin(p.yaw)}%`;
-    n.top = `${50 - 41 * Math.cos(p.yaw)}%`;
-    n.bottom = 'auto';
-    n.transform = 'translate(-50%, -50%)';
+    c.restore();
     c.strokeStyle = 'rgba(134,255,190,0.12)';
     c.lineWidth = 1;
     c.beginPath();

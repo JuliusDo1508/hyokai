@@ -39,7 +39,9 @@ export function liftCount(team: Diver[], x: number, z: number, normal: { x: numb
     living++;
     const dx = p.x - x,
       dz = p.z - z;
-    if (Math.abs(dx) < 1.5 && Math.abs(dz) < 1.5 && dx * normal.x + dz * normal.z < -0.85) aboard++;
+    // Count the marked centre as well as the back of the car. The old threshold
+    // left less than half a unit between the boarding line and the back wall.
+    if (Math.abs(dx) < 1.5 && Math.abs(dz) < 1.5 && dx * normal.x + dz * normal.z < 0.42) aboard++;
   }
   return { living, aboard, ready: living > 0 && living === aboard };
 }

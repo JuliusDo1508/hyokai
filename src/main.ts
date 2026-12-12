@@ -9,11 +9,13 @@ import type { Command } from './net/session';
 import type * as THREE from 'three';
 import { AudioEngine } from './audio/audio';
 import { Radio, RADIO_LINES } from './audio/radio';
-import { GUN_ORDER, GUNS, IMPLANTS, type AmmoKind, type GunId } from './data/defs';
+import { GUN_ORDER, GUNS, IMPLANTS, RELICS, type AmmoKind, type GunId } from './data/defs';
+import { readLog, recordDive, startingGift, logLine } from './game/diveLog';
 import { FLOORS, forceZone, themeFor } from './data/themes';
 import { ARC_CD, FLARE_CD, Game, neutralInput, type GameEvent, type GameInput } from './game/game';
 import { PICK_SECONDS } from './game/team';
 import type { Player } from './game/player';
+import { selected } from './ui/divers';
 import { TD_GUN_Y, TD_WALL_H, TopDown } from './game/topdown';
 import { Input, loadSettings, type Settings } from './input/input';
 import {
@@ -75,6 +77,7 @@ const radio = new Radio(
   audio,
   (who, text, dur) => hud?.radio(who, text, dur),
   () => hud?.radioOff(),
+  () => game?.local.diver ?? 'hero',
 );
 let atlas: WorldAtlas;
 let decals: Decals;
@@ -98,6 +101,8 @@ let pauseMenu: 'pause' | 'title' = 'pause';
 
 interface Snap {
   hp: number;
+  od: number;
+  volley: number;
   maxHp: number;
   armor: number;
   guns: GunId[];
@@ -112,8 +117,11 @@ let floorScore = 0;
 const offers = new Map<number, string[]>();
 let pickDeadline = 0;
 let picked = false;
+let choosingRelic = false;
 const takeSnap = (p: Player): Snap => ({
   hp: p.hp,
+  od: p.od,
+  volley: p.volley,
   maxHp: p.maxHp,
   armor: p.armor,
   guns: [...p.guns],
@@ -124,6 +132,8 @@ const takeSnap = (p: Player): Snap => ({
 });
 function restoreSnap(p: Player, s: Snap) {
   p.hp = s.hp;
+  p.od = s.od;
+  p.volley = s.volley;
   p.maxHp = s.maxHp;
   p.armor = s.armor;
   p.guns = new Set(s.guns);
@@ -193,7 +203,7 @@ async function boot() {
     renderer.setSpritePages(atlas.pages);
     if (!(DEBUG && params.has('drawn'))) {
       const cast = new Cast(renderer.U);
-      await cast.load(`${BASE}models/`, [...CAST_MODELS, ...PICKUP_MODELS]);
+      await cast.load(`${BASE}models/`, [...CAST_MODELS, 'reef', 'pearl', ...PICKUP_MODELS]);
       renderer.setCast(cast);
     }
     tick('CAST');
@@ -204,6 +214,7 @@ async function boot() {
   hud.onReload = () => input.queue('KeyR');
   hud.onGun = (i) => input.queue('Digit' + (i + 1));
   hud.onPause = () => pause();
+  input.onRoute = () => hud?.cycleRoute();
   const auto = DEBUG && (params.has('play') || params.has('floor'));
   if (auto) {
     void startRun(takeSeed(), Number(params.get('floor')) || 1);
@@ -242,7 +253,12 @@ function onCommand(cmd: Command, slot: number) {
   const session = lobby?.session;
   if (!session) return;
   if (cmd.type === 'choices') {
-    if (!session.host && game && cmd.ids.every(id => IMPLANTS.some(i => i.id === id))) showChoices(cmd.ids);
+    if (!session.host && game && cmd.ids.length === 3 &&
+        [IMPLANTS, RELICS].some(pool => cmd.ids.every(id => pool.some(i => i.id === id)))) showChoices(cmd.ids);
+    return;
+  }
+  if (cmd.type === 'resume') {
+    if (!session.host && state === 'implant' && choosingRelic) resumeRelic();
     return;
   }
   if (cmd.type === 'pick') {
@@ -282,7 +298,7 @@ function toTitle(reason?: string) {
   offers.clear();
   document.body.classList.remove('guest','online');
   audio.duck(false);
-  screens.get('title').querySelector('.hint')!.textContent = reason ?? 'Break the lockdowns, find the lift, dive deeper. Every floor is new.';
+  screens.get('title').querySelector('.hint')!.textContent = reason ?? logLine(readLog());
   state = 'title';
   game = null;
   radio.clear();
@@ -305,7 +321,16 @@ async function enterFloor(depth: number) {
   }
   const tex = await zoneTex(theme.dir);
   if (game !== g) return;
+  radio.clear();
+  hud?.resetFloor();
   g.setupFloor(depth);
+  if (!DEBUG) {
+    const best = readLog().depth;
+    recordDive(depth, g.score, g.stats.chain);
+    if (depth > best && (depth === 2 || depth === 4)) {
+      hud?.event({type:'pickup', text:depth === 2 ? 'NEW DIVES  +10 ARMOR' : 'NEW DIVES  +25% ABYSS'});
+    }
+  }
   renderer.setFloor(g.plan, g.theme, g.lm, tex, decals, topDown ? { wallH: TD_WALL_H } : {});
   g.fx.tones = surfaceTones(tex);
   g.fx.shards = renderer.shards;
@@ -325,6 +350,7 @@ async function enterFloor(depth: number) {
     void p.then((t) => t.dispose());
   }
   snap = takeSnap(g.player);
+  floorScore = g.score;
   const session = lobby?.session;
   // Each floor installs a fresh relay, including on a reused Game.
   g.sound = (n, x, z, v) => audio.play(n, x, z, v ?? 1);
@@ -335,7 +361,6 @@ async function enterFloor(depth: number) {
   if (session?.host) {
     floorSaves.clear();
     for (const p of g.players) floorSaves.set(p.slot,takeSnap(p));
-    floorScore = g.score;
   }
   audio.setMusic(theme.music, 2.5);
   g.fade = 0;
@@ -346,7 +371,7 @@ async function enterFloor(depth: number) {
 
 function newGame(seed: number) {
   const session = lobby?.session;
-  const g = new Game(atlas, seed, session?.seats, session?.slot);
+  const g = new Game(atlas, seed, session?.seats ?? [{slot:0, name:'', diver:selected}], session?.slot);
   g.td = topDown;
   Object.assign(g.views, views);
   return g;
@@ -357,7 +382,14 @@ async function startRun(seed: number, depth = 1, from: Snap | null = null, keepS
   if (keepStats) radio.clear();
   else radio.newRun();
   game = newGame(seed);
-  if (from) restoreSnap(game.player, from);
+  if (!DEBUG && !keepStats && depth === 1 && (!lobby?.session || lobby.session.host)) {
+    const gift = startingGift(readLog().depth);
+    for (const p of game.players) Object.assign(p,gift);
+  }
+  if (from) {
+    restoreSnap(game.player, from);
+    game.score = floorScore;
+  }
   if (keepStats && old) Object.assign(game.stats, old.stats);
   if (keepStats && lobby?.session?.host) {
     for (const p of game.players) {
@@ -392,6 +424,7 @@ function pause() {
   input.unlock();
   screens.get('pause').querySelector('.eyebrow')!.textContent = sync ? 'CO-OP · RUN CONTINUES' : 'RUN HELD';
   screens.get('pause').querySelector('h2')!.textContent = sync ? 'MENU' : 'PAUSED';
+  screens.loadout(game!.local.implants);
   screens.show('pause');
   audio.duck(true);
 }
@@ -521,6 +554,7 @@ function onEvent(e: GameEvent) {
       rumble(Math.min(1, Math.max(0.25, e.dmg / 14)));
       break;
     case 'boss':
+      if (e.on) radio.clear();
       audio.setMusic(e.on ? 'boss' : g.theme.music, e.on ? 1 : 3);
       break;
     case 'lift':
@@ -528,6 +562,7 @@ function onEvent(e: GameEvent) {
       audio.setMusic('lift', 2.5);
       break;
     case 'dead':
+      if (!DEBUG) recordDive(g.depth,g.score,g.stats.chain);
       deadT = 0;
       audio.setMusic('', 2.5);
       radio.clear();
@@ -536,6 +571,7 @@ function onEvent(e: GameEvent) {
       radio.say(e.line, e.delay, e.ttl);
       break;
     case 'won':
+      if (!DEBUG) recordDive(g.depth,g.score,g.stats.chain);
       state = 'over';
       input.setEnabled(false);
       input.unlock();
@@ -558,8 +594,9 @@ function showChoices(ids: string[]) {
   hud?.show(false);
   picked = false;
   pickDeadline = performance.now() + PICK_SECONDS * 1000;
-  const choices = ids.map(id => IMPLANTS.find(i => i.id === id)!);
-  screens.implant(choices,g.local.implants,g.depth+1,id => {
+  choosingRelic = RELICS.some(r => r.id === ids[0]);
+  const choices = ids.map(id => (choosingRelic ? RELICS : IMPLANTS).find(i => i.id === id)!);
+  screens.implant(choices,g.local.implants,choosingRelic ? g.depth : g.depth+1,id => {
     picked = true;
     audio.play('implant',undefined,undefined,0.8);
     if (s.host) onCommand({type:'pick',id},s.slot);
@@ -573,17 +610,30 @@ function updateChoices() {
   const g = game!;
   const left = Math.max(0,Math.ceil((pickDeadline-performance.now())/1000));
   screens.get('implant').querySelector('.what')!.textContent =
-    (picked ? 'WAITING FOR CREW' : 'BEFORE FLOOR B' + (g.depth+1)) + '  ·  ' + left + ' S';
+    (picked ? 'WAITING FOR CREW' : choosingRelic ? 'TEMPLE OFFERING  ·  B' + g.depth : 'BEFORE FLOOR B' + (g.depth+1)) + '  ·  ' + left + ' S';
   if (!s.host) return;
   if (!left) for (const [slot, ids] of offers) {
     const id = ids[Math.floor(Math.random()*ids.length)];
     onCommand({type:'pick',id},slot);
   }
-  if (!offers.size) onCommand({type:'floor',depth:g.depth+1,seed:g.seed,retry:false},0);
+  if (!offers.size) {
+    if (choosingRelic) {
+      s.send({type:'resume'});
+      resumeRelic();
+    } else onCommand({type:'floor',depth:g.depth+1,seed:g.seed,retry:false},0);
+  }
 }
 
-function toImplant() {
+function resumeRelic() {
+  choosingRelic = false;
+  sync?.resume();
+  input.lock();
+  beginPlay();
+}
+
+function toImplant(relic = false) {
   const g = game!;
+  choosingRelic = relic;
   state = 'implant';
   input.setEnabled(false);
   input.unlock();
@@ -592,17 +642,18 @@ function toImplant() {
   if (session) {
     if (!session.host) return;
     for (const p of g.players) {
-      const ids = g.implantChoices(3).map(i=>i.id);
+      const ids = (relic ? g.relicChoices(p) : g.implantChoices(3)).map(i=>i.id);
       offers.set(p.slot,ids);
       if (p === g.local) showChoices(ids);
       else session.sendTo(p.slot,{type:'choices',ids});
     }
     return;
   }
-  const next = g.depth + 1;
-  screens.implant(g.implantChoices(3), g.player.implants, next, (id) => {
+  const next = relic ? g.depth : g.depth + 1;
+  screens.implant(relic ? g.relicChoices() : g.implantChoices(3), g.player.implants, next, (id) => {
     g.applyImplant(id);
     audio.play('implant', undefined, undefined, 0.8);
+    if (relic) return resumeRelic();
     input.lock();
     void enterFloor(next).then(beginPlay);
   });
@@ -628,12 +679,18 @@ function tick(dt: number, raw: number) {
   paintedPause = false;
   const inp = state === 'pause' ? neutralInput() : input.frame(dt);
   if (dbg.input) Object.assign(inp, dbg.input);
+  if (inp.over && g.local.alive && g.local.od < 1) hud?.explainAbyss();
   if (dbg.god) g.player.ghostT = Math.max(g.player.ghostT, 0.5);
   if (sync) sync.tick(dt, inp);
   else g.update(dt, inp);
   if (game !== g) return;
   for (const e of g.events) onEvent(e);
   g.events.length = 0;
+  if (g.relicPending && g.mode === 'play' && state === 'play' && !g.lockInfo()) {
+    g.relicPending = false;
+    toImplant(true);
+    return;
+  }
   if (fadeIn) {
     g.fade = Math.min(1, g.fade + dt * 1.4);
     if (g.fade >= 1) fadeIn = false;
@@ -673,6 +730,7 @@ function tick(dt: number, raw: number) {
   sb.Arc.style.setProperty('--k', String(1 - Math.max(0, g.player.arcCd) / ARC_CD));
   sb.Flare.style.setProperty('--k', String(1 - Math.max(0, g.player.flareCd) / FLARE_CD));
   sb.Over.style.setProperty('--k', String(g.player.od));
+  sb.Over.dataset.charge = g.player.od >= 1 ? 'READY' : Math.floor(g.player.od * 100) + '%';
   input.dashBtn.classList.toggle('wait', p.dashCd > 0);
   if (topDown && hud) {
     const c = (input.device === 'mouse' && input.cursorAt()) || topDown.screenOf(topDown.aimX, TD_GUN_Y, topDown.aimZ);

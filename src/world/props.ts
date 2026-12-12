@@ -417,6 +417,41 @@ function drum(b: PropBuilder, R: Rng, x: number, z: number, lying = false) {
 }
 
 const KITS: Record<string, Kit> = {
+  amphora: {
+    n: 2,
+    foot: () => ({hw: 0.6, hd: 0.48, h: 1.48, round: 0.49}),
+    build(b,v) {
+      const clay = flat(v ? [0.88,0.4,0.18] : [0.08,0.29,0.35]);
+      const gilt = flat([1,0.73,0.28],0.18);
+      const dark = flat([0.05,0.09,0.13]);
+      const profile = [[0,0.28],[0.12,0.28],[0.22,0.25],[0.62,0.46],[0.72,0.48],
+        [0.86,0.47],[0.92,0.45],[1.08,0.38],[1.21,0.19],[1.38,0.19],[1.42,0.26],[1.48,0.26]];
+      for (let i=1;i<profile.length;i++) {
+        const [y,r] = profile[i-1], [h,t] = profile[i];
+        b.cyl([0,y,0],[0,h,0],r,t,16,[1,4,6,11].includes(i) ? gilt : i===5 ? dark : clay, null, i===11 ? dark : null);
+      }
+      for (const s of [-1,1]) {
+        b.cyl([s*0.36,1,0],[s*0.55,1.34,0],0.058,0.045,8,gilt,null,gilt);
+        b.cyl([s*0.55,1.34,0],[s*0.16,1.32,0],0.045,0.06,8,gilt,gilt,null);
+      }
+    },
+  },
+  plinth: {
+    n: 2,
+    foot: v => ({ hw: 0.69, hd: 0.69, h: 1.25+v*0.56 }),
+    build(b,v) {
+      const stone = flat([0.6,0.76,0.77]), dark = flat([0.26,0.43,0.49]), gold = flat([0.91,0.62,0.26]);
+      b.box(0,0,0,1.38,0.22,1.38,sides(dark));
+      b.box(0,0.22,0,1.26,0.12,1.26,sides(stone));
+      const h = 1.25+v*0.56;
+      b.cyl([0,0.34,0],[0,h,0],0.51,0.45,16,stone,null,stone);
+      for (let j=0;j<12;j++) {
+        const a=j*Math.PI/6, x=Math.sin(a), z=Math.cos(a);
+        b.cyl([x*0.5,0.37,z*0.5],[x*0.44,h-0.08,z*0.44],0.055,0.05,6,dark,null,null);
+      }
+      for (const y of [0.35,h-0.1]) b.cyl([0,y,0],[0,y+0.08,0],0.56,0.56,16,gold,null,gold);
+    },
+  },
   crate: {
     n: 3,
     foot: (v) => (v === 2 ? { hw: 1.3, hd: 0.58, h: 1.3 } : { hw: 0.72, hd: 0.58, h: v === 1 ? 1.95 : 1.3 }),
@@ -561,7 +596,16 @@ const KITS: Record<string, Kit> = {
         const x = (i - (n - 1) / 2) * 0.72;
         b.box(x, 0, 0, 0.7, 2.1, 0.95, { f: { l: T.rack, g: 0.28 }, b: { l: T.rack, g: 0.28 }, l: side, r: side, t: lid });
       }
-      if (n > 1) b.box(0, 2.1, -0.3, 0.3, ceil - 2.1, 0.12, sides(metal([0.1, 0.11, 0.12], 0.85)));
+      if (v === 2) {
+        const frost = metal([0.48, 0.85, 0.98], 0.24);
+        const glacier = metal([0.15, 0.55, 0.91], 0.35);
+        for (let i = -2; i <= 2; i++) {
+          const x = i * 0.38, z = (i % 2) * 0.17;
+          const tip = 2.98 - 0.19 * Math.abs(i);
+          b.cyl([x,2,z], [x*1.12,tip,z], 0.31, 0.2, 5, i % 2 ? frost : glacier, null, null);
+          b.cyl([x*1.12,tip,z], [x*1.18,tip+0.32,z], 0.2, 0.01, 5, frost, null, frost);
+        }
+      } else if (n > 1) b.box(0, 2.1, -0.3, 0.3, ceil - 2.1, 0.12, sides(metal([0.1, 0.11, 0.12], 0.85)));
     },
   },
 
@@ -1211,6 +1255,8 @@ export function buildProps(plan: FloorPlan, top = Infinity): THREE.BufferGeometr
 
 export type PropStuff = 'wood' | 'metal' | 'glass' | 'soft' | 'heavy';
 const STUFF: Record<string, PropStuff> = {
+  amphora: 'glass',
+  plinth: 'metal',
   crate: 'wood',
   boxes: 'wood',
   stool: 'wood',

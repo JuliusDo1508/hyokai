@@ -1,4 +1,4 @@
-import { FOES, GUN_ORDER, IMPLANTS } from '../data/defs';
+import { FOES, GUN_ORDER, IMPLANTS, RELICS, TRIALS } from '../data/defs';
 import { BOOSTS, PICK_TEXT, type Game } from '../game/game';
 import { Foe } from '../game/foes';
 import type { Player } from '../game/player';
@@ -6,6 +6,7 @@ import type { EnemyKind, PickupKind } from '../world/types';
 import { Reader, Writer, readPose, writePose } from './codec';
 
 const kinds = Object.keys(FOES) as EnemyKind[];
+const upgrades = [...IMPLANTS, ...RELICS, ...Object.values(TRIALS)];
 const items = Object.keys(PICK_TEXT) as PickupKind[];
 const states = ['spawn', 'idle', 'chase', 'attack', 'hit', 'dead', 'blink', 'dig'] as const;
 const modes = ['play', 'lift', 'dead', 'won'] as const;
@@ -90,7 +91,7 @@ function writeDiver(w: Writer, p: Player, ack: number) {
   w.int(p.ammo.bullets);
   w.int(p.ammo.shells);
   w.int(p.ammo.cells);
-  for (const imp of IMPLANTS) w.int(p.imp(imp.id));
+  for (const imp of upgrades) w.int(p.imp(imp.id));
 }
 
 export type MoveReplica = (obj: { x: number; z: number }, x: number, z: number, ack?: number) => void;
@@ -118,7 +119,7 @@ function readDiver(r: Reader, g: Game, move: MoveReplica) {
   p.ammo.bullets = r.int();
   p.ammo.shells = r.int();
   p.ammo.cells = r.int();
-  for (const imp of IMPLANTS) p.implants[imp.id] = r.count(255);
+  for (const imp of upgrades) p.implants[imp.id] = r.count(255);
 }
 
 // Foes and pickups have append-only floor indices. Dormant foes are already

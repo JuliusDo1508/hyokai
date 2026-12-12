@@ -1,4 +1,5 @@
-import type { ImplantDef } from '../data/defs';
+import { chooseDiver, picker } from './divers';
+import { IMPLANTS, RELICS, TRIALS, type ImplantDef } from '../data/defs';
 import { saveSettings, type Settings } from '../input/input';
 
 export type ScreenId = 'coop' | 'loading' | 'title' | 'pause' | 'settings' | 'howto' | 'implant' | 'dead' | 'won';
@@ -15,6 +16,16 @@ const MARK = `<svg class="emblem" viewBox="0 0 48 48" fill="none" stroke="curren
 const WORD = `<div class="wordmark">${MARK}<span>HYŌKAI</span></div>`;
 
 const ICONS: Record<string, string> = {
+  valor: '<path d="M12 2l8 4v6l-8 10-8-10V6zM9 11l3-4 3 4m-3-4v9"/>',
+  vigor: '<path d="M12 20L4 12C-1 6 7 0 12 7c5-7 13-1 8 5zM9 12h6m-3-3v6"/>',
+  undertow: '<path d="M3 6c3-4 15-4 18 0 3 5-15 7-15 1 0-2 9-2 10 0M4 11q8 6 16 0M7 16q5 3 10 0M10 20l2 2 2-2"/>',
+  riptide: '<path d="M2 16C9 16 4 3 15 4c4 0 6 3 6 6-6-5-10 3-3 5l4 1M3 20q3-3 6-1t6 0 6 0M5 6l2-2"/>',
+  tempest: '<path d="M14 2 4 14h7l-1 8 10-13h-7zM4 8l3-4m10 16 3-4"/>',
+  trident: '<path d="M12 22V2m-2 3 2-3 2 3M5 6v4q0 5 7 5t7-5V6M3 8l2-3 2 3m10 0 2-3 2 3M10 19h4"/>',
+  ice: '<path d="M12 1v22M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-2-1-4m15 8-4 2 1 4M3 13l4 2-1 4m15-8-4-2 1-4"/>',
+  shell: '<path d="M12 21A9 9 0 1 1 21 12c0 7-12 10-14 1-1-6 9-8 9-1 0 3-4 3-4 1M12 3v4M4 8l4 2m-4 6 3-2M19 6l-4 3m6 3h-5"/>',
+  pearl: '<circle cx="12" cy="12" r="6"/><path d="M3 12a9 9 0 0 0 18 0M10 11l1-1m7-8v4m-2-2h4M4 6v2m-1-1h2"/>',
+  ember: '<circle cx="12" cy="12" r="5"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/>',
   reflex: '<path d="M4 15a8 8 0 0 1 14-5"/><path d="M18 5v5h-5"/><path d="M4 19h16"/>',
   frame: '<circle cx="12" cy="11" r="7"/><circle cx="12" cy="11" r="3"/><path d="M7 20h10"/><path d="M12 18v2"/>',
   weave: '<path d="M4 9c2.5-3 5.5-3 8 0 2.5-3 5.5-3 8 0"/><path d="M4 14c2.5-3 5.5-3 8 0 2.5-3 5.5-3 8 0"/><path d="M8 19c1.3-1.8 2.7-1.8 4 0 1.3-1.8 2.7-1.8 4 0"/>',
@@ -34,6 +45,8 @@ interface Row {
 }
 
 export interface RunStats {
+  chain: number;
+  score: number;
   kills: number;
   shots: number;
   hits: number;
@@ -70,6 +83,7 @@ export class Screens {
       `<div class="screen" id="title">
         <div class="art" style="background-image:url('${titleArt}')"></div><div class="shade"></div><div class="grain"></div>
         <div class="logo">${WORD}<div class="line">NINE FLOORS DOWN · ONE FROZEN HEART · NO WAY BACK UP</div></div>
+        ${picker()}
         <div class="menu">${btn('DESCEND', 'start')}${btn('CO-OP', 'coop')}${btn('SETTINGS', 'settings')}${btn('HOW TO PLAY', 'howto')}</div>
         <div class="hint">Break the lockdowns, find the lift, dive deeper. Every floor is new.</div>
         <div class="credit">A reskin of <a href="https://github.com/kevintngo/hollowcore" target="_blank" rel="noopener">Hollowcore</a> by Kevin Ngo · MIT</div>
@@ -77,7 +91,8 @@ export class Screens {
     );
     this.add(
       'pause',
-      `<div class="screen" id="pause"><div class="eyebrow">RUN HELD</div><h2 class="head">PAUSED</h2>
+      `<div class="screen" id="pause"><div class="eyebrow">RUN HELD</div><h2 class="head">PAUSED</h2><div class="loadout"></div>
+        <div class="abyss-note"><strong>ABYSS</strong> Clear enemy shots · 1.8s invulnerability · Chain lightning to 8 foes<br>Charge with kills, perfect rolls and shattered urns.</div>
         <div class="menu">${btn('RESUME', 'resume')}${btn('SETTINGS', 'settings')}${btn('HOW TO PLAY', 'howto')}${btn('QUIT TO TITLE', 'quit')}</div></div>`,
     );
     this.add('settings', `<div class="screen" id="settings"><h2 class="head">SETTINGS</h2><div class="settings"></div><div class="menu">${btn('BACK', 'back')}</div></div>`);
@@ -100,16 +115,16 @@ export class Screens {
         <div class="howto">
           ${controls}
           <span>FIGHT</span><span>Enemy rounds are slow and bright: move through the gaps in a pattern.</span>
-          <span></span><span>Roll through what you cannot dodge. Nothing touches you mid-roll.</span>
+          <span></span><span>Roll through an incoming shot at the last moment for +12% ABYSS and a faster next roll.</span>
           <span></span><span>Pillars stop rounds, yours and theirs. Crates and racks do too, until they break. Red drums go up.</span>
           <span>SPELLS</span><span>EEL chains lightning through a pack. FLARE sets the floor alight where it lands.</span>
-          <span></span><span>Kills fill ABYSS, quick chains of kills faster. Let it go to clear every round and chain lightning through up to eight foes.</span>
+          <span>ABYSS</span><span>Kills, perfect rolls and broken urns charge it. At 100%, clear all enemy shots, become invulnerable for 1.8 seconds and chain lightning through up to eight enemies.</span>
           <span>THE DESCENT</span><span>Nine floors, new every descent. A sealed room opens when its waves are down.</span>
-          <span></span><span>Clear the lift's room to bring it online. Some floors want more first: two generators powered, or the keycard a courier runs off with. The radar points the way.</span>
-          <span></span><span>Stand in the ring to power a generator or charge an uplink. A vault's cache is an implant, if you can take its guard.</span>
+          <span></span><span>Follow the gold sonar route to the next objective. North stays up. Clear the lift room and gather your crew at the lift.</span>
+          <span></span><span>Stand in a ring to charge it. Press Tab or tap the radar to track a trial. The first trial you clear grants its prize to the whole crew.</span>
           <span></span><span>Every zone bites: water carries your eel charge, trains still run the rails, racks surge, tanks heal, cryo pods freeze, vents flare. It all hurts them too.</span>
           <span></span><span>Floors 3, 6 and 9 hold a trench guardian.</span>
-          <span></span><span>Between floors, choose one implant.</span>
+          <span></span><span>Clear a lockdown on each non-boss floor for a relic. Pair relics for bonuses. Smash urns to charge ABYSS. Choose an implant between floors.</span>
         </div>
         <div class="menu">${btn('BACK', 'back')}</div></div>`,
     );
@@ -157,6 +172,12 @@ export class Screens {
     document.body.appendChild(el);
     this.els.set(id, el);
     el.addEventListener('click', (e) => {
+      const diver = (e.target as HTMLElement).closest<HTMLElement>('[data-diver]');
+      if (diver?.dataset.diver) {
+        chooseDiver(diver.dataset.diver);
+        if (id === 'title') this.onSound('ui_tap');
+        return;
+      }
       const b = (e.target as HTMLElement).closest('[data-act]') as HTMLElement | null;
       if (!b || !el.contains(b)) return;
       this.choose(b);
@@ -191,16 +212,32 @@ export class Screens {
     (el.querySelector('.what') as HTMLElement).textContent = what;
   }
 
+  loadout(levels: Record<string, number>) {
+    const all: ImplantDef[] = [...RELICS, ...IMPLANTS,...Object.values(TRIALS)];
+    this.get('pause').querySelector('.loadout')!.innerHTML = all.filter(c => levels[c.id]).map(c => {
+      const active = c.pair && levels[c.pair];
+      const rank = levels[c.id] > 1 ? ' ×' + levels[c.id] : '';
+      return `<span class="${active ? 'paired' : ''}" title="${c.text} ${active ? c.synergy : ''}">${icon(c.id)}${c.name}${rank}${active ? ' ◆' : ''}</span>`;
+    }).join('');
+  }
+
   implant(choices: ImplantDef[], levels: Record<string, number>, floor: number, pick: (id: string) => void) {
     const el = this.get('implant');
     el.classList.remove('picked');
-    (el.querySelector('.what') as HTMLElement).textContent = `BEFORE FLOOR B${floor}`;
+    const relic = RELICS.includes(choices[0]);
+    el.classList.toggle('relic', relic);
+    el.querySelector('.head')!.textContent = relic ? 'CHOOSE A RELIC' : 'CHOOSE AN IMPLANT';
+    el.querySelector('.what')!.textContent = relic ? `TEMPLE OFFERING  ·  B${floor}` : `BEFORE FLOOR B${floor}`;
     const cards = el.querySelector('.cards') as HTMLElement;
     cards.innerHTML = '';
     choices.forEach((c, i) => {
       const lv = levels[c.id] ?? 0;
+      const pair = RELICS.find(r => r.id === c.pair);
+      const active = pair && levels[pair.id];
+      const combo = pair ? `<span class="pair${active ? ' active' : ''}"><b>${active ? '◆ ACTIVATE' : 'PAIR WITH'} ${pair.name}</b>${c.synergy}</span>` : '';
+      const tag = relic ? 'THIS DIVE' : lv ? `MK ${lv} → MK ${lv + 1}` : 'NEW';
       const card = h(
-        `<div class="card" data-act="implant:${c.id}"><span class="key">${i + 1}</span>${icon(c.id)}<span class="nm">${c.name}</span><span class="tx">${c.text}</span><span class="lv">${lv ? `MK ${lv} → MK ${lv + 1}` : 'NEW'}</span></div>`,
+        `<div class="card" data-act="implant:${c.id}"><span class="key">${i + 1}</span>${icon(c.id)}<span class="nm">${c.name}</span><span class="tx">${c.text}</span>${combo}<span class="lv">${tag}</span></div>`,
       );
       cards.appendChild(card);
     });
@@ -215,6 +252,8 @@ export class Screens {
     const acc = s.shots ? Math.round((s.hits / s.shots) * 100) : 0;
     const rows: [string, string][] = [
       ['DEEPEST FLOOR', `B${s.floors}`],
+      ['SCORE', String(s.score)],
+      ['BEST CHAIN', '×' + s.chain],
       ['HOSTILES DOWN', String(s.kills)],
       ['ACCURACY', `${acc}%`],
       ['DAMAGE TAKEN', String(Math.round(s.damage))],
@@ -276,7 +315,9 @@ export class Screens {
   private move(dy: number, dx: number) {
     const items = this.items();
     if (!items.length) return;
-    if (this.current === 'implant') {
+    if (this.current === 'title' && dx) {
+      chooseDiver(dx);
+    } else if (this.current === 'implant') {
       const d = dx || dy;
       this.focus = (this.focus + d + items.length) % items.length;
     } else if (dx && this.current === 'settings' && this.focus < this.rows.length) {

@@ -1,8 +1,8 @@
 import type * as THREE from 'three';
 import { clamp, wrapAngle } from '../core/math';
 import { Rng, hashSeed } from '../core/rng';
-import { DEBRIS, FOES, GUNS, IMPLANTS, type AmmoKind, type GunId, type ImplantDef } from '../data/defs';
-import { FLOORS, isBossFloor, themeFor, type Theme } from '../data/themes';
+import { DEBRIS, FOES, GUNS, IMPLANTS, RELICS, TRIALS, type AmmoKind, type GunId, type ImplantDef } from '../data/defs';
+import { FLOORS, guardianName, isBossFloor, themeFor, type Theme } from '../data/themes';
 import { generateFloor } from '../gen/dungeon';
 import type { GunView, WorldAtlas } from '../render/assets';
 import type { DynLight, FrameView, Renderer } from '../render/renderer';
@@ -104,6 +104,8 @@ export const BOOST_COL: Record<BoostKind, [number, number, number]> = {
 const BOOST_TIME = 12;
 
 const DEATH: Record<EnemyKind, [number, number, number]> = {
+  medusa: [0.86, 0, 0],
+  manta: [0.88, 0, 0],
   gnat: [0.42, 0, 0],
   skitter: [0.68, 0, 0],
   kite: [0.75, 0, 0],
@@ -140,6 +142,7 @@ const GOLD: [number, number, number] = [1.7, 1.2, 0.3];
 const KEY_COL: [number, number, number] = [1.6, 0.45, 1.5];
 
 export interface Marker {
+  optional?: boolean;
   x: number;
   z: number;
   col: string;
@@ -232,6 +235,7 @@ export class Game implements FoeWorld {
   chainT = 0;
   score = 0;
   roomEv: RoomEvent[] = [];
+  trials: (Room & { trial: keyof typeof TRIALS })[] = [];
   evT: number[] = [];
   propHost: { geo: THREE.BufferGeometry | null; hide: (i: number) => void } | null = null;
   private hitStop = 0;
@@ -261,6 +265,8 @@ export class Game implements FoeWorld {
   fov = 74;
   fade = 1;
   objective = '';
+  relicPending = false;
+  private relicClaimed = false;
   hazards!: Hazards;
   /** what this floor asks for before the lift will run */
   goal: FloorObjective = 'lift';
@@ -277,11 +283,11 @@ export class Game implements FoeWorld {
   constructor(
     readonly atlas: WorldAtlas,
     readonly seed: number,
-    roster: {slot: number; name: string}[] = [{slot: 0, name: ''}],
+    roster: import('../net/protocol').Seat[] = [{slot: 0, name: ''}],
     localSlot = 0,
   ) {
-    for (const {slot, name} of roster) {
-      const p = new Player(slot, name);
+    for (const {slot, name, diver} of roster) {
+      const p = new Player(slot, name, diver);
       if (slot !== localSlot) p.view = new TopDown({});
       this.players.push(p);
     }
@@ -336,6 +342,17 @@ export class Game implements FoeWorld {
     targets: [],
     nearest: (x, z) => this.nearest(x, z),
     hitPlayer: (b, player) => this.asPlayer(player, () => {
+      if (player.perfectWindow) {
+        player.caughtShot = true;
+        const before = player.od;
+        player.od = Math.min(1, before + 0.12);
+        player.dashCd = Math.max(0, player.dashCd - 0.25);
+        this.fx.flash(b.x, b.y, b.z, 0.35, 1, 0.87, 4, 0.14);
+        this.fx.sparks(b.x, b.y, b.z, -b.vx, 0, -b.vz, 12, 4);
+        this.near(before < 1 && player.od === 1 ? 'od_ready' : 'kill_confirm', 0.9);
+        this.events.push({ type: 'pickup', slot: player.slot, text: 'PERFECT ROLL' + (before < 1 ? '  ·  +' + Math.round(100 * (player.od - before)) + '% ABYSS' : '') });
+        return;
+      }
       if (this.player.graceT > 0) return;
       this.hurtPlayer(b.dmg, b.x - b.vx, b.z - b.vz);
       this.player.graceT = 0.22;
@@ -433,11 +450,12 @@ export class Game implements FoeWorld {
   }
 
   private briefFoes() {
+    if (this.boss?.alive && this.boss.awake) return;
     const p = this.player;
     const ey = this.eyeY();
     for (const f of this.foes) {
-      if (!f.alive || f.hidden || f.alpha < 0.6) continue;
-      const line = f.kind === 'matriarch' ? (this.depth >= FLOORS ? 'foe_matriarch_final' : 'foe_matriarch') : 'foe_' + f.kind;
+      if (!f.alive || f.hidden || !f.awake || f.kind === 'matriarch' || f.alpha < 0.6) continue;
+      const line = 'foe_' + f.kind;
       const t = this.asked.get(line);
       if (t !== undefined && this.time - t < 20) continue;
       const dx = f.x - p.x;
@@ -455,8 +473,8 @@ export class Game implements FoeWorld {
   }
 
   spawnFoe(kind: EnemyKind, x: number, z: number, room: number, mother?: Foe): Foe | null {
-    const living = this.foes.filter(f => f.alive).length;
-    if (living > FOE_CAP || (this.players.length > 1 && living === FOE_CAP)) return null;
+    const living = this.foes.filter(f => f.alive && (f.awake || f.state === 'spawn')).length;
+    if (living >= FOE_CAP) return null;
     const f = new Foe(kind, x, z, room, false, this.depth, this.players.length);
     f.state = 'spawn';
     f.t = 0;
@@ -549,11 +567,13 @@ export class Game implements FoeWorld {
     this.beam.on = false;
     for (const p of this.players) p.target = null;
     const plan = this.plan;
+    this.trials = plan.rooms.filter((r): r is Room & {trial: keyof typeof TRIALS} => !!r.trial);
     this.roomWave = plan.rooms.map(() => 0);
     this.roomTimer = plan.rooms.map(() => 0);
     this.holdT = plan.rooms.map(() => 0);
     this.greeted.clear();
     this.goal = plan.objective;
+    this.relicPending = this.relicClaimed = false;
     this.gens = 0;
     this.gensNeed = plan.rooms.filter((r) => r.role === 'generator').length;
     this.keycard = false;
@@ -623,10 +643,10 @@ export class Game implements FoeWorld {
     if (this.goal === 'generators') this.events.push({ type: 'banner', title: 'LIFT OFFLINE', tone: 'alert', sub: `POWER ${this.gensNeed} GENERATORS` });
     else if (this.goal === 'keycard') this.events.push({ type: 'banner', title: 'LIFT SEALED', tone: 'alert', sub: 'A COURIER HAS THE KEYCARD' });
     if (depth === 1) this.radio('intro', 1.2, undefined, 0);
-    else this.radio('zone_' + t.key, 2.2, 25, 0);
+    this.radio(depth > 3 ? 'temple_' + depth : 'zone_' + t.key, depth === 1 ? 8 : 2.2, 25, 0);
     if (this.goal === 'generators') this.radio('obj_generators', 5, 40, 0);
     else if (this.goal === 'keycard') this.radio('obj_keycard', 5, 40, 0);
-    if (t.key !== 'transit' && t.key !== 'core') this.radio('tip_' + t.key, depth === 1 ? 16 : 9, 60, 0);
+    if (depth<=3 && t.key !== 'transit' && t.key !== 'core') this.radio('tip_' + t.key, depth === 1 ? 16 : 9, 60, 0);
   }
 
   private stepSfx = (n: string, v?: number) => {
@@ -636,6 +656,7 @@ export class Game implements FoeWorld {
   private splashLight: [number, number, number] = [0, 0, 0];
 
   isWater(x: number, z: number) {
+    if (this.depth > 3) return false;
     const q = this.level.idxAt(x, z);
     return q >= 0 && q < this.plan.water.length && this.plan.water[q] === 1;
   }
@@ -687,6 +708,7 @@ export class Game implements FoeWorld {
     this.updateBullets(wdt);
     this.updateMayhem(dt, wdt);
     if (this.mode === 'play') this.hazards.update(wdt);
+    this.stats.score = this.score;
     this.fx.update(wdt);
     this.updateFlicker();
     this.checkLift();
@@ -718,7 +740,15 @@ export class Game implements FoeWorld {
       if (this.td) this.aimFromAbove(inp);
       this.findTarget(dt, inp.assist);
       if (!this.td) this.assistLook(inp, dt);
+      const wasRolling = p.dashT > 0;
+      const beforeRoll = p.rollU;
       p.move(this.level, inp, dt, this.stepSfx, (x, z) => this.isWater(x, z), !!this.td);
+      if (wasRolling && beforeRoll < 0.76 && (p.rollU >= 0.76 || p.dashT <= 0)) {
+        this.stepSfx('ox_step', 0.42);
+        if (this.isWater(p.x, p.z)) this.stepSfx('splash', 0.65);
+        else this.fx.dust(p.x, p.z, 8, 0.32, 2.2, -p.dashX, -p.dashZ);
+      }
+      if (wasRolling && p.dashT <= 0 && p.imp('riptide')) this.riptide();
       if (inp.weapon) p.selectGun(inp.weapon);
       if (inp.cycle) p.cycleGun(inp.cycle);
       if (inp.reload) p.startReload(sfxHere);
@@ -917,6 +947,8 @@ export class Game implements FoeWorld {
       }
       return;
     }
+    const volley = !!p.imp('trident') && ++p.volley % 4 === 0;
+    p.freezing = !!p.imp('ice') && (p.mag[g] === p.magSize(g) || volley);
     if (this.player.boost !== 'pRapid') p.mag[g]--;
     p.fireCd = p.fireRate(g) * (this.player.boost === 'pRapid' ? 0.55 : 1);
     p.fireT = 0;
@@ -951,10 +983,10 @@ export class Game implements FoeWorld {
     }
     if (g === 'breaker') this.player.ejectT = 0.32;
     else if (g !== 'lance') this.eject(false);
-    const dmgK = 1 + 0.18 * p.imp('target');
+    const dmgK = (1 + 0.18 * p.imp('target') + 0.08 * p.imp('valor') + (p.imp('ember') && p.flareCd <= 0 ? 0.2 : 0)) * (p.freezing ? 1.5 : 1);
     let anyHit = false;
     let killed = false;
-    const fan = this.player.boost === 'pSpread';
+    const fan = volley || this.player.boost === 'pSpread';
     const total = def.pellets + (fan ? (def.pellets > 1 ? Math.round(def.pellets * 0.5) : 2) : 0);
     for (let i = 0; i < total; i++) {
       let dx = dir.x;
@@ -1091,6 +1123,9 @@ export class Game implements FoeWorld {
       if (f.damage(this, d, dx, dz)) {
         killed = true;
         this.onKill(f);
+      } else if (!shielded && this.player.freezing && f.kind !== 'matriarch') {
+        f.stun(1.1);
+        this.fx.crawl(f.x, 0, f.z, f.radius, f.def.half*2, 1.1, f);
       }
       if (pellet === 0 && this.player.boost && this.player.boostHitT <= 0) this.boostHit(f, hx, hy, hz, d);
       const vy = this.td ? my : hy;
@@ -1185,8 +1220,9 @@ export class Game implements FoeWorld {
     this.score += Math.round(f.def.score * (1 + 0.1 * Math.min(30, this.chain - 1)) * (f.champion ? 3 : 1));
     this.stats.score = this.score;
     if (this.chain >= 2) this.events.push({ type: 'chain', n: this.chain });
+    if (p.imp('ember')) p.flareCd -= 1.5;
     if (this.player.od < 1) {
-      this.player.od = Math.min(1, this.player.od + (big ? 0.065 : 0.028) * (1 + Math.min(10, this.chain) * 0.05));
+      this.player.od = Math.min(1, this.player.od + (big ? 0.065 : 0.028) * (1 + Math.min(10, this.chain) * 0.05) * (1+p.imp('pearl')));
       if (this.player.od >= 1) this.near('od_ready', 0.9);
     }
     if (f.champion || f.elite || (f.kind !== 'matriarch' && Math.random() < 0.035)) this.dropBoost(f.x, f.z);
@@ -1221,10 +1257,10 @@ export class Game implements FoeWorld {
 
   private objectiveText(): string {
     if (this.liftOnline) return 'Take the lift down';
-    if (isBossFloor(this.depth)) return 'Find the core chamber';
-    if (this.goal === 'generators' && this.gens < this.gensNeed) return `Power the generators  ${this.gens}/${this.gensNeed}`;
-    if (this.goal === 'keycard' && !this.keycard) return this.courier?.alive ? 'Hunt the courier for the keycard' : 'Pick up the keycard';
-    return 'Find the lift down';
+    if (isBossFloor(this.depth)) return 'Find ' + guardianName(this.depth);
+    if (this.goal === 'generators' && this.gens < this.gensNeed) return `Power generators  ${this.gens}/${this.gensNeed}`;
+    if (this.goal === 'keycard' && !this.keycard) return this.courier?.alive ? 'Hunt the key courier' : 'Pick up the keycard';
+    return 'Reach the lift room';
   }
 
   /** Bring the lift up, once its room is clear and whatever this floor asks for is done. */
@@ -1237,7 +1273,9 @@ export class Game implements FoeWorld {
       this.objective = this.objectiveText();
       if (atExit && !ready) {
         const sub = this.goal === 'generators' ? `POWER THE GENERATORS  ${this.gens}/${this.gensNeed}` : 'NEEDS THE KEYCARD';
-        setTimeout(() => this.events.push({ type: 'banner', title: 'LIFT LOCKED', tone: 'alert', sub }), 1400);
+        this.later(1.4, () => {
+          if (!this.liftOnline) this.events.push({ type: 'banner', title: 'LIFT LOCKED', tone: 'alert', sub });
+        });
         this.radio('lift_locked', 1.8, 15, 0);
       }
       return;
@@ -1252,7 +1290,9 @@ export class Game implements FoeWorld {
     } else {
       this.objective = 'Take the lift down';
       this.radio('lift', 1.8, 20);
-      setTimeout(() => this.events.push({ type: 'banner', title: 'LIFT ONLINE', tone: 'ok', sub: 'DESCEND WHEN READY' }), 1400);
+      this.later(1.4, () => {
+        if (this.mode === 'play') this.events.push({ type: 'banner', title: 'LIFT ONLINE', tone: 'ok', sub: 'DESCEND WHEN READY' });
+      });
     }
   }
 
@@ -1281,7 +1321,18 @@ export class Game implements FoeWorld {
     const near = (r: number, fn: (f: Foe) => void) => {
       for (const f of this.foes) if (f.alive && !f.hidden && f.kind !== 'matriarch' && Math.hypot(f.x - p.x, f.z - p.z) < r + f.radius) fn(f);
     };
-    if (p.key === 'rack') {
+    if (p.key === 'amphora') {
+      this.fx.flash(p.x, 0.7, p.z, 1.5, 0.95, 0.26, 4, 0.23);
+      for (const diver of this.players) {
+        if (!diver.alive || Math.hypot(p.x-diver.x,p.z-diver.z)>10) continue;
+        const before = diver.od;
+        diver.od = Math.min(1, diver.od + 0.08);
+        const gained = Math.round((diver.od - before) * 100);
+        const hp = diver.imp('shell') && diver.imp('pearl') ? diver.heal(8) : 0;
+        if (gained || hp) this.events.push({type:'pickup', slot:diver.slot,
+          text: (gained ? '+' + gained + '% ABYSS' : '') + (hp ? '  +' + hp + ' HP' : '')});
+      }
+    } else if (p.key === 'rack') {
       // the surge as a rack dies
       this.fx.flash(p.x, 1.1, p.z, 0.45, 0.9, 1.6, 5, 0.3);
       this.fx.crawl(p.x, 0.05, p.z, 1.3, 1.8, 0.7);
@@ -1316,9 +1367,25 @@ export class Game implements FoeWorld {
     }
   }
 
+  trialTarget(room: Game['trials'][number]): Marker | undefined {
+    let closest = Infinity;
+    let target: Marker | undefined;
+    for (const q of room.cells) {
+      if (this.plan.cell[q] !== C.Open) continue;
+      const x = ((q % this.plan.w) + 0.5) * CELL;
+      const z = (Math.floor(q / this.plan.w) + 0.5) * CELL;
+      const d = Math.hypot(x - room.cx, z - room.cz);
+      if (d >= closest || !this.level.free(x, z, 0.4)) continue;
+      closest = d;
+      target = { x, z, col: TRIALS[room.trial].color };
+    }
+    return target;
+  }
+
   /** What the radar should point at: the things this floor wants done, and what is worth a detour. */
   markers(): Marker[] {
     const out: Marker[] = [];
+    if (this.depth === FLOORS && this.liftOnline) return out;
     const plan = this.plan;
     for (const room of plan.rooms) {
       if (room.role === 'generator' && room.state !== 'clear' && room.hold) out.push({ x: room.hold.x, z: room.hold.z, col: '#ffb54d' });
@@ -1328,14 +1395,19 @@ export class Game implements FoeWorld {
     for (const pk of this.pickups) {
       if (pk.taken) continue;
       if (pk.kind === 'keycard') out.push({ x: pk.x, z: pk.z, col: '#f070ff' });
-      else if (pk.kind === 'cache') out.push({ x: pk.x, z: pk.z, col: '#ffd24a' });
+      else if (pk.kind === 'cache') out.push({ x: pk.x, z: pk.z, col: '#ffd24a', optional: true });
     }
-    if (this.liftOnline && this.exitDoor) out.push({ x: (this.exitDoor.cx + 0.5) * CELL, z: (this.exitDoor.cz + 0.5) * CELL, col: '#86ffbe' });
+    if (!out.some(m => !m.optional) && this.exitDoor) {
+      const target = !this.liftOnline && this.boss?.alive ? this.boss : plan.exit;
+      out.push({ x: target.x, z: target.z, col: '#86ffbe' });
+    }
     return out;
   }
 
   private bossDown(f: Foe) {
     this.beam.on = false;
+    for (const b of this.bullets.list) this.fx.sparks(b.x, b.y, b.z, 0, 0, 0, 2, 3);
+    this.bullets.clear();
     this.player.whiteFlash = 0.6;
     this.fx.shake(0.016, 1.2);
     this.warns.length = 0;
@@ -1445,6 +1517,23 @@ export class Game implements FoeWorld {
     return { x: p.x - Math.sin(p.yaw) * 0.7, y: EYE - 0.25, z: p.z - Math.cos(p.yaw) * 0.7 };
   }
 
+  private riptide() {
+    const p = this.player;
+    let hit = false;
+    this.fx.flash(p.x, .6, p.z, .2, 1.3, 1.5, 4, .18);
+    this.fx.crawl(p.x,.1,p.z,2.8,.24,.32);
+    for (const f of this.foes) {
+      if (!f.alive || f.hidden || Math.hypot(f.x-p.x, f.z-p.z) > 2.8+f.radius) continue;
+      if (!this.level.los(p.x,TD_GUN_Y,p.z,f.x,TD_GUN_Y,f.z)) continue;
+      const d = Math.hypot(f.x-p.x, f.z-p.z) || 1;
+      this.fx.arc(p.x,.5,p.z,f.x,f.cy,f.z,.26);
+      if (f.damage(this,24,(f.x-p.x)/d,(f.z-p.z)/d)) this.onKill(f,true);
+      hit = true;
+    }
+    if (hit && p.imp('tempest')) p.arcCd -= 1;
+    if (hit) this.sfx('zap',p.x,p.z,.65);
+  }
+
   private castArc() {
     const p = this.player;
     this.player.arcCd = ARC_CD * Math.pow(0.85, p.imp('cycler'));
@@ -1457,7 +1546,7 @@ export class Game implements FoeWorld {
     const hit = new Set<Foe>();
     const fx = -Math.sin(p.yaw);
     const fz = -Math.cos(p.yaw);
-    for (let k = 0; k < 4; k++) {
+    for (let k = 0; k < 4 + 2*p.imp('tempest'); k++) {
       let best: Foe | null = null;
       let bs = Infinity;
       for (const f of this.foes) {
@@ -1493,7 +1582,7 @@ export class Game implements FoeWorld {
       cx = best.x;
       cy = ty;
       cz = best.z;
-      dmg *= 0.75;
+      dmg *= p.imp('tempest') ? 0.9 : 0.75;
     }
     const drums = this.breakage.drumsNear(cx, cz, 5);
     if (drums.length) {
@@ -1514,6 +1603,26 @@ export class Game implements FoeWorld {
     }
     this.sfx('arc', p.x, p.z, 1);
     this.fx.flash(mu.x, mu.y, mu.z, 0.5, 1.2, 1.6, 4, 0.12);
+  }
+
+  private undertow(p: Player, x: number, z: number) {
+    let caught = false;
+    for (const f of this.foes) {
+      if (f.kind === 'matriarch' || !f.alive || f.hidden) continue;
+      const dx = x - f.x, dz = z - f.z;
+      if (dx*dx + dz*dz > 25 || !this.level.los(x, TD_GUN_Y, z, f.x, TD_GUN_Y, f.z)) continue;
+      f.wake(this, true);
+      f.stun(0.85);
+      f.kbx = dx * 5;
+      f.kbz = dz * 5;
+      this.fx.arc(f.x, f.cy, f.z, x, 0.15, z, 0.35);
+      caught = true;
+    }
+    if (caught && p.imp('ember')) {
+      const old = p.od;
+      p.od = Math.min(1, p.od + 0.12);
+      if (old < 1 && p.od === 1) this.near('od_ready', 0.9);
+    }
   }
 
   private throwFlare() {
@@ -1546,7 +1655,7 @@ export class Game implements FoeWorld {
     p.ghostT = Math.max(p.ghostT, 1.8);
     this.player.whiteFlash = 0.12;
     this.sfx('overdrive', undefined, undefined, 1);
-    this.events.push({ type: 'banner', title: 'ABYSS', tone: 'ok' });
+    this.events.push({ type: 'banner', title: 'ABYSS', sub: 'SHOTS CLEARED  ·  CHAIN LIGHTNING', tone: 'ok' });
     for (const b of this.bullets.list) this.fx.sparks(b.x, b.y, b.z, 0, 1, 0, 2, 4);
     this.bullets.clear();
     this.fx.crawl(p.x, 0.05, p.z, 0.45, 1.7, 1.0, { get x() { return p.x; }, get z() { return p.z; }, alive: true });
@@ -1605,6 +1714,7 @@ export class Game implements FoeWorld {
   }
 
   private pickEvent(r: Room, last: RoomEvent): RoomEvent {
+    if (r.trial) return r.trial;
     if (r.kind === 'boss' || r.kind === 'start' || r.kind === 'corridor' || r.kind === 'loot' || r.role || !r.waves.length) return '';
     const R = new Rng(hashSeed(this.seed, this.depth, r.id * 977 + 13));
     const d = this.depth;
@@ -1707,7 +1817,10 @@ export class Game implements FoeWorld {
       if (boom) {
         this.flares.splice(i, 1);
         const dmgK = 1 + 0.18 * f.owner.imp('target');
-        this.asPlayer(f.owner, () => this.blast(f.x, 0.35, f.z, { r: 2.1, dmg: 80 * dmgK, burn: 3, burnFoes: true, props: 220, shake: 0.012, sound: 'explode_big' }));
+        this.asPlayer(f.owner, () => {
+          if (f.owner.imp('undertow')) this.undertow(f.owner, f.x, f.z);
+          this.blast(f.x, 0.35, f.z, { r: 2.1, dmg: 80 * dmgK, burn: 3, burnFoes: true, props: 220, shake: 0.012, sound: 'explode_big', boss: true });
+        });
       }
     }
     for (const f of this.fx.fires) {
@@ -2019,13 +2132,15 @@ export class Game implements FoeWorld {
     this.doorStamp++;
     for (const f of this.foes) if (f.room === room.id) f.wake(this, true);
     if (room.kind === 'boss') {
-      this.events.push({ type: 'banner', title: 'TRENCH GUARDIAN', tone: 'alert', sub: this.depth >= 9 ? 'THE KRAKEN QUEEN' : 'KRAKEN ECHO' });
+      this.events.push({ type: 'banner', title: 'TRENCH GUARDIAN', tone: 'alert', sub: guardianName(this.depth).toUpperCase() });
       this.events.push({ type: 'boss', on: true });
+      this.radio(this.depth === 3 ? 'foe_poseidon' : this.depth >= FLOORS ? 'foe_matriarch_final' : 'foe_talos', 0.15, 8, 0);
       this.sfx('boss_wail', undefined, undefined, 0.9);
     } else {
       const ev = this.roomEv[room.id] ?? '';
       const waves = `${room.waves.length > 1 ? room.waves.length + ' WAVES' : 'HOSTILES'}`;
-      const role = room.role ? ROLE_BANNER[room.role] : null;
+      const trial = room.trial && !this.trials.some(r=>r.state==='clear') ? TRIALS[room.trial] : null;
+      const role = trial ? [trial.title+' TRIAL',trial.text.toUpperCase()] : room.role ? ROLE_BANNER[room.role] : null;
       this.events.push({ type: 'banner', title: role ? role[0] : 'LOCKDOWN', tone: 'alert', sub: role ? role[1] : ev ? `${EVENT_SUB[ev]}  ·  ${waves}` : waves });
       this.sfx('lockdown', undefined, undefined, 0.8);
       this.startEvent(room, ev);
@@ -2106,7 +2221,17 @@ export class Game implements FoeWorld {
   }
 
   private clearRoom(room: Room, quiet = false) {
+    if (room.state === 'clear') return;
+    const prize = !quiet && room.trial && !this.trials.some(r=>r.state==='clear') ? TRIALS[room.trial] : null;
     room.state = 'clear';
+    if (prize) {
+      // Everyone takes the same tribute, even a downed crew member.
+      for (const diver of this.players) this.applyImplant(prize.id,diver);
+      for (const other of this.trials) if(other.state==='idle') this.roomEv[other.id]='';
+      this.events.push({type:'banner', title:prize.name+' EARNED', sub:prize.text.toUpperCase()+'  ·  THIS DIVE',tone:'ok'});
+      this.score += 1000;
+      this.sfx('implant',undefined,undefined,.86);
+    }
     for (const di of room.doors) this.plan.doors[di].locked = false;
     this.doorStamp++;
     if (room.kind === 'boss') this.events.push({ type: 'boss', on: false });
@@ -2114,12 +2239,18 @@ export class Game implements FoeWorld {
     const blitz = ev === 'blitz' && this.evT[room.id] > 0;
     if (room.role === 'generator') this.gens++;
     if (!quiet) {
+      for (const p of this.players) if (p.alive && p.imp('shell')) p.armor = Math.min(100,p.armor+8);
+      if (!this.relicClaimed && !isBossFloor(this.depth)) {
+        this.relicClaimed = true;
+        this.relicPending = true;
+      }
       this.sfx('clear', undefined, undefined, 0.8);
       const done = this.gens >= this.gensNeed;
-      if (room.role === 'generator') this.events.push({ type: 'banner', title: 'GENERATOR ONLINE', tone: 'ok', sub: done ? 'LIFT HAS POWER' : `${this.gens} OF ${this.gensNeed}` });
+      if (room.kind === 'boss') this.events.push({ type: 'banner', title: guardianName(this.depth).toUpperCase(), tone: 'ok', sub: 'GUARDIAN DEFEATED' });
+      else if (room.role === 'generator') this.events.push({ type: 'banner', title: 'GENERATOR ONLINE', tone: 'ok', sub: done ? 'LIFT HAS POWER' : `${this.gens} OF ${this.gensNeed}` });
       else if (room.role === 'holdout') this.events.push({ type: 'banner', title: 'UPLINK SECURED', tone: 'ok', sub: 'ROOM PURGED' });
       else if (room.role === 'vault') this.events.push({ type: 'banner', title: 'VAULT OPEN', tone: 'ok', sub: 'TAKE THE CACHE' });
-      else this.events.push({ type: 'banner', title: blitz ? 'BLITZ BONUS' : 'SECTOR CLEAR', tone: 'ok', sub: blitz ? `${Math.ceil(this.evT[room.id])} S TO SPARE` : undefined });
+      else if (!prize) this.events.push({ type: 'banner', title: blitz ? 'BLITZ BONUS' : 'SECTOR CLEAR', tone: 'ok', sub: blitz ? `${Math.ceil(this.evT[room.id])} S TO SPARE` : undefined });
       if (room.role === 'generator' && !done) this.radio('gen_one', 1, 10, 0);
     }
     if (room.role === 'holdout') {
@@ -2165,7 +2296,7 @@ export class Game implements FoeWorld {
 
   private checkLift() {
     const d = this.exitDoor;
-    if (!d || d.locked || this.mode !== 'play') return;
+    if (this.depth >= FLOORS || !d || d.locked || d.open < 0.75 || this.mode !== 'play') return;
     const count = liftCount(this.players,(d.cx + 0.5)*CELL,(d.cz + 0.5)*CELL,this.exitN);
     this.aboard = count.aboard;
     if (count.ready) {
@@ -2291,13 +2422,18 @@ export class Game implements FoeWorld {
     bw.targets.length = 0;
     for (const p of this.players) {
       p.graceT -= dt;
-      if (p.alive && this.mode === 'play' && p.ghostT <= 0) bw.targets.push(p);
+      if (p.alive && this.mode === 'play' && (p.ghostT <= 0 || p.perfectWindow)) bw.targets.push(p);
     }
     this.impactsThisFrame = 0;
     this.bullets.update(dt, bw);
   }
 
   draw(r: Renderer) {
+    for (const wake of r.wakes) wake.w = 0;
+    for (const p of this.players) {
+      if (!p.alive || !this.isWater(p.x,p.z)) continue;
+      r.wakes[p.slot].set(p.x,p.z,Math.min(1,Math.hypot(p.vx,p.vz)/5),1);
+    }
     const A = this.atlas.anims;
     const p = this.player;
     const td = this.td;
@@ -2478,6 +2614,16 @@ export class Game implements FoeWorld {
   private drawRoles(r: Renderer, visible: (x: number, z: number, rad: number) => boolean) {
     const cam = r.camera.position;
     const L = r.lines;
+    const { x, z } = this.plan.exit;
+    if (this.depth < FLOORS && this.liftOnline && visible(x, z, 2)) {
+      for (let i = 0; i < 36; i++) {
+        const a = Math.PI * i / 18;
+        const b = a + Math.PI / 18;
+        const pulse = 0.54 + 0.36 * Math.sin(3 * a - this.time * 5);
+        L.add(cam, x + Math.cos(a) * 1.19, 0.08, z + Math.sin(a) * 1.19,
+          x + Math.cos(b) * 1.19, 0.08, z + Math.sin(b) * 1.19, 4, 0.37, 1.95, 1.23, pulse);
+      }
+    }
     for (const room of this.plan.rooms) {
       const h = room.hold;
       if (!h || !visible(h.x, h.z, HOLD_R + 1)) continue;
@@ -2764,6 +2910,14 @@ export class Game implements FoeWorld {
     return { frame, x, y, rot, light: [lr, lg, lb] as [number, number, number], flash: p.muzzle * (p.gun === 'lance' ? 0.4 : 0.7) };
   }
 
+  relicChoices(p = this.player) {
+    const pool = this.rng.shuffle(RELICS.filter(r => !p.imp(r.id)));
+    // Offer one combination when available, while leaving two open choices.
+    const combo = pool.findIndex(r => r.pair && p.imp(r.pair));
+    if (combo > 0) pool.unshift(...pool.splice(combo,1));
+    return pool.slice(0,3);
+  }
+
   implantChoices(n = 3): ImplantDef[] {
     const pool = IMPLANTS.slice();
     const out: ImplantDef[] = [];
@@ -2775,7 +2929,13 @@ export class Game implements FoeWorld {
   }
 
   applyImplant(id: string, p = this.player) {
+    if (RELICS.some(r => r.id === id) && p.imp(id)) return;
     p.implants[id] = (p.implants[id] ?? 0) + 1;
+    if (id === 'shell') p.armor = Math.min(100,p.armor+12);
+    if (id === 'vigor') {
+      p.maxHp += 15;
+      if (p.alive) p.heal(15);
+    }
     if (id === 'frame') {
       p.maxHp += 25;
       p.heal(25);

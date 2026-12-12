@@ -42,6 +42,7 @@ const RACK_HP = 110;
 const RACK_SHOT = 0.55;
 
 export class Breakage {
+  revision = 0;
   private hp: Float32Array;
   private broken: Uint8Array;
   private fuse: { i: number; t: number }[] = [];
@@ -61,6 +62,7 @@ export class Breakage {
   remove(i: number) {
     if (this.broken[i]) return;
     this.broken[i] = 1;
+    this.revision++;
     this.w.propHost?.hide(i);
     this.w.level.removeProp(this.w.plan.props[i]);
   }
@@ -122,6 +124,7 @@ export class Breakage {
     const p = w.plan.props[i];
     const explosive = this.explosive(i);
     this.broken[i] = 1;
+    this.revision++;
     const stuff = propStuff(p.key);
     const geo = w.propHost?.geo;
     if (geo && w.fx.shards) {

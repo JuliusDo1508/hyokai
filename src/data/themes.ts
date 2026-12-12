@@ -71,7 +71,7 @@ const S = (name: string, o: Partial<RoomStyle> & Pick<RoomStyle, 'props' | 'sign
 export const THEMES: Theme[] = [
   {
     key: 'market',
-    name: 'SUNKEN FISH MARKET',
+    name: 'DROWNED AGORA',
     dir: 'market',
     ceil: [5.5, 8.5],
     styles: [
@@ -93,12 +93,12 @@ export const THEMES: Theme[] = [
   },
   {
     key: 'transit',
-    name: 'ABYSSAL LINE',
+    name: 'TIDAL CAUSEWAY',
     dir: 'transit',
     ceil: [5.0, 8.0],
     styles: [
       S('concourse', { pillars: true, props: ['barrier', 'boxes', 'bench', 'barrier', 'bench'], wallProps: ['seat', 'ticket', 'vending', 'locker'], clutter: ['cone', 'bags', 'luggage'], signs: ['transit_name', 'transit_exit', 'transit_map', 'screen_ad', 'poster_a'], minSize: 6 }),
-      S('platform', { wall: L.wall2, floor: L.floor2, blocks: 'rows', blockH: [2.5, 2.6], props: ['barrier', 'bench', 'crate'], wallProps: ['seat', 'seat', 'ticket'], clutter: ['cone', 'luggage'], signs: ['transit_platform', 'transit_name', 'transit_map', 'transit_exit'], minSize: 7 }),
+      S('platform', { wall: L.wall2, floor: L.floor2, pillars: true, props: ['barrier', 'bench', 'crate'], wallProps: ['seat', 'seat', 'ticket'], clutter: ['cone', 'luggage'], signs: ['transit_platform', 'transit_name', 'transit_map', 'transit_exit'], minSize: 7 }),
       S('maintenance', { pillars: true, props: ['crate', 'drum', 'cart', 'barrier'], wallProps: ['valve', 'electric', 'locker'], clutter: ['cables', 'cone'], signs: ['transit_exit', 'stencil', 'hazard', 'poster_a'], minSize: 5 }),
     ],
     fog: [0.07, 0.085, 0.095],
@@ -137,11 +137,11 @@ export const THEMES: Theme[] = [
   },
   {
     key: 'hydro',
-    name: 'KELP FARM VAULT',
+    name: 'TEMPLE OF TIDES',
     dir: 'hydro',
     ceil: [5.5, 8.5],
     styles: [
-      S('farm', { blocks: 'rows', blockH: [1.9, 2.2], props: ['plants', 'drum', 'pump'], wallProps: ['valve', 'electric'], clutter: ['hose', 'cables'], signs: ['hydro_grow', 'hydro_tank', 'stencil'], minSize: 7 }),
+      S('farm', { water: true, pillars: true, props: ['plants', 'drum', 'pump'], wallProps: ['valve', 'electric'], clutter: ['hose', 'cables'], signs: ['hydro_grow', 'hydro_tank', 'stencil'], minSize: 7 }),
       S('tanks', { wall: L.wall2, floor: L.floor2, water: true, pillars: true, props: ['tank', 'plants', 'pump', 'tank'], wallProps: ['valve', 'valve', 'electric'], clutter: ['hose'], signs: ['hydro_tank', 'hydro_grow', 'hazard'], minSize: 6 }),
       S('pumps', { props: ['tank', 'pump', 'pump', 'plants'], wallProps: ['valve', 'electric', 'locker'], clutter: ['hose', 'bags'], signs: ['hydro_tank', 'stencil', 'hazard'], minSize: 5 }),
     ],
@@ -206,11 +206,12 @@ export const FLOORS = 9;
 export const isBossFloor = (depth: number) => depth % 3 === 0;
 
 const byKey = (k: ZoneKey) => THEMES.find((t) => t.key === k)!;
-const TIERS: [ZoneKey, ZoneKey][] = [
-  ['market', 'transit'],
-  ['servers', 'hydro'],
-  ['labs', 'core'],
-];
+export const guardianName = (depth: number) =>
+  depth === 3 ? 'Poseidon' : depth >= FLOORS ? 'The Kraken Queen' : 'Talos';
+
+// Keep the hazard, prop and texture contracts of each underlying zone.
+export const realmFor = (depth: number) => depth <= 3 ? 0 : depth <= 6 ? 1 : 2;
+const temples = ['CINDER QUAY', 'THE BRASS KILNS', 'FORGE OF TALOS', 'MOONLIT GROVE', 'ORCHARD OF WOE', 'THE TRENCH HEART'];
 
 let only: ZoneKey | null = null;
 export const forceZone = (k: string | null) => {
@@ -219,8 +220,23 @@ export const forceZone = (k: string | null) => {
 
 export const themeFor = (depth: number, seed: number) => {
   if (only) return byKey(only);
-  if (depth >= FLOORS) return byKey('core');
-  const tier = Math.min(TIERS.length - 1, Math.floor((depth - 1) / 3));
-  const flip = (seed >>> 3) & 1;
-  return byKey(TIERS[tier][(depth + flip + tier) % 2]);
+  const marketFirst = (seed & 8) !== 0;
+  const route: ZoneKey[] = [
+    marketFirst ? 'market' : 'transit', 'servers', 'hydro',
+    marketFirst ? 'transit' : 'market', 'servers', 'hydro',
+    marketFirst ? 'labs' : 'core', marketFirst ? 'core' : 'labs', 'core',
+  ];
+  const base = byKey(route[depth - 1] ?? 'core');
+  if (depth <= 3) return base;
+  const ember = realmFor(depth) === 1;
+  const theme: Theme = {
+    ...base,
+    name: temples[depth - 4] ?? 'THE TRENCH HEART',
+    fog: ember ? [0.18,0.032,0.02] : [0.065,0.024,0.12],
+    mistCol: ember ? [1,0.31,0.11] : [0.72,0.44,0.98],
+    ambient: ember ? [0.21,0.12,0.105] : [0.12,0.14,0.21],
+    fixture: ember ? [1,0.55,0.22] : [0.55,0.99,0.84],
+    grade: {lift:[0,0,0],gain:ember?[1.08,0.98,0.99]:[1.04,1,1.08],sat:1.06},
+  };
+  return theme;
 };

@@ -72,6 +72,8 @@ test('rescue requires continuous proximity, expiry waits for floor recovery and 
   assert.equal(lift().ready, true);
   assert.equal(rescue(p, team, 3), true);
   assert.equal(p.hp, 30);
+  assert.equal(lift().ready, true); // The sonar endpoint is the centre of the lift.
+  p.x = -1;
   assert.equal(lift().ready, false);
   p.alive = false;
   p.downT = 29;
