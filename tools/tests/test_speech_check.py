@@ -68,7 +68,7 @@ class Issues(unittest.TestCase):
 
     def test_a_line_can_set_its_own_pace_floor(self):
         m = sc.Speech(seconds=2.5, longest_pause=0.6, f0=130)
-        self.assertEqual(sc.issues(m, "Mio? Mio, respond.", f0_range=self.MALE, pace_min=1.0), [])
+        self.assertEqual(sc.issues(m, "Kai? Kai, respond.", f0_range=self.MALE, pace_min=1.0), [])
 
     def test_a_long_pause_is_flagged(self):
         m = sc.Speech(seconds=3.0, longest_pause=1.1, f0=120)

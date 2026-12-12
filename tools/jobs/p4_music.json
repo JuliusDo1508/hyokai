@@ -1,0 +1,44 @@
+[
+ {
+  "type": "music",
+  "out": "public/assets/audio/music/transit.mp3",
+  "ms": 90000,
+  "prompt": "Driving action track for a 1990s anime sci-fi video game level: fighting through an abandoned seabed rail station deep under polar ice. Rhythmic train-like electronic percussion around 125 BPM, rumbling sub bass, cold metallic synth stabs, a taiko pulse and a koto riff that repeats like signal bells, tense and relentless, steady energy from start to end so it loops. Instrumental, no vocals.",
+  "listen": "about 90 seconds of instrumental tense action game music: train-like electronic percussion, sub bass, cold synth stabs, taiko and koto, steady energy, no vocals"
+ },
+ {
+  "type": "music",
+  "out": "public/assets/audio/music/servers.mp3",
+  "ms": 90000,
+  "prompt": "Cold, glitchy action track for a 1990s anime sci-fi video game level: an ice-locked data vault with a hidden shrine. Crisp electronic breakbeat around 118 BPM, frozen glassy arpeggios, digital glitches, a solemn temple bell and a hichiriki-like reed phrase, eerie and focused, steady energy from start to end so it loops. Instrumental, no vocals.",
+  "listen": "about 90 seconds of instrumental eerie action game music: electronic breakbeat, glassy arpeggios, glitches, temple bell, steady energy, no vocals"
+ },
+ {
+  "type": "music",
+  "out": "public/assets/audio/music/hydro.mp3",
+  "ms": 90000,
+  "prompt": "Murky, organic action track for a 1990s anime sci-fi video game level: a flooded kelp farm vault. Swaying groove around 110 BPM, wet bubbling synth textures, deep pulsing bass, hand drums, warm shamisen plucks and a breathy shakuhachi line, mysterious and tense, steady energy from start to end so it loops. Instrumental, no vocals.",
+  "listen": "about 90 seconds of instrumental mysterious action game music: swaying groove, bubbling synths, deep bass, shamisen and shakuhachi, steady energy, no vocals"
+ },
+ {
+  "type": "music",
+  "out": "public/assets/audio/music/labs.mp3",
+  "ms": 90000,
+  "prompt": "Clinical, unsettling action track for a 1990s anime sci-fi video game level: a frozen cryogenic research ward. Tight electronic beat around 120 BPM, sterile pinging synths like medical monitors, cold string pads, creeping minor-key koto motifs, tense and suspenseful, steady energy from start to end so it loops. Instrumental, no vocals.",
+  "listen": "about 90 seconds of instrumental suspenseful action game music: tight electronic beat, pinging synths, cold strings, koto motif, steady energy, no vocals"
+ },
+ {
+  "type": "music",
+  "out": "public/assets/audio/music/core.mp3",
+  "ms": 90000,
+  "prompt": "Heavy, intense action track for a 1990s anime sci-fi video game final level: a geothermal reactor at the bottom of a sea trench. Pounding taiko and industrial drums around 130 BPM, distorted synth bass, roaring low brass, hot driving arpeggios, urgent and climactic, steady energy from start to end so it loops. Instrumental, no vocals.",
+  "listen": "about 90 seconds of instrumental intense action game music: pounding taiko and industrial drums, distorted bass, low brass, steady energy, no vocals"
+ },
+ {
+  "type": "music",
+  "out": "public/assets/audio/music/boss.mp3",
+  "ms": 90000,
+  "prompt": "Epic boss battle theme for a 1990s anime sci-fi video game: fighting a giant mechanical kraken queen in a reactor under the sea. Fast driving drums around 140 BPM, huge taiko hits, aggressive synth bass, dark choir-like synth pads (no sung words), a soaring shakuhachi and koto melody, desperate and heroic, steady energy from start to end so it loops. Instrumental, no vocals.",
+  "listen": "about 90 seconds of instrumental epic boss battle music: fast drums, huge taiko, aggressive synth bass, dark pads, shakuhachi and koto melody, steady energy, no vocals or sung words"
+ }
+]

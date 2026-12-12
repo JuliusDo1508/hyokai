@@ -25,6 +25,36 @@
   "sha": "b0e1fba1453c3c2dff0fae565cce0b9e25db57b1",
   "source": "codex-image"
  },
+ "art/concept/faces_keys_kai_a.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
+  "notes": "KAI recast (hero made male); Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "﻿Square 1:1 HUD portrait key sheet, exact 2x2 grid of four head-and-shoulders portraits of KAI facing viewer. Precisely identical framing in all cells: same head size and position, whole squid hat visible with small margin above, image cut just below shoulders, centered. Each cell background is one absolutely flat pure magenta #FF00FF, no gradient, texture, shadow, outline glow or cell borders. No magenta or purple anywhere on KAI. Reading order: top-left calm neutral eyes open mouth closed; top-right same neutral face with both eyes closed, otherwise identical; bottom-left determined fierce; bottom-right confident open grin. Match KAI face, hair, orange squid hat and navy collar exactly to attached hero_faces_v3; use avatar and both model references for exact hat, clothes and line/cel shading. Clearly 22-year-old man, defined jaw, short messy dark brown hair, strong brows. Classic 1990s Japanese OVA anime, sharp clean linework and cel shading. No text, letters, numbers, logos, labels, watermark.",
+  "refs": [
+   "art/concept/hero_faces_v2.png",
+   "squid-stickman-youtube-avatar.png",
+   "art/concept/hero_sheet_v3.png",
+   "art/concept/hero_faces_v3.png"
+  ],
+  "sha": "cfbd6195fe0595980d0fee71fc671c3c6384d14c",
+  "source": "codex-image"
+ },
+ "art/concept/faces_keys_kai_b.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
+  "notes": "KAI recast (hero made male); Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "﻿Square 1:1 HUD portrait key sheet, exact 2x2 grid of four head-and-shoulders portraits of KAI facing viewer. Precisely identical framing in all cells: same head size and position, whole squid hat visible with small margin above, image cut just below shoulders, centered. Each cell background one flat pure magenta #FF00FF, no gradient, texture, shadow, outline glow or cell borders. Absolutely no magenta or purple color on KAI, including injuries: bruise must be muted brown/red only. Reading order: top-left hurt wincing, one eye shut, teeth clenched, small scratch on one cheek; top-right pained grimace, both eyes squeezed; bottom-left exhausted low-health, sweat, muted brown-red bruise and small red-brown cut, heavy-lidded eyes, mouth slightly open breathing hard; bottom-right same exhausted face with both eyes closed, otherwise identical. Match KAI face, hair, orange squid hat and navy collar exactly to attached hero_faces_v3; use avatar and model references for hat, outfit and line/cel shading. Clearly 22-year-old man, defined jaw, short messy dark brown hair, strong brows. Classic 1990s Japanese OVA anime. No text, logos, labels or watermark.",
+  "refs": [
+   "art/concept/hero_faces_v2.png",
+   "squid-stickman-youtube-avatar.png",
+   "art/concept/hero_sheet_v3.png",
+   "art/concept/hero_faces_v3.png"
+  ],
+  "sha": "e8c02896862ee3b59ce827fa059d3664fd5cefa2",
+  "source": "codex-image"
+ },
  "art/concept/foe_kite_v1.png": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
@@ -148,6 +178,20 @@
   "sha": "b91a7a395182ede43542bd2108b1deb5018b2b8a",
   "source": "codex-image"
  },
+ "art/concept/hero_faces_v3.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
+  "notes": "KAI recast (hero made male); Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "﻿Square 1:1 2x2 grid of head-and-shoulders portraits of the same KAI, facing viewer, identical framing each cell, dark navy-to-teal gradient backdrop each cell. Reading order: top-left calm neutral; top-right determined fierce; bottom-left hurt wincing with small scratch on one cheek; bottom-right confident grin. KAI clearly a 22-year-old man, defined jaw, straight nose, determined dark eyes under strong brows, short messy dark-brown hair at temples and forehead. Exact orange squid hat from avatar/model sheet with tall tapered mantle, triangular top fins, two large white cartoon eyes with dark pupils on front, six soft orange rounded tentacles around face. Same dark navy suit collar and outfit style from model sheet, classic 1990s Japanese OVA hand-drawn anime, clean linework, cel shading. Each portrait cropped at shoulders and centered consistently. No text, letters, numbers, logos, labels or watermark.",
+  "refs": [
+   "art/concept/hero_faces_v2.png",
+   "squid-stickman-youtube-avatar.png",
+   "art/concept/hero_sheet_v3.png"
+  ],
+  "sha": "18c5c9854f3b1ac38d429e051d1f37290e83d0ff",
+  "source": "codex-image"
+ },
  "art/concept/hero_sheet_v2.png": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
@@ -159,6 +203,19 @@
    "squid-stickman-youtube-avatar.png"
   ],
   "sha": "42d60691cfa6a3235f51080452f2705d1290a95a",
+  "source": "codex-image"
+ },
+ "art/concept/hero_sheet_v3.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-12",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
+  "notes": "KAI recast (hero made male); Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "﻿Create a landscape 3:2 1990s Japanese OVA anime character model sheet for HYOKAI hero KAI. Use attached old MIO sheet only for exact outfit and cel-shaded line style, never copy the woman's face or body; use avatar only for hat design. KAI is unmistakably a 22-year-old man with defined jaw, straight nose, determined dark eyes, strong eyebrows, short messy dark-brown hair at temples and forehead under brim, lean athletic masculine build with broader shoulders and straight waist. Copy outfit: dark navy insulated cold-water dive suit, glowing teal trim lines, black harness, belt pouches, knee pads, chunky dark boots, gloves, two small back air tanks, compact harpoon pistol holstered on right thigh. Exact squid hat: vivid orange tall tapered mantle, small triangular top fins, two huge round white cartoon eyes and dark pupils on front, six soft rounded orange tentacles hanging around face to jaw/neck like hair. Three full-body views side-by-side, same scale, front, three-quarter and back; relaxed A-pose, arms slightly away, hands empty. Plain light grey background, crisp 1990s Japanese OVA linework and cel shading. No text, letters, numbers, logos, labels, watermarks.",
+  "refs": [
+   "art/concept/hero_sheet_v2.png",
+   "squid-stickman-youtube-avatar.png"
+  ],
+  "sha": "15782a682975afb8ea7f495d58b4f7e1d70b58b2",
   "source": "codex-image"
  },
  "art/concept/hero_squidhat_v1.png": {
@@ -566,18 +623,18 @@
   "source": "composite:tools/atlas/signs.py"
  },
  "public/assets/atlas/faces.json": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "sha": "cce7aa669f640c5eff649e04d343d50370cb2d1f",
   "source": "tools/atlas/faces.py"
  },
  "public/assets/atlas/faces.webp": {
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "notes": "key portraits by Codex GPT Image (prompts in the sheets' provenance); motion made in code",
   "refs": [
-   "art/concept/faces_keys_a.png",
-   "art/concept/faces_keys_b.png"
+   "art/concept/faces_keys_kai_a.png",
+   "art/concept/faces_keys_kai_b.png"
   ],
-  "sha": "cc8d847b587803726b631095f9a7fda12b30c97a",
+  "sha": "04776cc9db2759edbaa1d7a72379ce0e9d688931",
   "source": "composite:tools/atlas/faces.py"
  },
  "public/assets/atlas/floor_decals.json": {
@@ -1180,7 +1237,31 @@
   "credits": 7,
   "model": "eleven_multilingual_v2",
   "prompt": "Kai? Kai, respond.",
-  "sha": "24a957abd21b1107e22e6e02c98a4f964778b751",
+  "sha": "c4f0ca31771d633bbe048d0cd8a1c51268b668ae",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_auger.mp3": {
+  "created": "2026-12-12",
+  "credits": 37,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Auger. A drill lobster. It digs. Watch for the silt trail, and move when the floor lights up.",
+  "sha": "993bc6cd5926722c8fcf73f725a6ab2351b86ea4",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_brood.mp3": {
+  "created": "2026-12-12",
+  "credits": 29,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Brood carrier. That clam keeps hatching gnats. Go for the carrier first.",
+  "sha": "7b2348e7b8c89ee3da2d21a2a4dfca5b8074fed5",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_bulwark.mp3": {
+  "created": "2026-12-12",
+  "credits": 40,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Bulwark. That hatch-shield blocks anything from the front. Go around it, or wait for it to open up.",
+  "sha": "d66b4af1e131d70322ac7b314e8c2ac331265aa5",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/foe_doll.mp3": {
@@ -1207,6 +1288,38 @@
   "sha": "930a2f1a8021eb3ea7fcc996f6a5bf838069297e",
   "source": "elevenlabs-voice"
  },
+ "public/assets/audio/voice/foe_lancer.mp3": {
+  "created": "2026-12-12",
+  "credits": 22,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Lancer. Narwhal sniper. When you see the red line, move.",
+  "sha": "5b0b4a4be15e42f62faa4837731c647e260e2b0a",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_matriarch.mp3": {
+  "created": "2026-12-12",
+  "credits": 27,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Huge signature. That's a Kraken. Everything down here answers to it.",
+  "sha": "44d13f71d429da9f581126bf40124742b9022bbc",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_matriarch_final.mp3": {
+  "created": "2026-12-12",
+  "credits": 21,
+  "model": "eleven_multilingual_v2",
+  "prompt": "This is the source. The Kraken Queen herself. End it.",
+  "sha": "9b2521483b3d29b5f74a1a6a0d00ab1617db1941",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_mortar.mp3": {
+  "created": "2026-12-12",
+  "credits": 36,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Mortar. Sea-spider artillery. Watch the floor for its marks, and don't be standing there.",
+  "sha": "724a57bef4cbd188ea8900445b7777fb9985da78",
+  "source": "elevenlabs-voice"
+ },
  "public/assets/audio/voice/foe_ox.mp3": {
   "created": "2026-12-12",
   "credits": 37,
@@ -1215,12 +1328,28 @@
   "sha": "91dd965d832a83fae28a005152d19cdaa7ffdd5a",
   "source": "elevenlabs-voice"
  },
+ "public/assets/audio/voice/foe_ram.mp3": {
+  "created": "2026-12-12",
+  "credits": 24,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Ram. When it revs, get out of its lane. Let it hit the wall.",
+  "sha": "08c1d697061e866cfabc9bc5ac1021f849e1a17e",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_sentry.mp3": {
+  "created": "2026-12-12",
+  "credits": 34,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Lighthouse sentry. Its beam sweeps the room. Get behind something, or get around it.",
+  "sha": "8e2988fbd6b646c3c1e02a5fba85009b2505c971",
+  "source": "elevenlabs-voice"
+ },
  "public/assets/audio/voice/foe_skitter.mp3": {
   "created": "2026-12-12",
   "credits": 30,
   "model": "eleven_multilingual_v2",
   "prompt": "Skitters. Saw-crabs. Fast and fragile, and they come in packs. Keep moving.",
-  "sha": "5c45755896c3b8f21d428075d1abea47a0023e6a",
+  "sha": "6a081cfd73f0ec452490f69142033b12db94cb2c",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/foe_spindle.mp3": {
@@ -1229,6 +1358,14 @@
   "model": "eleven_multilingual_v2",
   "prompt": "Spindle. An urchin turret. It spins out spirals. Find the gap, or roll straight through.",
   "sha": "7d95ac0dda6ea5476351c97070c3b03b10bcf462",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/foe_tick.mp3": {
+  "created": "2026-12-12",
+  "credits": 30,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Ticks. Puffer bombs on legs. Drop them at range, or next to their friends.",
+  "sha": "897f3d53b4203bdacbb60b62dd176480ca88c3ed",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/foe_warden.mp3": {
@@ -1293,6 +1430,62 @@
   "model": "eleven_multilingual_v2",
   "prompt": "Vault. Elite guard, and an implant cache at the back. Your call.",
   "sha": "eae6a525039e0f20ba9d85ac3ef8709fed3f8f6d",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/win.mp3": {
+  "created": "2026-12-12",
+  "credits": 21,
+  "model": "eleven_multilingual_v2",
+  "prompt": "The heart's gone quiet. That's it, Kai. Come on home.",
+  "sha": "4ccae95aadc49b264ec5b7ba7427fcee847b036a",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/zone_core.mp3": {
+  "created": "2026-12-12",
+  "credits": 17,
+  "model": "eleven_multilingual_v2",
+  "prompt": "That's the Trench Heart. Last stretch, Kai.",
+  "sha": "ea2b6903251b6e3266fdba7eebc684da5db91b8a",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/zone_hydro.mp3": {
+  "created": "2026-12-12",
+  "credits": 18,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Kelp Farm Vault. Wet floors, short sightlines.",
+  "sha": "06b2e7d725e67963169c20a696741246d5c93b03",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/zone_labs.mp3": {
+  "created": "2026-12-12",
+  "credits": 20,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Cryo Ward. The quarantine seals are open. Careful.",
+  "sha": "3bf6d97e9fec7b1eff92eb51adf3fdb486a0864d",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/zone_market.mp3": {
+  "created": "2026-12-12",
+  "credits": 28,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Sunken Fish Market. Stalls and crates everywhere. Use them for cover.",
+  "sha": "023335cb233516c1aa1032d64090fd5ebc0a9a05",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/zone_servers.mp3": {
+  "created": "2026-12-12",
+  "credits": 23,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Frozen Archive. Cold and loud. The racks will stop rounds.",
+  "sha": "39358cd621c19637eccbe66034ee76b434f074a9",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/zone_transit.mp3": {
+  "created": "2026-12-12",
+  "credits": 27,
+  "model": "eleven_multilingual_v2",
+  "prompt": "The Abyssal Line. Seabed rail tunnel, sealed since the ice came in.",
+  "sha": "ac436f114cc44459a8438e3f047754a72ccbf4db",
   "source": "elevenlabs-voice"
  },
  "public/assets/models/gnat.glb": {
@@ -1403,6 +1596,20 @@
   "notes": "saw-crab drone; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_skitter_v1.png; joints copied from the original rig",
   "sha": "82cd936b1003fa6a052aff3c075299a0304b5be3",
   "source": "blender:tools/blender/skitter.py"
+ },
+ "public/assets/models/spindle.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "sea-urchin turret on a ring with claw legs; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_lineup_a_v1.png; joints copied from the original rig",
+  "sha": "ca28c009e97b0673c71ead285deead88e6d6abf8",
+  "source": "blender:tools/blender/spindle.py"
+ },
+ "public/assets/models/tick.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "pufferfish bomb on six crab legs; script written by a Codex worker (gpt-6.1-sol) from art/concept/foe_lineup_a_v1.png; joints copied from the original rig",
+  "sha": "20437b9f02453e8703b71e6fb6bedc7b3ea07957",
+  "source": "blender:tools/blender/tick.py"
  },
  "public/assets/models/warden.glb": {
   "created": "2026-12-11",

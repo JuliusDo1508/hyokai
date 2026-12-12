@@ -98,7 +98,8 @@ I read `rig()` and the touch toggle myself. The rest comes from the code survey.
 ## Proposed setting (working names; finalised at concept-art time)
 - **Working title:** **HYŌKAI 氷海**, read *hyōkai*, meaning "frozen sea". A quick search found no
   game with this name.
-- **Hero:** **MIO**. The operator talks to her over the radio.
+- **Hero:** **KAI** (海, the "kai" of HYŌKAI), a young man. The operator talks to him over the radio.
+  He replaced MIO, a young woman, when Julius made the hero male on 2026-12-12.
 - **Place:** a sunken, half-frozen Japanese research city under polar ice. Subnautica-style
   bioluminescence, kanji neon, shrine and torii motifs, frost and kelp.
 
@@ -208,10 +209,12 @@ The look is locked. Julius delegated the picks ("you decide").
   - They glow hot **coral-red**, never teal.
 - **World:** cold blue and teal, with one warm or toxic accent per zone.
 
-**Hero**
-- `hero_sheet_v2.png`: front, three-quarter and back views. The model is built from this.
-- `hero_faces_v2.png`: four expressions for the HUD portrait atlas. v2 was picked because it reads
-  as a young woman.
+**Hero** (changed 2026-12-12: Julius made the hero male, KAI replacing MIO)
+- `hero_sheet_v3.png`: KAI's front, three-quarter and back views. Same outfit and hat as MIO's sheet
+  (`hero_sheet_v2.png`, kept for history); the model is rebuilt from v3.
+- `faces_keys_kai_a.png` and `faces_keys_kai_b.png`: the HUD portrait keys.
+- **Voices:** the operator is an older man close to Hollowcore's (Brian); KAI is a young man (Liam).
+  The reasons and measurements are in `tools/jobs/voices.json`.
 
 **Weapons** (`guns_v1.png`)
 

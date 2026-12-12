@@ -1,7 +1,24 @@
 {
   "OPERATOR": {
-    "voice_id": "cjVigY5qzO86Huf0OWal",
-    "library_name": "Eric - Smooth, Trustworthy (premade)",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "library_name": "Brian - Deep, Resonant and Comforting (premade)",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.85
+    },
+    "gender": "male",
+    "f0": [
+      70,
+      160
+    ],
+    "brief": "an older man (in his fifties) on a radio headset, native General American English, deep and gravelly, calm and tactical, natural radio pace",
+    "why": "Julius asked for a bit older man, closer to Hollowcore's operator (Gemini: 50s-60s, deep, gravelly, General American; measured 121-140 Hz, 2.4-2.7 words/s). Of Bill, Brian, George, Roger and Chris, Gemini rated Brian closest (9/10: deep, raspy, 50s-60s). At speed 1.0 he read 3.3 words/s, so speed 0.85: 2.5 words/s at 119 Hz. Replaced Eric (too young and fast for Julius), who replaced RYO (Japanese accent)."
+  },
+  "KAI": {
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "library_name": "Liam - Energetic, Social Media Creator (premade)",
     "model": "eleven_multilingual_v2",
     "settings": {
       "stability": 0.5,
@@ -10,22 +27,10 @@
     },
     "gender": "male",
     "f0": [
-      80,
-      190
+      150,
+      260
     ],
-    "brief": "an adult man on a radio headset, native General American English, calm and tactical, natural radio pace",
-    "why": "Julius asked for an American or British man like Hollowcore's operator. Gemini rated Eric 9/10 against that speaker; on eleven_v3 he spoke at 1.7 words/s and v3 ignores speed, so multilingual_v2. Replaced RYO (Japanese accent, 1.4 words/s). Pitch range: Eric measured 146-184 Hz over 10 takes, every one heard as a man by Gemini; the first 172 Hz limit was set before any American take existed."
-  },
-  "MIO": {
-    "voice_id": "EXAVITQu4vr4xnSDxMaL",
-    "library_name": "Sarah - Mature, Reassuring, Confident (premade)",
-    "model": "eleven_v3",
-    "gender": "female",
-    "f0": [
-      172,
-      320
-    ],
-    "brief": "a young woman on a radio headset, native General American English, calm and determined, natural pace",
-    "why": "Gemini rated Sarah 9/10 against Hollowcore's heroine's delivery; 2.8 words/s, 190 Hz. Replaced Satsuki (Japanese accent)."
+    "brief": "a young man in his twenties on a radio headset, native General American English, calm and determined, natural pace",
+    "why": "Julius made the hero male (KAI replaces MIO). Of Liam, Will, Harry and Chris, Gemini rated Liam best (9/10: warm steady baritone, mid-to-late 20s, General American); 195 Hz keeps him clearly apart from the operator."
   }
 }
