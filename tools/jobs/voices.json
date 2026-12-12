@@ -1,12 +1,31 @@
 {
   "OPERATOR": {
-    "voice_id": "pUgmTF2V1ptIKsYb6qON",
-    "library_name": "RYO - calm, slightly low (professional)",
-    "why": "calm adult radio operator; Japanese voice actor fits the 90s-anime tone"
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "library_name": "Eric - Smooth, Trustworthy (premade)",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.0
+    },
+    "gender": "male",
+    "f0": [
+      80,
+      190
+    ],
+    "brief": "an adult man on a radio headset, native General American English, calm and tactical, natural radio pace",
+    "why": "Julius asked for an American or British man like Hollowcore's operator. Gemini rated Eric 9/10 against that speaker; on eleven_v3 he spoke at 1.7 words/s and v3 ignores speed, so multilingual_v2. Replaced RYO (Japanese accent, 1.4 words/s). Pitch range: Eric measured 146-184 Hz over 10 takes, every one heard as a man by Gemini; the first 172 Hz limit was set before any American take existed."
   },
   "MIO": {
-    "voice_id": "PMywtDIkmVxlM8xUM9s8",
-    "library_name": "Satsuki - warm, clear English (shared library, added as 'MIO (Satsuki)')",
-    "why": "young woman, calm and determined"
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "library_name": "Sarah - Mature, Reassuring, Confident (premade)",
+    "model": "eleven_v3",
+    "gender": "female",
+    "f0": [
+      172,
+      320
+    ],
+    "brief": "a young woman on a radio headset, native General American English, calm and determined, natural pace",
+    "why": "Gemini rated Sarah 9/10 against Hollowcore's heroine's delivery; 2.8 words/s, 190 Hz. Replaced Satsuki (Japanese accent)."
   }
 }

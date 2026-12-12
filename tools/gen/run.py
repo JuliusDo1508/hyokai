@@ -17,13 +17,14 @@ from pathlib import Path
 
 from PIL import Image
 
-from tools.gen import eleven, gemini_image, listen
+from tools.gen import eleven, gemini_image, listen, speech_check
 from tools.lib import provenance
 from tools.tex.encode import save_webp_pair
 from tools.tex.preview import tile_preview
 from tools.tex.tileable import make_tileable
 
-META = ("type", "out", "listen", "texture")
+META = ("type", "out", "listen", "texture", "speaker", "pace_min")
+VOICES = provenance.REPO / "tools" / "jobs" / "voices.json"  # speaker -> voice_id, gender, f0 range
 
 
 def _path(p: str) -> Path:
@@ -60,16 +61,40 @@ def _check(out: Path, intent: str) -> None:
     except Exception as e:
         print(f"  listen failed, check it later: {type(e).__name__}: {e}")
         return
-    print(f"  heard: {v.heard}\n  {'OK' if v.ok else 'RETAKE'}: {'; '.join(v.issues) or 'no issues'}")
+    print(f"  heard [{v.model}]: {v.heard}\n  {'OK' if v.ok else 'RETAKE'}: {'; '.join(v.issues) or 'no issues'}")
+
+
+def _check_speech(out: Path, job: dict) -> None:
+    """A voice line is measured (pace, pauses, pitch) and then heard as its speaker. Advisory, like _check."""
+    sp = json.loads(Path(VOICES).read_text(encoding="utf8"))[job["speaker"]]
+    m = speech_check.measure(out)
+    bad = speech_check.issues(m, job["text"], f0_range=tuple(sp["f0"]), pace_min=job.get("pace_min"))
+    print(f"  measured: {speech_check.rate(m, job['text']):.1f} words/s, longest pause {m.longest_pause:.1f} s, {m.f0:.0f} Hz")
+    try:
+        v = listen.listen_speech(out, job["text"], gender=sp["gender"], brief=job.get("listen", ""))
+    except Exception as e:
+        print(f"  listen failed, check it later: {type(e).__name__}: {e}")
+        v = None
+    if v:
+        print(f"  heard [{v.model}]: {v.heard}")
+    problems = bad + (v.issues if v else [])
+    print(f"  {'OK' if not problems and v and v.ok else 'RETAKE'}: {'; '.join(problems) or 'no issues'}")
+
+
+def _listen(out: Path, job: dict) -> None:
+    if job["type"] == "speech" and job.get("speaker"):
+        _check_speech(out, job)
+    elif job.get("listen"):
+        _check(out, job["listen"])
 
 
 def run_jobs(jobs_file: Path, force: bool = False, listen_only: bool = False) -> None:
     for job in json.loads(Path(jobs_file).read_text(encoding="utf8")):
         out = _path(job["out"])
         if listen_only:  # re-check what exists, make nothing
-            if out.exists() and job.get("listen") and job["type"] != "image":
+            if out.exists() and (job.get("listen") or job.get("speaker")) and job["type"] != "image":
                 print(f"listen {job['out']}")
-                _check(out, job["listen"])
+                _listen(out, job)
             continue
         if out.exists() and not force:
             note = ""
@@ -90,8 +115,8 @@ def run_jobs(jobs_file: Path, force: bool = False, listen_only: bool = False) ->
         else:
             raise ValueError(f"unknown job type {t!r}")
         print(f"made   {job['out']}")
-        if job.get("listen") and t != "image":
-            _check(out, job["listen"])
+        if t != "image":
+            _listen(out, job)
 
 
 if __name__ == "__main__":

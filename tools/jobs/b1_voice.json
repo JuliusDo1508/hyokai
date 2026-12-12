@@ -3,91 +3,178 @@
     "type": "speech",
     "out": "public/assets/audio/voice/intro.mp3",
     "text": "Signal's clean, Mio. You're on B1. Hatches seal the moment they spot you. Break each lockdown, then find the lift down.",
-    "voice_id": "pUgmTF2V1ptIKsYb6qON",
-    "listen": "a calm adult male radio operator saying exactly: \"Signal's clean, Mio. You're on B1. Hatches seal the moment they spot you. Break each lockdown, then find the lift down.\" - every word clear and correctly pronounced"
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "listen": "an adult man on a radio headset, native General American English, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.0
+    }
   },
   {
     "type": "speech",
     "out": "public/assets/audio/voice/intro_reply.mp3",
     "text": "Copy. Diving in.",
-    "voice_id": "PMywtDIkmVxlM8xUM9s8",
-    "listen": "a young woman, calm and determined saying exactly: \"Copy. Diving in.\" - every word clear and correctly pronounced"
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "listen": "a young woman on a radio headset, native General American English, calm and determined, natural pace",
+    "speaker": "MIO",
+    "model": "eleven_v3"
   },
   {
     "type": "speech",
     "out": "public/assets/audio/voice/foe_skitter.mp3",
     "text": "Skitters. Saw-crabs. Fast and fragile, and they come in packs. Keep moving.",
-    "voice_id": "pUgmTF2V1ptIKsYb6qON",
-    "listen": "a calm adult male radio operator saying exactly: \"Skitters. Saw-crabs. Fast and fragile, and they come in packs. Keep moving.\" - every word clear and correctly pronounced"
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "listen": "an adult man on a radio headset, native General American English, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.0
+    }
   },
   {
     "type": "speech",
     "out": "public/assets/audio/voice/foe_warden.mp3",
     "text": "Wardens. Old diver frames, still on patrol. They fire bolts in fans. Strafe through the gaps.",
-    "voice_id": "pUgmTF2V1ptIKsYb6qON",
-    "listen": "a calm adult male radio operator saying exactly: \"Wardens. Old diver frames, still on patrol. They fire bolts in fans. Strafe through the gaps.\" - every word clear and correctly pronounced"
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "listen": "an adult man on a radio headset, native General American English, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.0
+    }
   },
   {
     "type": "speech",
     "out": "public/assets/audio/voice/foe_kite.mp3",
     "text": "Kites. Manta drones. They fly, and they fire quick needles. Don't stand still.",
-    "voice_id": "pUgmTF2V1ptIKsYb6qON",
-    "listen": "a calm adult male radio operator saying exactly: \"Kites. Manta drones. They fly, and they fire quick needles. Don't stand still.\" - every word clear and correctly pronounced"
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "listen": "an adult man on a radio headset, native General American English, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.0
+    }
   },
   {
     "type": "speech",
     "out": "public/assets/audio/voice/foe_gnat.mp3",
     "text": "Gnats. Flying-fish drones, a whole school. Weak on their own, so thin them out fast.",
-    "voice_id": "pUgmTF2V1ptIKsYb6qON",
-    "listen": "a calm adult male radio operator saying exactly: \"Gnats. Flying-fish drones, a whole school. Weak on their own, so thin them out fast.\" - every word clear and correctly pronounced"
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "listen": "an adult man on a radio headset, native General American English, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.0
+    }
   },
   {
     "type": "speech",
     "out": "public/assets/audio/voice/dash.mp3",
     "text": "If you can't dodge it, roll through it. You're untouchable mid-roll.",
-    "voice_id": "pUgmTF2V1ptIKsYb6qON",
-    "listen": "a calm adult male radio operator saying exactly: \"If you can't dodge it, roll through it. You're untouchable mid-roll.\" - every word clear and correctly pronounced"
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "listen": "an adult man on a radio headset, native General American English, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.0
+    }
   },
   {
     "type": "speech",
     "out": "public/assets/audio/voice/lift.mp3",
     "text": "Lift's online. Go down when you're ready.",
-    "voice_id": "pUgmTF2V1ptIKsYb6qON",
-    "listen": "a calm adult male radio operator saying exactly: \"Lift's online. Go down when you're ready.\" - every word clear and correctly pronounced"
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "listen": "an adult man on a radio headset, native General American English, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.0
+    }
   },
   {
     "type": "speech",
     "out": "public/assets/audio/voice/lowhp.mp3",
     "text": "Your vitals are dropping, Mio. Find a med kit.",
-    "voice_id": "pUgmTF2V1ptIKsYb6qON",
-    "listen": "a calm adult male radio operator saying exactly: \"Your vitals are dropping, Mio. Find a med kit.\" - every word clear and correctly pronounced"
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "listen": "an adult man on a radio headset, native General American English, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.0
+    }
   },
   {
     "type": "speech",
     "out": "public/assets/audio/voice/dead.mp3",
     "text": "Mio? Mio, respond.",
-    "voice_id": "pUgmTF2V1ptIKsYb6qON",
-    "listen": "a calm adult male radio operator saying exactly: \"Mio? Mio, respond.\" - every word clear and correctly pronounced"
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "listen": "an adult man on a radio headset, native General American English, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.0
+    },
+    "pace_min": 1.0
   },
   {
     "type": "speech",
     "out": "public/assets/audio/voice/holdout.mp3",
     "text": "That terminal can drop every unit in the room. Stay in the ring while it charges.",
-    "voice_id": "pUgmTF2V1ptIKsYb6qON",
-    "listen": "a calm adult male radio operator saying exactly: \"That terminal can drop every unit in the room. Stay in the ring while it charges.\" - every word clear and correctly pronounced"
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "listen": "an adult man on a radio headset, native General American English, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.0
+    }
   },
   {
     "type": "speech",
     "out": "public/assets/audio/voice/vault.mp3",
     "text": "Vault. Elite guard, and an implant cache at the back. Your call.",
-    "voice_id": "pUgmTF2V1ptIKsYb6qON",
-    "listen": "a calm adult male radio operator saying exactly: \"Vault. Elite guard, and an implant cache at the back. Your call.\" - every word clear and correctly pronounced"
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "listen": "an adult man on a radio headset, native General American English, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.0
+    }
   },
   {
     "type": "speech",
     "out": "public/assets/audio/voice/tip_market.mp3",
     "text": "Half this floor is flooded. Water carries your eel charge. Hit one in the water and they all feel it.",
-    "voice_id": "pUgmTF2V1ptIKsYb6qON",
-    "listen": "a calm adult male radio operator saying exactly: \"Half this floor is flooded. Water carries your eel charge. Hit one in the water and they all feel it.\" - every word clear and correctly pronounced"
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "listen": "an adult man on a radio headset, native General American English, calm and tactical, natural radio pace",
+    "speaker": "OPERATOR",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.0
+    }
   }
 ]

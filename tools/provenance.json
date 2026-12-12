@@ -1138,65 +1138,65 @@
  "public/assets/audio/voice/dash.mp3": {
   "created": "2026-12-11",
   "credits": 27,
-  "model": "eleven_v3",
+  "model": "eleven_multilingual_v2",
   "prompt": "If you can't dodge it, roll through it. You're untouchable mid-roll.",
-  "sha": "989b19c51fafa1458919fb8e0d9b72860657c0b5",
+  "sha": "dda6de23e79d1b8cac5c3ff18188567c99e8dd84",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/dead.mp3": {
   "created": "2026-12-11",
   "credits": 7,
-  "model": "eleven_v3",
+  "model": "eleven_multilingual_v2",
   "prompt": "Mio? Mio, respond.",
-  "sha": "febc23a8ee4b7f4a441e1e7a2c71455422a16e7c",
+  "sha": "88e16c8d646a2c812087d4031a762d3bdd96453c",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/foe_gnat.mp3": {
   "created": "2026-12-11",
   "credits": 34,
-  "model": "eleven_v3",
+  "model": "eleven_multilingual_v2",
   "prompt": "Gnats. Flying-fish drones, a whole school. Weak on their own, so thin them out fast.",
-  "sha": "d564d307aed311c08c3b5891699d33baf544c25d",
+  "sha": "33574c0c98fbf0da34a35e19b3e965070cee1ebd",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/foe_kite.mp3": {
   "created": "2026-12-11",
   "credits": 31,
-  "model": "eleven_v3",
+  "model": "eleven_multilingual_v2",
   "prompt": "Kites. Manta drones. They fly, and they fire quick needles. Don't stand still.",
-  "sha": "15bf5cf8abe90efcf8f9de242dc9d4ae90029a8a",
+  "sha": "a63c244e3de4c9a2405355aaba4d1b27c1098237",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/foe_skitter.mp3": {
   "created": "2026-12-11",
   "credits": 30,
-  "model": "eleven_v3",
+  "model": "eleven_multilingual_v2",
   "prompt": "Skitters. Saw-crabs. Fast and fragile, and they come in packs. Keep moving.",
-  "sha": "06d7315da66ff52d02979b0a23bb980fb622e142",
+  "sha": "cf7816430b7b6a240cfd5e9511d46ee160ab316d",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/foe_warden.mp3": {
   "created": "2026-12-11",
   "credits": 37,
-  "model": "eleven_v3",
+  "model": "eleven_multilingual_v2",
   "prompt": "Wardens. Old diver frames, still on patrol. They fire bolts in fans. Strafe through the gaps.",
-  "sha": "b6d40ee89616839ac2ad5737f3723af2f6f1c2e5",
+  "sha": "f0d53e9bb4b655a0fb86f544eea2544384a16f99",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/holdout.mp3": {
   "created": "2026-12-11",
   "credits": 32,
-  "model": "eleven_v3",
+  "model": "eleven_multilingual_v2",
   "prompt": "That terminal can drop every unit in the room. Stay in the ring while it charges.",
-  "sha": "41bb8e7b26dfbd1fdb6cc9238daed41a88bf398c",
+  "sha": "61ecac110315536e1127f5da99d0b6e0a1c8f375",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/intro.mp3": {
   "created": "2026-12-11",
   "credits": 48,
-  "model": "eleven_v3",
+  "model": "eleven_multilingual_v2",
   "prompt": "Signal's clean, Mio. You're on B1. Hatches seal the moment they spot you. Break each lockdown, then find the lift down.",
-  "sha": "c6527a2cf5af33288d4ce24dcf9a7ad2ee19e589",
+  "sha": "932f4c4cc79a92f9ef699a551e305668b0841202",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/intro_reply.mp3": {
@@ -1204,39 +1204,39 @@
   "credits": 6,
   "model": "eleven_v3",
   "prompt": "Copy. Diving in.",
-  "sha": "d6cd83adfe3e8b8a014ff3351589216621d7f8e2",
+  "sha": "1077c7fc75d91e6abd6bac01cf8b153be4b65f0a",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/lift.mp3": {
   "created": "2026-12-11",
   "credits": 16,
-  "model": "eleven_v3",
+  "model": "eleven_multilingual_v2",
   "prompt": "Lift's online. Go down when you're ready.",
-  "sha": "c6c9dd4ec845c24b93e96f73ae9d5d870cd85375",
+  "sha": "8929a1a109ea1017f3aab3b8c77f342fce16c23a",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/lowhp.mp3": {
   "created": "2026-12-11",
   "credits": 18,
-  "model": "eleven_v3",
+  "model": "eleven_multilingual_v2",
   "prompt": "Your vitals are dropping, Mio. Find a med kit.",
-  "sha": "08f91ae819251412c46fb5fff0357dd5043d851b",
+  "sha": "edbff0bf6ff2d4b4c0534319f3565475f4f074a2",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/tip_market.mp3": {
   "created": "2026-12-11",
   "credits": 40,
-  "model": "eleven_v3",
+  "model": "eleven_multilingual_v2",
   "prompt": "Half this floor is flooded. Water carries your eel charge. Hit one in the water and they all feel it.",
-  "sha": "6646abb2f58c91afb892467676deb9375abf25af",
+  "sha": "1fc66b03438345ea081a7f9fb95bc5ec7abe0408",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/vault.mp3": {
   "created": "2026-12-11",
   "credits": 26,
-  "model": "eleven_v3",
+  "model": "eleven_multilingual_v2",
   "prompt": "Vault. Elite guard, and an implant cache at the back. Your call.",
-  "sha": "02f666ef127c794ad4d563cd744cba7d0b868fbc",
+  "sha": "2ffa984c30c25bec921754befd51d58d3142d2b9",
   "source": "elevenlabs-voice"
  },
  "public/assets/models/gnat.glb": {

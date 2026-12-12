@@ -238,7 +238,8 @@ class ListenTest(TempRoot):
         self.assertEqual(base64.b64decode(audio["data"]), b"ID3fake")
         self.assertIn("harpoon pistol shot", [b for b in body["input"] if b["type"] == "text"][0]["text"])
         self.assertEqual(body["response_format"]["mime_type"], "application/json")
-        self.assertEqual(v, listen.Verdict(ok=False, heard="a short click, then silence", issues=["too quiet", "no metallic twang"]))
+        self.assertEqual(v, listen.Verdict(ok=False, heard="a short click, then silence", issues=["too quiet", "no metallic twang"],
+                                             model=listen.LISTEN_MODELS[0]))
 
 
 class ElevenTest(TempRoot):
@@ -432,6 +433,85 @@ class RunTest(TempRoot):
         with mock.patch("tools.gen.eleven.sfx") as sfx:
             run.run_jobs(jobs, force=False)
         sfx.assert_not_called()
+
+
+def speech_reply(**over) -> list:
+    d = {"transcript": "Kites. Manta drones. Don't stand still.", "gender": "male", "accent": "General American",
+         "pace": "natural", "heard": "a man on a radio", "ok": True, "issues": []}
+    d.update(over)
+    return [{"type": "text", "text": json.dumps(d)}]
+
+
+class SpeechListenTest(TempRoot):
+    TEXT = "Kites. Manta drones. Don't stand still."
+
+    def _listen(self, reply, **kw):
+        from tools.gen import listen
+        clip = self.root / "v.mp3"
+        clip.write_bytes(b"ID3fake")
+        with mock.patch("tools.gen.gemini.interact", return_value=reply) as it:
+            v = listen.listen_speech(clip, self.TEXT, gender="male", brief="a calm operator", **kw)
+        return v, it
+
+    def test_a_clean_native_take_passes_and_names_its_judge(self):
+        from tools.gen import listen
+        v, it = self._listen(speech_reply())
+        self.assertTrue(v.ok, v.issues)
+        self.assertEqual(v.model, listen.LISTEN_MODELS[0])
+        prompt = it.call_args.args[1][0]["text"]
+        self.assertIn(self.TEXT, prompt)
+        self.assertIn("a calm operator", prompt)
+
+    def test_an_accented_take_fails_even_when_gemini_calls_it_ok(self):
+        v, _ = self._listen(speech_reply(accent="Japanese-accented English"))
+        self.assertFalse(v.ok)
+        self.assertTrue(any("accent" in i for i in v.issues), v.issues)
+
+    def test_a_slow_take_fails(self):
+        v, _ = self._listen(speech_reply(pace="slow"))
+        self.assertFalse(v.ok)
+        self.assertTrue(any("slow" in i for i in v.issues), v.issues)
+
+    def test_the_wrong_gender_fails(self):
+        v, _ = self._listen(speech_reply(gender="female"))
+        self.assertFalse(v.ok)
+        self.assertTrue(any("female" in i for i in v.issues), v.issues)
+
+    def test_missing_words_fail_and_are_named(self):
+        v, _ = self._listen(speech_reply(transcript="Kites. Drones. Stand."))
+        self.assertFalse(v.ok)
+        self.assertTrue(any("manta" in i and "still" in i for i in v.issues), v.issues)
+
+    def test_spelling_variants_of_the_same_words_are_not_missing(self):
+        from tools.gen import listen
+        self.assertEqual(listen.missing_words("You're on B1. Don't stop.", "you’re on B-1, don't stop"), [])
+
+
+class RunSpeechTest(TempRoot):
+    def test_a_speech_job_is_measured_and_heard_as_its_speaker(self):
+        from tools.gen import run, speech_check
+        from tools.gen.listen import Verdict
+        voices = self.root / "voices.json"
+        voices.write_text(json.dumps({"OPERATOR": {"voice_id": "v1", "gender": "male", "f0": [80, 172]}}), encoding="utf8")
+        out = self.root / "public" / "line.mp3"
+        jobs = self.root / "jobs.json"
+        jobs.write_text(json.dumps([{"type": "speech", "out": str(out), "text": "one two three four five six seven eight",
+                                     "voice_id": "v1", "speaker": "OPERATOR", "pace_min": 1.0, "listen": "a calm operator"}]),
+                        encoding="utf8")
+        buf = io.StringIO()
+        slow = speech_check.Speech(seconds=6.0, longest_pause=0.3, f0=120)
+        with mock.patch.object(run, "VOICES", voices), mock.patch("sys.stdout", buf), \
+                mock.patch("tools.gen.eleven.speech") as make, \
+                mock.patch("tools.gen.speech_check.measure", return_value=slow), \
+                mock.patch("tools.gen.listen.listen_speech", return_value=Verdict(True, "a man", [], "gemini-x")) as heard:
+            run.run_jobs(jobs)
+        self.assertNotIn("speaker", make.call_args.kwargs)
+        self.assertNotIn("pace_min", make.call_args.kwargs)
+        self.assertEqual(heard.call_args.kwargs["gender"], "male")
+        text = buf.getvalue()
+        self.assertIn("1.3 words/s", text)
+        self.assertNotIn("slow", text)  # pace_min 1.0 lets this line breathe
+        self.assertIn("gemini-x", text)
 
 
 if __name__ == "__main__":

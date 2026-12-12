@@ -1,6 +1,6 @@
 {
   "sfx": {
-    "hornet": { "n": 2, "gain": 0.794 },
+    "hornet": { "n": 1, "gain": 0.794 },
     "kestrel": { "n": 2, "gain": 0.569 },
     "breaker": { "n": 1, "gain": 0.455 },
     "lance": { "n": 2, "gain": 0.477 },
