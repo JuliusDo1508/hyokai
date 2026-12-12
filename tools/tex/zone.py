@@ -54,27 +54,34 @@ def _preview(img: Image.Image, axes: str) -> Image.Image:
     return strip
 
 
-def process_zone(zone: str, *, layers: Iterable[int] | None = None, size: int = 1024, root: Path = provenance.REPO) -> list[Path]:
-    raw_dir = root / "tools" / "_cache" / "raw" / zone
-    todo = [n for n in (layers if layers is not None else LAYERS) if (raw_dir / f"{n:02d}.png").exists()]
-    # Read every prompt first: a missing one stops the run before anything is written
-    prompts = {n: (root / "tools" / "_cache" / "prompts" / f"{zone}_{n:02d}.txt").read_text(encoding="utf8").strip() for n in todo}
+def process_layers(rules: dict[int, dict], raw_dir: Path, prompt_prefix: str, out_dir: Path, *, layers: Iterable[int] | None,
+                   size: int, refs: list[str], root: Path) -> list[Path]:
+    """Shared by zones and props: square, tile per rule, preview, write the WebP pair, record provenance.
+
+    Every prompt is read before anything is written, so a missing one stops the run with no output.
+    """
+    todo = [n for n in (layers if layers is not None else rules) if (raw_dir / f"{n:02d}.png").exists()]
+    prompts = {n: (root / "tools" / "_cache" / "prompts" / f"{prompt_prefix}_{n:02d}.txt").read_text(encoding="utf8").strip() for n in todo}
     preview_dir = root / "tools" / "_cache" / "preview"
     preview_dir.mkdir(parents=True, exist_ok=True)
     out: list[Path] = []
     for n in todo:
-        axes = LAYERS[n]["axes"]
+        axes = rules[n]["axes"]
         with Image.open(raw_dir / f"{n:02d}.png") as im:
             img = _square(im.convert("RGB"))
         if axes:
             img = make_tileable(img, axes=axes)
-        _preview(img, axes).save(preview_dir / f"{zone}_{n:02d}.png")
-        full, _half = save_webp_pair(img, root / "public" / "assets" / "tex" / zone / f"{n:02d}.webp", size=size, root=root,
-                                     source="codex-image", model=MODEL, prompt=prompts[n],
-                                     refs=[f"art/concept/zone_{zone}_v1.png"], cost_usd=0.0,
-                                     notes=f"{NOTE}; layer {n} {LAYERS[n]['name']}, tiled '{axes or 'none'}'")
+        _preview(img, axes).save(preview_dir / f"{prompt_prefix}_{n:02d}.png")
+        full, _half = save_webp_pair(img, out_dir / f"{n:02d}.webp", size=size, root=root,
+                                     source="codex-image", model=MODEL, prompt=prompts[n], refs=refs, cost_usd=0.0,
+                                     notes=f"{NOTE}; layer {n} {rules[n]['name']}, tiled '{axes or 'none'}'")
         out.append(full)
     return out
+
+
+def process_zone(zone: str, *, layers: Iterable[int] | None = None, size: int = 1024, root: Path = provenance.REPO) -> list[Path]:
+    return process_layers(LAYERS, root / "tools" / "_cache" / "raw" / zone, zone, root / "public" / "assets" / "tex" / zone,
+                          layers=layers, size=size, refs=[f"art/concept/zone_{zone}_v1.png"], root=root)
 
 
 if __name__ == "__main__":
