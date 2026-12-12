@@ -35,6 +35,7 @@ import { Renderer, type Quality } from './render/renderer';
 import { PROP_TEX } from './world/props';
 import { Hud } from './ui/hud';
 import { Screens } from './ui/screens';
+import { mountRotateHint } from './ui/rotate';
 
 const params = new URLSearchParams(location.search);
 const CAST_MODELS = ['hero', 'warden', 'skitter', 'kite', 'doll', 'spindle', 'ox', 'matriarch', 'sentry', 'bulwark', 'mortar', 'gnat', 'lancer', 'tick', 'ram', 'auger', 'brood'];
@@ -357,6 +358,7 @@ screens.onSettings = (s) => {
 };
 
 input.onPause = () => pause();
+const rotateHint = mountRotateHint(); // before hudTouch(), which calls layout()
 if (DEBUG && params.has('touch')) input.device = 'touch';
 hudTouch();
 
@@ -371,6 +373,7 @@ function hudTouch() {
 
 function layout() {
   const up = input.device === 'touch' && window.innerHeight > window.innerWidth;
+  rotateHint.update(input.device);
   document.body.classList.toggle('upright', up);
   input.setUpright(up);
   hud?.setUpright(up);

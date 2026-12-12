@@ -1,0 +1,12 @@
+{
+  "name": "HYŌKAI",
+  "short_name": "HYŌKAI",
+  "description": "A 90s anime bullet-hell dive through a frozen, sunken city.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#050b0c",
+  "theme_color": "#050b0c",
+  "icons": [{ "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }]
+}

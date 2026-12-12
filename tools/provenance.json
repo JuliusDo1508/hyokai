@@ -265,5 +265,11 @@
   "prompt": "Use case: stylized-concept\nAsset type: seamless repeating albedo floor texture for a three.js browser game, Sunken Fish Market zone in HYOKAI, a sunken half-frozen Japanese research city under polar ice.\nGenerate one square 1:1 image at the largest square resolution available.\nContent: an old flooded fish-market floor, worn dark blue-grey concrete with scattered small square tiles, thin frost crust in the cracks, and a few faint wet patches. Straight-down orthographic surface scan, perfectly flat with no visible depth or perspective. Even, flat, shadowless lighting: base color/albedo only, no highlights, no reflections, no cast shadows, no ambient occlusion, no vignette. Mid-dark values, low contrast, small-to-medium detail distributed evenly over the entire square. Seamlessly tileable across all opposite edges, intended to repeat every 6 meters without an obvious focal point. Subtle 1990s Japanese anime background-painting surface character, restrained material detail.\nNo text, no letters, no symbols, no objects, no people, no fish, no debris props, no horizon, no perspective.",
   "sha": "b81dd24555fa5170090633b02383e6c7e14dad3c",
   "source": "codex-image"
+ },
+ "public/manifest.webmanifest": {
+  "created": "2026-12-11",
+  "notes": "PWA manifest: landscape, fullscreen (Android); iOS treats it as standalone",
+  "sha": "d712b1bcc8e9b2acb429c7036bd41ba9daa2e409",
+  "source": "hand-written"
  }
 }
