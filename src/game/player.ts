@@ -2,6 +2,11 @@ import { clamp } from '../core/math';
 import { GUN_ORDER, GUNS, type AmmoKind, type GunId } from '../data/defs';
 import type { Level } from '../world/level';
 
+import type { BoostKind } from './game';
+import type { Foe } from './foes';
+import type { FlowField } from './nav';
+import type { TopDown } from './topdown';
+
 export const EYE = 1.62;
 export const RADIUS = 0.32;
 export const ROLL = 0.36;
@@ -19,6 +24,24 @@ export type GunState = 'ready' | 'reload' | 'lower' | 'raise';
 const tmp = { x: 0, z: 0 };
 
 export class Player {
+  constructor(readonly slot = 0, public name = '') {}
+
+  view: TopDown | null = null;
+  flow!: FlowField;
+  target: Foe | null = null;
+  targetT = 0;
+  od = 0;
+  arcCd = 0;
+  flareCd = 0;
+  boost: BoostKind | null = null;
+  boostT = 0;
+  boostHitT = 0;
+  graceT = 0;
+  downT = 0;
+  reviveT = 0;
+  ejectT = 0;
+  pickFlash = 0;
+  whiteFlash = 0;
   x = 0;
   z = 0;
   yaw = 0;

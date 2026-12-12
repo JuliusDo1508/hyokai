@@ -3,12 +3,16 @@ import '@fontsource/chakra-petch/600.css';
 import '@fontsource/chakra-petch/700.css';
 import '@fontsource/share-tech-mono/400.css';
 import './ui/style.css';
+import { Sync } from './net/sync';
+import type { Lobby } from './ui/lobby';
+import type { Command } from './net/session';
 import type * as THREE from 'three';
 import { AudioEngine } from './audio/audio';
 import { Radio, RADIO_LINES } from './audio/radio';
-import { GUN_ORDER, GUNS, type AmmoKind, type GunId } from './data/defs';
+import { GUN_ORDER, GUNS, IMPLANTS, type AmmoKind, type GunId } from './data/defs';
 import { FLOORS, forceZone, themeFor } from './data/themes';
-import { ARC_CD, FLARE_CD, Game, type GameEvent, type GameInput } from './game/game';
+import { ARC_CD, FLARE_CD, Game, neutralInput, type GameEvent, type GameInput } from './game/game';
+import { PICK_SECONDS } from './game/team';
 import type { Player } from './game/player';
 import { TD_GUN_Y, TD_WALL_H, TopDown } from './game/topdown';
 import { Input, loadSettings, type Settings } from './input/input';
@@ -103,6 +107,11 @@ interface Snap {
   implants: Record<string, number>;
 }
 let snap: Snap | null = null;
+const floorSaves = new Map<number, Snap>();
+let floorScore = 0;
+const offers = new Map<number, string[]>();
+let pickDeadline = 0;
+let picked = false;
 const takeSnap = (p: Player): Snap => ({
   hp: p.hp,
   maxHp: p.maxHp,
@@ -201,7 +210,79 @@ async function boot() {
   } else toTitle();
 }
 
-function toTitle() {
+let lobby: Lobby | undefined;
+let sync: Sync | undefined;
+let joining = false;
+
+async function showLobby() {
+  if (joining) return;
+  joining = true;
+  try {
+    const { Lobby } = await import('./ui/lobby');
+    lobby ??= new Lobby(screens, toTitle, onCommand, updateRoster);
+    if (state === 'title') lobby.open();
+  } catch {
+    toTitle('Connection module unavailable. Select CO-OP to retry.');
+  } finally { joining = false; }
+}
+
+function updateRoster() {
+  const session = lobby?.session;
+  if (!session?.started || !game) return;
+  for (const p of game.players.slice()) {
+    if (!session.seats.some(s => s.slot === p.slot)) game.players.splice(game.players.indexOf(p),1);
+  }
+  if (session.host) {
+    game.checkWipe();
+    for (const slot of offers.keys()) if (!game.players.some(p => p.slot === slot)) offers.delete(slot);
+  }
+}
+
+function onCommand(cmd: Command, slot: number) {
+  const session = lobby?.session;
+  if (!session) return;
+  if (cmd.type === 'choices') {
+    if (!session.host && game && cmd.ids.every(id => IMPLANTS.some(i => i.id === id))) showChoices(cmd.ids);
+    return;
+  }
+  if (cmd.type === 'pick') {
+    if (session.host && state === 'implant' && offers.get(slot)?.includes(cmd.id)) {
+      const p = game?.players.find(p => p.slot === slot);
+      if (p) game!.applyImplant(cmd.id,p);
+      offers.delete(slot);
+    }
+    return;
+  }
+  if (cmd.type === 'floor') {
+    if (session.host) {
+      if (!session.started) cmd.seed = takeSeed();
+      session.started = true;
+      session.onSeats();
+      session.send(cmd);
+    }
+    offers.clear();
+    sync = undefined;
+    session.onData = () => {};
+    audio.duck(false);
+    goFullscreen();
+    const prev = game;
+    const next = !!prev && !cmd.retry && cmd.depth === prev.depth + 1 && cmd.seed === prev.seed;
+    state = 'loading';
+    screens.show('loading');
+    const loading = next
+      ? enterFloor(cmd.depth).then(() => { if (game === prev) beginPlay(); })
+      : startRun(cmd.seed,cmd.depth,null,cmd.retry);
+    void loading.catch(() => { if (lobby?.session === session) toTitle('Floor loading failed. Select CO-OP to retry.'); });
+  }
+}
+
+function toTitle(reason?: string) {
+  lobby?.close();
+  sync = undefined;
+  offers.clear();
+  document.body.classList.remove('guest','online');
+  audio.duck(false);
+  screens.get('title').querySelector('.hint')!.textContent = reason ?? 'Break the lockdowns, find the lift, dive deeper. Every floor is new.';
   state = 'title';
   game = null;
   radio.clear();
@@ -223,6 +304,7 @@ async function enterFloor(depth: number) {
     screens.loading(0.6, 'DESCENDING');
   }
   const tex = await zoneTex(theme.dir);
+  if (game !== g) return;
   g.setupFloor(depth);
   renderer.setFloor(g.plan, g.theme, g.lm, tex, decals, topDown ? { wallH: TD_WALL_H } : {});
   g.fx.tones = surfaceTones(tex);
@@ -243,6 +325,18 @@ async function enterFloor(depth: number) {
     void p.then((t) => t.dispose());
   }
   snap = takeSnap(g.player);
+  const session = lobby?.session;
+  // Each floor installs a fresh relay, including on a reused Game.
+  g.sound = (n, x, z, v) => audio.play(n, x, z, v ?? 1);
+  g.near = (n, v) => audio.near(n, v ?? 1);
+  sync = session?.started ? new Sync(g,session,toTitle) : undefined;
+  document.body.classList.toggle('guest',!!session && !session.host);
+  document.body.classList.toggle('online',!!session);
+  if (session?.host) {
+    floorSaves.clear();
+    for (const p of g.players) floorSaves.set(p.slot,takeSnap(p));
+    floorScore = g.score;
+  }
   audio.setMusic(theme.music, 2.5);
   g.fade = 0;
   fadeIn = true;
@@ -251,10 +345,9 @@ async function enterFloor(depth: number) {
 }
 
 function newGame(seed: number) {
-  const g = new Game(atlas, seed);
+  const session = lobby?.session;
+  const g = new Game(atlas, seed, session?.seats, session?.slot);
   g.td = topDown;
-  g.sound = (n, x, z, v) => audio.play(n, x, z, v ?? 1);
-  g.near = (n, v) => audio.near(n, v ?? 1);
   Object.assign(g.views, views);
   return g;
 }
@@ -266,11 +359,20 @@ async function startRun(seed: number, depth = 1, from: Snap | null = null, keepS
   game = newGame(seed);
   if (from) restoreSnap(game.player, from);
   if (keepStats && old) Object.assign(game.stats, old.stats);
+  if (keepStats && lobby?.session?.host) {
+    for (const p of game.players) {
+      const saved = floorSaves.get(p.slot);
+      if (saved) restoreSnap(p,saved);
+    }
+    game.score = floorScore;
+    game.stats.score = floorScore;
+  }
   state = 'loading';
   screens.show('loading');
   screens.loading(0.8, 'DESCENDING');
+  const started = game;
   await enterFloor(depth);
-  beginPlay();
+  if (game === started) beginPlay();
 }
 
 function beginPlay() {
@@ -288,6 +390,8 @@ function pause() {
   pauseMenu = 'pause';
   input.setEnabled(false);
   input.unlock();
+  screens.get('pause').querySelector('.eyebrow')!.textContent = sync ? 'CO-OP · RUN CONTINUES' : 'RUN HELD';
+  screens.get('pause').querySelector('h2')!.textContent = sync ? 'MENU' : 'PAUSED';
   screens.show('pause');
   audio.duck(true);
 }
@@ -310,6 +414,9 @@ screens.onSound = (n) => audio.play(n, undefined, undefined, 0.6);
 screens.onAct = (act) => {
   unlockAudio();
   switch (act) {
+    case 'coop':
+      void showLobby();
+      break;
     case 'start':
       input.lock();
       goFullscreen();
@@ -331,12 +438,20 @@ screens.onAct = (act) => {
       toTitle();
       break;
     case 'retry':
+      if (lobby?.session) {
+        if (lobby.session.host && game) onCommand({type:'floor',depth:game.depth,seed:game.seed,retry:true},0);
+        break;
+      }
       if (game && snap) {
         input.lock();
         void startRun(game.seed, game.depth, snap, true);
       }
       break;
     case 'new':
+      if (lobby?.session) {
+        if (lobby.session.host) onCommand({type:'floor',depth:1,seed:takeSeed(),retry:false},0);
+        break;
+      }
       input.lock();
       void startRun(takeSeed());
       break;
@@ -392,6 +507,7 @@ function rumble(k: number) {
 
 function onEvent(e: GameEvent) {
   const g = game!;
+  if ('slot' in e && e.slot !== undefined && e.slot !== g.local.slot) return;
   switch (e.type) {
     case 'banner':
     case 'hit':
@@ -431,12 +547,58 @@ function onEvent(e: GameEvent) {
   }
 }
 
+function showChoices(ids: string[]) {
+  const g = game!;
+  const s = lobby!.session!;
+  state = 'implant';
+  liftT = -1;
+  audio.duck(false);
+  input.setEnabled(false);
+  input.unlock();
+  hud?.show(false);
+  picked = false;
+  pickDeadline = performance.now() + PICK_SECONDS * 1000;
+  const choices = ids.map(id => IMPLANTS.find(i => i.id === id)!);
+  screens.implant(choices,g.local.implants,g.depth+1,id => {
+    picked = true;
+    audio.play('implant',undefined,undefined,0.8);
+    if (s.host) onCommand({type:'pick',id},s.slot);
+    else s.send({type:'pick',id});
+    screens.get('implant').classList.add('picked');
+  });
+}
+
+function updateChoices() {
+  const s = lobby!.session!;
+  const g = game!;
+  const left = Math.max(0,Math.ceil((pickDeadline-performance.now())/1000));
+  screens.get('implant').querySelector('.what')!.textContent =
+    (picked ? 'WAITING FOR CREW' : 'BEFORE FLOOR B' + (g.depth+1)) + '  ·  ' + left + ' S';
+  if (!s.host) return;
+  if (!left) for (const [slot, ids] of offers) {
+    const id = ids[Math.floor(Math.random()*ids.length)];
+    onCommand({type:'pick',id},slot);
+  }
+  if (!offers.size) onCommand({type:'floor',depth:g.depth+1,seed:g.seed,retry:false},0);
+}
+
 function toImplant() {
   const g = game!;
   state = 'implant';
   input.setEnabled(false);
   input.unlock();
   hud?.show(false);
+  const session = lobby?.session;
+  if (session) {
+    if (!session.host) return;
+    for (const p of g.players) {
+      const ids = g.implantChoices(3).map(i=>i.id);
+      offers.set(p.slot,ids);
+      if (p === g.local) showChoices(ids);
+      else session.sendTo(p.slot,{type:'choices',ids});
+    }
+    return;
+  }
   const next = g.depth + 1;
   screens.implant(g.implantChoices(3), g.player.implants, next, (id) => {
     g.applyImplant(id);
@@ -453,9 +615,10 @@ let paintedPause = false;
 
 function tick(dt: number, raw: number) {
   screens.poll(dt);
+  if (state === 'implant' && lobby?.session) updateChoices();
   if (state === 'play' || state === 'over' || state === 'implant') radio.update(dt);
   const g = game;
-  if (!g || state !== 'play') {
+  if (!g || (state !== 'play' && !(sync && state === 'pause'))) {
     if (g && (state === 'pause' || state === 'implant' || state === 'over') && !paintedPause) {
       paintedPause = true;
       draw(g);
@@ -463,10 +626,12 @@ function tick(dt: number, raw: number) {
     return;
   }
   paintedPause = false;
-  const inp = input.frame(dt);
+  const inp = state === 'pause' ? neutralInput() : input.frame(dt);
   if (dbg.input) Object.assign(inp, dbg.input);
   if (dbg.god) g.player.ghostT = Math.max(g.player.ghostT, 0.5);
-  g.update(dt, inp);
+  if (sync) sync.tick(dt, inp);
+  else g.update(dt, inp);
+  if (game !== g) return;
   for (const e of g.events) onEvent(e);
   g.events.length = 0;
   if (fadeIn) {
@@ -478,17 +643,18 @@ function tick(dt: number, raw: number) {
     g.fade = Math.max(0, 1 - Math.max(0, liftT - 0.6) / 1.0);
     if (liftT > 1.9) {
       liftT = -1;
-      toImplant();
+      if (!lobby?.session || lobby.session.host) toImplant();
     }
   }
   if (deadT >= 0) {
     deadT += dt;
-    if (deadT > 2.4 && state === 'play') {
+    if (deadT > 2.4 && (state === 'play' || (sync && state === 'pause'))) {
       deadT = -1;
       state = 'over';
       input.setEnabled(false);
       input.unlock();
       hud?.show(false);
+      audio.duck(false);
       screens.stats('dead', g.stats);
       screens.show('dead');
     }
@@ -499,14 +665,14 @@ function tick(dt: number, raw: number) {
   audio.listener.yaw = topDown ? 0 : p.yaw;
   draw(g);
   if (hud) hud.device = input.device;
-  hud?.update(g, dt, !!g.target && g.mode === 'play');
+  hud?.update(g, dt, !!g.player.target && g.mode === 'play');
   const sb = input.spellBtns;
-  sb.Arc.classList.toggle('wait', g.arcCd > 0);
-  sb.Flare.classList.toggle('wait', g.flareCd > 0);
-  sb.Over.classList.toggle('full', g.od >= 1);
-  sb.Arc.style.setProperty('--k', String(1 - Math.max(0, g.arcCd) / ARC_CD));
-  sb.Flare.style.setProperty('--k', String(1 - Math.max(0, g.flareCd) / FLARE_CD));
-  sb.Over.style.setProperty('--k', String(g.od));
+  sb.Arc.classList.toggle('wait', g.player.arcCd > 0);
+  sb.Flare.classList.toggle('wait', g.player.flareCd > 0);
+  sb.Over.classList.toggle('full', g.player.od >= 1);
+  sb.Arc.style.setProperty('--k', String(1 - Math.max(0, g.player.arcCd) / ARC_CD));
+  sb.Flare.style.setProperty('--k', String(1 - Math.max(0, g.player.flareCd) / FLARE_CD));
+  sb.Over.style.setProperty('--k', String(g.player.od));
   input.dashBtn.classList.toggle('wait', p.dashCd > 0);
   if (topDown && hud) {
     const c = (input.device === 'mouse' && input.cursorAt()) || topDown.screenOf(topDown.aimX, TD_GUN_Y, topDown.aimZ);
@@ -585,6 +751,7 @@ window.addEventListener('keydown', firstGesture);
 
 if (DEBUG) {
   const hc = {
+    get session() { return lobby?.session; },
     get game() {
       return game;
     },

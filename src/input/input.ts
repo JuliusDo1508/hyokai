@@ -102,7 +102,7 @@ export class Input {
       { capture: true },
     );
     window.addEventListener('keydown', (e) => {
-      if (e.repeat) return;
+      if (e.repeat || (e.target as HTMLElement)?.closest?.('#coop')) return;
       this.keys.add(e.code);
       this.edges.add(e.code);
       this.tracker.see({ kind: 'key' });

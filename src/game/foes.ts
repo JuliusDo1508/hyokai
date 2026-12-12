@@ -1,4 +1,5 @@
 import { clamp, wrapAngle } from '../core/math';
+import { difficulty } from './difficulty';
 import { FOES, type FoeDef } from '../data/defs';
 import type { Level } from '../world/level';
 import { CELL, type EnemyKind, type Room } from '../world/types';
@@ -21,6 +22,7 @@ export interface FoeWorld {
   pvz: number;
   pGhost: boolean;
   reach: number;
+  fireRate: number;
   inView(x: number, z: number): boolean;
   bullet(x: number, y: number, z: number, a: number, spec: BulletSpec): void;
   hurtPlayer(dmg: number, fromX: number, fromZ: number): void;
@@ -29,6 +31,7 @@ export interface FoeWorld {
   detonate(f: Foe): void;
   crash(x: number, z: number, a: number): void;
   burst(x: number, z: number, dmg: number): void;
+  sweepDamage(x: number, z: number, a: number, len: number, dmg: number): void;
   bossBeam(on: boolean, x: number, y: number, z: number, angle: number, len: number, warn: boolean): void;
   later(t: number, fn: () => void): void;
   warn(x: number, z: number, r: number, life: number, kind: 'strike' | 'fire'): void;
@@ -137,11 +140,14 @@ export class Foe {
     readonly room: number,
     readonly elite: boolean,
     readonly depth: number,
+    players = 1,
   ) {
     this.def = FOES[kind];
     const hpScale = 1 + Math.max(0, depth - 1) * 0.07;
     this.hp = this.def.hp * hpScale * (elite ? 2 : 1);
     if (kind === 'matriarch') this.hp = depth >= 9 ? 3800 : depth >= 6 ? 2300 : 1150;
+    const scale = difficulty(players);
+    this.hp *= kind === 'matriarch' ? scale.boss : scale.health;
     this.maxHp = this.hp;
     this.face = Math.random() * Math.PI * 2;
     this.scale = elite ? 1.12 : 1;
@@ -263,7 +269,7 @@ export class Foe {
       return;
     }
     this.alpha = 1;
-    this.cd -= dt;
+    this.cd -= dt * w.fireRate;
     this.blinkCd -= dt;
     if (this.state !== 'attack') {
       const k = Math.pow(0.004, dt);
@@ -1162,11 +1168,7 @@ export class Foe {
       if (on) {
         const hit = w.level.ray(this.x, 1.0, this.z, Math.cos(a), 0, Math.sin(a), 60, rayTmp);
         w.bossBeam(true, this.x, chestY, this.z, a, hit.t, this.t < warn);
-        if (this.t >= warn && !w.pGhost) {
-          const pa = Math.atan2(dz, dx);
-          const lateral = Math.abs(Math.sin(wrapAngle(pa - a))) * dist;
-          if (lateral < 0.45 && Math.cos(wrapAngle(pa - a)) > 0 && dist < hit.t) w.hurtPlayer(60 * dt, this.x, this.z);
-        }
+        if (this.t >= warn) w.sweepDamage(this.x, this.z, a, hit.t, 60 * dt);
         if (this.fired === 0 && this.t >= warn) {
           this.fired = 1;
           w.sfx('lance', this.x, this.z, 0.6);

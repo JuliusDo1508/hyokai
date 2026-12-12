@@ -196,6 +196,7 @@ interface Glitch {
 }
 
 export class Fx {
+  relay?: (kind: 'arc' | 'blast' | 'shot' | 'strike' | 'chain', ...values: number[]) => void;
   private sprites: SpriteFx[] = [];
   private tracers: Tracer[] = [];
   private flashes: Flash[] = [];
@@ -280,6 +281,7 @@ export class Fx {
   }
 
   explode(x: number, y: number, z: number, o: Blast) {
+    this.relay?.('blast',x,y,z,o.r);
     const R = o.r;
     const fire = o.fire !== false;
     if (fire) {
@@ -504,6 +506,7 @@ export class Fx {
   }
 
   strike(x: number, z: number, size = 1) {
+    this.relay?.('strike',x,z,size);
     const top = 15;
     const ox = rnd(-2.5, 2.5);
     const oz = rnd(-2.5, 2.5);
@@ -536,11 +539,13 @@ export class Fx {
   }
 
   arc(ax: number, ay: number, az: number, bx: number, by: number, bz: number, life = 0.24) {
+    this.relay?.('arc',ax,ay,az,bx,by,bz,life);
     this.bolt(ax, ay, az, bx, by, bz, { life, every: 0.035, jag: 0.16, forkN: 1, px: 3.8, r: 0.35, g: 0.95, b: 1.5, glow: true });
     this.flash(bx, by, bz, 0.3, 0.75, 1.0, 3, 0.15);
   }
 
   chain(ax: number, ay: number, az: number, bx: number, by: number, bz: number) {
+    this.relay?.('chain',ax,ay,az,bx,by,bz);
     this.bolt(ax, ay, az, bx, by, bz, { life: 0.75, hold: 0.55, every: 0.05, jag: 0.12, forkN: 2, px: 6.5, r: 0.4, g: 0.85, b: 1.9, flk: 0.55, glow: true });
     this.bolt(ax, ay, az, bx, by, bz, { life: 0.5, hold: 0.35, every: 0.04, jag: 0.17, forkN: 0, px: 3.0, r: 0.4, g: 0.8, b: 1.6, flk: 0.35, glow: true });
     this.flash(bx, by, bz, 0.45, 0.8, 1.5, 4, 0.45);
@@ -708,6 +713,7 @@ export class Fx {
   }
 
   tracer(ax: number, ay: number, az: number, bx: number, by: number, bz: number, color: [number, number, number], life = 0.07, a = 0.9, px = 1.4) {
+    this.relay?.('shot',ax,ay,az,bx,by,bz,...color,life,a,px);
     if (this.tracers.length > 120) this.tracers.shift();
     this.tracers.push({ ax, ay, az, bx, by, bz, t: 0, life, r: color[0], g: color[1], b: color[2], a, px });
   }
