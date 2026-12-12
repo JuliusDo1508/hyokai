@@ -53,6 +53,12 @@ export interface Theme {
   mist: number;
   mistCol: RGB;
   grade: { lift: RGB; gain: RGB; sat: number };
+  /**
+   * The top-down dungeon mood (docs/dungeon-look.md). amb scales the ambient fill, expo the exposure
+   * before tone mapping, sea the flooded rock around the rooms, edge how much darker the floor gets
+   * toward walls and corners (0 none, 1 black), pool how strongly baked lamps light the floor.
+   */
+  mood: { amb: number; expo: number; sea: number; edge: number; pool: number };
   music: string;
 }
 
@@ -89,6 +95,7 @@ export const THEMES: Theme[] = [
     grime: [0.66, 0.7, 0.55], patch: 0.3, patchWet: true,
     mist: 0.4, mistCol: [0.8, 0.95, 0.9],
     grade: { lift: [0.01, 0.02, 0.025], gain: [0.98, 1.02, 1.02], sat: 1.0 },
+    mood: { amb: 0.5, expo: 0.82, sea: 0.62, edge: 0.6, pool: 1.25 },
     music: 'market',
   },
   {
@@ -111,6 +118,7 @@ export const THEMES: Theme[] = [
     grime: [0.62, 0.6, 0.58], patch: 0.18, patchWet: true,
     mist: 0.2, mistCol: [0.9, 0.9, 0.95],
     grade: { lift: [0.01, 0.015, 0.025], gain: [0.98, 1.0, 1.03], sat: 0.95 },
+    mood: { amb: 0.5, expo: 0.8, sea: 0.58, edge: 0.62, pool: 1.3 },
     music: 'transit',
   },
   {
@@ -133,6 +141,7 @@ export const THEMES: Theme[] = [
     grime: [0.66, 0.68, 0.7], patch: 0, patchWet: false,
     mist: 0.12, mistCol: [0.8, 0.95, 1.0],
     grade: { lift: [0.0, 0.02, 0.015], gain: [0.97, 1.03, 1.0], sat: 0.95 },
+    mood: { amb: 0.55, expo: 0.84, sea: 0.5, edge: 0.58, pool: 1.25 },
     music: 'servers',
   },
   {
@@ -155,6 +164,7 @@ export const THEMES: Theme[] = [
     grime: [0.58, 0.72, 0.56], patch: 0.32, patchWet: true,
     mist: 0.45, mistCol: [0.85, 1.0, 0.9],
     grade: { lift: [0.015, 0.01, 0.02], gain: [1.0, 0.99, 1.02], sat: 1.0 },
+    mood: { amb: 0.48, expo: 0.8, sea: 0.58, edge: 0.64, pool: 1.3 },
     music: 'hydro',
   },
   {
@@ -177,6 +187,7 @@ export const THEMES: Theme[] = [
     grime: [0.8, 0.8, 0.78], patch: 0, patchWet: false,
     mist: 0.08, mistCol: [0.95, 1.0, 1.05],
     grade: { lift: [0.01, 0.015, 0.02], gain: [0.98, 1.01, 1.02], sat: 0.9 },
+    mood: { amb: 0.45, expo: 0.82, sea: 0.62, edge: 0.6, pool: 1.25 },
     music: 'labs',
   },
   {
@@ -198,6 +209,7 @@ export const THEMES: Theme[] = [
     grime: [0.66, 0.56, 0.48], patch: 0.2, patchWet: true,
     mist: 0.25, mistCol: [0.95, 0.9, 0.88],
     grade: { lift: [0.015, 0.015, 0.025], gain: [1.0, 1.0, 1.02], sat: 0.95 },
+    mood: { amb: 0.48, expo: 0.8, sea: 0.56, edge: 0.66, pool: 1.35 },
     music: 'core',
   },
 ];

@@ -2222,3 +2222,10 @@ body.touch .settings input[type='checkbox'] {
     margin-top: 6px;
   }
 }
+/* Short landscape phones: tighter rows keep BACK on screen with the Brightness row added. */
+@media (max-height: 420px) {
+  body.touch .settings {
+    gap: 4px 16px;
+    margin-top: 12px;
+  }
+}

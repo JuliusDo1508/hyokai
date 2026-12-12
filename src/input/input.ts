@@ -11,12 +11,14 @@ export interface Settings {
   assist: boolean;
   autoFire: boolean;
   quality: 'auto' | 'lite' | 'low' | 'high';
+  /** Picture brightness: 1 is the intended dark dungeon look, higher lifts shadows (renderer.brightness). */
+  bright: number;
   music: number;
   sfx: number;
   voice: number;
 }
 
-export const DEFAULTS: Settings = { sens: 1, touchSens: 1, padSens: 1, invertY: false, assist: true, autoFire: true, quality: 'auto', music: 0.7, sfx: 1, voice: 1 };
+export const DEFAULTS: Settings = { sens: 1, touchSens: 1, padSens: 1, invertY: false, assist: true, autoFire: true, quality: 'auto', bright: 1, music: 0.7, sfx: 1, voice: 1 };
 
 export function loadSettings(): Settings {
   try {

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { SEA_LEVEL } from '../render/ruins';
+import { RIM_H, rimHeights } from '../render/ruins';
 import { L, type Theme } from '../data/themes';
 import { C, CELL, CORRIDOR_H, type FloorPlan } from './types';
 
@@ -191,6 +191,8 @@ export function buildWorld(plan: FloorPlan, theme: Theme, opts: WorldOpts = {}):
   const isBlock = (x: number, z: number) => x >= 0 && z >= 0 && x < w && z < h && cell[idx(x, z)] === C.Block;
   const isRock = (x: number, z: number) => x < 0 || z < 0 || x >= w || z >= h || cell[idx(x, z)] === C.Solid;
   const depth = top !== Infinity ? rockDepth(plan) : null;
+  const rim = top !== Infinity ? rimHeights(plan) : null;
+  const rimAt = (x: number, z: number) => (rim && x >= 0 && z >= 0 && x < w && z < h ? rim[idx(x, z)] : RIM_H);
   const seals = plan.rooms.map(r => {
     if (r.kind === 'corridor' || r.hold) return;
     if (r.kind === 'start') return { x: plan.start.x - 4 * Math.sin(plan.start.yaw), z: plan.start.z - 4 * Math.cos(plan.start.yaw), size: 6.8 };
@@ -300,7 +302,7 @@ export function buildWorld(plan: FloorPlan, theme: Theme, opts: WorldOpts = {}):
           const nc = inb ? cell[nq] : C.Solid;
           if (nc === C.Solid) {
             const pillar = inb && region[nq] >= 0;
-            strip(q, cx, cz, d, 0, top === Infinity ? ch : SEA_LEVEL, pillar ? L.pillar : s.wall, pillar ? L.pillar : s.wallUp);
+            strip(q, cx, cz, d, 0, top === Infinity ? ch : rimAt(nxc, nzc), pillar ? L.pillar : s.wall, pillar ? L.pillar : s.wallUp);
           } else if (nc === C.Block) {
             const bh = Math.min(blockH[nq], top);
             strip(q, cx, cz, d, 0, Math.min(bh, ch), L.block, L.block);
@@ -350,12 +352,13 @@ export function buildWorld(plan: FloorPlan, theme: Theme, opts: WorldOpts = {}):
         const z0 = cz * CELL;
         const x1 = x0 + CELL;
         const z1 = z0 + CELL;
+        const sea = rimAt(cx, cz);
         b.quad(
           [
-            [x0, SEA_LEVEL, z0],
-            [x0, SEA_LEVEL, z1],
-            [x1, SEA_LEVEL, z1],
-            [x1, SEA_LEVEL, z0],
+            [x0, sea, z0],
+            [x0, sea, z1],
+            [x1, sea, z1],
+            [x1, sea, z0],
           ],
           [0, 1, 0],
           [
@@ -367,7 +370,8 @@ export function buildWorld(plan: FloorPlan, theme: Theme, opts: WorldOpts = {}):
           L.wallUp,
           top,
           -1,
-          edgeMask((x, z) => isRock(x, z), cx, cz),
+          // A lower rock neighbour counts as an edge, so the stone lip runs along the step down to it.
+          edgeMask((x, z) => isRock(x, z) && rimAt(x, z) >= sea - 0.01, cx, cz),
           depth ? [depth[cz * (w + 1) + cx], depth[(cz + 1) * (w + 1) + cx], depth[(cz + 1) * (w + 1) + cx + 1], depth[cz * (w + 1) + cx + 1]] : undefined,
         );
         // Block sides are only built from open cells. Where a raised block borders this flooded cell,
@@ -378,7 +382,16 @@ export function buildWorld(plan: FloorPlan, theme: Theme, opts: WorldOpts = {}):
           if (!isBlock(nxc, nzc)) continue;
           const nq = idx(nxc, nzc);
           const bh = Math.min(blockH[nq], top);
-          if (bh > SEA_LEVEL) strip(nq, cx, cz, d, SEA_LEVEL, bh, L.block, L.block);
+          if (bh > sea) strip(nq, cx, cz, d, sea, bh, L.block, L.block);
+        }
+        // Where this wall top stands above a lower rock neighbour (the low rim kept on the camera side
+        // of a room), close the step between them.
+        for (let d = 0; d < 4; d++) {
+          const nxc = cx + DIRS[d][0];
+          const nzc = cz + DIRS[d][1];
+          if (!isRock(nxc, nzc) || nxc < 0 || nzc < 0 || nxc >= w || nzc >= h) continue;
+          const nh = rimAt(nxc, nzc);
+          if (sea > nh + 0.01) strip(idx(nxc, nzc), nxc, nzc, d ^ 1, nh, sea, L.wallUp, L.wallUp);
         }
       }
     }

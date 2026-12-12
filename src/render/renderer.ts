@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { Theme } from '../data/themes';
 import { L } from '../data/themes';
-import type { Lightmap } from '../world/lightmap';
+import { wallDistance, type Lightmap } from '../world/lightmap';
 import { buildDecals, buildFixtures, buildWorld, type WorldOpts } from '../world/mesh';
 import { buildProps } from '../world/props';
 import { CELL, DOOR_H, type Door, type FloorPlan } from '../world/types';
@@ -165,6 +165,9 @@ export class Renderer {
       uLight: { value: null },
       uLmSize: { value: new THREE.Vector2(1, 1) },
       uAmbient: { value: new THREE.Vector3(0.1, 0.1, 0.1) },
+      // Light scale for actors (hero, foes, lit sprites): undoes the dungeon exposure so they keep
+      // today's brightness and stand out against the darker floor.
+      uActorK: { value: 1 },
       uFog: { value: new THREE.Vector3(0.05, 0.08, 0.08) },
       uFogDensity: { value: 0.03 },
       uDynPos: { value: dynPos },
@@ -217,6 +220,10 @@ export class Renderer {
         uPatchWet: { value: 0 },
         uBump: { value: 6.0 },
         uRelief: { value: 1.6 },
+        uMood: { value: 0 },
+        uEdge: { value: 0 },
+        uPoolLo: { value: 1 },
+        uSea: { value: 1 },
       },
     });
     this.propMat = new THREE.ShaderMaterial({
@@ -296,6 +303,10 @@ export class Renderer {
         uHurt: { value: 0 },
         uHurtDir: { value: new THREE.Vector2() },
         uGrain: { value: 0.045 },
+        uExpo: { value: 1 },
+        uVig: { value: 0.42 },
+        uVigR: { value: new THREE.Vector3(0.14, 0.8, 0) },
+        uBright: { value: 1 },
       },
       depthTest: false,
       depthWrite: false,
@@ -358,6 +369,25 @@ export class Renderer {
   }
 
   wallH = 0;
+  /** The player's Brightness setting: 1 is the intended dark dungeon look, higher lifts it. */
+  private bright = 1;
+  /** The ruins' tint scale, shared with their material so the mood can dim them. */
+  private ruinsDim: THREE.IUniform = { value: 1 };
+  set brightness(v: number) {
+    this.bright = v;
+    this.applyExposure();
+  }
+  private applyExposure() {
+    const t = this.theme;
+    const pu = this.postMat.uniforms;
+    const mood = this.wallH && t ? t.mood.expo : 1;
+    // Brightness splits between exposure and a gamma lift, so a higher setting opens the shadows
+    // without clipping glows; 1 leaves the tuned look untouched.
+    const b = Math.max(0.3, this.bright);
+    pu.uExpo.value = mood * Math.sqrt(b);
+    pu.uBright.value = 1 / Math.sqrt(b);
+    this.U.uActorK.value = Math.min(1.25, 1 / mood);
+  }
   private mirrorOnly: THREE.Object3D[] = [];
 
   setFloor(plan: FloorPlan, theme: Theme, lm: Lightmap, zoneTex: THREE.DataArrayTexture, decals: Decals, opts: WorldOpts = {}) {
@@ -381,7 +411,7 @@ export class Renderer {
     this.worldMat.uniforms.uSeal.value = sealTexture(realm);
     this.motes.mat.uniforms.uRealm.value = realm;
     this.worldMat.uniforms.uFrozen.value = frozen ? 1 : 0;
-    if (this.wallH) this.floorObjs.push(...ruins(plan, frozen, this.U.uTime));
+    if (this.wallH) this.floorObjs.push(...ruins(plan, frozen, this.U.uTime, this.ruinsDim));
     if (this.wallH) this.camera.layers.enable(XRAY);
     else this.camera.layers.disable(XRAY);
     const world = new THREE.Mesh(buildWorld(plan, theme, opts), this.worldMat);
@@ -422,7 +452,21 @@ export class Renderer {
 
     this.lmTex?.dispose();
     const half = new Uint16Array(lm.data.length);
-    for (let i = 0; i < lm.data.length; i++) half[i] = THREE.DataUtils.toHalfFloat(lm.data[i]);
+    const mood = this.wallH ? theme.mood : null;
+    if (mood) {
+      // Room-edge falloff for the dungeon look: the AO channel also darkens within ~3.6 m of a wall,
+      // and baked lamps are pushed a little so their pools stand out against the darker fill.
+      const dist = wallDistance(plan);
+      for (let k = 0; k < dist.length; k++) {
+        const f = Math.min(1, Math.max(0, dist[k] / 3.6));
+        const edge = 1 - mood.edge * (1 - f * f * (3 - 2 * f));
+        const o = k * 4;
+        half[o] = THREE.DataUtils.toHalfFloat(lm.data[o] * mood.pool);
+        half[o + 1] = THREE.DataUtils.toHalfFloat(lm.data[o + 1] * mood.pool);
+        half[o + 2] = THREE.DataUtils.toHalfFloat(lm.data[o + 2] * mood.pool);
+        half[o + 3] = THREE.DataUtils.toHalfFloat(lm.data[o + 3] * edge);
+      }
+    } else for (let i = 0; i < lm.data.length; i++) half[i] = THREE.DataUtils.toHalfFloat(lm.data[i]);
     const t = new THREE.DataTexture(half, lm.w, lm.h, THREE.RGBAFormat, THREE.HalfFloatType);
     t.magFilter = THREE.LinearFilter;
     t.minFilter = THREE.LinearFilter;
@@ -433,7 +477,16 @@ export class Renderer {
     this.lmTex = t;
     this.U.uLight.value = t;
     (this.U.uLmSize.value as THREE.Vector2).set(plan.w * CELL, plan.h * CELL);
-    (this.U.uAmbient.value as THREE.Vector3).fromArray(theme.ambient).multiplyScalar(this.wallH ? 1.6 : 1);
+    (this.U.uAmbient.value as THREE.Vector3).fromArray(theme.ambient).multiplyScalar(mood ? 1.6 * mood.amb : 1);
+    const wu = this.worldMat.uniforms;
+    wu.uMood.value = mood ? 1 : 0;
+    wu.uEdge.value = mood ? 0.9 : 0;
+    wu.uPoolLo.value = mood ? 0.34 : 1;
+    wu.uSea.value = mood ? mood.sea : 1;
+    this.ruinsDim.value = mood ? mood.sea * 0.88 : 1;
+    this.postMat.uniforms.uVig.value = mood ? 0.6 : 0.42;
+    (this.postMat.uniforms.uVigR.value as THREE.Vector3).set(mood ? 0.05 : 0.14, mood ? 0.62 : 0.8, mood ? 0.65 : 0);
+    this.applyExposure();
     (this.U.uFog.value as THREE.Vector3).fromArray(theme.fog);
     this.U.uFogDensity.value = this.wallH ? theme.fogDensity * 0.2 : theme.fogDensity;
     const clear = this.wallH ? [0.012, 0.014, 0.016] : theme.fog;

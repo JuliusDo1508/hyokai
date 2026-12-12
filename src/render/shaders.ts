@@ -97,6 +97,10 @@ uniform float uPatch;
 uniform float uPatchWet;
 uniform float uBump;
 uniform float uRelief;
+uniform float uMood;
+uniform float uEdge;
+uniform float uPoolLo;
+uniform float uSea;
 varying vec2 vUv;
 varying float vLayer;
 varying vec3 vWorld;
@@ -195,6 +199,12 @@ void main() {
       col = mix(col,vec3(.92,.66,.29),bandLine(d,.1,.035)+bandLine(d,.37,.022));
     }
     col += dynLight(vWorld,N,0.)*.14;
+    if (uMood > .5) {
+      // Flooded rock around the rooms sinks into the dark the further it is from a room; the stone
+      // lip on top of the wall stays a little lighter so the room's outline still reads.
+      col *= uSea * mix(1., .38, smoothstep(.35, 2.6, vDeep));
+      if (d < .46) col *= .82;
+    }
     gl_FragColor = vec4(applyFog(col, vWorld), 1.0);
     return;
   }
@@ -276,7 +286,8 @@ void main() {
     Lt *= 0.5;
   }
   vec3 light = band(Lt + uAmbient * (0.6 + 0.4 * ao));
-  light += dynLight(vWorld, Np, 0.0);
+  vec3 dynL = dynLight(vWorld, Np, 0.0);
+  light += dynL;
   vec3 col = albedo * light * mix(0.6, 1.0, ao);
   vec3 V = normalize(cameraPosition - vWorld);
   float gloss = (N.y > 0.5 ? 0.22 : 0.1) + 0.6 * waterK;
@@ -363,6 +374,17 @@ void main() {
       }
       rays = 0.;
     }
+    if (uMood > .5) {
+      // Laid flagstones instead of a flat repeat: each 1.5 m slab gets its own tone and a worn bevel,
+      // and grime settles in the grout, more of it toward walls and corners (low ao). The ember and
+      // grove realms already have their own slab pattern, so they take a lighter touch.
+      vec2 tid = floor(w/1.5);
+      float th = fract(sin(dot(tid, vec2(12.9898,78.233)))*43758.5453);
+      float bev = smoothstep(.34,.478,max(tile.x,tile.y));
+      float slab = uRealm < .5 ? 1. : .35;
+      col *= 1. + slab*((th-.5)*.28 - .16*bev*(.4+.6*marble));
+      col *= 1. - grout*.4*(1.-ao);
+    }
     vec2 uv = vSeal*vec2(1.,-1.)+.5 + flow*.021*wet*step(uRealm,.5);
     vec4 badge = texture(uSeal,uv);
     col = mix(col,badge.rgb*(.66+.42*marble),badge.a*.71);
@@ -392,11 +414,40 @@ void main() {
       float along = (w.x+w.z)*1.333;
       float relief = step(.55,fract(along));
       stone *= .67 + .11*relief;
-      stone = mix(stone,ore,bandLine(w.y,.61,.05) + bandLine(w.y,.31,.02));
+      if (uMood > .5) {
+        // water stains running down the taller faces from the coping
+        float streak = texture(uNoise, vec2((w.x+w.z)*.41, w.y*.035 + .37)).g;
+        stone *= mix(1., .72 + .42*streak, smoothstep(.2, 1.3, w.y));
+      }
+      // the old rim's two gilded courses, plus a coping band near the top of the taller walls
+      stone = mix(stone,ore,bandLine(w.y,.61,.05) + bandLine(w.y,.31,.02) + bandLine(w.y,1.36,.03));
     }
     col = mix(vec3(lumi(col)),stone,.76);
     col += vec3(.08,.24,.29)*caustics(w.xz+w.y*.6)*.5;
     if (uFrozen>.5) col = mix(col, vec3(.53,.76,1.), btop ? .49 : .24);
+  }
+  if (uMood > .5 && vLayer != 6.) {
+    // Dungeon mood: baked lamps and live lights keep their pools, everything else falls toward
+    // uPoolLo, and floors darken toward walls and corners (the lightmap's AO carries the wall falloff).
+    float pool = smoothstep(.06, .85, lumi(lm.rgb) + lumi(dynL) * .8);
+    float k = mix(uPoolLo, 1., pool);
+    // The top-down floor and wall paint strip most of the lamp colour; give it back inside the pools
+    // (same luminance, the lamp's hue) so warm braziers and cold crystals read as coloured light.
+    vec3 lamp = lm.rgb + dynL * .6;
+    vec3 tint = lamp / max(lumi(lamp), 1e-3);
+    col = mix(col, lumi(col) * min(tint, vec3(2.4)), .38 * pool);
+    if (N.y > .5 && !btop) {
+      k *= mix(1., ao, uEdge);
+      // ember realm: the lava beyond the walls spills a low, slowly breathing glow over the room edge
+      if (uRealm > .5 && uRealm < 1.5)
+        col += vec3(.5, .11, .02) * (1. - ao) * (.3 + .08 * sin(uTime * 1.3 + vWorld.x * .7 + vWorld.z * .5)) / max(k, .2);
+    }
+    else if (abs(N.y) < .5) {
+      // contact shadow where the wall meets the floor; tall faces fade toward the dark above
+      k *= mix(.38, 1., smoothstep(.0, .75, vWorld.y));
+      k *= 1. - .35 * smoothstep(.9, 2.4, vWorld.y);
+    }
+    col *= k;
   }
   gl_FragColor = vec4(applyFog(col, vWorld), 1.0);
 }
@@ -593,6 +644,7 @@ export const SPRITE_FRAG = `
 precision highp float;
 uniform sampler2D uTex;
 uniform float uMinLight;
+uniform float uActorK;
 varying vec2 vUv;
 varying vec3 vWorld;
 varying vec4 vFx;
@@ -639,7 +691,7 @@ void main() {
     vec3 light = band(lm.rgb * 1.15 + uAmbient * 1.2) * ground;
     vec3 V = normalize(cameraPosition - vWorld);
     light += dynLight(vWorld, normalize(V + vec3(0.0, 0.3, 0.0)), 0.25);
-    light = max(light, vec3(uMinLight));
+    light = max(light, vec3(uMinLight)) * uActorK;
     col *= light;
   }
   col *= vTint.rgb;
@@ -836,6 +888,10 @@ uniform vec2 uLmSize;
 uniform vec3 uAmbient;
 uniform sampler2D uNoise;
 uniform float uTime;
+uniform float uExpo;
+uniform float uVig;
+uniform vec3 uVigR;
+uniform float uBright;
 ${VIEW_POS}
 varying vec2 vUv;
 
@@ -896,13 +952,20 @@ void main() {
     col *= 1.0 - uInkK * smoothstep(0.018, 0.04, jump) * step(texture(uDepth, uv).r, 0.9999);
   }
   col += (texture(uBloom, uv).rgb * 0.6 + texture(uBloom2, uv).rgb * 0.4) * uBloomK;
+  // Dungeon exposure: the dark mood dims mid and low tones, but bright emissives (bullets, telegraphs,
+  // glows, pickups) keep their full strength so they still pop against the darker floor.
+  float pk = max(col.r, max(col.g, col.b));
+  col *= mix(uExpo, max(uExpo, 1.0), smoothstep(0.8, 1.6, pk));
   col = mix(col / (1.0 + col * 0.22) * 1.12, aces(col * 0.9), 0.65);
   col = uLift + col * (uGain - uLift);
   float l = dot(col, vec3(0.299, 0.587, 0.114));
   col = mix(vec3(l), col, uSat);
   float side = 0.6 + 0.8 * max(0.0, dot(c * inversesqrt(max(r2, 1e-5)), uHurtDir));
   col = mix(col, col * vec3(1.25, 0.45, 0.4) + vec3(0.06, 0.0, 0.0), clamp(uHurt * side, 0.0, 1.0) * smoothstep(0.08, 0.5, r2));
-  col *= 1.0 - 0.42 * smoothstep(0.14, 0.8, r2);
+  // uVigR: vignette start and end (r2), and how much of it bright pixels are spared (dungeon mood only)
+  col *= 1.0 - uVig * smoothstep(uVigR.x, uVigR.y, r2) * (1.0 - uVigR.z * smoothstep(0.85, 1.6, pk));
+  // Player Brightness: a gamma lift, so shadows open up while glows do not clip.
+  col = pow(max(col, 0.0), vec3(uBright));
   float g = hash(uv * uRes + fract(uFrame * 0.6180339) * 100.0) - 0.5;
   col += g * uGrain * (0.6 + 0.6 * (1.0 - clamp(l, 0.0, 1.0)));
   col = mix(col, uFlash.rgb, uFlash.a);
