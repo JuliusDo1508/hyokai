@@ -1,0 +1,31 @@
+{
+  "signs": {
+    "neon_ramen": {"size": [470, 153], "style": "neon", "lines": [
+      {"text": "ラーメン", "en": "ramen", "dir": "h", "box": [0.1, 0.2, 0.9, 0.8], "color": "#ffb43a"}]},
+    "neon_tea": {"size": [191, 470], "style": "neon", "lines": [
+      {"text": "喫茶", "en": "tea room, cafe", "dir": "v", "box": [0.16, 0.14, 0.84, 0.86], "color": "#fff1d6"}]},
+    "neon_night": {"size": [159, 470], "style": "neon", "lines": [
+      {"text": "夜市", "en": "night market", "dir": "v", "box": [0.16, 0.14, 0.84, 0.86], "color": "#ffb43a"}]},
+    "neon_pharm": {"size": [210, 470], "style": "neon", "lines": [
+      {"text": "薬局", "en": "pharmacy", "dir": "v", "box": [0.16, 0.3, 0.84, 0.9], "color": "#9be7ff"}]},
+    "neon_game": {"size": [161, 470], "style": "neon", "lines": [
+      {"text": "遊技場", "en": "amusement arcade", "dir": "v", "box": [0.16, 0.1, 0.84, 0.9], "color": "#ff9ad5"}]},
+    "screen_ad": {"size": [470, 295], "style": "screen", "lines": [
+      {"text": "鮮魚", "en": "fresh fish", "dir": "h", "box": [0.08, 0.1, 0.42, 0.36], "color": "#ffffff"},
+      {"text": "氷海市場", "en": "Hyokai Market (frozen-sea market)", "dir": "h", "box": [0.08, 0.37, 0.42, 0.48], "color": "#ffd27a"}]},
+    "poster_a": {"size": [334, 470], "style": "print", "lines": [
+      {"text": "安全第一", "en": "safety first", "dir": "h", "box": [0.1, 0.06, 0.9, 0.24], "color": "#2a6b4f"}]},
+    "poster_b": {"size": [336, 470], "style": "print", "lines": [
+      {"text": "立入禁止", "en": "no entry", "dir": "h", "box": [0.1, 0.06, 0.9, 0.24], "color": "#b8322a"}]},
+    "lift_down": {"size": [470, 470], "style": "lift", "arrow": "down", "lines": [
+      {"text": "昇降機", "en": "lift (elevator)", "dir": "h", "box": [0.22, 0.78, 0.78, 0.92], "color": "#ffc44d"}]},
+    "lift_up": {"size": [470, 470], "style": "lift", "arrow": "up", "lines": [
+      {"text": "昇降機", "en": "lift (elevator)", "dir": "h", "box": [0.22, 0.78, 0.78, 0.92], "color": "#ffc44d"}]}
+  },
+  "standins": {
+    "banner_a": [186, 470], "banner_b": [198, 470], "hazard": [470, 118], "hydro_grow": [470, 298], "hydro_tank": [470, 309],
+    "lab_bio": [364, 470], "lab_clean": [470, 211], "lab_screen": [470, 373], "screen_code": [470, 339], "screen_core": [470, 324],
+    "screen_map": [470, 322], "stencil": [470, 263], "transit_exit": [470, 186], "transit_map": [470, 302], "transit_name": [470, 95],
+    "transit_platform": [470, 298]
+  }
+}
