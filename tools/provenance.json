@@ -258,6 +258,90 @@
   "sha": "7d6ddffc1ed09184fbb0c70637bb631b8f443500",
   "source": "codex-image"
  },
+ "art/decals/decal_arrow.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: one worn painted amber floor arrow pointing straight UP toward the top edge of the image, bold simple arrow silhouette with triangular arrowhead and broad straight shaft, extensively chipped and scuffed amber-yellow paint, worn brushy edges. Chipped paint holes are transparent, not gray. Tall 2:3 canvas, ideally 1024 x 1536 pixels, arrow centered with breathing room, no other marks.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "92284d13c5e651691654d7bc5046ecd708405e0d",
+  "source": "codex-image"
+ },
+ "art/decals/decal_crack_a.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: A large irregular branching network of cracks in concrete, dark thin crevices with pale blue-white frost lodged within them. Network fills most of the square with organic asymmetrical branching. ONLY crack lines and narrow frost edging, transparent open spaces between all branches; absolutely no concrete chunks or surface patch. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "4505b1e490cf4af175e2695473e8386e13ce9727",
+  "source": "codex-image"
+ },
+ "art/decals/decal_crack_b.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: One small isolated single crack cluster, a few irregular branching dark hairline crevices with a little pale frost inside. Compact sparse cluster centered with generous transparent space. ONLY crack lines and narrow frost, no concrete patch. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "dd5d4624c060050fb9a3a0997425135842fdc2d9",
+  "source": "codex-image"
+ },
+ "art/decals/decal_drain.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: One square rusty steel floor drain grate seen exactly from above, straight square outline, parallel recessed drainage slots and small crossing supports. Frost clings narrowly around the slots. Muted navy steel and restrained orange-brown corrosion. Grate occupies most of square with transparent margin; slot interiors are near-black. No surrounding floor. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "f9c7e788a1cfdf3c557909e832e4f3d569a5c058",
+  "source": "codex-image"
+ },
+ "art/decals/decal_footprints.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: A line of six wet boot sole prints walking UP the image, alternating left and right, three of each foot, toes always toward the top. Flat dark water stains only, visible understated boot tread patterns and irregular wet edges, disconnected prints. Tall 2:3 canvas, ideally 1024 x 1536 pixels, line runs vertically with transparent margins. No actual boots, no person, no cast shadows.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "857be2405ddcd5dda6a62a388e3148294a3af788",
+  "source": "codex-image"
+ },
+ "art/decals/decal_litter.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: A loose irregular scattering of fish-market litter: small fish bones, several ice chips, a few tiny silvery fish scales, torn wet blank paper scraps with absolutely no writing or marks, and one crushed plain unbranded blank metal can. All items lie flat, viewed exactly from overhead; compact composition with transparent gaps, no floor and no contact shadows. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "3d636b56d3864c96aadb7c18d204c7ddffbaa514",
+  "source": "codex-image"
+ },
+ "art/decals/decal_manhole.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept. Production floor decal for HYOKAI, a high top-down browser shooter in the Sunken Fish Market. Attached image zone_market_v1.png is the STYLE REFERENCE ONLY: match its hand-painted 1990s Japanese OVA anime background art, restrained worn industrial materials, cold frost and painterly texture. Do not recreate the scene. Camera is perfectly vertical orthographic straight DOWN, flat 2D floor-plane projection with no perspective and flat even lighting. Paint ONLY the requested decal itself on a genuinely transparent RGBA background, no surrounding floor, concrete slab, tile, backdrop, ground plane, cast shadow or drop shadow. All gaps and chipped-away areas must be transparent. No writing, text, letters, numbers, kanji, logos, labels or watermarks. No decorative symbols beyond the explicitly requested subject. Subject: One round steel manhole cover filling most of square, seen exactly from overhead as a perfect circle. Raised repeating diamond tread pattern, worn blue-gray steel, rust flecks and sparse pale frost. No inscriptions, words, stamped marks, emblems or numbering. Isolated circle, transparent outside, no floor. Square 1:1 canvas, ideally 1024 x 1024 pixels. Entire mark stays within frame.",
+  "refs": [
+   "art/concept/zone_market_v1.png"
+  ],
+  "sha": "c370efb4399072665d43f3de011c4fc3fc9f0254",
+  "source": "codex-image"
+ },
  "public/apple-touch-icon.png": {
   "created": "2026-12-11",
   "notes": "HYŌKAI emblem drawn in code",
@@ -279,6 +363,41 @@
   "sha": "cc8d847b587803726b631095f9a7fda12b30c97a",
   "source": "composite:tools/atlas/faces.py"
  },
+ "public/assets/atlas/floor_decals.json": {
+  "created": "2026-12-11",
+  "sha": "2cb735d31552050142db1e14fb6a79056ef239f4",
+  "source": "tools/atlas/floor_decals.py"
+ },
+ "public/assets/atlas/floor_decals.webp": {
+  "created": "2026-12-11",
+  "notes": "decals painted by Codex GPT Image, cropped and packed in code; faint stand-ins for hazard, oil_splat, scorch, spill, stain_dry, stain_oil, stain_rust",
+  "refs": [
+   "art/decals/decal_arrow.png",
+   "art/decals/decal_crack_a.png",
+   "art/decals/decal_crack_b.png",
+   "art/decals/decal_drain.png",
+   "art/decals/decal_footprints.png",
+   "art/decals/decal_litter.png",
+   "art/decals/decal_manhole.png"
+  ],
+  "sha": "7ba2d24a4dd5d5df105d7923937f14f908a4f0cb",
+  "source": "composite:tools/atlas/floor_decals.py"
+ },
+ "public/assets/atlas/floor_decals@half.webp": {
+  "created": "2026-12-11",
+  "notes": "decals painted by Codex GPT Image, cropped and packed in code; faint stand-ins for hazard, oil_splat, scorch, spill, stain_dry, stain_oil, stain_rust",
+  "refs": [
+   "art/decals/decal_arrow.png",
+   "art/decals/decal_crack_a.png",
+   "art/decals/decal_crack_b.png",
+   "art/decals/decal_drain.png",
+   "art/decals/decal_footprints.png",
+   "art/decals/decal_litter.png",
+   "art/decals/decal_manhole.png"
+  ],
+  "sha": "1c5e63f6872c54325ae26d83f809fe0bfac2a187",
+  "source": "composite:tools/atlas/floor_decals.py"
+ },
  "public/assets/atlas/world.json": {
   "created": "2026-12-11",
   "sha": "d378e23dbd4c131b3f7ab043d00b3297b9262e40",
@@ -295,6 +414,30 @@
   "notes": "impact sparks and zaps drawn in code",
   "sha": "3afe0ee69394f1d01108222169eea31cbde19239",
   "source": "procedural:tools/fx/impacts.py"
+ },
+ "public/assets/audio/music/lift.mp3": {
+  "created": "2026-12-11",
+  "model": "music_v2_5",
+  "notes": "credits unknown (usage counter unavailable)",
+  "prompt": "Short tense cue from a 1990s anime sci-fi score while a freight lift arrives deep under the ice: low pulsing synth, ticking metallic percussion, slowly rising tension, cold glassy textures, ends unresolved. Instrumental, no vocals.",
+  "sha": "9e6dc857a0898117810c4a2c29ee435b4efcd018",
+  "source": "elevenlabs-music"
+ },
+ "public/assets/audio/music/market.mp3": {
+  "created": "2026-12-11",
+  "credits": 1125,
+  "model": "music_v2_5",
+  "prompt": "Moody action track for a 1990s anime sci-fi video game level: exploring and fighting through a flooded, frozen Japanese fish market under the sea. Steady electronic breakbeat around 120 BPM, deep pulsing synth bass, icy arpeggios, sharp koto riffs and short shakuhachi phrases, tense and mysterious, steady energy from start to end so it loops. Instrumental, no vocals.",
+  "sha": "e64b203871c224db14187f7c4091826e150f2d07",
+  "source": "elevenlabs-music"
+ },
+ "public/assets/audio/music/title.mp3": {
+  "created": "2026-12-11",
+  "credits": 916,
+  "model": "music_v2_5",
+  "prompt": "Main title theme of a 1990s Japanese animated science-fiction film set in a frozen city sunk under polar ice. Opens slow and haunting: a lone breathy shakuhachi over deep, cold glassy synth pads and distant whale-like drones. Then a koto ostinato and a restrained taiko pulse build into a hopeful, melancholic main melody, cinematic and wide. Instrumental, no vocals.",
+  "sha": "d6861e30632d40d31b83685d467ebf255459d326",
+  "source": "elevenlabs-music"
  },
  "public/assets/audio/sfx/arc_1.mp3": {
   "created": "2026-12-11",
