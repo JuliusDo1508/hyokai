@@ -108,11 +108,13 @@ def _lift(size: tuple[int, int], arrow: str, line: dict, seed: int) -> Image.Ima
         mid = top + (bot - top) * 0.45
         poly = [(cx, top), (cx + head, mid), (cx + shaft, mid), (cx + shaft, bot), (cx - shaft, bot), (cx - shaft, mid), (cx - head, mid)]
     d.polygon(poly, fill=255)
-    m = np.maximum(np.asarray(mask, dtype=np.float32), np.asarray(_text_mask(size, line, HEAVY), dtype=np.float32)) / 255
-    rng = np.random.default_rng(seed)  # stencil wear: blotchy gaps in the paint
-    blots = np.asarray(Image.fromarray((rng.random((H // 10 + 1, W // 10 + 1)) * 255).astype(np.uint8))
-                       .resize(size, Image.BICUBIC).filter(ImageFilter.GaussianBlur(2)), dtype=np.float32) / 255
-    m = m * np.clip((blots - 0.18) * 3.0, 0.25, 1.0)
+    shape = np.asarray(mask, dtype=np.float32) / 255
+    label = np.asarray(_text_mask(size, line, HEAVY), dtype=np.float32) / 255
+    rng = np.random.default_rng(seed)  # stencil wear: small worn patches, lighter on the label so it stays legible
+    blots = np.asarray(Image.fromarray((rng.random((H // 28 + 1, W // 28 + 1)) * 255).astype(np.uint8))
+                       .resize(size, Image.BICUBIC).filter(ImageFilter.GaussianBlur(1)), dtype=np.float32) / 255
+    wear = np.clip((blots - 0.1) * 4.0, 0.0, 1.0)
+    m = np.maximum(shape * (0.5 + 0.5 * wear), label * (0.8 + 0.2 * wear))
     return _over(Image.new("RGBA", size, (0, 0, 0, 0)), np.broadcast_to(_rgb(line["color"]), (H, W, 3)), m)
 
 
