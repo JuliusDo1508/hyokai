@@ -27,9 +27,11 @@ const SIZES = [
   [844, 390, '-844'],
 ];
 
-async function open(browser, w, h, url, touch) {
+async function open(browser, w, h, url, touch, preset) {
   const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: !!touch });
   page.on('pageerror', (e) => console.log('pageerror', e.message));
+  // preset: a PICTURE setting to force ('low' is the FAST tier that AUTO gives phones)
+  if (preset) await page.addInitScript((q) => localStorage.setItem('hyokai.settings', JSON.stringify({ quality: q })), preset);
   await page.goto(url);
   await page.waitForFunction(() => window.__hc?.state === 'play' && window.__hc.game, null, { timeout: 120000 });
   await page.evaluate(() => {
@@ -181,12 +183,12 @@ async function occlusion(page) {
       }
     }
     if (what === 'perf' || what === 'all') {
-      for (const [w, hh] of [[844, 390], [1440, 900]]) {
-        const page = await open(browser, w, hh, `http://127.0.0.1:${PORT}/?debug&play&zone=market&seed=4242&floor=1`, false);
+      for (const [w, hh, preset] of [[844, 390], [1440, 900], [844, 390, 'low']]) {
+        const page = await open(browser, w, hh, `http://127.0.0.1:${PORT}/?debug&play&zone=market&seed=4242&floor=1`, false, preset);
         await busy(page);
         const runs = [];
         for (let k = 0; k < 3; k++) runs.push(await perf(page));
-        console.log('perf', w, hh, JSON.stringify(runs));
+        console.log('perf', w, hh, preset || 'auto', JSON.stringify(runs.map(({ gpu, ...r }) => r)), runs[0].gpu);
         await page.close();
       }
     }
