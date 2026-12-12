@@ -72,6 +72,20 @@
   "sha": "2253ebd220f2d47937a0a13c77f0daa7410c69c6",
   "source": "codex-image"
  },
+ "art/concept/hero_faces_v2.png": {
+  "cost_usd": 0.0,
+  "created": "2026-12-11",
+  "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
+  "notes": "Codex via ChatGPT plan: no per-image API charge",
+  "prompt": "Use case: stylized-concept.\nCreate one square 1:1 PNG image, a production HUD portrait sheet for HYOKAI, in a precise 2x2 grid of four equal square cells. No text anywhere.\nInput references, in order: (1) hero_faces_v1.png: use its exact 2x2 layout, frontal head-and-shoulders framing, orange squid hat, dive suit, harness and regulator, but REPLACE its boyish face and spiky hair; (2) hero_sheet_v2.png: outfit and equipment reference; (3) squid-stickman-youtube-avatar.png: orange squid hat design reference only.\nSubject: MIO, unmistakably a young adult WOMAN about age 20, a feminine 1990s Japanese anime OVA heroine. Same character, same straight-on viewer-facing head angle, same scale, shoulders, framing and equipment in all four cells; only expression changes. Soft round cheeks, softer rounded jawline and chin, large glossy brown eyes with long upper eyelashes and multiple bright eye-shine highlights, thin gracefully arched eyebrows, small delicate nose, soft pink lips and gentle blush. Dark-brown chin-length BOB haircut, smooth side-swept bangs and a few longer wisps falling past her cheeks. Make the bob and side-swept bangs clearly visible beneath the hat. No short spiky hair.\nExpressions, exactly: TOP LEFT calm and neutral, relaxed soft pink closed lips; TOP RIGHT determined and fierce, focused gaze and lowered brows while retaining her feminine features; BOTTOM LEFT hurt and wincing with one eye squeezed shut, a small scratch on one cheek, pained mouth; BOTTOM RIGHT a confident lively grin.\nInvariants from the references: bright orange squid hat with tall tapered mantle and side fins, TWO huge white cartoon eyes with dark pupils, and multiple thick rounded orange tentacles hanging around both sides of her face like hair. Preserve the hat silhouette and full visible hat tip in every cell. Preserve dark navy dive suit high collar, teal trim, harness straps and metal buckles, shoulder equipment, black corrugated regulator tubes and the round chest-mounted regulator. Keep regulator at chest so lips remain visible.\nEach cell has its own identical smooth dark navy-to-teal gradient backdrop, navy above and teal below. Thin unobtrusive dividing lines like the layout reference. Matching frontal head-and-shoulders crops, flat shoulders, identical hat size and eye-line placement across cells. Clean dark ink contours, hand-painted cel shading and glossy eye highlights, polished 1990s OVA anime aesthetic with teal bioluminescent accents. Strong readability at HUD size.\nGame context: browser twin-stick bullet-hell shooter in a sunken half-frozen Japanese research city under polar ice; MIO's glow colour is teal. This asset depicts only MIO portraits on gradient backgrounds.\nAbsolutely no text, letters, numbers, kanji, captions, labels, logos, signatures or watermarks. No additional characters. Do not reproduce the reference's boyish face, short spiky hair, or pointed angular jaw.",
+  "refs": [
+   "art/concept/hero_faces_v1.png",
+   "art/concept/hero_sheet_v2.png",
+   "squid-stickman-youtube-avatar.png"
+  ],
+  "sha": "b91a7a395182ede43542bd2108b1deb5018b2b8a",
+  "source": "codex-image"
+ },
  "art/concept/hero_sheet_v2.png": {
   "cost_usd": 0.0,
   "created": "2026-12-11",
