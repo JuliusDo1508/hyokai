@@ -1956,6 +1956,13 @@
   "sha": "c3c243a2cab1466f7baf1c0c7619e2ec2790321c",
   "source": "blender:tools/blender/kite.py"
  },
+ "public/assets/models/lancer.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "narwhal-horn sniper diver with a harpoon rifle; script written by a Claude worker (claude-opus-5-5) from art/concept/foe_lineup_b_v2.png and the per-foe colour table; joints copied from the original rig",
+  "sha": "aa9c42bf84ada29247a8e4519be8944b7f75f798",
+  "source": "blender:tools/blender/lancer.py"
+ },
  "public/assets/models/matriarch.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
