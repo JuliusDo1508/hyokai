@@ -34,13 +34,13 @@ def _locked(root: Path):
         try:
             fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
             break
-        except FileExistsError:
+        except (FileExistsError, PermissionError):  # Windows says PermissionError while the holder deletes it
             try:
                 if time.time() - lock.stat().st_mtime > STALE_S:
                     lock.unlink()
                     continue
-            except FileNotFoundError:
-                continue
+            except (FileNotFoundError, PermissionError):
+                pass
             time.sleep(0.05)
     try:
         yield
