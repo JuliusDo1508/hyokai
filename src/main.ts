@@ -29,6 +29,7 @@ import {
   type WorldAtlas,
 } from './render/assets';
 import { Cast } from './render/cast';
+import { variantKeys } from './render/skins';
 import { Renderer, type Quality } from './render/renderer';
 import { PROP_TEX } from './world/props';
 import { Hud } from './ui/hud';
@@ -230,6 +231,12 @@ async function enterFloor(depth: number) {
   topDown?.snap();
   const next = depth < FLOORS ? themeFor(depth + 1, g.seed).dir : '';
   if (next) void zoneTex(next);
+  // this zone's foe variants (wearing the base models until they arrive), then the next zone's
+  const cast = renderer.cast;
+  if (cast) {
+    const later = depth < FLOORS ? variantKeys(themeFor(depth + 1, g.seed).key) : [];
+    void cast.load(`${BASE}models/`, variantKeys(theme.key)).then(() => cast.load(`${BASE}models/`, later));
+  }
   for (const [dir, p] of zoneCache) {
     if (dir === theme.dir || dir === next) continue;
     zoneCache.delete(dir);
