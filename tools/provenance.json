@@ -2180,6 +2180,41 @@
   "sha": "c3c243a2cab1466f7baf1c0c7619e2ec2790321c",
   "source": "blender:tools/blender/kite.py"
  },
+ "public/assets/models/kite@core.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "core zone variant of kite: same rig, new palette and add-ons; script written by a Codex worker (gpt-6-luna) from art/concept/foe_kite_v2.png",
+  "sha": "c00c3b4b59d51f74f13cbd6737200442a574f53b",
+  "source": "blender:tools/blender/kite.py --variant core"
+ },
+ "public/assets/models/kite@hydro.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "hydro zone variant of kite: same rig, new palette and add-ons; script written by a Codex worker (gpt-6-luna) from art/concept/foe_kite_v2.png",
+  "sha": "ed93eacafa8a227e88989c4eef53ce04137d0ff2",
+  "source": "blender:tools/blender/kite.py --variant hydro"
+ },
+ "public/assets/models/kite@labs.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "labs zone variant of kite: same rig, new palette and add-ons; script written by a Codex worker (gpt-6-luna) from art/concept/foe_kite_v2.png",
+  "sha": "bf45dac271d3eb5ed8f28d8121ee001b2ab12947",
+  "source": "blender:tools/blender/kite.py --variant labs"
+ },
+ "public/assets/models/kite@servers.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "servers zone variant of kite: same rig, new palette and add-ons; script written by a Codex worker (gpt-6-luna) from art/concept/foe_kite_v2.png",
+  "sha": "39f7f952686a9eb8b6232b3bd55d5f67955e2678",
+  "source": "blender:tools/blender/kite.py --variant servers"
+ },
+ "public/assets/models/kite@transit.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "transit zone variant of kite: same rig, new palette and add-ons; script written by a Codex worker (gpt-6-luna) from art/concept/foe_kite_v2.png",
+  "sha": "75752869706eeb41ccf385e2f2068875ebb981ee",
+  "source": "blender:tools/blender/kite.py --variant transit"
+ },
  "public/assets/models/lancer.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
