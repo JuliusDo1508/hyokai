@@ -128,7 +128,7 @@ const GAIT: Record<string, { duty: number; lift: number; half: number }> = {
   ox: { duty: 0.52, lift: 0.17, half: 0.3 },
 };
 /** foes drawn bigger than their rig: the kani is a brute */
-const MODEL_K: Record<string, number> = { kani: 1.35, moray: 1.2 };
+const MODEL_K: Record<string, number> = { kani: 1.35, moray: 1.2, siren: 1.25 };
 const SHADOW_K: Record<string, number> = { skitter: 3.0, ox: 1.8, matriarch: 1.3, gnat: 1.5, tick: 2.6, ram: 2.0, auger: 2.3, brood: 1.7, kani: 2.3, mimic: 2.0, moray: 2.2, tako: 2.4, siren: 2.2 };
 
 function walkK(f: Foe) {

@@ -176,9 +176,9 @@ function siren(r: Renderer, f: Foe) {
 function bubble(r: Renderer, f: Foe, t: number) {
   const rad = f.radius * 1.35 + 0.25;
   const y = f.cy;
-  const a = 0.45 + 0.2 * Math.sin(t * 6 + f.x);
-  circle(r, f.x, y, f.z, rad, 2.2, PEARL, a, 24, false, t * 0.6);
-  circle(r, f.x, y + f.def.half * 0.65, f.z, rad * 0.72, 1.6, PEARL, a * 0.7, 18, false, -t * 0.8);
+  const a = 0.6 + 0.2 * Math.sin(t * 6 + f.x);
+  circle(r, f.x, y, f.z, rad, 3.2, PEARL, a, 24, false, t * 0.6);
+  circle(r, f.x, y + f.def.half * 0.65, f.z, rad * 0.72, 2.2, PEARL, a * 0.7, 18, false, -t * 0.8);
   circle(r, f.x, Math.max(0.08, y - f.def.half * 0.65), f.z, rad * 0.72, 1.6, PEARL, a * 0.5, 18, false, t);
 }
 

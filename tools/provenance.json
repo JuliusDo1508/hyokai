@@ -2520,6 +2520,13 @@
   "sha": "4b186be05a7e2bed38468b97c457db03b8dc145e",
   "source": "blender:tools/blender/sentry.py"
  },
+ "public/assets/models/siren.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "siren, a support foe that sings bubble shields (foes2); script written by a Claude worker (claude-opus-5-5)",
+  "sha": "bfdeb119e090ca91e9854c866c5fa6f84fa9306f",
+  "source": "blender:tools/blender/siren.py"
+ },
  "public/assets/models/skitter.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",

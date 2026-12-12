@@ -305,6 +305,73 @@ test('foes2: kani, mimic, moray, tako, siren', async (t) => {
       assert.equal(p.grabT, 0, 'freed');
       assert.ok(f.stunT > 0);
     });
+    await t.test('siren: sings a 40 bubble shield onto foes within 7 m; the bubble soaks then pops', () => {
+      const { g, room, p } = arena(5);
+      g.inView = () => true;
+      const sr = takoNear(g, room, p, 10);
+      g.foes.length = 0;
+      const siren = put(g, 'siren', sr.x, sr.z, room);
+      const near = put(g, 'kani', siren.x + (p.x - siren.x) * 0.3, siren.z + (p.z - siren.z) * 0.3, room);
+      const far = put(g, 'skitter', siren.x + 9, siren.z, room);
+      for (const f of [near, far]) f.cd = 99;
+      const fx = far.x;
+      const fz = far.z;
+      siren.blinkCd = 0;
+      run(g, 2, () => { far.x = fx; far.z = fz; return near.shield > 0; });
+      assert.equal(near.shield, 40, 'solo shield is 40');
+      assert.equal(far.shield, 0, 'out of range');
+      assert.equal(siren.shield, 0, 'not itself');
+      // a shot from behind (no armour) eats into the bubble first
+      const hp = near.hp;
+      const bx = near.x - Math.cos(near.face) * 2;
+      const bz = near.z - Math.sin(near.face) * 2;
+      near.damage(g, 25, near.x - bx, near.z - bz);
+      assert.equal(near.hp, hp, 'the bubble took it');
+      assert.ok(near.shield > 0 && near.shield < 40);
+      near.damage(g, 25, near.x - bx, near.z - bz);
+      assert.equal(near.shield, 0, 'popped');
+      assert.ok(near.hp < hp, 'the rest went through');
+    });
+
+    await t.test('siren: keeps 9-14 m away and flees inside 6 m', () => {
+      const { g, room, p } = arena(5);
+      g.inView = () => true;
+      const siren = takoNear(g, room, p, 4);
+      g.foes.length = 0;
+      g.foes.push(siren);
+      Object.assign(siren, { kind: 'siren' });
+      const s2 = put(g, 'siren', siren.x, siren.z, room);
+      g.foes.splice(0, 1);
+      const d0 = Math.hypot(s2.x - p.x, s2.z - p.z);
+      run(g, 1.5);
+      assert.ok(Math.hypot(s2.x - p.x, s2.z - p.z) > d0 + 1.5, 'backed off');
+    });
+
+    await t.test('co-op frames carry shield, dormant, patterns and grab state to clients', () => {
+      const seats = [{ slot: 0, name: 'A' }, { slot: 1, name: 'B' }];
+      const host = new Game({ anims: {} }, 71223, seats);
+      const guest = new Game({ anims: {} }, 71223, seats, 1);
+      host.setupFloor(4);
+      guest.setupFloor(4);
+      const f = host.spawnFoe('tako', host.player.x + 5, host.player.z, 0);
+      Object.assign(f, { state: 'attack', pattern: 'hold', shield: 37.5, tx: 1.5, tz: -2.25, awake: true });
+      const m = host.spawnFoe('mimic', host.player.x - 5, host.player.z, 0);
+      Object.assign(m, { state: 'idle', dormant: true });
+      Object.assign(host.players[0], { grabT: 0.75, grabX: 3.5, grabZ: -4.25, grabCd: 1.25, slowT: 0.5 });
+      const move = (obj, x, z) => { obj.x = x; obj.z = z; };
+      readFrame(guest, encodeFrame(host, [0, 0], true, []), move);
+      const ff = guest.foes[host.foes.indexOf(f)];
+      const mm = guest.foes[host.foes.indexOf(m)];
+      assert.equal(ff.pattern, 'hold');
+      assert.equal(ff.shield, 37.5);
+      assert.equal(ff.tx, 1.5);
+      assert.ok(mm.dormant);
+      const q = guest.players[0];
+      assert.equal(q.grabT, 0.75);
+      assert.equal(q.grabX, 3.5);
+      assert.equal(q.grabCd, 1.25);
+      assert.equal(q.slowT, 0.5);
+    });
   } finally {
     await vite.close();
   }
