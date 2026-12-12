@@ -2229,6 +2229,13 @@
   "sha": "f4ebd0c9a23f58acf2bcfcac011cbcae5f0ba28e",
   "source": "blender:tools/blender/matriarch.py"
  },
+ "public/assets/models/ox.glb": {
+  "created": "2026-12-12",
+  "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
+  "notes": "anglerfish brute with a lure lamp, claw and arm cannon, plus a throat cannon at the game's shot spawn point; script written by a Claude worker (claude-opus-5-5) from art/concept/foe_lineup_c_v2.png; joints copied from the original rig",
+  "sha": "a20e206c2b37c2b4da96f6d371fa3f69380e35f3",
+  "source": "blender:tools/blender/ox.py"
+ },
  "public/assets/models/pk_ammoBullets.glb": {
   "created": "2026-12-11",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
