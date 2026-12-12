@@ -1018,8 +1018,12 @@
  "public/assets/models/hero.glb": {
   "created": "2026-12-11",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
-  "notes": "hero v0: diver + squid hat, joints from the original rig so HOLD/IK stay valid",
-  "sha": "27ba19e99e4db59b5c0dec0ccf7bf3a7da519bb9",
+  "notes": "hero v1: suit harness, regulator, tanks, teal piping, squid-face hat, four gun forms; script detailed by a Codex worker (gpt-6.1-sol) from the hero concept sheets; joints unchanged from v0 so HOLD/IK stay valid",
+  "refs": [
+   "art/concept/hero_sheet_v2.png",
+   "art/concept/hero_squidhat_v1.png"
+  ],
+  "sha": "6238b531d3e401e37444ec320dbc64c2ca23de82",
   "source": "blender:tools/blender/hero.py"
  },
  "public/assets/models/kite.glb": {
