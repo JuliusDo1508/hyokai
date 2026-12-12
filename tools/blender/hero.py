@@ -6,6 +6,8 @@ animation joints; change local shapes without changing these translations.
 import argparse
 import math
 import sys
+
+import bmesh
 from pathlib import Path
 from mathutils import Vector
 REPO = Path(__file__).resolve().parents[2]
@@ -37,12 +39,15 @@ def loft(part, sections, colour, code='matte', n=12):
         ]
         rings.append(ring)
         vertices += ring
-    part.bm.faces.new(list(reversed(rings[0])))
+    faces = [part.bm.faces.new(list(reversed(rings[0])))]
     for lower, upper in zip(rings, rings[1:]):
         for i in range(n):
             j = (i + 1) % n
-            part.bm.faces.new((lower[i], lower[j], upper[j], upper[i]))
-    part.bm.faces.new(rings[-1])
+            faces.append(part.bm.faces.new((lower[i], lower[j], upper[j], upper[i])))
+    faces.append(part.bm.faces.new(rings[-1]))
+    # The ring order above winds inward for a y-up loft; without this the hat, chest and hips render
+    # inside out in game (back-face culled), so the squid hat looked black from the top-down camera.
+    bmesh.ops.recalc_face_normals(part.bm, faces=faces)
     part._finish(vertices, (0, 0, 0), colour, code, (0, 0, 0), True)
     return part
 

@@ -2263,8 +2263,8 @@
  "public/assets/models/hero.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
-  "notes": "KAI (male hero) rework of the MIO model; script edited by a Codex worker (gpt-6.1-sol) from art/concept/hero_sheet_v3.png and hero_faces_v3.png; every joint translation unchanged",
-  "sha": "40829322845be2e5965b29c8f9b57ea3a2c91681",
+  "notes": "KAI; polish pass by a Claude worker: loft() now recalculates face normals so the squid hat, chest and hips are no longer inside out; joints and bounds unchanged",
+  "sha": "0dc73b626e754ac16010af3f3244706b83ab8d66",
   "source": "blender:tools/blender/hero.py"
  },
  "public/assets/models/kite.glb": {
@@ -2340,8 +2340,8 @@
  "public/assets/models/pearl.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
-  "notes": "axolotl diver variation on the player rig, created by Claude via Orca",
-  "sha": "5acebb91f26558f54927808bfe2ba8083617307c",
+  "notes": "axolotl diver variation on the player rig; rebuilt by a Claude worker after the hero.py loft normals fix (polish pass); joints and bounds unchanged",
+  "sha": "a9ec9c6096d51d920e3bf7f69de4d3faee07dd84",
   "source": "blender:tools/blender/divers.py"
  },
  "public/assets/models/pk_ammoBullets.glb": {
@@ -2424,8 +2424,8 @@
  "public/assets/models/reef.glb": {
   "created": "2026-12-12",
   "model": "Blender 5.2.2 LTS (headless, glTF exporter 5.2.40)",
-  "notes": "shark diver variation on the player rig, created by Claude via Orca",
-  "sha": "a83adbd527aa7da3b0fed9a57a98dd20d96f7a46",
+  "notes": "shark diver variation on the player rig; rebuilt by a Claude worker after the hero.py loft normals fix (polish pass); joints and bounds unchanged",
+  "sha": "8d7833f8269f5a8f659f7874f82a58edb1b013a2",
   "source": "blender:tools/blender/divers.py"
  },
  "public/assets/models/sentry.glb": {
