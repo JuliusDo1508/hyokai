@@ -40,6 +40,8 @@ export class Hud {
   private faceHold = 0;
   private radar: CanvasRenderingContext2D;
   private radarSize = 0;
+  /** CSS width of the radar canvas, kept by a ResizeObserver: reading clientWidth every frame forced a layout. */
+  private radarCss = 0;
   private route = new RadarRoute();
   private heading?: number;
   private radarHeading?: number;
@@ -172,6 +174,11 @@ export class Hud {
     });
     this.face = (q('.portrait canvas') as HTMLCanvasElement).getContext('2d')!;
     this.radar = (q('.radar canvas') as HTMLCanvasElement).getContext('2d')!;
+    const radarCanvas = this.radar.canvas;
+    this.radarCss = radarCanvas.clientWidth;
+    new ResizeObserver((entries) => {
+      for (const e of entries) this.radarCss = e.contentRect.width;
+    }).observe(radarCanvas);
     this.el.map.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -581,7 +588,7 @@ export class Hud {
   private drawRadar(g: Game, lock: ReturnType<Game['lockInfo']>, dt: number) {
     const cv = this.radar.canvas;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const size = Math.round(cv.clientWidth * dpr);
+    const size = Math.round(this.radarCss * dpr);
     if (size !== this.radarSize && size > 0) {
       cv.width = cv.height = size;
       this.radarSize = size;

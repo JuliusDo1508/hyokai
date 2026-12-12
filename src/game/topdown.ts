@@ -326,6 +326,21 @@ export class TopDown {
   aimZ = 0;
   cam: THREE.PerspectiveCamera | null = null;
   canvas: HTMLCanvasElement | null = null;
+  // The canvas rect, read once per layout change. Reading it every tick after the HUD's DOM writes
+  // forced a synchronous layout each frame (about a tenth of the frame on a busy fight).
+  private rectOf: HTMLCanvasElement | null = null;
+  private rectNow: DOMRect | null = null;
+  private canvasRect(cv: HTMLCanvasElement): DOMRect {
+    if (this.rectOf !== cv) {
+      this.rectOf = cv;
+      this.rectNow = null;
+      const drop = () => (this.rectNow = null);
+      new ResizeObserver(drop).observe(cv);
+      window.addEventListener('resize', drop);
+      window.addEventListener('scroll', drop, true);
+    }
+    return (this.rectNow ??= cv.getBoundingClientRect());
+  }
   private runPh = 0;
   private runK = 0;
   private settle = 0;
@@ -908,7 +923,7 @@ export class TopDown {
     const cam = this.cam;
     const cv = this.canvas;
     if (!cam || !cv) return null;
-    const r = cv.getBoundingClientRect();
+    const r = this.canvasRect(cv);
     const nx = ((clientX - r.left) / r.width) * 2 - 1;
     const ny = -(((clientY - r.top) / r.height) * 2 - 1);
     _q.set(nx, ny, 0.5).unproject(cam);
@@ -925,7 +940,7 @@ export class TopDown {
     const cam = this.cam;
     const cv = this.canvas;
     if (!cam || !cv) return null;
-    const r = cv.getBoundingClientRect();
+    const r = this.canvasRect(cv);
     _q.set(x, y, z).project(cam);
     return { x: r.left + ((_q.x + 1) / 2) * r.width, y: r.top + ((1 - _q.y) / 2) * r.height };
   }
