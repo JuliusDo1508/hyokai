@@ -145,8 +145,9 @@ Chrome. Mean ms per frame, the steady runs (2 and 3) of three sessions each, bas
 | 1440×900, AUTO | 12.07 | 12.05 | 0 % |
 | 844×390, FAST (the tier AUTO gives phones) | 7.77 | 7.67 | −1 % (noise) |
 
-The new cost is a few ALU ops and one noise fetch per world pixel, plus a one-off chamfer pass when a
-floor loads. Quality tiers are unchanged: BATTERY and FAST still skip what they skipped before.
+Measured at 1c10660. The one later code commit (b2b7680) only changes load-time wall heights and
+one post uniform. The new cost is a few ALU ops and one noise fetch per world pixel, plus a one-off
+chamfer pass when a floor loads. Quality tiers are unchanged: BATTERY and FAST still skip what they skipped before.
 
 ## Checks
 
