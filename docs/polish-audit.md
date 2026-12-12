@@ -75,7 +75,7 @@ Baseline: branch `polish` at a83cdac (the temple dive is included). The **Src** 
 | 5 | Fixed: gold band under a marble abacus | 9dede28 | fix4-caps-* |
 | 6 | Fixed in the shader: the per-cell tone fades to neutral near cell edges (no 512 px texture needed) | 9dede28 | fix4-forge-floor-*, fix4-grove-floor-* |
 | 9 | Partly fixed: the radar and the aim reticle forced a synchronous layout every frame (about 10% of main-thread time in a busy fight). The rest is three.js skinning and matrix updates for about 50 animated actors (≈15% `updateMatrixWorld` + `multiplyMatrices`, ≈4% bone-texture upload); cutting that means animation LOD, a feature-sized change | 7f6f0ef | n/a |
-| 14 | Fixed: `door_open` gain 0.191 → 0.76 (+12 dB, about −34 LUFS effective) | this commit | n/a |
+| 14 | Fixed: `door_open` gain 0.191 → 0.76 (+12 dB, about −34 LUFS effective) | 068d684 | n/a |
 | 13 | Left: both lines already peak near −2 dBFS, so `normalize(..., 'voice')` only reaches −22.3 / −22.6 LUFS. Raising them needs a limiter pass or a per-line gain in radio playback; neither is in the existing tools | none | n/a |
 | 11 | Left as designed: the dark pieces are the CRATER scar's "gone" plates (holes knocked in the floor) shared by every strike, not a tint bug | none | n/a |
 | 16 | Left: the frost cell edges are smoothed (9dede28); the white floes are the intended ice look | none | n/a |
