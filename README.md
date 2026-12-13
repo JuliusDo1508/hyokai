@@ -118,6 +118,8 @@ If Pages is unavailable, the [backup site](https://hyokai-crew.hyokai.workers.de
 Everyone should refresh to the same build, choose **CO-OP**, and enter a diver name.
 The host picks two or three seats and creates a room. Friends can enter the five-character code
 or select the room in Open Lobbies. Wait for everyone to appear before the host presses **DESCEND**.
+For long-distance play, start with **Region → Auto**. Check the ping beside your teammate in the lobby or on the squad panel during the dive. The number measures a full round trip between your devices, in milliseconds. To compare regions, create a fresh room and wait a few seconds for the reading to settle. For a US–Vietnam crew, try **US West** and **Southeast Asia** and keep the lowest stable reading. Only the host picks a region.
+
 Stay near a downed diver for three seconds to revive them. All surviving players must board the lift.
 
 - The live game uses a secure WebSocket relay for public lobbies and games. No direct device connection is required. Both players should see **Online relay**. Keep the host tab active.

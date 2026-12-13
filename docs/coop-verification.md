@@ -18,13 +18,15 @@ on one computer, including a touch viewport. Separate devices and restrictive ne
 
 ## Relay checks
 
-Use Node 24 with Playwright on NODE_PATH. Run `node tools/coop-devices.cjs` to have touch WebKit find a public Chrome room, start a dive and verify guest movement and host health changes with WebRTC disabled. Use `--built` after building to serve local assets in place of the live client during this test. Both modes use the deployed relay.
+Use Node 24 with Playwright on NODE_PATH. Run `node tools/coop-devices.cjs` to have touch WebKit find a public Chrome room, start a dive and verify guest movement and host health changes with WebRTC disabled. Use `--built` after building to serve local assets in place of the live client during this test. Both modes use the deployed relay. Set `COOP_REGION=apac-se` or `COOP_REGION=wnam` on the host to exercise a placement hint. The test checks round-trip ping in the lobby and in play.
+
+`node --test tests/latency.test.ts` connects two game simulations at 60 Hz with 7–9 frames of delay each way. It checks one roll per press, movement reconciliation, immediate local shot feedback and a single confirmed shot. It does not measure any particular internet route.
 
 The Cloudflare mirror uses the same lobby. Add `--mirror` to the browser test commands and `-f site=cloudflare` to the workflow dispatch to check that site instead.
 
 For an independent network, run `node tools/coop-devices.cjs --host`. Within three minutes run `gh workflow run coop-check.yml -f code=ABCDE` with the test host’s new code. This opens an automated guest on a GitHub runner. Only use this with a disposable test room. The workflow verifies a two-way exchange and leaves.
 
-The Worker in `relay/worker.mjs` routes only HYŌKAI traffic from the configured browser origin. The lobby and room tags share one Durable Object. A snapshot carries a recipient bit mask that the relay replaces with the sender ID. Guests send one 12-byte input at a time to the host. The server holds no saved progress. Run `npm run build` first to prepare the fallback site assets. Deploy the relay and fallback game together with `npx wrangler deploy --config relay/wrangler.jsonc`. For offline testing, use Wrangler dev with an ORIGIN override matching the Vite origin, and set VITE_COOP_RELAY to the WebSocket URL including /v5/ before building. Run `tools/coop-browser.cjs --relay --arms` and repeat with `--lobbies`.
+The Worker in `relay/worker.mjs` routes only HYŌKAI traffic from the configured browser origin. The v6 relay assigns one Durable Object per room code. Auto lets the first connection (normally the host) determine placement. A selected region is a best-effort Cloudflare location hint. The shared directory receives only validated public ads and departures. Public hosts refresh their listings about every eight seconds until the dive starts. The v5 endpoint stays isolated for older tabs. A snapshot carries a recipient bit mask that the relay replaces with the sender ID. Guests send one 12-byte input at a time to the host. The server holds no saved progress. Run `npm run build` first to prepare the fallback site assets. Deploy the relay and fallback game together with `npx wrangler deploy --config relay/wrangler.jsonc`. For offline testing, use Wrangler dev with an ORIGIN override matching the Vite origin, and set VITE_COOP_RELAY to the WebSocket URL including /v6/ before building. Run `tools/coop-browser.cjs --relay --arms` and repeat with `--lobbies`.
 
 ## Historical checks on the multiplayer branch
 

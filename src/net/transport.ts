@@ -11,6 +11,7 @@ export const relayed = !lan && !new URLSearchParams(location.search).has('direct
 
 type Peer = { peerId: string };
 interface Transport {
+  readonly congested?: boolean;
   ready: Promise<unknown>;
   leave(): Promise<unknown>;
   onPeerJoin(handler: (peer: Peer) => void): void;
@@ -21,9 +22,9 @@ interface Transport {
   };
 }
 
-export function connect(room: string, disconnected: (reason:string) => void, host = false): Transport {
+export function connect(room: string, disconnected: (reason:string) => void, host = false, region = ''): Transport {
   if (lan) return localRoom(room, () => disconnected('Local server disconnected.'));
-  if (relayed) return relayRoom(room, disconnected, host);
+  if (relayed) return relayRoom(room, disconnected, host, region);
   if (!crypto.subtle || !window.RTCPeerConnection) throw Error('WebRTC requires a secure context');
   return joinRoom(
     {

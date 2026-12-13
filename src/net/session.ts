@@ -34,7 +34,10 @@ export class Directory {
     });
     this.room.ready.then(() => this.refresh(), () => this.unavailable('Lobby unavailable. Check your connection and press Refresh.'));
     this.timer = window.setInterval(() => {
-      if (relayed) return; // The relay sends listing changes and departures immediately.
+      if (relayed) {
+        if ([...this.entries.values()].some(e => performance.now() - e.time > 25000)) this.refresh();
+        return;
+      }
       if (signallingOnline()) this.offline = performance.now();
       else if (performance.now() - this.offline > TIMEOUT && !this.listing?.started) {
         this.offline = performance.now();
@@ -57,7 +60,7 @@ export class Directory {
   }
 
   refresh() {
-    for (const [id, e] of this.entries) if (!relayed && performance.now() - e.time > 10000) this.entries.delete(id);
+    for (const [id, e] of this.entries) if (performance.now() - e.time > (relayed ? 25000 : 10000)) this.entries.delete(id);
     this.display(Array.from(this.entries.values(), (e) => e.item));
   }
 
@@ -77,12 +80,16 @@ export type Command =
   | { type: 'choices'; ids: string[] }
   | { type: 'resume' }
   | { type: 'pick'; id: string }
-  | { type: 'beat' };
+  | { type: 'beat'; at?: number; echo?: boolean };
 
 export class Session {
   private room;
   private control;
   private advert;
+  private publicListing?: Listing;
+  private advertisedAt = 0;
+  private samples = new Map<number, number[]>();
+  readonly pingMs = new Map<number, number>();
   online = false;
   private data;
   private peers = new Map<string, number>();
@@ -109,11 +116,12 @@ export class Session {
     private diver: DiverId = 'hero',
     private arm: GunId = 'hornet',
     private vows: Ranks = ranks(),
+    region = '',
   ) {
     this.room = connect('game-' + code, reason => {
       this.rejected = false;
       this.error(reason);
-    }, host);
+    }, host, region);
     this.advert = this.room.makeAction<Listing>('list');
     this.control = this.room.makeAction<Command>('crew');
     this.data = this.room.makeAction<Uint8Array>('frame');
@@ -146,12 +154,17 @@ export class Session {
       // Keep the host code alive while relays reconnect. Retry lost handshakes.
       if (!host && !this.hostId) for (const id of this.connecting) this.send({ type: 'hello', name, diver, arm, vows }, id);
       for (const [peer, time] of this.last) if (now - time > TIMEOUT) this.drop(peer);
-      if (this.peers.size) this.send({ type: 'beat' });
+      if (this.peers.size) this.send({ type: 'beat', at:now });
+      // Refresh public lobbies after directory hibernation or missed updates.
+      if (this.publicListing && !this.started && now - this.advertisedAt >= 7000) this.advertise(this.publicListing);
     }, 2000);
   }
 
   advertise(item: Listing) {
-    if (relayed && this.host && this.online) void this.advert.send(item).catch(() => {});
+    if (!relayed || !this.host || !this.online) return;
+    this.publicListing = item;
+    this.advertisedAt = performance.now();
+    void this.advert.send(item).catch(() => {});
   }
 
   // A full room may free a seat. Reuse the established data channel on Retry
@@ -213,7 +226,25 @@ export class Session {
     }
     const slot = this.peers.get(id);
     if (slot === undefined) return;
-    this.last.set(id, performance.now());
+    const now = performance.now();
+    this.last.set(id, now);
+    // Echo the sender's own monotonic timestamp. No clock sync is needed.
+    if (c.type === 'beat') {
+      if (typeof c.at !== 'number' || !Number.isFinite(c.at)) return;
+      if (!c.echo) return this.send({ type:'beat', at:c.at, echo:true }, id);
+      const sample = now - c.at;
+      if (sample >= 0 && sample < TIMEOUT) {
+        // A single busy frame during a floor load can delay a reply by seconds.
+        const recent = this.samples.get(slot) ?? [];
+        recent.push(sample);
+        if (recent.length > 5) recent.shift();
+        this.samples.set(slot, recent);
+        const sorted = [...recent].sort((a,b) => a-b);
+        this.pingMs.set(slot, Math.round(sorted[(sorted.length-1) >> 1]));
+      }
+      return;
+    }
+    if (c.type === 'hello' || c.type === 'seats') this.send({ type:'beat', at:now }, id);
     if (this.host) {
       if (this.started && c.type === 'vows') {
         const seat = this.seats.find(s=>s.slot===slot);
@@ -238,6 +269,10 @@ export class Session {
     if (!this.host) return this.error('Host left');
     const slot = this.peers.get(id);
     this.peers.delete(id);
+    if (slot !== undefined) {
+      this.pingMs.delete(slot);
+      this.samples.delete(slot);
+    }
     this.last.delete(id);
     this.seats = this.seats.filter((s) => s.slot !== slot);
     this.roster();
@@ -253,6 +288,10 @@ export class Session {
 
   sendTo(slot: number, c: Command) {
     for (const [id, n] of this.peers) if (slot === n) this.send(c, id);
+  }
+
+  get congested() {
+    return this.room.congested ?? false;
   }
 
   frame(bytes: Uint8Array) {

@@ -1,15 +1,17 @@
 // The hosted game uses one secure WebSocket to the lobby or the crew.
 // Only the host has a route to all players. No ICE or local network access.
-const endpoint = import.meta.env.VITE_COOP_RELAY || 'wss://hyokai-crew.hyokai.workers.dev/v5/';
+const endpoint = import.meta.env.VITE_COOP_RELAY || 'wss://hyokai-crew.hyokai.workers.dev/v6/';
 type Peer = { peerId:string };
 type Envelope = { type:string; peerId:string; value?:unknown };
 export const relayOrigin = new URL(endpoint.replace(/^ws/, 'http')).origin;
 let active = 0;
 export const relayOnline = () => active > 0;
 
-export function relayRoom(name:string, disconnected:(reason:string)=>void, host:boolean) {
+export function relayRoom(name:string, disconnected:(reason:string)=>void, host:boolean, region = '') {
   const path = name === 'open' ? 'open' : name.slice(5) + (host ? '/host' : '/guest');
-  const socket = new WebSocket(endpoint + path);
+  const url = new URL(endpoint + path);
+  if (host && region) url.searchParams.set('region',region);
+  const socket = new WebSocket(url);
   socket.binaryType = 'arraybuffer';
   const handlers = new Map<string, (e:Envelope)=>void>();
   let closed = false, connected = false;
@@ -55,6 +57,8 @@ export function relayRoom(name:string, disconnected:(reason:string)=>void, host:
 
   return {
     ready,
+    // About 200 ms at the snapshot budget or six guest packets.
+    get congested() { return socket.bufferedAmount > (host ? 10000 : 6 * 13); },
     onPeerJoin: (fn:(peer:Peer)=>void) => handlers.set('join',fn),
     onPeerLeave: (fn:(peer:Peer)=>void) => handlers.set('leave',fn),
     async leave() { finish(); },

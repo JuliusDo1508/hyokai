@@ -54,3 +54,47 @@ test('binary snapshots only reach targets, input only reaches the host, and room
   service.webSocketMessage(a,new Uint8Array(1000).buffer);
   assert.equal(a.readyState,3);
 });
+
+test('regional rooms share one route per code and only hosts may request placement',()=>{
+  const env = { ORIGIN:'https://game.example', CREW:{
+    idFromName:key=>key,
+    get:(id,opts)=>({fetch:()=>[id,opts?.locationHint]}),
+  }};
+  const route=path=>worker.fetch(new Request('https://relay.example/'+path,{
+    headers:{Origin:env.ORIGIN,Upgrade:'websocket'},
+  }),env);
+  assert.deepEqual(route('v6/ABCDE/host?region=apac-se'),['hyokai-v6-ABCDE','apac-se']);
+  assert.deepEqual(route('v6/ABCDE/guest?region=wnam'),['hyokai-v6-ABCDE',undefined]);
+  assert.deepEqual(route('v6/ABCDE/host?region=invalid'),['hyokai-v6-ABCDE',undefined]);
+  assert.deepEqual(route('v6/FGHJK/host'),['hyokai-v6-FGHJK',undefined]);
+  assert.deepEqual(route('v6/open'),['hyokai-v6-open',undefined]);
+  assert.deepEqual(route('v5/ABCDE/host'),['hyokai-v5',undefined]);
+  assert.equal(route('internal').status,404);
+});
+
+test('regional hosts publish only validated public ads and clear them on disconnect',async()=>{
+  const lobby=fixture(), room=fixture();
+  const viewer=lobby.add('open',-1), host=room.add('ABCDE',0), guest=room.add('ABCDE',1);
+  host.data.regional=guest.data.regional=true;
+  let pending;
+  room.service.state.waitUntil=p=>{pending=p};
+  room.service.env={CREW:{idFromName:key=>key,get:key=>({
+    fetch:(url,opts)=>{
+      assert.equal(key,'hyokai-v6-open');
+      return lobby.service.fetch(new Request(url,opts));
+    },
+  })}};
+  const ad=JSON.stringify({type:'list',value:{name:'Kai',max:2,count:1,started:false}});
+  room.service.webSocketMessage(guest,ad);
+  room.service.webSocketMessage(host,new Uint8Array([2,19,33]).buffer);
+  assert.equal(pending,undefined);
+  room.service.webSocketMessage(host,ad);
+  await pending;
+  assert.equal(lobby.service.entries.size,1);
+  assert.equal(viewer.messages[0].value.code,'ABCDE');
+  host.close();
+  room.service.webSocketClose(host);
+  await pending;
+  assert.equal(lobby.service.entries.size,0);
+  assert.deepEqual(viewer.messages[1],{type:'leave',peerId:'ABCDE'});
+});

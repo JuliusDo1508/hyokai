@@ -26,11 +26,12 @@ type Banner = Extract<GameEvent, { type: 'banner' }>;
 type Slot = { root: HTMLElement; key: HTMLElement; cdn: HTMLElement; k: number };
 
 export class Hud {
+  pingMs?: ReadonlyMap<number,number>;
   readonly root: HTMLElement;
   private crew = h('<div class="squad"></div>');
   private prompt = h('<div class="team-status panel"></div>');
   private tags = DIVER_COLORS.map(color => {
-    const row = h('<div class="squad-row"><span></span><b></b><i></i></div>');
+    const row = h('<div class="squad-row"><span></span><b></b><small></small><i></i></div>');
     const tag = h('<div class="diver-tag"></div>');
     const ring = h('<div class="diver-ring"></div>');
     for (const el of [row,tag,ring]) el.style.setProperty('--diver',color);
@@ -402,6 +403,10 @@ export class Hud {
       const expired = down && p.downT >= BLEED;
       if (p !== me) {
         row.children[0].textContent = p.name;
+        const ping = this.pingMs?.get(p.slot);
+        const latency = row.children[2];
+        const reading = ping === undefined ? '' : ping + 'ms';
+        if (latency.textContent !== reading) latency.textContent = reading;
         row.children[1].textContent = expired ? 'OUT' : down ? Math.ceil(BLEED-p.downT)+'s' : String(Math.ceil(p.hp));
         row.style.setProperty('--life',String(down ? p.reviveT/REVIVE : p.hp/p.maxHp));
         row.classList.toggle('down',down);

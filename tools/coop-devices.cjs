@@ -39,11 +39,17 @@ async function open(touch) {
 
 async function play(p,host) {
   await p.waitForFunction(()=>window.__hc?.session?.seats.length===2,null,{timeout:hostOnly?210000:30000});
-  if (host) await p.click('button[value=start]');
+  if (host) {
+    await p.waitForFunction(()=>/\d+ ms/.test(document.querySelector('.crew small')?.textContent));
+    console.log('Lobby ping',await p.locator('.crew small').first().innerText());
+    await p.click('button[value=start]');
+  }
   await p.waitForFunction(()=>__hc.state==='play' && __hc.game.time>1);
   const status=await p.evaluate(()=>[__hc.game.players.length,__hc.game.local.slot,__hc.game.seed]);
   assert.deepEqual(status,[2,host?0:1,71223]);
   console.log('Connected',status);
+  await p.waitForFunction(()=>/\d+ms/.test(document.querySelector('.squad-row:not([hidden]) small')?.textContent));
+  console.log('In-game ping',await p.locator('.squad-row:not([hidden]) small').first().innerText());
   // Verify both directions. A guest input must cause authoritative movement
   // and the resulting host snapshot must arrive back at the guest.
   if (!host) {
@@ -65,6 +71,7 @@ async function play(p,host) {
     let code=process.env.ROOM_CODE;
     if (host) {
       await host.selectOption('[aria-label=Players]','2');
+      if (process.env.COOP_REGION) await host.selectOption('[aria-label="Relay region"]',process.env.COOP_REGION);
       if (hostOnly) await host.selectOption('[aria-label=Visibility]','PRIVATE');
       await host.click('button[value=host]');
       code=await host.locator('.waiting h2').innerText();

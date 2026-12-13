@@ -267,3 +267,18 @@ body:has(#implant.on, #armory.on, #pause.on) .rotate-hint { display:none; }
   .link-panel footer { font-size:11px; margin-top:4px; }
   .link-panel .listings { max-height:94px; }
 }
+
+/* Keep Join and the 44px tap targets visible together on landscape phones. */
+@media (min-width:551px) and (max-height:455px) {
+  .link-panel .link-grid > div:has(.region) {
+    display:grid;
+    grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+    gap:5px;
+    align-content:start;
+  }
+  .link-panel .link-grid > div:has(.region) :is(h3,.link-row) { grid-column:1/-1; }
+  .link-panel .link-grid > div:has(.region) h3 { display:none; }
+  .link-panel .link-grid .region { margin:0; gap:0; font-size:0; letter-spacing:0; }
+  .link-panel .link-grid .region select { width:100%; }
+  .link-panel .link-grid .region + .launch { margin:0; padding-inline:3px; letter-spacing:.04em; }
+}

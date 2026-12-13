@@ -33,6 +33,7 @@ export class Lobby {
   private listing = false;
   private max = 3;
   private isPublic = true;
+  private region = '';
   private code = '';
   private monitor?: number;
 
@@ -94,11 +95,18 @@ export class Lobby {
         <div><h3>HOST GAME</h3>
         <div class="link-row"><select aria-label="Players"><option value="2">2 PLAYERS</option><option value="3">3 PLAYERS</option></select>
         <select aria-label="Visibility"><option>PUBLIC</option><option>PRIVATE</option></select></div>
+        ${relayed ? `<label class="region">REGION <select aria-label="Relay region">
+          <option value="">AUTO · NEAR HOST</option>
+          <option value="wnam">US WEST</option><option value="enam">US EAST</option>
+          <option value="apac-se">SOUTHEAST ASIA</option><option value="apac-ne">NORTHEAST ASIA</option>
+          <option value="apac">ASIA PACIFIC</option><option value="oc">OCEANIA</option>
+          <option value="weur">WESTERN EUROPE</option><option value="eeur">EASTERN EUROPE</option>
+        </select></label>` : ''}
         <button class="launch" value="host">HOST GAME</button>
-        <h3>JOIN WITH CODE</h3><div class="link-row"><input id="join-code" aria-label="Game code" maxlength="5" placeholder="ABCDE" autocapitalize="characters" autocomplete="off"><button value="join">JOIN</button></div>
+        <h3>JOIN WITH CODE</h3><div class="link-row"><input id="join-code" aria-label="Game code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off"><button value="join">JOIN</button></div>
         </div>
         <div><h3>OPEN LOBBIES <button value="refresh">REFRESH</button></h3><div class="listings"></div></div>
-        </div><footer aria-live="polite">${lan ? 'Local network · Everyone must open the same LAN server.' : relayed ? 'Online relay · Join a public crew or enter a five-character code.' : 'Direct WebRTC · Both players must use direct mode.'}</footer>
+        </div><footer aria-live="polite">${lan ? 'Local network · Everyone must open the same LAN server.' : relayed ? 'Online relay · Compare lobby ping across regions. Lower is better.' : 'Direct WebRTC · Both players must use direct mode.'}</footer>
       </section>`;
     const arms = this.el.querySelector<HTMLSelectElement>('#coop-arm')!;
     arms.addEventListener('change', () => chooseArm(arms.value));
@@ -122,6 +130,11 @@ export class Lobby {
     visibility.onchange = () => {
       this.isPublic = visibility.selectedIndex === 0;
     };
+    const region = this.el.querySelector<HTMLSelectElement>('.region select');
+    if (region) {
+      region.value = this.region;
+      region.onchange = () => { this.region = region.value; };
+    }
     const code = this.el.querySelector<HTMLInputElement>('#join-code')!;
     code.value = this.code;
     code.oninput = () => {
@@ -176,7 +189,7 @@ export class Lobby {
       this.join(host ? newCode() : code, host);
     };
     try {
-      const s = (this.session = new Session(code, this.name, host, this.max, (reason) => this.error(reason), selected, startingArm(), bank.read().ranks));
+      const s = (this.session = new Session(code, this.name, host, this.max, (reason) => this.error(reason), selected, startingArm(), bank.read().ranks, this.region));
       const roster = () => {
         if (s !== this.session) return;
         if (host && this.isPublic) {
@@ -199,21 +212,29 @@ export class Lobby {
           </section>`;
         const crew = this.el.querySelector('.crew')!;
         const status = this.el.querySelector('footer')!;
+        const readings = new Map<number, HTMLElement>();
         const update = () => {
+          for (const [slot,label] of readings) {
+            const ping = s.pingMs.get(slot);
+            label.textContent = ping === undefined ? '…' : ping + ' ms';
+          }
           status.textContent = s.seats.length >= 2
             ? (host ? 'Crew connected. Starting locks the room.' : 'Connected. Only the host can start the dive.')
             : relayed && !s.online ? 'Connecting to the co-op relay…'
             : !signallingOnline() ? 'Connecting to the lobby service…'
             : host ? 'Share this code. At least one friend must join first.' : 'Looking for the host…';
         };
-        update();
-        if (s.seats.length < 2) this.monitor = window.setInterval(update, 1500);
         for (let i = 0; i < s.max; i++) {
           const row = document.createElement('div');
           const seat = s.seats.find((p) => p.slot === i);
           row.textContent =
             '0' + (i + 1) + '   ' + (seat?.name ?? '—') + (seat && !i ? '   HOST' : '') + (seat && i === s.slot ? '   YOU' : '');
           if (seat) {
+            if (host ? i !== 0 : i === 0) {
+              const ping = document.createElement('small');
+              readings.set(i,ping);
+              row.prepend(ping);
+            }
             const character = DIVERS[seat.diver ?? 'hero'];
             const badge = document.createElement('span');
             badge.style.color = character.color;
@@ -222,6 +243,8 @@ export class Lobby {
           }
           crew.append(row);
         }
+        update();
+        this.monitor = window.setInterval(update, 1000);
         this.el.focus();
       };
       s.onCommand = this.command;

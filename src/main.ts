@@ -386,6 +386,7 @@ async function enterFloor(depth: number) {
   // Each floor installs a fresh relay, including on a reused Game.
   g.sound = (n, x, z, v) => audio.play(n, x, z, v ?? 1);
   g.near = (n, v) => audio.near(n, v ?? 1);
+  if (hud) hud.pingMs = session?.pingMs;
   sync = session?.started ? new Sync(g,session,toTitle,collectObols) : undefined;
   document.body.classList.toggle('guest',!!session && !session.host);
   document.body.classList.toggle('online',!!session);
