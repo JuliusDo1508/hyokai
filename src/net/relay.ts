@@ -3,6 +3,7 @@
 const endpoint = import.meta.env.VITE_COOP_RELAY || 'wss://hyokai-crew.hyokai.workers.dev/v5/';
 type Peer = { peerId:string };
 type Envelope = { type:string; peerId:string; value?:unknown };
+export const relayOrigin = new URL(endpoint.replace(/^ws/, 'http')).origin;
 let active = 0;
 export const relayOnline = () => active > 0;
 

@@ -20,9 +20,11 @@ on one computer, including a touch viewport. Separate devices and restrictive ne
 
 Use Node 24 with Playwright on NODE_PATH. Run `node tools/coop-devices.cjs` to have touch WebKit find a public Chrome room, start a dive and verify guest movement and host health changes with WebRTC disabled. Use `--built` after building to serve local assets in place of the live client during this test. Both modes use the deployed relay.
 
+The Cloudflare mirror uses the same lobby. Add `--mirror` to the browser test commands and `-f site=cloudflare` to the workflow dispatch to check that site instead.
+
 For an independent network, run `node tools/coop-devices.cjs --host`. Within three minutes run `gh workflow run coop-check.yml -f code=ABCDE` with the test host’s new code. This opens an automated guest on a GitHub runner. Only use this with a disposable test room. The workflow verifies a two-way exchange and leaves.
 
-The Worker in `relay/worker.mjs` routes only HYŌKAI traffic from the configured browser origin. The lobby and room tags share one Durable Object. A snapshot carries a recipient bit mask that the relay replaces with the sender ID. Guests send one 12-byte input at a time to the host. The server holds no saved progress. Deploy changes separately with `npx wrangler deploy --config relay/wrangler.jsonc`. For offline testing, use Wrangler dev with an ORIGIN override matching the Vite origin, and set VITE_COOP_RELAY to the WebSocket URL including /v5/ before building. Run `tools/coop-browser.cjs --relay --arms` and repeat with `--lobbies`.
+The Worker in `relay/worker.mjs` routes only HYŌKAI traffic from the configured browser origin. The lobby and room tags share one Durable Object. A snapshot carries a recipient bit mask that the relay replaces with the sender ID. Guests send one 12-byte input at a time to the host. The server holds no saved progress. Run `npm run build` first to prepare the fallback site assets. Deploy the relay and fallback game together with `npx wrangler deploy --config relay/wrangler.jsonc`. For offline testing, use Wrangler dev with an ORIGIN override matching the Vite origin, and set VITE_COOP_RELAY to the WebSocket URL including /v5/ before building. Run `tools/coop-browser.cjs --relay --arms` and repeat with `--lobbies`.
 
 ## Historical checks on the multiplayer branch
 

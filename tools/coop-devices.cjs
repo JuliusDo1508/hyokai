@@ -3,7 +3,8 @@ const {chromium,webkit} = require('playwright-core');
 const assert = require('node:assert/strict');
 const {existsSync} = require('node:fs');
 const {resolve,sep} = require('node:path');
-const origin = 'https://juliusdo1508.github.io/hyokai/';
+const origin = process.argv.includes('--mirror') || process.env.COOP_SITE==='cloudflare'
+  ? 'https://hyokai-crew.hyokai.workers.dev/' : 'https://juliusdo1508.github.io/hyokai/';
 const browsers = [];
 const hostOnly = process.argv.includes('--host');
 const guestOnly = process.argv.includes('--guest');
@@ -20,7 +21,7 @@ async function open(touch) {
     // Serve only the new static build, using the real relay and production origin.
     const dist = resolve('dist');
     await p.route(origin+'**', async route => {
-      const file = resolve(dist,new URL(route.request().url()).pathname.slice('/hyokai/'.length) || 'index.html');
+      const file = resolve(dist,new URL(route.request().url()).pathname.slice(new URL(origin).pathname.length) || 'index.html');
       if (!file.startsWith(dist+sep) || !existsSync(file)) return route.abort();
       return route.fulfill({path:file});
     });

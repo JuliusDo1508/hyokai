@@ -1,13 +1,13 @@
 // The public default works even without WebRTC. Both players can opt into
 // the old direct transport with ?direct if the relay itself is unavailable.
-import { relayRoom, relayOnline } from './relay';
+import { relayRoom, relayOnline, relayOrigin } from './relay';
 import { getRelaySockets, joinRoom } from 'trystero';
 import { localRoom } from './lan';
 
 export const lan = !!document.querySelector('meta[name="hyokai-lan"]');
 
 export const relayed = !lan && !new URLSearchParams(location.search).has('direct') &&
-  (!!import.meta.env.VITE_COOP_RELAY || location.origin === 'https://juliusdo1508.github.io');
+  (!!import.meta.env.VITE_COOP_RELAY || location.origin === relayOrigin || location.origin === 'https://juliusdo1508.github.io');
 
 type Peer = { peerId: string };
 interface Transport {

@@ -14,7 +14,8 @@ export default {
     const path = new URL(request.url).pathname;
     if (path === '/health') return Response.json({ service: 'hyokai-crew', version: 5 });
     if (!pathPattern.test(path)) return new Response(null, {status:404});
-    if (request.headers.get('Origin') !== env.ORIGIN) return new Response(null, {status:403});
+    const origin = request.headers.get('Origin');
+    if (origin !== env.ORIGIN && origin !== new URL(request.url).origin) return new Response(null, {status:403});
     if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') return new Response(null, {status:426});
     return env.CREW.get(env.CREW.idFromName('hyokai-v5')).fetch(request);
   },

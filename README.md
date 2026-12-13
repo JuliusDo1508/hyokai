@@ -113,6 +113,8 @@ Built with three.js (WebGL2), TypeScript and Vite.
 
 ## Play with friends
 
+If Pages is unavailable, the [backup site](https://hyokai-crew.hyokai.workers.dev/) shares its co-op rooms. Saved Obols, unlocks and settings stay on the address where you earned them.
+
 Everyone should refresh to the same build, choose **CO-OP**, and enter a diver name.
 The host picks two or three seats and creates a room. Friends can enter the five-character code
 or select the room in Open Lobbies. Wait for everyone to appear before the host presses **DESCEND**.

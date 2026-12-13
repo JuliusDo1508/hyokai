@@ -2,6 +2,12 @@ name: Check live co-op from another network
 on:
   workflow_dispatch:
     inputs:
+      site:
+        description: Live site to test
+        required: true
+        default: pages
+        type: choice
+        options: [pages, cloudflare]
       code:
         description: Five-character private code from the local co-op test host
         required: true
@@ -22,5 +28,6 @@ jobs:
       - run: npm install --prefix "$RUNNER_TEMP/crew" --ignore-scripts --no-audit --no-fund playwright-core@1.66.0
       - name: Join live game and exchange inputs with the test host
         env:
+          COOP_SITE: ${{ inputs.site }}
           ROOM_CODE: ${{ inputs.code }}
         run: NODE_PATH="$RUNNER_TEMP/crew/node_modules" node tools/coop-devices.cjs --guest
