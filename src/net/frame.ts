@@ -1,3 +1,6 @@
+import { VOWS } from '../game/shrine';
+import { BLESSINGS } from '../data/myths';
+import { CASTS } from '../game/myths';
 import { FOES, GUN_ORDER, IMPLANTS, RELICS, TRIALS } from '../data/defs';
 import { BOOSTS, PICK_TEXT, type Game } from '../game/game';
 import { Foe } from '../game/foes';
@@ -6,7 +9,7 @@ import type { EnemyKind, PickupKind } from '../world/types';
 import { Reader, Writer, readPose, writePose } from './codec';
 
 const kinds = Object.keys(FOES) as EnemyKind[];
-const upgrades = [...IMPLANTS, ...RELICS, ...Object.values(TRIALS)];
+const upgrades = [...IMPLANTS, ...RELICS, ...Object.values(TRIALS), ...BLESSINGS];
 const items = Object.keys(PICK_TEXT) as PickupKind[];
 const states = ['spawn', 'idle', 'chase', 'attack', 'hit', 'dead', 'blink', 'dig'] as const;
 const modes = ['play', 'lift', 'dead', 'won'] as const;
@@ -36,6 +39,9 @@ const playerFields = [
   'od',
   'arcCd',
   'flareCd',
+  'pactCd',
+  'swing',
+  'comboT',
   'boostT',
   'downT',
   'reviveT',
@@ -91,6 +97,8 @@ function get<K extends string>(r: Reader, obj: Record<K, number>, fields: readon
 function writeDiver(w: Writer, p: Player, ack: number) {
   writePose(w, p);
   w.int(ack);
+  for (const vow of VOWS) w.int(p.vows[vow.id]);
+  w.int(p.breathSpent);
   put(w, p, playerFields);
   w.int(GUN_ORDER.indexOf(p.gun));
   w.int(guns.indexOf(p.gunState));
@@ -109,6 +117,8 @@ function readDiver(r: Reader, g: Game, move: MoveReplica) {
   const p = g.players.find((other) => other.slot === pose.slot);
   if (!p) throw Error('Diver left');
   const ack = r.int();
+  for (const vow of VOWS) p.vows[vow.id]=r.count(vow.costs.length);
+  p.breathSpent=r.count(1);
   const local = p === g.local;
   if (!local || !p.alive) p.yaw = pose.yaw;
   p.hp = pose.hp;
@@ -279,6 +289,13 @@ function writeFloor(w: Writer, g: Game) {
   }
   w.int(g.flares.length);
   for (const f of g.flares) w.numbers(f.x, f.y, f.z, f.vx, f.vy, f.vz);
+  w.int(g.casts.length);
+  for (const c of g.casts) {
+    w.int(CASTS.indexOf(c.kind));
+    w.int(c.owner.slot);
+    w.numbers(c.x,c.z,c.tx,c.tz,c.age,c.life,c.size);
+    w.int(c.stage);
+  }
   w.int(g.fx.fires.length);
   for (const f of g.fx.fires) w.numbers(f.x, f.z, f.r, f.t, f.life);
   w.int(+g.beam.on | (+g.beam.warn << 1));
@@ -336,6 +353,12 @@ function readFloor(r: Reader, g: Game) {
   g.flares.length = 0;
   for (let i = r.count(12); i > 0; i--)
     g.flares.push({ owner: g.local, x: r.num(), y: r.num(), z: r.num(), vx: r.num(), vy: r.num(), vz: r.num(), t: 0 });
+  g.casts.length = 0;
+  for (let i = r.count(96); i > 0; i--) {
+    const kind = r.one(CASTS), slot = r.count(2);
+    const owner = g.players.find(p=>p.slot===slot) ?? g.local;
+    g.casts.push({ kind,owner,x:r.num(),z:r.num(),tx:r.num(),tz:r.num(),age:r.num(),life:r.num(),size:r.num(),stage:r.count(10) });
+  }
   const fires = r.count(10);
   for (let i = 0; i < fires; i++) {
     const prev = g.fx.fires[i];

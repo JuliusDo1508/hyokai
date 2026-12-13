@@ -2,6 +2,7 @@ import { Rng, hashSeed } from '../core/rng';
 import { isBossFloor, themeFor, type RoomStyle, type Theme } from '../data/themes';
 import { propFoot, propKit, propLight, type Foot } from '../world/props';
 import { TEMPLATES, variants } from './templates';
+import { courtLayout, courtPalette } from './courtyards';
 import { foes2Pass } from './foes2_place';
 import {
   C,
@@ -120,6 +121,7 @@ export function generateFloor(seed: number, depth: number): FloorPlan {
 function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
   const rng = new Rng(s);
   const theme = themeFor(depth, seed);
+  const palette = courtPalette(depth, theme);
   const boss = isBossFloor(depth);
   const cell = new Uint8Array(W * H);
   const region = new Int16Array(W * H).fill(-1);
@@ -764,6 +766,20 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
     for (const r of fit.slice(0, n)) railed.add(r.id);
   }
 
+  // Put the first landmark on the approach, and the other in a room
+  // big enough to show its full design. Keep rail and objective routes free.
+  const hosts = plain().filter(r => Math.min(r.w,r.h) >= 5);
+  if (hosts.length && hosts.every(r=>railed.has(r.id)) && railed.size>1) {
+    railed.delete(hosts[0].id);
+  }
+  const sites = hosts.filter(r=>!railed.has(r.id)).sort((a,b)=>d(a,startRoom)-d(b,startRoom));
+  const firstCourt = sites.shift();
+  const largeCourt = sites.sort((a,b)=>Math.min(b.w,b.h)-Math.min(a.w,a.h))[0];
+  const courtChoices = new Map<Room, number>();
+  const usedDesigns = new Set<number>();
+  if (firstCourt) courtChoices.set(firstCourt, (seed+depth)&1);
+  if (largeCourt) courtChoices.set(largeCourt, (seed+depth+1)&1);
+
   for (const r of real) {
     const minSide = Math.min(r.w, r.h);
     const styles = theme.styles.filter((s) => s.minSize <= minSide);
@@ -984,9 +1000,9 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
   }
 
   /** A hand-made interior, turned to suit the doors. False if none of its turns fits. */
-  function stamp(r: Room, t: number, st: RoomStyle): boolean {
+  function stamp(r: Room, t: number, st: RoomStyle, courts?: string[][]): boolean {
     const keep = keepOf(r);
-    const opts = rng.shuffle(variants(t).filter((g) => g[0].length === r.w && g.length === r.h));
+    const opts = courts ?? rng.shuffle(variants(t).filter((g) => g[0].length === r.w && g.length === r.h));
     let best: string[] | null = null;
     let bestBad = Infinity;
     for (const g of opts) {
@@ -997,7 +1013,7 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
         best = g;
       }
     }
-    if (!best || bestBad > 3) return false;
+    if (!best || (!courts && bestBad > 3)) return false;
     const low = rng.range(1.0, 1.2);
     const tall = st.blockH && st.blockH[1] > 1.6 ? rng.range(st.blockH[0], st.blockH[1]) : rng.range(2.2, 2.6);
     const placed: number[] = [];
@@ -1010,7 +1026,7 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
         else put(r.x + x, r.z + z, C.Block, ch === 'o' ? low : tall, placed);
       }
     }
-    if (!reachableOk(r)) {
+    if ((courts && placed.length < 2) || !reachableOk(r)) {
       unput(placed);
       return false;
     }
@@ -1225,6 +1241,19 @@ function tryFloor(s: number, seed: number, depth: number): FloorPlan | null {
     if (railed.has(r.id) && layTrack(r)) {
       ensureCover(r, st);
       return;
+    }
+    const variant = courtChoices.get(r);
+    if (variant !== undefined) {
+      // A densely connected little room may only have space for one of
+      // the two designs. Retry the other one before giving up the site.
+      for (const option of [variant, 1-variant]) {
+        if (usedDesigns.has(option)) continue;
+        const options = [0, 1, 2, 3].map(turn => courtLayout(r, palette, option, turn + r.id + seed));
+        if (!stamp(r, -1, st, options.map(o => o.rows))) continue;
+        r.court = options[0].name;
+        usedDesigns.add(option);
+        return;
+      }
     }
     if (!r.role && tplOf[r.id] >= 0 && stamp(r, tplOf[r.id], st)) return;
     shape(r, r.role === 'courier' && Math.min(r.w, r.h) >= 6 ? 'court' : undefined);

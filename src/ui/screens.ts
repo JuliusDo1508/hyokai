@@ -1,8 +1,15 @@
-import { chooseDiver, picker } from './divers';
-import { IMPLANTS, RELICS, TRIALS, type ImplantDef } from '../data/defs';
+import { LOG, MISSION, PATROL, rescued } from '../data/story';
+import { bank, obols, shrineButton, ShrineMenu } from './shrine';
+import { VOWS, type Ranks } from '../game/shrine';
+import { armoryCards, startingArm, chooseArm } from './armory';
+import { mythIcon, treasureIcon } from './mythArt';
+import { ARMS, blessing, armOf, pactOf, runeOf, secondPact, draftKind, newArm, pactDelay } from '../data/myths';
+import { readLog } from '../game/diveLog';
+import { chooseDiver, picker, gift, selected } from './divers';
+import { GUNS, type GunId, IMPLANTS, RELICS, TRIALS, type ImplantDef } from '../data/defs';
 import { saveSettings, type Settings } from '../input/input';
 
-export type ScreenId = 'coop' | 'loading' | 'title' | 'pause' | 'settings' | 'howto' | 'implant' | 'dead' | 'won';
+export type ScreenId = 'coop' | 'loading' | 'title' | 'pause' | 'shrine' | 'armory' | 'settings' | 'howto' | 'implant' | 'dead' | 'won';
 
 const h = (html: string) => {
   const t = document.createElement('template');
@@ -15,29 +22,14 @@ const btn = (label: string, act: string) => `<div class="btn" data-act="${act}">
 const MARK = `<svg class="emblem" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z"/><path d="M24 12v17"/><path d="M18 23l6 6 6-6"/><path d="M13 36c4-3 7 3 11 0s7 3 11 0"/></svg>`;
 const WORD = `<div class="wordmark">${MARK}<span>HYŌKAI</span></div>`;
 
-const ICONS: Record<string, string> = {
-  valor: '<path d="M12 2l8 4v6l-8 10-8-10V6zM9 11l3-4 3 4m-3-4v9"/>',
-  vigor: '<path d="M12 20L4 12C-1 6 7 0 12 7c5-7 13-1 8 5zM9 12h6m-3-3v6"/>',
-  undertow: '<path d="M3 6c3-4 15-4 18 0 3 5-15 7-15 1 0-2 9-2 10 0M4 11q8 6 16 0M7 16q5 3 10 0M10 20l2 2 2-2"/>',
-  riptide: '<path d="M2 16C9 16 4 3 15 4c4 0 6 3 6 6-6-5-10 3-3 5l4 1M3 20q3-3 6-1t6 0 6 0M5 6l2-2"/>',
-  tempest: '<path d="M14 2 4 14h7l-1 8 10-13h-7zM4 8l3-4m10 16 3-4"/>',
-  trident: '<path d="M12 22V2m-2 3 2-3 2 3M5 6v4q0 5 7 5t7-5V6M3 8l2-3 2 3m10 0 2-3 2 3M10 19h4"/>',
-  ice: '<path d="M12 1v22M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-2-1-4m15 8-4 2 1 4M3 13l4 2-1 4m15-8-4-2 1-4"/>',
-  shell: '<path d="M12 21A9 9 0 1 1 21 12c0 7-12 10-14 1-1-6 9-8 9-1 0 3-4 3-4 1M12 3v4M4 8l4 2m-4 6 3-2M19 6l-4 3m6 3h-5"/>',
-  pearl: '<circle cx="12" cy="12" r="6"/><path d="M3 12a9 9 0 0 0 18 0M10 11l1-1m7-8v4m-2-2h4M4 6v2m-1-1h2"/>',
-  ember: '<circle cx="12" cy="12" r="5"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/>',
-  reflex: '<path d="M4 15a8 8 0 0 1 14-5"/><path d="M18 5v5h-5"/><path d="M4 19h16"/>',
-  frame: '<circle cx="12" cy="11" r="7"/><circle cx="12" cy="11" r="3"/><path d="M7 20h10"/><path d="M12 18v2"/>',
-  weave: '<path d="M4 9c2.5-3 5.5-3 8 0 2.5-3 5.5-3 8 0"/><path d="M4 14c2.5-3 5.5-3 8 0 2.5-3 5.5-3 8 0"/><path d="M8 19c1.3-1.8 2.7-1.8 4 0 1.3-1.8 2.7-1.8 4 0"/>',
-  target: '<path d="M3 21L15 9"/><path d="M15 9l1-6 5 5-6 1z"/><path d="M8 16l-3-1"/><path d="M8 16l1 3"/>',
-  cycler: '<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 3-7 6-6-1 3-3 5-6 6z"/><path d="M14 12c4 0 7 3 6 6-3-1-5-3-6-6z"/><path d="M12 14c0 4-3 7-6 6 1-3 3-5 6-6z"/><path d="M10 12c-4 0-7-3-6-6 3 1 5 3 6 6z"/>',
-  mags: '<path d="M7 21V8l2-5 2 5v13"/><path d="M13 21V8l2-5 2 5v13"/><path d="M5 17h14"/>',
-  nanite: '<path d="M2 15h5l2-4 3 8 2-4h8"/><circle cx="16" cy="6" r="1.5"/><circle cx="20" cy="9" r="1"/>',
-  leech: '<circle cx="12" cy="12" r="7.5"/><path d="M12 7.5v2"/><path d="M16.5 12h-2"/><path d="M12 16.5v-2"/><path d="M7.5 12h2"/><path d="M15.2 8.8l-1.4 1.4"/><path d="M15.2 15.2l-1.4-1.4"/><path d="M8.8 15.2l1.4-1.4"/><path d="M8.8 8.8l1.4 1.4"/>',
-  servo: '<path d="M9 5c6 2 10 6 11 14-5-3-9-4-14-3 2-3 3-7 3-11z"/><path d="M1.5 9h4"/><path d="M1 13h3.5"/>',
-  scav: '<path d="M3 12a9 8 0 0 1 18 0z"/><path d="M3 12c2 5 5 7.5 9 7.5s7-2.5 9-7.5"/><circle cx="12" cy="14.5" r="2"/>',
-};
-const icon = (id: string) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">${ICONS[id] ?? ICONS.target}</svg>`;
+function icon(id: string) {
+  const art = blessing(id);
+  if (art) return mythIcon(art.icon);
+  const relic = RELICS.findIndex(r=>r.id===id);
+  if (relic>=0) return treasureIcon(4+relic);
+  const upgrade = [...IMPLANTS,...Object.values(TRIALS)].findIndex(u=>u.id===id);
+  return upgrade<0 ? treasureIcon(15) : treasureIcon(upgrade,true);
+}
 
 interface Row {
   label: HTMLElement;
@@ -57,6 +49,8 @@ export interface RunStats {
 
 export class Screens {
   current: ScreenId | null = null;
+  private shrine: ShrineMenu;
+  private earned = 0;
   private els = new Map<ScreenId, HTMLElement>();
   private focus = 0;
   private back: ScreenId | null = null;
@@ -82,16 +76,37 @@ export class Screens {
       'title',
       `<div class="screen" id="title">
         <div class="art" style="background-image:url('${titleArt}')"></div><div class="shade"></div><div class="grain"></div>
-        <div class="logo">${WORD}<div class="line">NINE FLOORS DOWN · ONE FROZEN HEART · NO WAY BACK UP</div></div>
+        <div class="logo">${WORD}<div class="line">NINE FLOORS  ·  THREE MISSING  ·  ONE WAY HOME</div><div class="premise">${MISSION}</div></div>
         ${picker()}
-        <div class="menu">${btn('DESCEND', 'start')}${btn('CO-OP', 'coop')}${btn('SETTINGS', 'settings')}${btn('HOW TO PLAY', 'howto')}</div>
+        <div class="menu">${btn('DESCEND', 'start')}${btn('SHRINE','shrine')}${btn('CO-OP', 'coop')}${btn('ARMORY','armory')}${btn('SETTINGS', 'settings')}${btn('HOW TO PLAY', 'howto')}</div>
         <div class="hint">Break the lockdowns, find the lift, dive deeper. Every floor is new.</div>
         <div class="credit">A reskin of <a href="https://github.com/kevintngo/hollowcore" target="_blank" rel="noopener">Hollowcore</a> by Kevin Ngo · MIT</div>
       </div>`,
     );
+    this.add('shrine',
+      `<div class="screen" id="shrine">
+        <div class="shrine-panel">
+          <div class="shrine-head">
+            <div><div class="shrine-save"></div><h2>THE TIDE SHRINE</h2></div>
+            <div class="shrine-balance"></div>
+          </div>
+          <div class="shrine-guide">First kill +1 · Room +1 · First trial per floor +1 extra · Guardian +5</div>
+          <div class="vows"></div>
+          <div class="shrine-foot"><div class="shrine-info" role="status"></div>${btn('BACK','back')}</div>
+        </div>
+      </div>`);
+    this.shrine = new ShrineMenu(this.get('shrine'));
+    this.add(
+      'armory',
+      `<div class="screen" id="armory"><div class="eyebrow">PERMANENT UNLOCKS</div>
+        <h2 class="head">THE ARMORY</h2>
+        <p class="arm-hint">Choose a starting weapon. Unlock more on B3, B5 and B8.</p>
+        <div class="cards"></div><div class="menu">${btn('BACK','back')}</div></div>`,
+    );
     this.add(
       'pause',
       `<div class="screen" id="pause"><div class="eyebrow">RUN HELD</div><h2 class="head">PAUSED</h2><div class="loadout"></div>
+        <div class="pause-gift"></div><div class="dive-guide"></div>
         <div class="abyss-note"><strong>ABYSS</strong> Clear enemy shots · 1.8s invulnerability · Chain lightning to 8 foes<br>Charge with kills, perfect rolls and shattered urns.</div>
         <div class="menu">${btn('RESUME', 'resume')}${btn('SETTINGS', 'settings')}${btn('HOW TO PLAY', 'howto')}${btn('QUIT TO TITLE', 'quit')}</div></div>`,
     );
@@ -100,50 +115,55 @@ export class Screens {
       ? `<span>TOUCH</span><span>Left thumb: move. Right thumb: drag to aim and fire.</span>
           <span></span><span>ROLL dodges · EEL, FLARE and ABYSS cast · tap the gun panel to reload, its numbers to swap guns</span>
           <span class="kb">KEYBOARD</span><span class="kb">WASD move · aim with the mouse · click fire · Shift, Space or right click roll</span>
-          <span class="kb"></span><span class="kb">Q eel · E flare · F abyss · R reload · 1–4 or wheel swap guns · Esc pause</span>
+          <span class="kb"></span><span class="kb">Q eel · E flare · F abyss · C pact · R reload · 1–7 or wheel swap · Esc pause</span>
           <span class="kb">GAMEPAD</span><span class="kb">Left stick move · right stick aim · RT fire · A or LT roll · X reload · Y swap</span>
-          <span class="kb"></span><span class="kb">LB eel · RB flare · B abyss · Start pause</span>`
+          <span class="kb"></span><span class="kb">LB eel · RB flare · B abyss · D-pad down pact · Start pause</span>`
       : `<span>TOUCH</span><span>Left thumb: move. Right side: drag to look. FIRE: hold to shoot.</span>
           <span></span><span>ROLL dodges · EEL, FLARE and ABYSS cast · tap the gun panel to reload, its numbers to swap guns</span>
           <span class="kb">KEYBOARD</span><span class="kb">WASD move · mouse look · click fire · Shift or Space roll</span>
-          <span class="kb"></span><span class="kb">Q eel · E flare · F abyss · R reload · 1–4 or wheel swap guns · Esc pause</span>
+          <span class="kb"></span><span class="kb">Q eel · E flare · F abyss · C pact · R reload · 1–7 or wheel swap · Esc pause</span>
           <span class="kb">GAMEPAD</span><span class="kb">Sticks move and look · RT fire · A or LT roll · X reload · Y swap</span>
-          <span class="kb"></span><span class="kb">LB eel · RB flare · B abyss · Start pause</span>`;
+          <span class="kb"></span><span class="kb">LB eel · RB flare · B abyss · D-pad down pact · Start pause</span>`;
     this.add(
       'howto',
       `<div class="screen" id="howto"><h2 class="head">HOW TO PLAY</h2>
         <div class="howto">
+          <span>MISSION</span><span>${MISSION} Take Kai, Reef or Pearl into the ruins. Defeat each guardian to send a soldier back through the rift. Follow the gold line home.</span>
           ${controls}
           <span>FIGHT</span><span>Enemy rounds are slow and bright: move through the gaps in a pattern.</span>
           <span></span><span>Roll through an incoming shot at the last moment for +12% ABYSS and a faster next roll.</span>
           <span></span><span>Pillars stop rounds, yours and theirs. Crates and racks do too, until they break. Red drums go up.</span>
           <span>SPELLS</span><span>EEL chains lightning through a pack. FLARE sets the floor alight where it lands.</span>
           <span>ABYSS</span><span>Kills, perfect rolls and broken urns charge it. At 100%, clear all enemy shots, become invulnerable for 1.8 seconds and chain lightning through up to eight enemies.</span>
+          <span>PACT</span><span>After B1, choose Aegis, Whirlpool or Sunbird. Use C, D-pad down or tap its icon. Add a finishing rune after B3, then bind a second power or echo your first after B6.</span>
+          <span>SHRINE</span><span>Earn Obols by clearing rooms. You keep them after death. Spend them at the Tide Shrine for permanent upgrades on new dives. A retry keeps your previous build.</span>
+          <span>ARMORY</span><span>B3 Tideglaive · B5 Sunfall · B8 Moonring. Reach a milestone to wield its weapon and keep it as a starting option. See the Armory on the title screen.</span>
           <span>THE DESCENT</span><span>Nine floors, new every descent. A sealed room opens when its waves are down.</span>
-          <span></span><span>Follow the gold sonar route to the next objective. North stays up. Clear the lift room and gather your crew at the lift.</span>
+          <span></span><span>Lightning marks your EEL target. Fangs mean Reef is in bite range. Follow the gold sonar route to the next objective. North stays up. Clear the lift room and gather your crew at the lift.</span>
           <span></span><span>Stand in a ring to charge it. Press Tab or tap the radar to track a trial. The first trial you clear grants its prize to the whole crew.</span>
           <span></span><span>Every zone bites: water carries your eel charge, trains still run the rails, racks surge, tanks heal, cryo pods freeze, vents flare. It all hurts them too.</span>
           <span></span><span>Floors 3, 6 and 9 hold a trench guardian.</span>
-          <span></span><span>Clear a lockdown on each non-boss floor for a relic. Pair relics for bonuses. Smash urns to charge ABYSS. Choose an implant between floors.</span>
+          <span></span><span>Clear a lockdown on each non-boss floor for a relic. Pair relics for bonuses. Smash urns to charge ABYSS. Choose a pact upgrade or implant at each lift.</span>
         </div>
         <div class="menu">${btn('BACK', 'back')}</div></div>`,
     );
     this.add(
       'implant',
       `<div class="screen" id="implant"><div class="eyebrow what"></div><h2 class="head">CHOOSE AN IMPLANT</h2>
-        <div class="cards"></div></div>`,
+        <div class="offering-pay"></div><div class="draft-hint"></div><div class="cards"></div><div class="draft-after"></div><div class="field-log"></div></div>`,
     );
     this.add(
       'dead',
-      `<div class="screen" id="dead"><div class="eyebrow red">OPERATIVE DOWN</div><h2 class="head big red">SIGNAL LOST</h2>
+      `<div class="screen" id="dead"><div class="eyebrow red">RIFT CLOSED</div><h2 class="head big red">SIGNAL LOST</h2>
         <div class="stats"></div>
-        <div class="menu">${btn('RETRY THIS FLOOR', 'retry')}${btn('NEW DESCENT', 'new')}${btn('TITLE', 'title')}</div></div>`,
+        <div class="menu">${btn('RETRY THIS FLOOR', 'retry')}${btn('NEW DESCENT', 'new')}${btn('SHRINE','shrine')}${btn('TITLE', 'title')}</div></div>`,
     );
     this.add(
       'won',
-      `<div class="screen" id="won"><div class="eyebrow">B9 · THE TRENCH HEART</div><h2 class="head big">THE DEEP GOES QUIET</h2>
+      `<div class="screen" id="won"><div class="eyebrow">HOKKAIDO  ·  04:17:07</div><h2 class="head big">BACK HOME</h2>
+        <div class="homecoming">Two tugs. Kai breaks the surface. Aki, Ren and Sora haul him aboard. The pilot swears he was gone for seven seconds.</div>
         <div class="stats"></div>
-        <div class="menu">${btn('NEW DESCENT', 'new')}${btn('TITLE', 'title')}</div></div>`,
+        <div class="menu">${btn('NEW DESCENT', 'new')}${btn('SHRINE','shrine')}${btn('TITLE', 'title')}</div></div>`,
     );
     this.add('coop', '<div class="screen" id="coop" tabindex="-1"></div>');
     this.buildSettings();
@@ -159,7 +179,7 @@ export class Screens {
       else if (k === 'ArrowUp' || k === 'KeyW') this.move(-1, 0);
       else if (k === 'ArrowLeft' || k === 'KeyA') this.move(0, -1);
       else if (k === 'ArrowRight' || k === 'KeyD') this.move(0, 1);
-      else if (k === 'Enter' || k === 'Space' || k === 'NumpadEnter') this.activate();
+      else if (k === 'Enter' || k === 'Space' || k === 'NumpadEnter') { if (!e.repeat) this.activate(); }
       else if (k === 'Escape' || k === 'Backspace') this.cancel();
       else if (this.current === 'implant' && /^Digit[1-3]$/.test(k)) this.pickCard(Number(k.slice(5)) - 1);
       else return;
@@ -200,6 +220,15 @@ export class Screens {
   show(id: ScreenId | null, back: ScreenId | null = null) {
     for (const [k, el] of this.els) el.classList.toggle('on', k === id);
     this.current = id;
+    if (id === 'shrine') this.shrine.open();
+    if (id === 'title' || id === 'dead' || id === 'won') shrineButton(this.get(id));
+    if (id === 'armory') this.get(id).querySelector('.cards')!.innerHTML = armoryCards();
+    if (id === 'title') {
+      const label = this.get(id).querySelector('[data-act=armory] span')!;
+      const best = readLog().depth, arm = startingArm();
+      const accessible = ARMS.filter(a=>a.at <= best).length;
+      label.innerHTML = 'ARMORY <small>'+(arm==='hornet' ? (accessible+1)+'/4' : GUNS[arm].name)+'</small>';
+    }
     this.back = back;
     this.focus = 0;
     this.shownAt = performance.now();
@@ -212,7 +241,26 @@ export class Screens {
     (el.querySelector('.what') as HTMLElement).textContent = what;
   }
 
-  loadout(levels: Record<string, number>) {
+  earnings(value:number) {
+    this.earned=value;
+    this.get('implant').querySelector('.offering-pay')!.textContent=value ? '+'+obols(value)+' THIS DIVE  ·  '+bank.read().balance+' AT SHRINE' : '';
+  }
+
+  loadout(levels: Record<string, number>, id = selected, depth = 1, gun: GunId = 'hornet', vows?:Ranks, spent=0, liftOnline=false) {
+    const arm=armOf(gun), power=pactOf(levels), rune=runeOf(levels), twin=secondPact(levels);
+    const next = ['', 'B2  ·  Choose your pact', 'B3  ·  Claim Tideglaive', 'B4  ·  Bind a rune', 'B5  ·  Claim Sunfall', 'B6  ·  Face Talos', 'B7  ·  Ascend your pact', 'B8  ·  Claim Moonring', 'B9  ·  Face the Kraken Queen'];
+    const guide = this.get('pause').querySelector('.dive-guide')!;
+    const permanent = VOWS.filter(v=>vows?.[v.id]).map(v=>v.id==='breath' ? (spent?'Last Breath used':'Last Breath ready') : v.effect(vows![v.id]));
+    const wallet = bank.read();
+    const line = '<b>SHRINE</b> '+obols(wallet.balance)+' (+'+this.earned+' this dive)'+(permanent.length?' · '+permanent.join(' · '):'');
+    const saved = rescued(depth,liftOnline);
+    const mission = '<b>PATROL</b> ' + saved + '/3 safe' + (saved < PATROL.length ? ' · Find ' + PATROL[saved] + ' on B' + (saved+1)*3 : ' · Return to Hokkaido');
+    guide.innerHTML = [mission, '<b>SGT. MIZUNO</b> ' + LOG[depth], line, arm ? '<b>'+GUNS[gun].name+'</b> '+arm.text : '',
+      power ? '<b>'+power.name+(levels.echo?' ×2':'')+'</b> '+power.text : '',
+      twin ? '<b>'+twin.name+'</b> '+twin.text : '',
+      rune ? '<b>'+rune.name+'</b> '+rune.text : '',
+      next[depth] ? '<b>NEXT</b> '+next[depth] : ''].filter(Boolean).map(s=>'<div>'+s+'</div>').join('');
+    this.get('pause').querySelector('.pause-gift')!.innerHTML = gift(id);
     const all: ImplantDef[] = [...RELICS, ...IMPLANTS,...Object.values(TRIALS)];
     this.get('pause').querySelector('.loadout')!.innerHTML = all.filter(c => levels[c.id]).map(c => {
       const active = c.pair && levels[c.pair];
@@ -225,8 +273,19 @@ export class Screens {
     const el = this.get('implant');
     el.classList.remove('picked');
     const relic = RELICS.includes(choices[0]);
+    const draft = draftKind(choices[0].id);
+    const power = pactOf(levels);
+    const upcoming = newArm(floor);
+    el.classList.toggle('pact-draft', !!draft);
     el.classList.toggle('relic', relic);
-    el.querySelector('.head')!.textContent = relic ? 'CHOOSE A RELIC' : 'CHOOSE AN IMPLANT';
+    el.querySelector('.head')!.textContent = draft==='pact' ? 'CHOOSE A PACT' : draft==='rune' ? 'BIND A RUNE' : draft==='ascend' ? 'ASCEND YOUR PACT' : relic ? 'CHOOSE A RELIC' : 'CHOOSE AN IMPLANT';
+    const use = document.body.classList.contains('touch') ? 'Tap your new power' : 'C or D-pad down';
+    el.querySelector('.draft-hint')!.textContent = draft==='pact' ? use+'  ·  '+pactDelay(levels).toFixed(1).replace(/\.0$/,'')+'s cooldown  ·  This dive'
+      : draft==='rune' ? 'Add a finishing effect to '+power?.name+'. It triggers each time your pact ends.'
+      : draft==='ascend' ? 'Keep '+power?.name+' and '+runeOf(levels)?.name+'. Strengthen the same cast.'
+      : '';
+    el.querySelector('.field-log')!.textContent = relic ? '' : 'MIZUNO  /  B'+floor+'   “'+LOG[floor]+'”';
+    el.querySelector('.draft-after')!.textContent = !relic && upcoming ? 'B'+floor+'  ·  '+GUNS[upcoming.id].name+'    /    '+upcoming.text : '';
     el.querySelector('.what')!.textContent = relic ? `TEMPLE OFFERING  ·  B${floor}` : `BEFORE FLOOR B${floor}`;
     const cards = el.querySelector('.cards') as HTMLElement;
     cards.innerHTML = '';
@@ -235,10 +294,12 @@ export class Screens {
       const pair = RELICS.find(r => r.id === c.pair);
       const active = pair && levels[pair.id];
       const combo = pair ? `<span class="pair${active ? ' active' : ''}"><b>${active ? '◆ ACTIVATE' : 'PAIR WITH'} ${pair.name}</b>${c.synergy}</span>` : '';
-      const tag = relic ? 'THIS DIVE' : lv ? `MK ${lv} → MK ${lv + 1}` : 'NEW';
+      const art = blessing(c.id);
+      const tag = draft==='pact' ? 'ACTIVE POWER' : draft==='rune' ? 'FINISHING RUNE' : draft==='ascend' ? (c.id==='echo'?'REPEAT CAST':'DUAL CAST') : relic ? 'THIS DIVE' : lv ? `MK ${lv} → MK ${lv + 1}` : 'NEW';
       const card = h(
         `<div class="card" data-act="implant:${c.id}"><span class="key">${i + 1}</span>${icon(c.id)}<span class="nm">${c.name}</span><span class="tx">${c.text}</span>${combo}<span class="lv">${tag}</span></div>`,
       );
+      if (art) card.style.setProperty('--tint',art.tint);
       cards.appendChild(card);
     });
     this.implantPick = pick;
@@ -253,6 +314,7 @@ export class Screens {
     const rows: [string, string][] = [
       ['DEEPEST FLOOR', `B${s.floors}`],
       ['SCORE', String(s.score)],
+      ['OBOLS KEPT', '+'+this.earned],
       ['BEST CHAIN', '×' + s.chain],
       ['HOSTILES DOWN', String(s.kills)],
       ['ACCURACY', `${acc}%`],
@@ -300,7 +362,7 @@ export class Screens {
     const list: HTMLElement[] = [];
     if (this.current === 'settings') for (const r of this.rows) list.push(r.label);
     list.push(...(Array.from(el.querySelectorAll('.btn, .card')) as HTMLElement[]));
-    return list.filter(item => !item.closest('.guest #dead, .guest #won') || item.dataset.act === 'title');
+    return list.filter(item => !item.closest('.guest #dead, .guest #won') || item.dataset.act === 'title' || item.dataset.act === 'shrine');
   }
 
   private paint() {
@@ -317,7 +379,7 @@ export class Screens {
     if (!items.length) return;
     if (this.current === 'title' && dx) {
       chooseDiver(dx);
-    } else if (this.current === 'implant') {
+    } else if (this.current === 'implant' || this.current === 'armory' || this.current === 'shrine') {
       const d = dx || dy;
       this.focus = (this.focus + d + items.length) % items.length;
     } else if (dx && this.current === 'settings' && this.focus < this.rows.length) {
@@ -328,6 +390,7 @@ export class Screens {
     } else return;
     this.onSound('ui_tap');
     this.paint();
+    if (this.current === 'shrine') items[this.focus]?.scrollIntoView({block:'nearest'});
   }
 
   private activate() {
@@ -344,7 +407,8 @@ export class Screens {
 
   private cancel() {
     if (performance.now() - this.shownAt < 250) return;
-    if (this.current === 'settings' || this.current === 'howto') this.onAct('back');
+    if (this.current === 'shrine' && this.shrine.cancel()) { this.paint(); return; }
+    if (this.current === 'settings' || this.current === 'howto' || this.current === 'armory' || this.current === 'shrine') this.onAct('back');
     else if (this.current === 'pause') this.onAct('resume');
   }
 
@@ -355,8 +419,23 @@ export class Screens {
 
   private choose(b: HTMLElement) {
     const act = b.dataset.act;
-    if (!act) return;
+    if (!act || b.getAttribute('aria-disabled')==='true') return;
     this.onSound('ui_ok');
+    if (act.startsWith('vow:')) {
+      this.focus=this.items().indexOf(b);
+      if (this.shrine.select(act.slice(4))) {
+        this.onSound('implant');
+        this.onAct('purchased');
+      }
+      this.paint();
+      return;
+    }
+    if (act.startsWith('arm:')) {
+      chooseArm(act.slice(4));
+      this.get('armory').querySelector('.cards')!.innerHTML=armoryCards();
+      this.paint();
+      return;
+    }
     if (act.startsWith('implant:')) {
       const pick = this.implantPick;
       this.implantPick = null;

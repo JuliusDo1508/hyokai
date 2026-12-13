@@ -19,7 +19,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     }
     const divers = ['hero', 'reef'];
     await Promise.all([a, b].map(async (p, i) => {
-      await p.goto('http://localhost:5173/?debug&seed=71223' + (i === 1 ? '&touch' : ''));
+      await p.goto((process.env.GAME_URL || 'http://localhost:5173/') + '?debug&seed=71223' + (i === 1 ? '&touch' : ''));
       await p.waitForSelector('#title.on', { timeout: 90000 });
       await p.click('[data-act=coop]');
       await p.fill('#diver', ['KAI', 'MINNOW'][i]);

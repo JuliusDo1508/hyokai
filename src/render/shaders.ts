@@ -75,8 +75,8 @@ attribute float ceilH;
 attribute float wet;
 attribute float alt;
 attribute float deep;
-attribute vec2 seal;
-varying vec2 vSeal;
+attribute vec4 seal;
+varying vec4 vSeal;
 varying vec2 vUv;
 varying float vLayer;
 varying vec3 vWorld;
@@ -107,10 +107,14 @@ uniform sampler2DArray uTex;
 uniform sampler2D uRefl;
 uniform sampler2D uTide;
 uniform sampler2D uSeal;
+uniform sampler2D uPaving;
+uniform sampler2D uDepths;
+uniform sampler2D uFrieze;
+uniform vec4 uPaint;
 uniform float uRealm;
 uniform float uFrozen;
 uniform vec4 uWakes[3];
-varying vec2 vSeal;
+varying vec4 vSeal;
 uniform sampler2D uNoise;
 uniform mat4 uReflMat;
 uniform float uReflOn;
@@ -185,6 +189,60 @@ float caustics(vec2 p) {
 float bandLine(float x, float centre, float width) {
   return 1.-smoothstep(width,width+.016,abs(x-centre));
 }
+// Colour art is authored in the same display-like range as the painted zone pages.
+// Divide each strip inside its gold fillets to avoid neighbouring motifs in the mips.
+vec3 frieze(float along, float y) {
+  return texture(uFrieze, vec2(along, (uPaint.w + clamp(y,.035,.965)) * .25)).rgb;
+}
+vec4 roundel(vec2 p) {
+  float r = length(p);
+  bool atlas = uPaint.y >= .5;
+  vec2 quadrant = vec2(mod(uPaint.w, 2.),floor(uPaint.w * .5));
+  vec2 uv = clamp(p + vec2(.494,.494),vec2(.008),vec2(.988));
+  vec4 stone = texture(uSeal, atlas ? (uv+quadrant)*.5 : p*vec2(1.,-1.)+.5);
+  return vec4(stone.rgb, atlas ? 1.-smoothstep(.478,.49,r) : stone.a);
+}
+// The room's local coordinates are continuous over cell boundaries. Shapes near
+// the centre stay quieter than their bronze surrounds, especially under fire.
+vec3 courtInlay(vec3 base, vec2 drift, float wear) {
+  float style = vSeal.w;
+  if (style < .5) return base;
+  vec2 xy = vSeal.xy + drift;
+  float r = length(xy);
+  vec2 p = abs(xy);
+  float diamond = (p.x+p.y)*.7071;
+  float d = r;
+  if (style > 2.5 && style < 3.5) d = max(max(p.x,p.y),diamond);
+  else if (style > 3.5 && style < 4.5) d = diamond;
+  else if (style > 4.5) d = max(p.x,p.y);
+  if (d > .62) return base;
+  float m = vSeal.z;
+  float line = 1.-smoothstep(.018,.053,abs(d-.547)*m);
+  float arc = 1.-smoothstep(.022,.048,abs(d-.492)*m);
+  vec3 gold = uFrozen>.5 ? vec3(.58,.8,.96) : vec3(.96,.62,.24);
+  float fillet = max(arc,line*.65);
+  float keep = .38+.62*smoothstep(.17,.76,wear);
+  float turn = atan(xy.y,xy.x+.00001)*.159155;
+  float trim = 1.-smoothstep(.024,.036,abs(d-.52));
+  if (trim>.01 && uPaint.z>.5) {
+    vec3 weave = frieze(turn * 13., (d-.49)/.06);
+    base = mix(base,weave*.81,trim*keep*.83);
+  }
+  if (style < 1.5) {
+    vec4 crest = roundel(xy);
+    base = mix(base,crest.rgb * (.78 + .38*wear),crest.a*(.64+.27*keep));
+  } else {
+    float inner = 1.-smoothstep(.012,.043,abs(d-.388)*m);
+    float spokes = step(.84,cos(turn*6.283185*16.)) * smoothstep(.38,.404,d)*(1.-smoothstep(.44,.46,d));
+    float lozenge = abs(abs(p.x-p.y)+abs(d-.425)-.047);
+    float accent = 1.-smoothstep(.004,.009,lozenge);
+    fillet = max(fillet,max(.5*inner,max(.43*spokes,accent)));
+    float rose = .129 + .018*cos(turn*6.283185*8.);
+    fillet = max(fillet,.29*(1.-smoothstep(.004,.012,abs(r-rose))));
+    base *= 1. - .2*smoothstep(.37,.42,d)*(1.-smoothstep(.53,.57,d));
+  }
+  return mix(base,gold,fillet*(.34+.52*keep));
+}
 void main() {
   vec3 N = normalize(vNormal);
   if (vWet < -0.5 && vWet > -1.5) {
@@ -215,20 +273,34 @@ void main() {
       col += vec3(.42,.14,.57) * (vein*.21+shallow*.7+n2*n2*.15);
       col += vec3(.65,.19,.58)*bandLine(edge,0.,.055);
     }
+    if (d >= .46) {
+      // Keep the relief beneath the animated surface. A slight tilt breaks
+      // symmetry across the mirrored page without stretching the painting.
+      vec2 panel = vec2(mod(uPaint.w, 2.),floor(uPaint.w * .5));
+      vec2 q = mat2(.983,.184,-.184,.983)*w*.031 + vec2(.123,.313);
+      q += (.5-vec2(n1,n2)) * (uFrozen>.5 ? .0009 : .0045);
+      vec2 bed = abs(fract(q)*2.-1.)*.981+.009;
+      vec4 art = texture(uDepths,(panel+bed)*.5);
+      vec3 backing = art.rgb * (1.2+.18*n1);
+      if (uRealm>.5 && uRealm<1.5) backing += vec3(.38,.17,.01)*art.r*art.r*(.45+n2);
+      else backing += .075*col+.075*caustics(w);
+      col = mix(col,backing,art.a*(.63+.26*smoothstep(.47,1.3,d)));
+    }
     if (d < .46) {
       float along = abs(rim.y)>.85 ? w.y : w.x;
       float cut = smoothstep(.0,.032,abs(fract(along/1.5+.5)-.5));
       col = mix(vec3(.13,.23,.31),vec3(.45,.62,.64),n1*.74+n2*.3);
       col *= .52+.48*cut;
       if(uRealm>.5) col *= uRealm<1.5 ? vec3(.83,.32,.34) : vec3(.52,.58,.83);
-      col = mix(col,vec3(.92,.66,.29),bandLine(d,.1,.035)+bandLine(d,.37,.022));
+      if (uPaint.z > .5) col = mix(col,frieze(along/2.24,d/.46),.86);
+      col = mix(col,vec3(.96,.68,.26),bandLine(d,.044,.023)+bandLine(d,.421,.013));
     }
     col += dynLight(vWorld,N,0.)*.14;
     if (uMood > .5) {
       // Flooded rock around the rooms sinks into the dark the further it is from a room; the stone
       // lip on top of the wall stays a little lighter so the room's outline still reads.
-      col *= uSea * mix(1., .38, smoothstep(.35, 2.6, vDeep));
-      if (d < .46) col *= .82;
+      col *= (uSea+.05) * mix(1., .57, smoothstep(.35, 2.6, vDeep));
+      if (d < .46) col *= 1.35;
     }
     gl_FragColor = vec4(applyFog(col, vWorld), 1.0);
     return;
@@ -349,7 +421,11 @@ void main() {
     col = enamel * (.6+relief+texture(uNoise,vUv*1.9).r*.5);
     float trim = bandLine(edge,.042,.02) + bandLine(edge,.105,.009) + bandLine(abs(uv.x),.018,.008);
     col = mix(col,bronze,clamp(trim,0.,1.));
-    vec4 motif = texture(uSeal,uv*vec2(1.5,-1.5)+.5);
+    if (uPaint.z > .5 && edge < .104) {
+      vec2 t = border.x < border.y ? vec2(uv.y,border.x) : vec2(uv.x,border.y);
+      col = mix(col,frieze(t.x*2.,t.y*9.8),.85);
+    }
+    vec4 motif = roundel(uv*vec2(1.5,-1.5));
     col = mix(col,motif.rgb,motif.a * (1.-smoothstep(.32,.34,length(uv))));
     col *= .82 + .28*sin(vUv.y*3.14);
   } else if (N.y > .5 && !btop) {
@@ -399,20 +475,31 @@ void main() {
       }
       rays = 0.;
     }
-    if (uMood > .5) {
-      // Laid flagstones instead of a flat repeat: each 1.5 m slab gets its own tone and a worn bevel,
-      // and grime settles in the grout, more of it toward walls and corners (low ao). The ember and
-      // grove realms already have their own slab pattern, so they take a lighter touch.
-      vec2 tid = floor(w/1.5);
-      float th = fract(sin(dot(tid, vec2(12.9898,78.233)))*43758.5453);
-      float bev = smoothstep(.34,.478,max(tile.x,tile.y));
-      float slab = uRealm < .5 ? 1. : .35;
-      col *= 1. + slab*((th-.5)*.28 - .16*bev*(.4+.6*marble));
-      col *= 1. - grout*.4*(1.-ao);
+    // Irregular courses of stone, a different painting per realm. A low-frequency
+    // offset breaks bilateral seams without making the pavement swim with time.
+    if (uPaint.x > .5) {
+      vec2 bed = w * .132 + vec2(.217,.431) + .043*texture(uNoise,w*.052).rg;
+      vec3 paint = texture(uPaving,bed).rgb;
+      float patina = .8+.32*marble;
+      if (uRealm < .5 && uFrozen < .5) {
+        paint *= vec3(.85,1.04,1.16);
+        paint += vec3(.008,.04,.082)*(.32+wet);
+        paint += vec3(.018,.04,.048)*surf;
+      } else if (uRealm>.5 && uRealm<1.5) {
+        paint *= vec3(1.04,.97,.97);
+        paint += vec3(.42,.077,.006)*smoothstep(.44,.69,paint.r)*(.34+.28*surf);
+      } else if (uRealm>1.5) {
+        paint *= vec3(1.,.98,1.08);
+        paint += vec3(.025,.046,.016)*smoothstep(.44,.6,marble);
+      }
+      paint *= patina;
+      // The dynamic direct light, contact shadows, reflections and frost cracks
+      // still reach the painted stone. Avoid washing out the slab bevels.
+      col = mix(col,paint,uFrozen>.5 ? .64 : .79);
+      col += dynL * (.13+.17*lumi(paint));
+      col += vec3(.1,.18,.22)*veins*step(.5,uFrozen);
     }
-    vec2 uv = vSeal*vec2(1.,-1.)+.5 + flow*.021*wet*step(uRealm,.5);
-    vec4 badge = texture(uSeal,uv);
-    col = mix(col,badge.rgb*(.66+.42*marble),badge.a*.71);
+    col = courtInlay(col,flow*.009*wet*step(uRealm,.5),marble);
     col += vec3(.14,.38,.35) * rays * (.21+.36*wet) * (.43+surf);
     for (int i=0;i<3;i++) {
       vec4 wake = uWakes[i];
@@ -434,6 +521,7 @@ void main() {
     if (btop) {
       float edge = rimOf(vUv,bm & 255).x * 3.;
       stone *= .76+.3*patina;
+      if (uPaint.x > .5) stone *= .49 + 1.47 * texture(uPaving,w.xz*.24).rgb;
       stone = mix(stone,ore,bandLine(edge,.2,.04)+bandLine(edge,.37,.017));
     } else {
       float along = (w.x+w.z)*1.333;
@@ -444,8 +532,10 @@ void main() {
         float streak = texture(uNoise, vec2((w.x+w.z)*.41, w.y*.035 + .37)).g;
         stone *= mix(1., .72 + .42*streak, smoothstep(.2, 1.3, w.y));
       }
-      // the old rim's two gilded courses, plus a coping band near the top of the taller walls
-      stone = mix(stone,ore,bandLine(w.y,.61,.05) + bandLine(w.y,.31,.02) + bandLine(w.y,1.36,.03));
+      if (uPaint.x > .5) stone *= .6 + 1.14*texture(uPaving,vec2((w.x+w.z)*.18,w.y*.19)).rgb;
+      if (uPaint.z > .5 && w.y > .42 && w.y < 1.38)
+        stone = mix(stone,frieze((w.x+w.z)*.256,1.-(w.y-.42)/.96)*1.12,.91);
+      stone = mix(stone,ore,bandLine(w.y,.42,.032) + bandLine(w.y,.24,.016) + bandLine(w.y,1.36,.027));
     }
     col = mix(vec3(lumi(col)),stone,.76);
     col += vec3(.08,.24,.29)*caustics(w.xz+w.y*.6)*.5;

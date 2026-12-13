@@ -103,6 +103,65 @@ test('sunken temple runs', async (t) => {
         assert.ok(speeds.at(-1) < 5);
       }
     });
+    await t.test('EEL targets and gifts respect cooldown, range, first hit and crew health', () => {
+      const roster = ['hero','reef','pearl'].map((diver,slot) => ({diver,slot,name:diver}));
+      const g = new Game({anims:{}}, 71223, roster);
+      g.td = new TopDown({});
+      g.setupFloor(1);
+      const [kai,reef,pearl] = g.players;
+      const foes = g.foes.filter(f => f.alive && !f.hidden).slice(0, 2);
+      g.foes = foes;
+      const damage: number[] = [];
+      g.level.los = () => true;
+      g.isWater = () => false;
+      for (const p of g.players) {
+        p.x = kai.x;
+        p.z = kai.z;
+        p.yaw = 0;
+        p.hp = 75;
+        p.od = 0;
+      }
+      for (const [i,f] of foes.entries()) {
+        f.x = kai.x;
+        f.z = kai.z - 3 - 3*i;
+        f.damage = (_g,n) => { damage.push(n); return false; };
+      }
+      kai.grabT = 0.2;
+      assert.equal(g.eelTarget(), null);
+      kai.grabT = 0;
+      foes[0].dormant = true;
+      assert.equal(g.eelTarget(), foes[1]);
+      foes[0].dormant = false;
+      assert.equal(g.eelTarget(), foes[0]);
+      g.castArc();
+      assert.equal(kai.od, 0.04);
+      assert.equal(g.eelTarget(), null);
+      assert.deepEqual(damage, [42,31.5]);
+      damage.length = 0;
+      g.asPlayer(reef, () => {
+        assert.ok(g.canBite(foes[0]));
+        assert.equal(g.canBite(foes[1]), false);
+        g.castArc();
+      });
+      assert.deepEqual(damage, [63,31.5]);
+      reef.x += 9;
+      g.asPlayer(pearl, () => g.castArc());
+      assert.deepEqual(g.players.map(p => p.hp), [77,75,77]);
+      g.asPlayer(pearl, () => g.eelGift(20));
+      assert.deepEqual(g.players.map(p => p.hp), [81,75,81]);
+      kai.alive = false;
+      kai.hp = 0;
+      g.asPlayer(pearl, () => g.eelGift(2));
+      assert.equal(kai.hp, 0);
+      g.level.los = () => false;
+      kai.alive = true;
+      kai.hp = 75;
+      kai.arcCd = 0;
+      kai.od = 0;
+      assert.equal(g.eelTarget(), null);
+      g.castArc();
+      assert.equal(kai.od, 0);
+    });
     await t.test('ABYSS spends the charge, clears airborne shots and protects the diver', () => {
       const g = fresh(1);
       const p = g.player;

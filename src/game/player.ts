@@ -1,3 +1,4 @@
+import { ranks } from './shrine';
 import { clamp } from '../core/math';
 import { GUN_ORDER, GUNS, type AmmoKind, type GunId } from '../data/defs';
 import type { Level } from '../world/level';
@@ -43,6 +44,9 @@ export class Player {
   freezing = false;
   arcCd = 0;
   flareCd = 0;
+  pactCd = 0;
+  swing = 0;
+  comboT = 0;
   boost: BoostKind | null = null;
   boostT = 0;
   boostHitT = 0;
@@ -58,6 +62,8 @@ export class Player {
   pitch = 0;
   vx = 0;
   vz = 0;
+  vows = ranks();
+  breathSpent = 0;
   hp = 100;
   maxHp = 100;
   armor = 0;
@@ -97,7 +103,7 @@ export class Player {
   guns = new Set<GunId>(['hornet']);
   gun: GunId = 'hornet';
   lastGun: GunId = 'hornet';
-  mag: Record<GunId, number> = { hornet: 12, kestrel: 0, breaker: 0, lance: 0 };
+  mag: Record<GunId, number> = { hornet: 12, kestrel: 0, breaker: 0, lance: 0, glaive: 3, sun: 0, moon: 0 };
   ammo: Record<AmmoKind, number> = { none: 0, bullets: 0, shells: 0, cells: 0 };
   gunState: GunState = 'ready';
   gunT = 0;
@@ -133,6 +139,7 @@ export class Player {
   }
 
   magSize(g: GunId) {
+    if (g === 'glaive') return 3;
     return Math.round(GUNS[g].mag * (1 + 0.4 * this.imp('mags')));
   }
 
@@ -194,7 +201,7 @@ export class Player {
       this.dashX = l > 0.2 ? wx / l : fx;
       this.dashZ = l > 0.2 ? wz / l : fz;
       this.dashT = ROLL;
-      this.dashCd = 0.8 * Math.pow(0.65, this.imp('reflex'));
+      this.dashCd = 0.8 * (1 - .05 * this.vows.current) * Math.pow(0.65, this.imp('reflex'));
       // A roll cannot shorten overdrive or convert its protection into free charge.
       this.caughtShot = this.ghostT > 0;
       this.ghostT = Math.max(this.ghostT, 0.3);
@@ -298,14 +305,14 @@ export class Player {
   }
 
   bestWithAmmo(): GunId {
-    const pref: GunId[] = ['lance', 'breaker', 'kestrel', 'hornet'];
+    const pref: GunId[] = ['lance', 'moon', 'sun', 'breaker', 'kestrel', 'glaive', 'hornet'];
     for (const g of pref) if (this.guns.has(g) && this.hasAmmo(g) && g !== this.gun) return g;
     return 'hornet';
   }
 
   startReload(sfx: (name: string, vol?: number) => void) {
     const g = this.gun;
-    if (this.gunState !== 'ready' || this.mag[g] >= this.magSize(g) || this.reserve(g) <= 0) return false;
+    if (g === 'glaive' || this.gunState !== 'ready' || this.mag[g] >= this.magSize(g) || this.reserve(g) <= 0) return false;
     this.gunState = 'reload';
     this.gunT = 0;
     sfx(GUNS[g].reloadSound, 0.85);
@@ -315,6 +322,7 @@ export class Player {
   updateGun(dt: number, sfx: (name: string, vol?: number) => void): boolean {
     this.fireCd -= dt;
     this.fireT += dt;
+    if (this.comboT > 0 && (this.comboT -= dt) <= 0) this.swing = 0;
     this.gunT += dt;
     this.kick = Math.max(0, this.kick - dt * 6);
     this.muzzle = Math.max(0, this.muzzle - dt * 18);

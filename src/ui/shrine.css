@@ -1,0 +1,108 @@
+/* Keep the shaded torchlight in the painting, with room for the menu to the left. */
+#title .art { background-position:77% 37%; filter:none; }
+#title .shade {
+  background:linear-gradient(90deg,#030a0f94,transparent 55%),linear-gradient(0deg,#01090f66,transparent 26%);
+}
+#title .btn:first-child { grid-column:auto; }
+#title .btn:first-child, #title .btn:first-child.focus, #title .btn:first-child:hover {
+  color:#b5fbdc; border-color:#529985; background:linear-gradient(100deg,#123331e8,#0b2022cc);
+}
+#title .btn:first-child:is(.focus,:hover) { border-color:#98f2c6; color:#99ffcb; background:linear-gradient(100deg,#225442eb,#14362edb); }
+#title .btn:not(:hover,.focus,:first-child) { background:#06171bd6; }
+#title .diver-gift { background:#030e13cf; }
+#title .logo .line { color:#83b5aa; }
+#title .divers button[aria-pressed=true] { background:linear-gradient(105deg,#433021db,#111a20d6); }
+@media (max-aspect-ratio:1/1) {
+  #title .art { bottom:24%; background-position:86% 16%; }
+  #title .shade { background:linear-gradient(0deg,#020a10 28%,#051118f5 42%,#030d16a8 55%,transparent 73%); }
+}
+.obol { width:1.36em; height:1.36em; display:inline-block; flex-shrink:0; vertical-align:middle; }
+.purse { display:inline-flex; align-items:center; gap:.34em; color:#ffda8a; font:1.08em var(--mono); letter-spacing:.014em; }
+.btn[data-act=shrine] > span { display:flex; justify-content:space-between; align-items:center; width:100%; }
+.btn[data-act=shrine] i { display:none; }
+.btn[data-act=shrine].afford { color:#ffdfa6; border-color:#c49754; box-shadow:inset 0 0 18px #f8bc4317; }
+.btn[data-act=shrine].afford:is(:hover,.focus) { background:#3d3022; color:#fff8e0; }
+.feed .obol-gain, .offering-pay { color:#ffda8a; text-shadow:0 1px 4px #04070b; }
+.offering-pay { font:clamp(12px,1.85vmin,17px) var(--mono); margin-top:7px; letter-spacing:.045em; }
+.offering-pay:empty { display:none; }
+#shrine {
+  background:radial-gradient(ellipse at 45% 25%,#12373dd9,#020a10fa 80%),url('/assets/ui/temple-dusk@half.webp') 76% 50%/cover;
+  overflow-y:auto; justify-content:safe center; touch-action:pan-y;
+  padding:calc(12px + var(--st)) var(--sr) calc(12px + var(--sb)) var(--sl);
+}
+body:has(#shrine.on) .rotate-hint { display:none; }
+.shrine-panel { width:min(850px,94%); margin:auto; }
+.shrine-head, .shrine-foot, .shrine-balance, .vow-foot, .vow-pips, .vow-cost { display:flex; align-items:center; gap:10px; }
+.shrine-head, .shrine-foot, .vow-foot { justify-content:space-between; }
+.shrine-head { border-bottom:1px solid #ac9d714d; padding-bottom:14px; }
+#shrine h2 { color:#ffedc9; font-size:clamp(21px,4.3vmin,34px); padding:0; letter-spacing:.18em; line-height:1.24; }
+.shrine-save { color:#8ce5cc; font:clamp(12px,1.9vmin,16px) var(--mono); letter-spacing:.13em; text-transform:uppercase; margin-bottom:5px; }
+.shrine-balance { color:#ffd48a; font:clamp(14px,2.35vmin,20px) var(--mono); }
+.shrine-balance .purse { font-size:1.6em; }
+.shrine-guide, .shrine-info { font:clamp(14px,2vmin,17px)/1.35 var(--mono); color:#b6cfd2; }
+.shrine-guide { margin:14px 0 22px; }
+.vows { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(10px,2.1vmin,20px); }
+#shrine .vow {
+  display:flex; align-items:center; padding:clamp(10px,2.1vmin,20px); gap:clamp(10px,2vmin,18px);
+  width:auto; min-width:0; min-height:clamp(132px,19vh,174px); border:1px solid #72939880; box-shadow:inset 0 2px var(--tint);
+  background:linear-gradient(125deg,#17303a,#06121cf5 73%);
+}
+#shrine .vow:is(:hover,.focus) { border-color:var(--tint); background:linear-gradient(125deg,#204953,#0c212b); }
+#shrine .vow.confirm { border-color:#fdd691; box-shadow:inset 0 0 0 2px #d9aa5f; background:linear-gradient(115deg,#402d17,#231912); }
+#shrine .myth-icon { width:clamp(76px,13.8vmin,113px); margin:0; }
+.vow-text { flex:1; min-width:0; }
+.vow-name { font-size:clamp(15px,2.2vmin,20px); color:var(--tint); text-transform:uppercase; letter-spacing:.095em; font-weight:700; }
+.vow-fx { min-height:2.7em; margin:.48em 0; font-size:clamp(14px,2vmin,17px); line-height:1.35; color:#e5eff4; }
+.vow-foot, .vow-cost { font:clamp(14px,2vmin,16px) var(--mono); color:#96c5bc; }
+.vow-pips { gap:4px; }
+.vow-pips b { width:12px; height:7px; transform:skewX(-20deg); border:1px solid #72939c; }
+.vow-pips b:last-child { margin-right:4px; }
+.vow-pips .owned { background:var(--tint); border-color:var(--tint); }
+.vow-cost { color:#ffe09f; min-height:1.55em; }
+.vow-cost.short { filter:saturate(.37); opacity:.76; }
+.shrine-foot { margin-top:20px; }
+.shrine-info { color:#ffe6b4; }
+#shrine .btn { width:clamp(100px,20vw,206px); flex-shrink:0; }
+#shrine .btn i { display:none; }
+@media (max-width:720px) and (orientation:portrait) {
+  #shrine { padding-block:calc(6px + var(--st)) calc(7px + var(--sb)); }
+  #shrine h2 { font-size:clamp(16px,4.9vw,23px); letter-spacing:.08em; }
+  .shrine-panel { width:min(94%,464px); }
+  .shrine-save { font-size:10px; letter-spacing:.08em; }
+  .shrine-head { padding-bottom:5px; }
+  .shrine-balance { flex-direction:column; gap:1px; font-size:12px; }
+  .shrine-guide,.shrine-info { font-size:12px; }
+  .shrine-guide { margin:7px 0 10px; }
+  .vows { grid-template-columns:1fr; gap:7px; }
+  #shrine .vow { padding:8px 11px; min-height:clamp(87px,13.8vh,118px); }
+  #shrine .myth-icon { width:clamp(56px,8.6vh,78px); }
+  .vow-name { font-size:14px; }
+  .vow-fx { font-size:13px; margin:3px 0; min-height:0; }
+  .vow-foot,.vow-cost { font-size:12px; }
+  .shrine-foot { margin-top:8px; }
+  #shrine .btn { padding-inline:12px; font-size:13px; }
+}
+@media (max-height:530px) and (orientation:landscape) {
+  #shrine { padding-block:calc(5px + var(--st)) calc(5px + var(--sb)); }
+  .shrine-panel { width:min(96%,780px); }
+  .shrine-head { padding-bottom:4px; }
+  .shrine-save { font-size:10px; margin-bottom:2px; }
+  #shrine h2 { font-size:18px; letter-spacing:.1em; }
+  .shrine-balance { font-size:13px; }
+  .shrine-guide { font-size:12px; margin:5px 0 7px; }
+  .shrine-info { font-size:13px; }
+  .shrine-foot { margin-top:6px; }
+  .vows { gap:7px; }
+  #shrine .vow { min-height:clamp(90px,26vh,134px); padding:7px 10px; gap:10px; }
+  #shrine .myth-icon { width:clamp(48px,16vh,80px); }
+  .vow-name { font-size:13px; letter-spacing:.065em; }
+  .vow-fx { font-size:12px; margin:3px 0; min-height:2.56em; line-height:1.28; }
+  .vow-foot,.vow-cost { font-size:12px; }
+  .vow-pips b { width:9px; }
+  #shrine .btn { padding:8px 14px; }
+  .offering-pay { font-size:11px; margin-top:2px; }
+}
+@media (max-height:400px) and (orientation:landscape) {
+  :is(#dead,#won) .menu { display:grid; grid-template-columns:1fr 1fr; min-width:0; margin-top:9px; gap:5px; }
+  :is(#dead,#won) .menu .btn { font-size:12px; padding:7px 11px; letter-spacing:.1em; }
+}

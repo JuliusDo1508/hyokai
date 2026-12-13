@@ -1,7 +1,7 @@
 {
   "name": "HYŌKAI",
   "short_name": "HYŌKAI",
-  "description": "A 90s anime bullet-hell dive through a frozen, sunken city.",
+  "description": "Find a missing Japanese patrol in a flooded Greek temple. Nine floors, three guardians, one way home.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

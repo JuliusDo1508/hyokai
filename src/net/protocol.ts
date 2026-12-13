@@ -1,3 +1,4 @@
+import type { GunId } from '../data/defs';
 import type { GameInput } from '../game/game';
 
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -10,7 +11,7 @@ export const cleanName = (v: unknown) =>
         .trim()
         .slice(0, 16)
     : '';
-export type Seat = { slot: number; name: string; diver?: import('../data/divers').DiverId };
+export type Seat = { slot: number; name: string; diver?: import('../data/divers').DiverId; arm?: GunId; vows?: import('../game/shrine').Ranks };
 export type Listing = { code: string; name: string; count: number; max: number; started: boolean };
 
 export function validListing(v: Partial<Listing> | null): v is Listing {
@@ -27,7 +28,8 @@ export function validListing(v: Partial<Listing> | null): v is Listing {
   );
 }
 
-const weapons = [null, 'hornet', 'kestrel', 'breaker', 'lance'] as const;
+// Stable indices on the wire. The UI can reorder its shortcuts independently.
+const weapons: (GunId | null)[] = [null, 'hornet', 'kestrel', 'breaker', 'lance', 'glaive', 'sun', 'moon'];
 const scale = (x: number, k: number) => Math.round(Math.max(-1, Math.min(1, x)) * k);
 
 // Send ground-plane offsets, never screen coordinates. A single packet holds every edge
@@ -40,7 +42,7 @@ export function encodeInput(i: GameInput, seq: number, ax: number, az: number) {
   d.setInt8(3, scale(i.my, 127));
   d.setInt16(4, scale(ax / 32, 32767));
   d.setInt16(6, scale(az / 32, 32767));
-  bytes[8] = +i.fire | (+i.dash << 1) | (+i.reload << 2) | (+!!i.arc << 3) | (+!!i.flare << 4) | (+!!i.over << 5);
+  bytes[8] = +i.fire | (+i.dash << 1) | (+i.reload << 2) | (+!!i.arc << 3) | (+!!i.flare << 4) | (+!!i.over << 5) | (+!!i.pact << 6);
   bytes[9] = weapons.indexOf(i.weapon);
   d.setInt8(10, Math.sign(i.cycle));
   bytes[11] = scale(i.assist, 100);
@@ -51,7 +53,7 @@ export function decodeInput(bytes: Uint8Array) {
   if (!(bytes instanceof Uint8Array) || bytes.length !== 12) return null;
   const d = new DataView(bytes.buffer, bytes.byteOffset, bytes.length);
   const bits = bytes[8];
-  if (bits > 63 || bytes[9] >= weapons.length || Math.abs(d.getInt8(10)) > 1 || bytes[11] > 100) return null;
+  if (bits > 127 || bytes[9] >= weapons.length || Math.abs(d.getInt8(10)) > 1 || bytes[11] > 100) return null;
   const input: GameInput = {
     mx: d.getInt8(2) / 127,
     my: d.getInt8(3) / 127,
@@ -64,6 +66,7 @@ export function decodeInput(bytes: Uint8Array) {
     arc: !!(bits & 8),
     flare: !!(bits & 16),
     over: !!(bits & 32),
+    pact: !!(bits & 64),
     weapon: weapons[bytes[9]],
     cycle: d.getInt8(10),
     assist: bytes[11] / 100,
@@ -81,6 +84,7 @@ export function mergeEdges(now: GameInput, pending?: GameInput): GameInput {
     arc: now.arc || pending.arc,
     flare: now.flare || pending.flare,
     over: now.over || pending.over,
+    pact: now.pact || pending.pact,
     fire: now.fire || pending.fire,
     cycle: now.cycle || pending.cycle,
     weapon: now.weapon ?? pending.weapon,

@@ -7,6 +7,7 @@ interface Line {
   who: string;
   text: string;
   next?: string;
+  replay?: string;
   once?: 'session' | 'run' | 'always';
   cooldown?: number;
   /** false for a line with no recording: it shows as text over a burst of squelch */
@@ -38,6 +39,8 @@ export class Radio {
   }
 
   say(name: string, delay = 0, ttl = Infinity) {
+    const replay = LINES[name]?.replay;
+    if (replay && this.heard.has(name) && !this.heardRun.has(name)) name = replay;
     const L = LINES[name];
     if (!L) return;
     const once = L.once ?? 'session';

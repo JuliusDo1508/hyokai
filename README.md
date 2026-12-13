@@ -1,8 +1,10 @@
 # HYŌKAI 氷海
 
-A top-down bullet-hell dungeon shooter for the browser, set under a frozen sea and drawn like a 1990s anime.
-KAI, a diver in an orange squid hat, descends nine floors through submerged Greek ruins to reach the
-Trench Heart. Each seed opens in the Drowned Agora or Tidal Causeway. The Frozen Archive is always on B2,
+A top-down bullet-hell dungeon shooter for the browser, drawn like a 1990s anime.
+
+Rifts open at random off Hokkaido. Japan’s military sends Sgt. Kai Mizuno through one to find a missing patrol.
+The rift closes behind him in a flooded Greek temple. Play as Kai the squid or his teammates Reef and Pearl.
+Follow the gold route and defeat each guardian to bring Aki, Ren and Sora home. Read Kai’s field log at lifts or in the pause menu. Each seed opens in the Drowned Agora or Tidal Causeway. The Frozen Archive is always on B2,
 followed by Poseidon in the Temple of Tides on B3. Cross the Cinder Quay and Brass Kilns to fight Talos on B6.
 The Moonlit Grove and Orchard of Woe lead to the Kraken Queen on B9.
 
@@ -13,20 +15,40 @@ Every model, texture, sound, voice line, piece of music and UI image players see
 
 **Play:** https://juliusdo1508.github.io/hyokai/ (best in landscape on phones; CO-OP for up to 3 players)
 
+## Tide Shrine
+
+Each dive earns one Obol for the first kill, one per cleared room (five for a guardian) and an extra one for the first trial on each floor. A retry keeps the original build and never pays for the same room twice. Each player banks rewards immediately in their own browser. An existing profile receives one Obol per floor of previous best depth once.
+
+Open **Shrine** on the title or results screen. Select a vow twice to buy a rank for future dives. Heart of Stone adds up to 20 HP, Swift Current cuts roll cooldown by up to 15%, Sacred Spring heals up to 6 HP per lift and Last Breath restores up to 35 HP on a lethal hit once per dive. Clearing site data removes local progress. If storage is blocked, the Shrine shows a temporary balance.
+
 ## Controls
 
 - **Keyboard and mouse:** WASD moves, the cursor aims, click fires. Shift, Space or right click rolls. R reloads,
-  1–4 or the wheel swaps guns, Esc pauses. Q casts EEL, E throws a FLARE, F lets ABYSS go.
+  1–7 or the wheel swaps weapons, Esc pauses. Q casts EEL, E throws a FLARE, F releases ABYSS and C casts your pact.
 - **Touch** (hold the phone sideways): the left thumb moves; a second stick on the right aims and fires while it
-  is dragged. ROLL dodges; EEL, FLARE and ABYSS cast. Tap the gun panel to reload, or one of its numbers to swap guns.
+  is dragged. Tap ROLL to dodge or an ability icon to cast. Your fourth ability appears when you choose a pact.
+  Tap the weapon panel to reload or one of its numbers to switch weapons.
 - **Gamepad:** the left stick moves, the right stick aims, RT fires, A or LT rolls, LB casts EEL, RB throws a FLARE,
-  B lets ABYSS go, X reloads, Y swaps guns, Start pauses.
+  B releases ABYSS, D-pad down casts your pact, X reloads, Y swaps weapons and Start pauses.
 
 Roll through an incoming shot in the first 0.16 seconds to absorb it, earn up to 12% ABYSS and
 cut a quarter second from your next roll. A roll absorbs one shot. Pillars stop rounds from
 both sides; crates and racks do too, until they break. Floors 3, 6 and 9 hold a trench guardian, and the Kraken
 Queen waits at the bottom. Follow the gold chevrons and dotted sonar route to the upper-left objective.
 The map stays north-up. During lockdown, stay inside the marked ring if one appears, or clear the waves.
+
+## Diver abilities
+
+Choose a diver on the title screen or in the co-op lobby before joining. Your browser remembers your choice.
+When EEL is ready, the lightning symbol marks the first target. Press Q, use LB, or tap EEL to chain lightning through the group.
+
+| Diver | EEL bonus |
+| --- | --- |
+| Kai · Surge | Each enemy struck charges ABYSS by 2%, up to 8% per cast. |
+| Reef · Bite | Gold fangs show when the first target is within 5 m. That target takes 50% extra EEL damage. |
+| Pearl · Bloom | Each enemy struck restores 1 HP to Pearl and living teammates within 8 m, up to 4 HP each per cast. |
+
+At full charge, press F, press B on a controller or tap ABYSS. It clears airborne shots, protects you for 1.8 seconds and strikes up to eight visible enemies. Kills, perfect rolls and shattered urns charge it.
 
 ## Build a dive
 
@@ -46,7 +68,19 @@ On B2, the first option completes your first pair. Pause to inspect your loadout
 | Nautilus and Black Pearl | Breaking an urn restores eight health as well as charging ABYSS. |
 | Undertow and Sunspark | Pulling enemies into a flare adds 12% ABYSS. |
 
-Choose an implant between floors. A floor retry restores your equipment from the start of that floor.
+Each diver can choose a starting weapon in the Armory or co-op lobby. Reaching a weapon's floor unlocks
+it for future dives in this browser. Your Harpoon stays available in slot 1.
+
+| Floor reached | What changes |
+| --- | --- |
+| B2 | Choose Aegis to catch shots, Whirlpool to pull foes together or Sunbird to attack alongside you. |
+| B3 | Tideglaive (5) cuts through incoming shots on every third swing. |
+| B4 | Add a rune that freezes foes, grants armor or calls lightning when your pact ends. |
+| B5 | Sunfall (6) hits your chosen spot twice. Aim ahead of moving enemies. |
+| B7 | Bind a second pact to the same button or choose Echo to repeat your first pact and its rune. |
+| B8 | Moonring (7) pierces enemies on the way out and back. Move to steer its return. |
+
+The other lifts offer implants. A floor retry restores your equipment from the start of that floor.
 Reaching B2 unlocks 10 starting armor on new descents. Reaching B4 adds 25% starting ABYSS.
 These milestones and best scores live in this browser. Co-op uses the host's starting bonuses for the whole crew.
 
@@ -58,7 +92,7 @@ This is a one-person project made for a YouTube video, with AI tools doing most 
   and packed by the Python scripts in `tools/`.
 - **3D models** include Blender builds in `tools/blender/` and procedural skinned actors in
   `src/render/seaCast.ts`. The latter implements Poseidon, mantas and jellyfish. The ruins are built in `src/render/ruins.ts`.
-- **Sound effects, music and voices:** ElevenLabs, checked by ear with Gemini and by loudness with ffmpeg.
+- **Sound effects, music and voices** use ElevenLabs recordings. The new weapon and pact sounds are synthesized in `src/audio/tones.ts`.
 - **Code changes** by Claude Code and Codex.
 
 Each shipped file's source, model and prompt is recorded in `tools/provenance.json`. The story of the build is in

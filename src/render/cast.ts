@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { modelKind } from './skins';
+import { equipMythModels } from './mythModels';
 import { seaModels } from './seaCast';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -336,6 +337,7 @@ export class Cast {
   }
 
   private rig(kind: string, root: THREE.Object3D): THREE.Object3D {
+    if (kind === 'hero') equipMythModels(root);
     root.updateMatrixWorld(true);
     const toRoot = new THREE.Matrix4().copy(root.matrixWorld).invert();
     const bones: THREE.Bone[] = [];

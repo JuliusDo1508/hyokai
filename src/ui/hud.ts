@@ -1,11 +1,15 @@
 import { GUN_ORDER, GUNS, TRIALS } from '../data/defs';
+import { rescued } from '../data/story';
 import { FLOORS, guardianName, themeFor } from '../data/themes';
 import { RadarRoute } from './route';
 import { emblem } from './divers';
 import { ARC_CD, FLARE_CD, PICK_TEXT, type Game, type GameEvent } from '../game/game';
+import { GRAB_LOCK } from '../game/player';
 import { BLEED, REVIVE, REVIVE_RADIUS } from '../game/team';
 import type { Faces } from '../render/assets';
 import { C, CELL } from '../world/types';
+import { armOf, pactDelay } from '../data/myths';
+import { equipBadge, mythIcon, treasureIcon } from './mythArt';
 import { abilityIcon } from './art';
 
 const h = (html: string) => {
@@ -15,7 +19,7 @@ const h = (html: string) => {
 };
 
 const DIVER_COLORS = ['#86ffbe','#ffbf5f','#c5a3ff'];
-const SHORT: Record<string, string> = { hornet: 'HRN', kestrel: 'KST', breaker: 'BRK', lance: 'LNC' };
+const SHORT: Record<string, string> = { hornet: 'HRN', kestrel: 'KST', breaker: 'BRK', lance: 'LNC', glaive: 'GLV', sun: 'SUN', moon: 'LUN' };
 const BOOST_CSS: Record<string, string> = { pRapid: '#ffc14d', pSpread: '#7dff9a', pVolt: '#7fd8ff', pBlaze: '#ff6a3d' };
 
 type Banner = Extract<GameEvent, { type: 'banner' }>;
@@ -68,12 +72,20 @@ export class Hud {
       <div class="hud">
         <div class="where">
           <div class="floor num">B1</div>
-          <div class="zone"><span class="tag zname">SUNKEN FISH MARKET</span><span class="obj">FIND THE LIFT DOWN</span><span class="scoreline"><span class="tag">SCORE</span><span class="num score">000000</span></span></div>
+          <div class="zone"><span class="tag zname">SUNKEN FISH MARKET</span><span class="obj">FIND THE LIFT DOWN</span><span class="scoreline"><span class="tag">SCORE</span><span class="num score">000000</span><span class="patrol"></span></span></div>
         </div>
         <div class="radar">
           <div class="panel"><canvas></canvas><span class="north">N</span></div>
           <button type="button" class="paths" hidden></button>
           <div class="options" hidden></div>
+        </div>
+        <div class="grab-notice" hidden></div>
+        <div class="eel-lock" hidden aria-hidden="true">
+          <svg viewBox="0 0 72 54" fill="none">
+            <path d="M17 8C-2 14-2 32 17 38M55 8C74 14 74 32 55 38" stroke="currentColor" stroke-width="2.4"/>
+            <path class="fang" d="M6 18L18 23L6 28M66 18L54 23L66 28" fill="currentColor"/>
+            <path d="M37 32L28 44H35L33 52L45 39H38L41 32Z" fill="currentColor"/>
+          </svg>
         </div>
         <div class="gate-tag" hidden></div>
         <div class="abyss-tip" hidden></div>
@@ -94,12 +106,13 @@ export class Hud {
             <div class="skill arc"><div class="ico">${abilityIcon('arc')}<b class="cdn"></b><span class="key">Q</span></div><span class="nm">EEL</span></div>
             <div class="skill flare"><div class="ico">${abilityIcon('flare')}<b class="cdn"></b><span class="key">E</span></div><span class="nm">FLARE</span></div>
             <div class="skill od"><div class="ico">${abilityIcon('od')}<b class="cdn"></b><span class="key">F</span></div><span class="nm">ABYSS</span></div>
+            <div class="skill pact" hidden><div class="ico"><span class="badge"></span><b class="cdn"></b><span class="key">C</span></div><span class="nm"></span></div>
           </div>
         </div>
         <div class="chainbox"><span class="num cn">×2</span><span class="tag">CHAIN</span><div class="ct"><i></i></div></div>
         <div class="panel arms">
           <div class="boost"><span class="tag bn"></span><div class="bt"><i></i></div></div>
-          <div class="gun"><span class="idx">01</span><span class="name">HARPOON</span></div>
+          <div class="arm-art"></div><div class="gun"><span class="idx">01</span><span class="name">HARPOON</span></div>
           <div class="ammo"><span class="num mag">12</span><span class="num res">∞</span></div>
           <div class="reloading"></div>
           <div class="chips"></div>
@@ -124,6 +137,7 @@ export class Hud {
       floor: q('.where .floor'),
       zone: q('.where .zname'),
       obj: q('.where .obj'),
+      patrol: q('.where .patrol'),
       lock: q('.lockinfo'),
       boss: q('.bossbar'),
       bossName: q('.bossbar .bname'),
@@ -159,6 +173,8 @@ export class Hud {
       options: q('.radar .options'),
       gate: q('.gate-tag'),
       abyss: q('.abyss-tip'),
+      grab: q('.grab-notice'),
+      eelLock: q('.eel-lock'),
       guide: q('.guide'),
       score: q('.where .score'),
       chain: q('.chainbox'),
@@ -168,7 +184,7 @@ export class Hud {
       boostName: q('.arms .boost .bn'),
       boostBar: q('.arms .boost .bt i'),
     };
-    this.slots = ['arc', 'flare', 'od'].map((s) => {
+    this.slots = ['arc', 'flare', 'od', 'pact'].map((s) => {
       const root = q(`.skill.${s}`);
       return { root, key: root.querySelector('.key') as HTMLElement, cdn: root.querySelector('.cdn') as HTMLElement, k: -1 };
     });
@@ -188,6 +204,7 @@ export class Hud {
       const c = document.createElement('span');
       c.className = 'chip';
       c.dataset.gun = g;
+      c.title = GUNS[g].name + (armOf(g) ? '  ·  '+armOf(g)!.text : '');
       c.textContent = `${i + 1} ${SHORT[g]}`;
       c.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
@@ -358,6 +375,7 @@ export class Hud {
       case 'pickup': {
         const div = document.createElement('div');
         div.textContent = e.text;
+        if (e.text.includes('IN SHRINE')) div.className='obol-gain';
         this.el.feed.appendChild(div);
         setTimeout(() => div.remove(), 2300);
         break;
@@ -401,8 +419,8 @@ export class Hud {
       if (!head) continue;
       for (const prev of placed) if (Math.abs(prev.x-head.x)<92 && Math.abs(prev.y-head.y)<18) head.y=prev.y-18;
       placed.push(head);
-      tag.textContent = down ? '+ '+p.name+'  '+Math.ceil(BLEED-p.downT)+'s' : p.name;
-      tag.classList.toggle('down',down);
+      tag.textContent = down ? '+ '+p.name+'  '+Math.ceil(BLEED-p.downT)+'s' : p.grabT > 0 ? 'HIT TAKO · FREE ' + p.name : p.name;
+      tag.classList.toggle('down',down || p.grabT > 0);
       tag.hidden = false;
       tag.style.left = head.x+'px';
       tag.style.top = head.y+'px';
@@ -434,9 +452,10 @@ export class Hud {
     el.arNum.textContent = String(Math.ceil(p.armor));
     el.vitals.classList.toggle('low', hpk < 0.3);
     el.dash.classList.toggle('ready', p.dashCd <= 0);
-    const keys = this.device === 'pad' ? ['LB', 'RB', 'B'] : ['Q', 'E', 'F'];
-    const cds = [Math.max(0, g.player.arcCd), Math.max(0, g.player.flareCd), 0];
-    const ks = [1 - cds[0] / ARC_CD, 1 - cds[1] / FLARE_CD, g.player.od];
+    equipBadge(this.slots[3].root,p.implants);
+    const keys = this.device === 'pad' ? ['LB', 'RB', 'B', '↓'] : ['Q', 'E', 'F','C'];
+    const cds = [Math.max(0, g.player.arcCd), Math.max(0, g.player.flareCd), 0, p.pactCd];
+    const ks = [1 - cds[0] / ARC_CD, 1 - cds[1] / FLARE_CD, g.player.od, 1 - p.pactCd/pactDelay(p.implants)];
     this.slots.forEach((s, i) => {
       if (s.key.textContent !== keys[i]) s.key.textContent = keys[i];
       const t = i === 2 ? (ks[i] >= 1 ? '' : Math.floor(ks[i]*100)+'%') : cds[i] > 0 ? String(Math.ceil(cds[i])) : '';
@@ -478,15 +497,25 @@ export class Hud {
     const gd = GUNS[p.gun];
     el.gunIdx.textContent = `0${GUN_ORDER.indexOf(p.gun) + 1}`;
     el.gunName.textContent = gd.name;
-    el.mag.textContent = String(p.mag[p.gun]);
+    const arm=armOf(p.gun);
+    if (el.arms.dataset.arm !== p.gun) {
+      el.arms.dataset.arm=p.gun;
+      el.arms.style.setProperty('--weapon',arm?.tint??'var(--g)');
+      el.arms.querySelector('.arm-art')!.innerHTML = arm ? mythIcon(arm.icon) : treasureIcon(GUN_ORDER.indexOf(p.gun));
+    }
+    const blade=p.gun==='glaive';
+    el.mag.textContent = blade ? (p.swing===3 ? 'SPIN' : (p.swing+1)+'/3') : String(p.mag[p.gun]);
     const res = p.reserve(p.gun);
-    el.res.textContent = res === Infinity ? '∞' : String(res);
+    el.res.textContent = blade ? '' : res === Infinity ? '∞' : String(res);
     el.arms.classList.toggle('empty', p.mag[p.gun] === 0);
-    el.reloading.textContent = p.gunState === 'reload' ? 'RELOADING' : p.mag[p.gun] === 0 && res === 0 ? 'NO AMMO' : '';
+    el.reloading.textContent = p.gunState === 'reload' ? (arm ? 'RECHARGING' : 'RELOADING')
+      : blade ? (p.swing===2?'SPIN READY':p.swing===3?'CUTS SHOTS':'COMBO')
+      : arm?.id==='sun' ? 'DOUBLE BURST' : arm?.id==='moon' ? 'RETURNS' : p.mag[p.gun]===0 && res===0 ? 'NO AMMO' : '';
     for (const c of Array.from(el.chips.children) as HTMLElement[]) {
       const gid = c.dataset.gun as keyof typeof GUNS;
       c.classList.toggle('own', p.guns.has(gid));
       c.classList.toggle('none', !p.guns.has(gid));
+      c.hidden = !p.guns.has(gid);
       c.classList.toggle('on', p.gun === gid);
     }
     el.cross.classList.toggle('target', target);
@@ -502,6 +531,7 @@ export class Hud {
       : g.liftOnline && g.coop && g.depth < FLOORS ? 'Gather at the lift' : g.objective;
     if (trial) el.zone.textContent = 'OPTIONAL · ' + trial.text.toUpperCase();
     el.obj.textContent = task.toUpperCase();
+    el.patrol.textContent = 'SAVED ' + rescued(g.depth, g.liftOnline) + '/3';
     if (lock && !bossOn) {
       el.lock.classList.add('on');
       const blitz = g.blitzLeft();
@@ -541,13 +571,41 @@ export class Hud {
       const bn = el.banner;
       (bn.querySelector('.title') as HTMLElement).textContent = e.title;
       (bn.querySelector('.sub') as HTMLElement).textContent = e.sub ?? '';
-      bn.className = 'banner ' + e.tone;
+      bn.className = 'banner ' + e.tone + (lock || bossOn ? ' combat' : '');
       void bn.offsetWidth;
       bn.classList.add('show');
       this.bannerT = this.banners.length ? 1.4 : 2.0;
     }
+    this.updateGrab(g);
+    this.drawEelLock(g);
     this.drawFace(g, dt);
     this.drawRadar(g, lock, dt);
+  }
+
+  private updateGrab(g: Game) {
+    const p = g.local;
+    const el = this.el.grab;
+    el.hidden = p.grabT <= 0 || !p.alive || g.mode !== 'play';
+    if (el.hidden) return;
+    const delay = Math.max(0, GRAB_LOCK - p.grabT, p.dashCd);
+    const button = this.device === 'touch' ? 'TAP ROLL' : this.device === 'pad' ? 'PRESS A' : 'SPACE';
+    el.classList.toggle('escape', delay <= 0);
+    el.textContent = delay > 0
+      ? 'GRABBED  ·  ROLL IN ' + (Math.ceil(delay * 10) / 10).toFixed(1) + 's'
+      : button + '  ·  ROLL FREE';
+  }
+
+  private drawEelLock(g: Game) {
+    const el = this.el.eelLock;
+    const f = g.td && g.mode === 'play' ? g.eelTarget() : null;
+    const at = f && g.td?.screenOf(f.x, f.cy, f.z);
+    el.hidden = !at;
+    if (!at || !f || !g.td) return;
+    const edge = g.td.screenOf(f.x + f.radius, f.cy, f.z);
+    const width = Math.max(32, 2 * Math.abs((edge?.x ?? at.x) - at.x) + 26);
+    el.style.width = width + 'px';
+    el.style.transform = `translate(${at.x}px,${at.y}px) translate(-50%,-42%)`;
+    el.classList.toggle('bite', g.canBite(f));
   }
 
   private drawFace(g: Game, dt: number) {

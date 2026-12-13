@@ -1,6 +1,6 @@
 {
  "art/concept/faces_keys_a.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -13,7 +13,7 @@
   "source": "codex-image"
  },
  "art/concept/faces_keys_b.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -26,7 +26,7 @@
   "source": "codex-image"
  },
  "art/concept/faces_keys_kai_a.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
   "notes": "KAI recast (hero made male); Codex via ChatGPT plan: no per-image API charge",
@@ -41,7 +41,7 @@
   "source": "codex-image"
  },
  "art/concept/faces_keys_kai_b.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
   "notes": "KAI recast (hero made male); Codex via ChatGPT plan: no per-image API charge",
@@ -56,7 +56,7 @@
   "source": "codex-image"
  },
  "art/concept/foe_kite_v1.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -68,7 +68,7 @@
   "source": "codex-image"
  },
  "art/concept/foe_kite_v2.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
   "notes": "zone variants (base, transit, servers, hydro, labs, core); Codex via ChatGPT plan: no per-image API charge",
@@ -83,7 +83,7 @@
   "source": "codex-image"
  },
  "art/concept/foe_lineup_a_v1.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -95,7 +95,7 @@
   "source": "codex-image"
  },
  "art/concept/foe_lineup_a_v2.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
   "notes": "16 foes repainted in their own colours; Codex via ChatGPT plan: no per-image API charge",
@@ -114,7 +114,7 @@
   "source": "codex-image"
  },
  "art/concept/foe_lineup_b_v1.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -126,7 +126,7 @@
   "source": "codex-image"
  },
  "art/concept/foe_lineup_b_v2.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
   "notes": "16 foes repainted in their own colours; Codex via ChatGPT plan: no per-image API charge",
@@ -145,7 +145,7 @@
   "source": "codex-image"
  },
  "art/concept/foe_lineup_c_v1.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -157,7 +157,7 @@
   "source": "codex-image"
  },
  "art/concept/foe_lineup_c_v2.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
   "notes": "16 foes repainted in their own colours; Codex via ChatGPT plan: no per-image API charge",
@@ -176,7 +176,7 @@
   "source": "codex-image"
  },
  "art/concept/foe_lineup_d_v2.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
   "notes": "16 foes repainted in their own colours; Codex via ChatGPT plan: no per-image API charge",
@@ -195,7 +195,7 @@
   "source": "codex-image"
  },
  "art/concept/foe_matriarch_v1.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -207,7 +207,7 @@
   "source": "codex-image"
  },
  "art/concept/foe_skitter_v1.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -219,7 +219,7 @@
   "source": "codex-image"
  },
  "art/concept/foe_skitter_v2.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
   "notes": "zone variants (base, transit, servers, hydro, labs, core); Codex via ChatGPT plan: no per-image API charge",
@@ -234,7 +234,7 @@
   "source": "codex-image"
  },
  "art/concept/foe_warden_v1.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -246,7 +246,7 @@
   "source": "codex-image"
  },
  "art/concept/foe_warden_v2.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
   "notes": "zone variants (base, transit, servers, hydro, labs, core); Codex via ChatGPT plan: no per-image API charge",
@@ -261,7 +261,7 @@
   "source": "codex-image"
  },
  "art/concept/guns_v1.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -273,7 +273,7 @@
   "source": "codex-image"
  },
  "art/concept/hero_faces_v1.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -286,7 +286,7 @@
   "source": "codex-image"
  },
  "art/concept/hero_faces_v2.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -300,7 +300,7 @@
   "source": "codex-image"
  },
  "art/concept/hero_faces_v3.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
   "notes": "KAI recast (hero made male); Codex via ChatGPT plan: no per-image API charge",
@@ -314,7 +314,7 @@
   "source": "codex-image"
  },
  "art/concept/hero_sheet_v2.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -327,7 +327,7 @@
   "source": "codex-image"
  },
  "art/concept/hero_sheet_v3.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6-luna agent)",
   "notes": "KAI recast (hero made male); Codex via ChatGPT plan: no per-image API charge",
@@ -340,7 +340,7 @@
   "source": "codex-image"
  },
  "art/concept/hero_squidhat_v1.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -365,7 +365,7 @@
   "source": "composite:tools/_cache (Pillow)"
  },
  "art/concept/zone_core_v1.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -377,7 +377,7 @@
   "source": "codex-image"
  },
  "art/concept/zone_hydro_v1.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -389,7 +389,7 @@
   "source": "codex-image"
  },
  "art/concept/zone_labs_v1.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -401,7 +401,7 @@
   "source": "codex-image"
  },
  "art/concept/zone_market_v1.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -413,7 +413,7 @@
   "source": "codex-image"
  },
  "art/concept/zone_servers_v1.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -425,7 +425,7 @@
   "source": "codex-image"
  },
  "art/concept/zone_transit_v1.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -437,7 +437,7 @@
   "source": "codex-image"
  },
  "art/decals/decal_arrow.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -449,7 +449,7 @@
   "source": "codex-image"
  },
  "art/decals/decal_crack_a.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -461,7 +461,7 @@
   "source": "codex-image"
  },
  "art/decals/decal_crack_b.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -473,7 +473,7 @@
   "source": "codex-image"
  },
  "art/decals/decal_drain.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -485,7 +485,7 @@
   "source": "codex-image"
  },
  "art/decals/decal_footprints.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -497,7 +497,7 @@
   "source": "codex-image"
  },
  "art/decals/decal_hazard.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -509,7 +509,7 @@
   "source": "codex-image"
  },
  "art/decals/decal_litter.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -521,7 +521,7 @@
   "source": "codex-image"
  },
  "art/decals/decal_manhole.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -533,7 +533,7 @@
   "source": "codex-image"
  },
  "art/decals/decal_oil_splat.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -545,7 +545,7 @@
   "source": "codex-image"
  },
  "art/decals/decal_scorch.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -557,7 +557,7 @@
   "source": "codex-image"
  },
  "art/decals/decal_spill.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -569,7 +569,7 @@
   "source": "codex-image"
  },
  "art/decals/decal_stain_dry.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -581,7 +581,7 @@
   "source": "codex-image"
  },
  "art/decals/decal_stain_oil.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -593,7 +593,7 @@
   "source": "codex-image"
  },
  "art/decals/decal_stain_rust.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -605,7 +605,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_banner_a.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -617,7 +617,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_banner_b.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -629,7 +629,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_hazard.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -641,7 +641,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_hydro_grow.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -653,7 +653,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_hydro_tank.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -665,7 +665,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_lab_bio.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -677,7 +677,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_lab_clean.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -689,7 +689,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_lab_screen.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -701,7 +701,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_neon_game.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -713,7 +713,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_neon_night.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -725,7 +725,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_neon_pharm.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -737,7 +737,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_neon_ramen.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -749,7 +749,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_neon_tea.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -761,7 +761,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_poster_a.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -773,7 +773,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_poster_b.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -785,7 +785,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_screen_ad.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -797,7 +797,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_screen_code.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -809,7 +809,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_screen_core.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -821,7 +821,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_screen_map.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -833,7 +833,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_stencil.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -845,7 +845,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_transit_exit.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -857,7 +857,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_transit_map.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -869,7 +869,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_transit_name.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -881,7 +881,7 @@
   "source": "codex-image"
  },
  "art/signs/sign_transit_platform.png": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -2137,6 +2137,86 @@
   "sha": "30431b08a15b763edddcad1e967569f7a965dfd5",
   "source": "elevenlabs-voice"
  },
+ "public/assets/audio/voice/lost_control.mp3": {
+  "created": "2026-12-13",
+  "credits": 43,
+  "model": "eleven_multilingual_v2",
+  "prompt": "We're still over the drop site. Your rescue line's pulling straight down. Follow it, Sergeant. Find a lift.",
+  "sha": "490557fc688c6fcef5f1ad389765e1d317a03503",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/lost_drop.mp3": {
+  "created": "2026-12-13",
+  "credits": 45,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Control, this is Mizuno. I jumped off the coast of Hokkaido. I'm standing in a Greek temple. How did I get here?",
+  "sha": "677a91aaf2c713c8cc946af497f020dd191089fd",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/lost_forge.mp3": {
+  "created": "2026-12-13",
+  "credits": 18,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Two tugs on the line. Sergeant, was that you?",
+  "sha": "450f82d80ce14b290e556479afdabd2e3dfa6160",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/lost_forge_reply.mp3": {
+  "created": "2026-12-13",
+  "credits": 12,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Negative. It came from below.",
+  "sha": "4d964d8da984f0ea90d39f0cea95ca2edf4abc91",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/lost_grove.mp3": {
+  "created": "2026-12-13",
+  "credits": 38,
+  "model": "eleven_multilingual_v2",
+  "prompt": "I can hear the foghorn back in Otaru. Three short blasts. I used to fall asleep to that sound.",
+  "sha": "1bc0575a0fb560d04c875d894b1d958da0c4fceb",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/lost_heart.mp3": {
+  "created": "2026-12-13",
+  "credits": 32,
+  "model": "eleven_multilingual_v2",
+  "prompt": "The line's gone tight. Break the Heart and give me two tugs. I'll pull you out.",
+  "sha": "396d9cef84097028358093cbfb88e3e541c58c2c",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/lost_ice.mp3": {
+  "created": "2026-12-13",
+  "credits": 34,
+  "model": "eleven_multilingual_v2",
+  "prompt": "My line's frozen into the floor. That's my knot in the ice. How long has it been here?",
+  "sha": "46d49a888d8fc0674f9461784a9f899832374a9a",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/lost_kilns.mp3": {
+  "created": "2026-12-13",
+  "credits": 30,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Control, I'm looking at a wall of names. Mine's here. The date is tomorrow.",
+  "sha": "1e0bcf7bd66bed5e3f50f7c29bdc7efdb7b46294",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/lost_orchard.mp3": {
+  "created": "2026-12-13",
+  "credits": 35,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Something in the trees is calling me in my mother's voice. She never called me Sergeant.",
+  "sha": "5b972322870ac83842fcca2b9edaf8801e3d87ab",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/lost_tides.mp3": {
+  "created": "2026-12-13",
+  "credits": 29,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Poseidon's carved into every pillar. He's holding a rope just like mine.",
+  "sha": "64d57993a7ac13b416370b63b0b2f5cc980cca01",
+  "source": "elevenlabs-voice"
+ },
  "public/assets/audio/voice/lowhp.mp3": {
   "created": "2026-12-12",
   "credits": 18,
@@ -2159,6 +2239,38 @@
   "model": "eleven_multilingual_v2",
   "prompt": "Lift's sealed. A courier drone is carrying the keycard. It won't fight. It'll run. Chase it down.",
   "sha": "1d3ca6b48aa1357bc50a7ebd9cb31347c7483df8",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/search_first.mp3": {
+  "created": "2026-12-13",
+  "credits": 29,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Aki's back on deck. She's asking for her brother. Keep looking, Sergeant.",
+  "sha": "f2c9f94c9af636f952bf12648b6be68ad637ea02",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/search_last.mp3": {
+  "created": "2026-12-13",
+  "credits": 30,
+  "model": "eleven_multilingual_v2",
+  "prompt": "We've got Sora. All three accounted for. Two tugs, Sergeant. Come on home.",
+  "sha": "8771ec7c59605e47d2968e67042c4d626091b3ea",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/search_orders.mp3": {
+  "created": "2026-12-13",
+  "credits": 51,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Sergeant Mizuno, the rift's back. Different coordinates this time. Go in, find our three missing soldiers, and bring them home.",
+  "sha": "49deb0bb10f455e059b03f061efee0252443492a",
+  "source": "elevenlabs-voice"
+ },
+ "public/assets/audio/voice/search_second.mp3": {
+  "created": "2026-12-13",
+  "credits": 29,
+  "model": "eleven_multilingual_v2",
+  "prompt": "Ren's safe. I put his sister on the winch. She's pulling him in herself.",
+  "sha": "7066bbabde5ea5b33c7925214a2c7dc8708f4e8c",
   "source": "elevenlabs-voice"
  },
  "public/assets/audio/voice/temple_4.mp3": {
@@ -2673,7 +2785,7 @@
   "source": "blender:tools/blender/warden.py --variant transit"
  },
  "public/assets/props/00.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 crate, tiled 'none'",
@@ -2686,7 +2798,7 @@
   "source": "codex-image"
  },
  "public/assets/props/00@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 crate, tiled 'none'",
@@ -2699,7 +2811,7 @@
   "source": "codex-image"
  },
  "public/assets/props/01.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 box, tiled 'none'",
@@ -2712,7 +2824,7 @@
   "source": "codex-image"
  },
  "public/assets/props/01@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 box, tiled 'none'",
@@ -2725,7 +2837,7 @@
   "source": "codex-image"
  },
  "public/assets/props/02.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 drum, tiled 'x'",
@@ -2738,7 +2850,7 @@
   "source": "codex-image"
  },
  "public/assets/props/02@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 drum, tiled 'x'",
@@ -2751,7 +2863,7 @@
   "source": "codex-image"
  },
  "public/assets/props/03.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 drumTop, tiled 'none'",
@@ -2764,7 +2876,7 @@
   "source": "codex-image"
  },
  "public/assets/props/03@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 drumTop, tiled 'none'",
@@ -2777,7 +2889,7 @@
   "source": "codex-image"
  },
  "public/assets/props/04.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 vending, tiled 'none'",
@@ -2790,7 +2902,7 @@
   "source": "codex-image"
  },
  "public/assets/props/04@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 vending, tiled 'none'",
@@ -2803,7 +2915,7 @@
   "source": "codex-image"
  },
  "public/assets/props/05.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 console, tiled 'none'",
@@ -2816,7 +2928,7 @@
   "source": "codex-image"
  },
  "public/assets/props/05@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 console, tiled 'none'",
@@ -2829,7 +2941,7 @@
   "source": "codex-image"
  },
  "public/assets/props/06.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 rack, tiled 'none'",
@@ -2842,7 +2954,7 @@
   "source": "codex-image"
  },
  "public/assets/props/06@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 rack, tiled 'none'",
@@ -2855,7 +2967,7 @@
   "source": "codex-image"
  },
  "public/assets/props/07.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 locker, tiled 'none'",
@@ -2868,7 +2980,7 @@
   "source": "codex-image"
  },
  "public/assets/props/07@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 locker, tiled 'none'",
@@ -2881,7 +2993,7 @@
   "source": "codex-image"
  },
  "public/assets/props/08.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 ticket, tiled 'none'",
@@ -2894,7 +3006,7 @@
   "source": "codex-image"
  },
  "public/assets/props/08@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 ticket, tiled 'none'",
@@ -2907,7 +3019,7 @@
   "source": "codex-image"
  },
  "public/assets/props/09.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 barrier, tiled 'none'",
@@ -2920,7 +3032,7 @@
   "source": "codex-image"
  },
  "public/assets/props/09@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 barrier, tiled 'none'",
@@ -2933,7 +3045,7 @@
   "source": "codex-image"
  },
  "public/assets/props/10.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 plants, tiled 'none'",
@@ -2946,7 +3058,7 @@
   "source": "codex-image"
  },
  "public/assets/props/10@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 plants, tiled 'none'",
@@ -2959,7 +3071,7 @@
   "source": "codex-image"
  },
  "public/assets/props/11.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 cabinet, tiled 'none'",
@@ -2972,7 +3084,7 @@
   "source": "codex-image"
  },
  "public/assets/props/11@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 cabinet, tiled 'none'",
@@ -2985,7 +3097,7 @@
   "source": "codex-image"
  },
  "public/assets/props/12.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 electric, tiled 'none'",
@@ -2998,7 +3110,7 @@
   "source": "codex-image"
  },
  "public/assets/props/12@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 electric, tiled 'none'",
@@ -3011,7 +3123,7 @@
   "source": "codex-image"
  },
  "public/assets/props/13.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 13 metal, tiled 'xy'",
@@ -3024,7 +3136,7 @@
   "source": "codex-image"
  },
  "public/assets/props/13@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 13 metal, tiled 'xy'",
@@ -3037,7 +3149,7 @@
   "source": "codex-image"
  },
  "public/assets/props/14.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 14 pipe, tiled 'xy'",
@@ -3050,7 +3162,7 @@
   "source": "codex-image"
  },
  "public/assets/props/14@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 14 pipe, tiled 'xy'",
@@ -3063,7 +3175,7 @@
   "source": "codex-image"
  },
  "public/assets/props/15.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 15 seat, tiled 'none'",
@@ -3076,7 +3188,7 @@
   "source": "codex-image"
  },
  "public/assets/props/15@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 15 seat, tiled 'none'",
@@ -3089,7 +3201,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/00.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
@@ -3101,7 +3213,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/00@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
@@ -3113,7 +3225,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/01.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
@@ -3125,7 +3237,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/01@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
@@ -3137,7 +3249,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/02.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
@@ -3149,7 +3261,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/02@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
@@ -3161,7 +3273,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/03.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
@@ -3173,7 +3285,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/03@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
@@ -3185,7 +3297,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/04.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
@@ -3197,7 +3309,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/04@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
@@ -3209,7 +3321,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/05.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
@@ -3221,7 +3333,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/05@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
@@ -3233,7 +3345,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/06.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
@@ -3245,7 +3357,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/06@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
@@ -3257,7 +3369,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/07.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
@@ -3269,7 +3381,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/07@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
@@ -3281,7 +3393,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/08.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
@@ -3293,7 +3405,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/08@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
@@ -3305,7 +3417,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/09.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
@@ -3317,7 +3429,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/09@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
@@ -3329,7 +3441,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/10.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
@@ -3341,7 +3453,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/10@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
@@ -3353,7 +3465,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/11.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
@@ -3365,7 +3477,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/11@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
@@ -3377,7 +3489,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/12.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
@@ -3389,7 +3501,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/core/12@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
@@ -3400,8 +3512,96 @@
   "sha": "f7aa38c1450e8bd86b0f5027976c0d17d80d094a",
   "source": "codex-image"
  },
+ "public/assets/tex/court/boons.webp": {
+  "created": "2026-12-13",
+  "model": "OpenAI ImageGen",
+  "notes": "Original artwork. Encoded from PNG to WebP at quality 83.",
+  "prompt": "Single square video game texture atlas of 16 different magical emblems, precisely 4 equal columns and 4 equal rows on navy blue-black, perfect squares. All icon outer edges have dark padding within their own square. No frames, writing or numbers, no gaps separating cells, no borders. Premium original underwater Greek fantasy RPG inventory artwork. Highly readable physical artifact silhouettes large and centered with small flecks of light and radial aura on a midnight blue background in each tile, ink-brush contours, hammered gold and colorful gemstone inlays, sharply painted graphic stylized anime shadows and luminous highlights. Match an ancient Greek technomagic art direction, use Greek spiral wave motifs. Each tile has ONE emblem. Rows as follows.\nFirst row (top): left bright golden winged boot midflight with a cobalt speed streak. Then an exquisite turquoise blue heart jewel with golden winged frame. Then an ornate royal blue and silver gilded Greek breastplate with teal cloth. Last a red and gold bullseye target with a dart embedded.\nSecond row: (1) orange lightning entwined in golden spinning gear. (2) a cluster of brilliant bright green energy cells bound in a bronze band. (3) an iridescent emerald leaf with water droplet encircled by golden helix from two branches. (4) crimson blood droplet in gilded fangs.\nThird row: (1) a running bronze leg with yellow wind trails. (2) rich opened treasure chest spilling green crystals. (3) ornate Greek crimson plumed gold helmet. (4) glowing pink winged anatomical heart with a pulse through it.\nFourth row: (1) crown of gold olive leaves. (2) ornate icy-blue snow queen crown with snowflakes. (3) stylized orange flaming bronze bull mask. (4) stylized violet kraken with curved tentacles. Strong rich colors and hand-painted bright highlights. Keep all exactly in a rigid 4 by 4 grid.",
+  "sha": "31f7a8f2f0460fda85266ef00fb8142cb7b882d4",
+  "source": "imagegen"
+ },
+ "public/assets/tex/court/cinder-paving.webp": {
+  "created": "2026-12-12",
+  "model": "OpenAI ImageGen",
+  "notes": "Original artwork. Encoded from PNG to WebP at quality 88.",
+  "prompt": "Use case: stylized-concept. One square hand-painted video game albedo texture for a mythic Greek volcano forge arena. Floor only. Top down orthographic, edge to edge, seamless on all four sides. Worn ancient dark purplish slate and charcoal black basalt paving with bronze plates, five to six big blocks across. Irregular interlocking, large octagonal geometric stones with chunky cut bevels and smaller diamond insets. Jagged cracks across a few of the slabs reveal hints of warm coppery amber ember glow, sparse tiny loose fragments in dark grout. Three tiny areas of antique faded bronze inlaid tongue-of-flame decoration and a few hammered bronze corner plates with rivets. Bold intricate ink and painterly brushwork with rhythmic organic silhouettes, clear large graphic shapes and faceted edge-light inspired by rich illustrated action RPG environment art. Restrained value range, a mid dark warm plum hue on flat slab tops, subtle warm orange on some bevels, soft slate blue scuffed edges. Make it sumptuous and convincing, restrained pitting and surface texture with some quiet areas for walking. No text, symbols, central focus, lava pools, strong lights, pure yellows, shadows, vignette, borders or perspective. No characters or props. Absolutely even flat illumination, no scene lighting. Not photorealistic. Perfectly tileable game texture, max square resolution.",
+  "sha": "0336df47bad2a637b5348e712512b3d8c867d07d",
+  "source": "imagegen"
+ },
+ "public/assets/tex/court/depths.webp": {
+  "created": "2026-12-12",
+  "model": "OpenAI ImageGen",
+  "notes": "Original artwork. Encoded from PNG to WebP at quality 87.",
+  "prompt": "Use case: stylized-concept. Create a square 2x2 TEXTURE ATLAS of four different richly illustrated terrain materials for the deep chasms around Greek mythological game arenas. Camera looking straight DOWN. No perspective, exactly four equal square quadrants seamlessly side-by-side, NO separating margins. Each is a flat continuous, evenly lit, repeatable top-down landscape albedo tile. Bold graphic ink shadows, painterly angular planes, drybrush strokes, rich brooding colours, dark overall. Dense uneven clusters of detail with some smooth negative space, viewed from far above. \nTOP LEFT: looking down into a deep blue-green sea, submerged boulders and fractured blue-green marble ruins encrusted in corals, swirling kelp fronds, schools of tiny silvery fish among rocks deep below. Dark midnight navy and petrol teal, muted hints of orange coral.\nTOP RIGHT: broken glacial ice sheet, pale blue frozen floes and huge overlapping crystal chunks with snow crust and splinters, dark lapis ocean between, touches of cool turquoise light.\nBOTTOM LEFT: fractured blackened jagged volcanic rock islands swimming in luminous branching streams of orange-red molten magma in a volcanic caldera, veins and embers, glowing yellow edges where hot lava meets rock, black dominates, dark burgundy shadows.\nBOTTOM RIGHT: a dense nocturnal grove treetop canopy from above. Tangled roots and gnarled branches with lush dark blue-green leaves and pink-violet flowering boughs, patches of shadowed indigo abyss. Dark jewel-toned night garden.\nNo frames, no text of any kind, no logos, no paths or focal point, no circle, same scale throughout, game terrain only. Large square resolution.",
+  "sha": "0caa9f13a4727efce0c5b39d5a14a17d7571fd66",
+  "source": "imagegen"
+ },
+ "public/assets/tex/court/friezes.webp": {
+  "created": "2026-12-12",
+  "model": "OpenAI ImageGen",
+  "notes": "Original artwork. Encoded from PNG to WebP at quality 89.",
+  "prompt": "Use case: stylized-concept. A dense ornamental TRIM SHEET for a luxurious illustrated game set in a mythical Greek temple. Square canvas filled with exactly FOUR equally tall HORIZONTAL rectangular BANDS stacked vertically, no margins, each band has full width and exactly 25% the height. Direct orthographic view of an architectural carved frieze as flat texture, like four long parallel ribbons. No perspective, sheet fills whole image. Each ribbon is a unique finely chiseled symmetrical repeating bas-relief on dark stone, two narrow worn gold fillets framing top and bottom, rich dark chiseled shadows inside the relief. Seamlessly repeating across left and right edges.\nTop quarter: deep dark teal oxidized bronze with gilded curling sea wave and shell relief border on all of it, little swimming fish arches. \nSecond quarter: deep indigo marble with a silver icy ornate Greek key meander band, alternating pale blue crystal rosettes. \nThird quarter: black and aubergine stone with elaborate terracotta flame and antique hammered sunburst bronze band.\nBottom quarter: night purple stone carved with entwined gold grape vines and lush jade leaves, a crescent moon motif between each repeat, antique gold trim.\nBold dark inks, strong clear graphic shapes, not too fine for a video game, volume from sharp hand painted facets, chipped corners, patina, touches of lost gilding. Crisp graphic and painterly. No typography, no letters, no glyphs, no figures, no black gaps, no objects, no centrepiece. Show precisely four horizontal bands and nothing else. Largest square resolution.",
+  "sha": "044129ee69c0c3944805dbd0616a475467c801be",
+  "source": "imagegen"
+ },
+ "public/assets/tex/court/frost-paving.webp": {
+  "created": "2026-12-12",
+  "model": "OpenAI ImageGen",
+  "notes": "Original artwork. Encoded from PNG to WebP at quality 87.",
+  "prompt": "Use case: stylized-concept. Asset: a seamless square fantasy game floor albedo texture for an ancient Frozen Archive in a submerged mythic Greek citadel. Highest resolution square artboard, top-down orthographic floor surface ONLY, edge to edge tile. Broad weathered blocks of deep indigo and glacial blue marble seen through a thick sheet of cracked translucent blue ice. Some blocks have very faint incomplete ancient Greek engraved starbursts and wave engravings half buried under frost. Several sparse luminous thin fracture lines with delicate forks reveal teal crystal strata in the ice below. 4 to 6 slabs across, some fractured into smaller angular chunks, broken inky blue bevels and soft rime frost in patches and compressed into seams. A few ice bubbles and fine skates and crystalline occlusions, varied broad clean areas to walk on. Genuinely beautiful painted action RPG material texture, graphic silhouette, rich cel-shaded facet planes with dry-brush marks and angled broken edge highlights. Lustrous mid-dark values, limited cool lapis blue, azure, pale blue-lilac hints and ice cyan colour palette, restrained contrast, no extremely bright whites. No central icon, no objects, no snowflakes, no typography or symbols, no characters, no perspective, no vignette, no scene lighting or shadow. Seamless on all four sides.",
+  "sha": "497aced7975e562ac01a0cc1578debba45112db7",
+  "source": "imagegen"
+ },
+ "public/assets/tex/court/grove-paving.webp": {
+  "created": "2026-12-12",
+  "model": "OpenAI ImageGen",
+  "notes": "Original artwork. Encoded from PNG to WebP at quality 86.",
+  "prompt": "Use case: stylized-concept. Square seamless hand-painted repeating floor texture for an ancient moonlit Greek grove in a mythological dungeon action game. Top-down, truly flat orthographic albedo texture, fills whole canvas. Around 5 large stones across: weathered deep blue and dusky violet Greek marble slabs and fractured flagstones tightly fitted in a pleasing irregular pattern; angled chipped edges with subtle silver highlights, broad brushwork, thin mineral veins, quiet flatter space on the flagstone tops. Olive green and peacock jade moss in recessed cracks, just a few delicate curling ivy tendrils creeping out of some seams over the stone and sparse tiny fallen rose-pink petals. Areas of worn antique thin gold inlaid botanical motifs etched into the blue-violet marble. Compose as a coherent artisan ground material, no focal point, no complete icons. Premium illustrative stylized game art, dramatic navy blue inked grout lines, graphic shapes and beautifully faceted wet slate planes. Restrain contrast; mid-dark overall with defined chipped rim details. No light sources, no central subject, no shadows or reflections, no text, no framing or borders, no characters, no perspective, no glow, not photorealistic. Tileable on all four sides. Highest resolution square artboard.",
+  "sha": "5b9ef5ffe0a142d75b42d70c77c6fd3f86cafeaf",
+  "source": "imagegen"
+ },
+ "public/assets/tex/court/guardians.webp": {
+  "created": "2026-12-12",
+  "model": "OpenAI ImageGen",
+  "notes": "Original artwork. Encoded from PNG to WebP at quality 90.",
+  "prompt": "Use case: stylized-concept. Make a professional 2x2 TRANSPARENT sprite sheet with FOUR different original monumental carved stone sculptures for a mythological action dungeon crawler. Each sculpture is its OWN isolated cutout, in a separate equal square quadrant with generous clear air around all four sides including centre gutters, no crossing over quadrants. Cohesive premium hand-painted game environment art. Camera looking slightly down (25 degrees), faces toward viewer, perfectly centered composition for each. All are ruined stone busts from the oversized crown down through decorative armored shoulders, on a short carved broken stone plinth. Full visible sculpted base. Intimidating inanimate ancient Greek shrines, unlit carved eyes. Bold angular dark ink contours, dramatic shadow shapes, hand-cut chisel planes, warm gold illustrated rim lighting, selective glints of metallic gilding, striking silhouettes to read small.\nUpper LEFT: sea king Poseidon, cracked deep green-blue oxidized bronze and teal stone, tremendous flowing beard sculpted in wave curls, gilded coral and fin crown, shell armor, turquoise barnacles along base.\nUpper RIGHT: severe ice priestess of winter, cold glacial blue marble, huge translucent ice spires like a crown, sweeping silver headdress, heavy carved plated shoulders, icicles at base.\nLower LEFT: volcanic bull-headed automaton idol, two massive sweeping gold bull horns, dark black and bronze carved head, riveted bronze shoulder armor and a few fine fiery orange fissures.\nLower RIGHT: mysterious ancient night oracle in a deep amethyst hood and gilded crescent moon diadem, her entire face is a blank dark marble mask, broad sculpted shoulders framed by curling vines, a few pink flowers.\nAlpha transparent background. NO grid lines, frames, scene lighting outside silhouettes, lettering, logos, sky, scenery, shadows on ground or glows outside objects. Not modern, not realistic, no character portraits or interface. Each a freestanding imposing carved statue cutout. Highest resolution square.",
+  "sha": "4539a16343e66a586e1c1b8a3d0373ec3ec4201e",
+  "source": "imagegen"
+ },
+ "public/assets/tex/court/myths.webp": {
+  "created": "2026-12-12",
+  "model": "OpenAI ImageGen",
+  "notes": "Original artwork. Encoded from PNG to WebP at quality 86.",
+  "prompt": "Make one perfectly square inventory texture atlas, exactly NINE EQUALLY SIZED SQUARE TILES in a clean 3 by 3 grid, edge to edge no margins or lines or gaps or borders. Each tile is a bespoke painted Greek fantasy RPG ability icon, a single large iconic glyph or artifact with readable sculptural silhouette, taking up 72% tile, strongly centered in its own cell. Every icon on its own VERY DARK midnight navy background with a dramatic radial aura with energy splash behind, very fine little flecks of gold, wet thick bold ink contours and angular hand-painted jewel-bright saturated enamel highlights, ancient bronze and ivory. All designed to stay recognizable at 44px. No text, no letters, no numbers, no labels, no UI frame, no marks extending into adjacent cells. Exactly follow this arrangement. TOP ROW three original mythical artifacts. Top left: the upper end of a turquoise crescent-bladed polearm, gold trident and sea foam, diagonal sweeping up to right. Top middle: a floating white hot blazing gold solar orb in ornate open bronze prongs, flame. Top right: a single luminous lavender and silver circular crescent throwing disc with a moon-shaped opening, star trails. MIDDLE ROW active powers. Middle left: a round teal shield in glowing translucent turquoise waves with gold spiral scallop relief. Middle center: a curling blue-purple whirlpool tornado spiral pulling icy splinters in. Middle right: a glowing gold and scarlet fiery hawk in flight with wide wings. BOTTOM ROW runes. Bottom left: Arctic blue crystal snowflake exploding into icy shards. Bottom middle: brilliant jade-green heart cut emerald set into a protective open gold shell. Bottom right: bright white violet fork of lightning falling, arcing into three golden sparks. Vary colors clearly between adjacent cells. Polished stylish original high-end videogame artwork, deep inky shadows. Maintain precisely geometric 3x3 arrangement with each square tile a different icon.",
+  "sha": "4f16e81efe9278a0d3ad18c81f8761bf066287c4",
+  "source": "imagegen"
+ },
+ "public/assets/tex/court/roundels.webp": {
+  "created": "2026-12-12",
+  "model": "OpenAI ImageGen",
+  "notes": "Original artwork. Encoded from PNG to WebP at quality 91.",
+  "prompt": "Use case: stylized-concept. For an original Greek mythology dungeon game, paint a premium mosaic texture atlas. A square canvas with exactly FOUR separate circular ancient opus tessellatum floor mosaics, one per quadrant in an even 2 by 2 grid. Flat ORTHOGRAPHIC view looking straight down. Each gold-rimmed CIRCLE perfectly round, same size, centered precisely in its own quadrant, completely inside that quadrant with 5 percent clear margin on all sides. Outside circles plain uniform matte near-black navy, no borders dividing the quadrants. No perspective, UI, letters, text, numbers, words or watermarks.\nThe four pictures are:\nUpper left: jade and deep teal, huge curling white-capped waves spiraling around TWO lithe, long-tailed antique dolphins leaping around a central vertical golden trident.\nUpper right: a giant pale silver SWAN spreading its ice-crystal feather wings, crescent of icy white olive sprigs on deep lapis blue.\nLower left: a fierce bronze sacred BULL'S head facing forward among swirling streaks of volcanic flame, dark oxblood and ember orange.\nLower right: a mysterious frontal purple OWL with extended wings on a night sky under a golden crescent moon, flowering branches and curling mint leaves.\nEach has its own rhythmically patterned antique gold Greek-key, palmette and wave outer ring, genuinely ancient tessellated marble floor craftsmanship, separated tiny uneven stone chips and gilded tiles, visible dark grout, graphic bold silhouette, dynamic flow, precise ink-like dark contours, limited opulent mineral pigments, controlled contrast with vivid amber accents. Slight wear, scattered delicate cracks, dust. Cohesive hand painted Mediterranean mosaic game art. No modern emblems or magical glow. Fill the image; all four medallions exactly the same diameter. Highest available square resolution.",
+  "sha": "483661bd12a751fe0b30e73a9980a4b8c438fc78",
+  "source": "imagegen"
+ },
+ "public/assets/tex/court/tide-paving.webp": {
+  "created": "2026-12-12",
+  "model": "OpenAI ImageGen",
+  "notes": "Original artwork. Encoded from PNG to WebP at quality 87.",
+  "prompt": "Use case: stylized-concept. Create ONE seamless square repeatable ground albedo texture for a lavish hand painted mythological dungeon game in a drowned Hellenic sanctuary. Entire canvas filled by staggered ancient flagstones. Direct overhead orthographic texture, no perspective; floor only. A richly illustrated dark greenish petrol blue slate and marble floor in irregular fitted broad polygonal slabs, some long and some square, roughly 5 large blocks across the image and 5 down. Heavy inked navy grout lines with strong chipped corners and convincing hand-painted bevels; irregular joints, thin turquoise veins, some muted aquamarine and celadon hues, a few eroded bits of brass-gold metal staple repairs; sparse patches of sand, freckles, barnacles, cracks with minute moss specks in just a few crevices. Material crafted for readability at medium zoom, chunky, medium values, selective dry-brush marks and broken edge highlights. Evocative ornate animated action-RPG environment painting, bold layered brushstrokes close up, irregular graphic shapes, clear dark outlines, worn smooth slate underfoot, quiet slab interiors readable as negative space. NO regular tile grid, no focal medallion, no borders, no typography, no objects lying on top. NO scene lighting, no large shadows, no water surface, no caustics, no bright white, NOT photoreal. Absolutely even shadowless lighting across all edges, tileable at all four sides. Square artboard, max resolution.",
+  "sha": "a52d4a930f1f02d11154ebd58ef655d5d5475b98",
+  "source": "imagegen"
+ },
+ "public/assets/tex/court/treasures.webp": {
+  "created": "2026-12-13",
+  "model": "OpenAI ImageGen",
+  "notes": "Original artwork. Encoded from PNG to WebP at quality 86.",
+  "prompt": "A square texture atlas of 16 bespoke painted inventory icons. EXACTLY FOUR rows with EXACTLY FOUR equal square cells in each row. 4 by 4 perfect grid across the whole image, no borders, no gutters or margins anywhere, no writing anywhere. Every icon centered taking up about 73 percent of its own identical cell and surrounded by inky midnight navy black background with its own radiant glow, painted shadow, tiny glints. Premium mythical undersea Greek fantasy RPG. Very graphic bold and readable silhouettes, high contrast, stylized cel shadows, colored ink brushwork, gold and bronze ornament, warm amber, vivid teal, deep violet glow. Each item designed to look excellent at tiny size, thick angular contours, exquisite details inside painterly jewel-like surfaces. No people. \nROW ONE: four magical diver artifacts (fantasy, all slanted bottom left towards upper right). 1. a shiny long bright silver barbed harpoon tip attached to an ornate bronze shaft with a turquoise gemstone erupting through foamy waves. 2. Three shiny slender green glowing needles shooting forward together with mint streaks of light. 3. Crystalline blue ice exploding in sharp shards. 4. A blinding beam of cyan lightning emerging from golden copper coils.\nROW TWO: four Greek relics. 1. turquoise great cresting tidal wave next to a golden winged sandal. 2. Three gold lightning forks from a raging storm. 3. a bejeweled upright gold trident with exactly three prongs. 4. a stylized icy blue wolf fang pendant with frost.\nROW THREE: four Greek relics. 1. Nautilus spiral sea shell pearly ivory with gold edges. 2. Iridescent black pearl in an open gold oyster. 3. A bright smiling golden sun disk with a mane of sparks. 4. A brilliant red glowing anchor in a violent purple whirlpool.\nROW FOUR: four powers. 1. Turquoise electric eel with a bright jagged bolt. 2. a blazing orange magical comet with a streak of flame. 3. Violet black hole vortex surrounded by sinister glowing red eyes. 4. A gold laurel crown on a blue gem. \nMaintain exact quarters of image height and width. NO extra items, NO numbers, NO letters or marks. Each row has precisely four icons.",
+  "sha": "c6130a286daf891e5c4cd4e0bc7c4747e02445fe",
+  "source": "imagegen"
+ },
  "public/assets/tex/hydro/00.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
@@ -3413,7 +3613,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/00@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
@@ -3425,7 +3625,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/01.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
@@ -3437,7 +3637,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/01@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
@@ -3449,7 +3649,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/02.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
@@ -3461,7 +3661,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/02@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
@@ -3473,7 +3673,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/03.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
@@ -3485,7 +3685,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/03@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
@@ -3497,7 +3697,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/04.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
@@ -3509,7 +3709,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/04@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
@@ -3521,7 +3721,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/05.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
@@ -3533,7 +3733,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/05@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
@@ -3545,7 +3745,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/06.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
@@ -3557,7 +3757,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/06@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
@@ -3569,7 +3769,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/07.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
@@ -3581,7 +3781,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/07@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
@@ -3593,7 +3793,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/08.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
@@ -3605,7 +3805,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/08@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
@@ -3617,7 +3817,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/09.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
@@ -3629,7 +3829,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/09@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
@@ -3641,7 +3841,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/10.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
@@ -3653,7 +3853,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/10@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
@@ -3665,7 +3865,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/11.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
@@ -3677,7 +3877,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/11@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
@@ -3689,7 +3889,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/12.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
@@ -3701,7 +3901,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/hydro/12@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
@@ -3713,7 +3913,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/00.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
@@ -3725,7 +3925,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/00@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
@@ -3737,7 +3937,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/01.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
@@ -3749,7 +3949,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/01@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
@@ -3761,7 +3961,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/02.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
@@ -3773,7 +3973,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/02@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
@@ -3785,7 +3985,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/03.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
@@ -3797,7 +3997,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/03@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
@@ -3809,7 +4009,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/04.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
@@ -3821,7 +4021,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/04@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
@@ -3833,7 +4033,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/05.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
@@ -3845,7 +4045,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/05@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
@@ -3857,7 +4057,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/06.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
@@ -3869,7 +4069,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/06@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
@@ -3881,7 +4081,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/07.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
@@ -3893,7 +4093,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/07@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
@@ -3905,7 +4105,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/08.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
@@ -3917,7 +4117,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/08@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
@@ -3929,7 +4129,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/09.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
@@ -3941,7 +4141,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/09@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
@@ -3953,7 +4153,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/10.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
@@ -3965,7 +4165,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/10@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
@@ -3977,7 +4177,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/11.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
@@ -3989,7 +4189,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/11@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
@@ -4001,7 +4201,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/12.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
@@ -4013,7 +4213,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/labs/12@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
@@ -4025,7 +4225,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/00.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
@@ -4037,7 +4237,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/00@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
@@ -4049,7 +4249,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/01.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
@@ -4061,7 +4261,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/01@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
@@ -4073,7 +4273,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/02.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; made tileable (tools/tex/tileable.py)",
@@ -4082,7 +4282,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/02@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; made tileable (tools/tex/tileable.py)",
@@ -4091,7 +4291,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/03.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
@@ -4103,7 +4303,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/03@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
@@ -4115,7 +4315,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/04.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
@@ -4127,7 +4327,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/04@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
@@ -4139,7 +4339,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/05.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
@@ -4151,7 +4351,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/05@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
@@ -4163,7 +4363,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/06.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
@@ -4175,7 +4375,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/06@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
@@ -4187,7 +4387,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/07.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
@@ -4199,7 +4399,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/07@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
@@ -4211,7 +4411,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/08.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
@@ -4223,7 +4423,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/08@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
@@ -4235,7 +4435,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/09.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
@@ -4247,7 +4447,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/09@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
@@ -4259,7 +4459,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/10.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
@@ -4271,7 +4471,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/10@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
@@ -4283,7 +4483,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/11.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
@@ -4295,7 +4495,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/11@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
@@ -4307,7 +4507,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/12.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
@@ -4319,7 +4519,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/market/12@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-11",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
@@ -4331,7 +4531,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/00.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
@@ -4343,7 +4543,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/00@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
@@ -4355,7 +4555,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/01.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
@@ -4367,7 +4567,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/01@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
@@ -4379,7 +4579,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/02.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
@@ -4391,7 +4591,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/02@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
@@ -4403,7 +4603,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/03.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
@@ -4415,7 +4615,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/03@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
@@ -4427,7 +4627,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/04.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
@@ -4439,7 +4639,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/04@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
@@ -4451,7 +4651,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/05.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
@@ -4463,7 +4663,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/05@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
@@ -4475,7 +4675,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/06.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
@@ -4487,7 +4687,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/06@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
@@ -4499,7 +4699,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/07.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
@@ -4511,7 +4711,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/07@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
@@ -4523,7 +4723,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/08.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
@@ -4535,7 +4735,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/08@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
@@ -4547,7 +4747,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/09.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
@@ -4559,7 +4759,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/09@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
@@ -4571,7 +4771,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/10.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
@@ -4583,7 +4783,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/10@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
@@ -4595,7 +4795,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/11.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
@@ -4607,7 +4807,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/11@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
@@ -4619,7 +4819,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/12.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
@@ -4631,7 +4831,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/servers/12@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
@@ -4643,7 +4843,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/00.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
@@ -4655,7 +4855,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/00@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 0 wall, tiled 'x'",
@@ -4667,7 +4867,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/01.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
@@ -4679,7 +4879,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/01@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 1 wallUp, tiled 'xy'",
@@ -4691,7 +4891,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/02.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
@@ -4703,7 +4903,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/02@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 2 floor, tiled 'xy'",
@@ -4715,7 +4915,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/03.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
@@ -4727,7 +4927,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/03@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 3 ceil, tiled 'xy'",
@@ -4739,7 +4939,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/04.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
@@ -4751,7 +4951,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/04@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 4 cWall, tiled 'x'",
@@ -4763,7 +4963,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/05.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
@@ -4775,7 +4975,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/05@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 5 cFloor, tiled 'xy'",
@@ -4787,7 +4987,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/06.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
@@ -4799,7 +4999,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/06@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 6 door, tiled 'none'",
@@ -4811,7 +5011,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/07.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
@@ -4823,7 +5023,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/07@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 7 block, tiled 'x'",
@@ -4835,7 +5035,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/08.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
@@ -4847,7 +5047,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/08@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 8 wall2, tiled 'x'",
@@ -4859,7 +5059,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/09.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
@@ -4871,7 +5071,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/09@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 9 floor2, tiled 'xy'",
@@ -4883,7 +5083,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/10.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
@@ -4895,7 +5095,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/10@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 10 elev, tiled 'x'",
@@ -4907,7 +5107,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/11.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
@@ -4919,7 +5119,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/11@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 11 pillar, tiled 'x'",
@@ -4931,7 +5131,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/12.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
@@ -4943,7 +5143,7 @@
   "source": "codex-image"
  },
  "public/assets/tex/transit/12@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge; layer 12 blockTop, tiled 'xy'",
@@ -4954,8 +5154,16 @@
   "sha": "64e4a5bc55bae63fe321988542e696419f892141",
   "source": "codex-image"
  },
+ "public/assets/ui/homecoming.webp": {
+  "created": "2026-12-13",
+  "model": "OpenAI ImageGen",
+  "notes": "Original artwork. Encoded from PNG to WebP at quality 89.",
+  "prompt": "An original, widescreen 16:9 hand-painted cel animation background, the final still for the end of an underwater Japanese adventure game. NO text, logos, UI, borders or labels. Use the input reference only as exact character model sheet and visual style reference for the ONE man on the right, Kai the adult Japanese rescue diver in a weathered tangerine squid hood cap with soft squid eye details and dangling fabric tentacles, short black hair, orange arm band, black navy diving suit, air gear, and exact same retro anime film art direction. No other person. Now show his quiet return HOME after surviving a journey. A view near sea level of Kai chest deep breaking the surface of the cold, real Sea of Japan off Hokkaido at blue dawn, big on the RIGHT side at 78% X, in THREE QUARTER FRONT profile, slightly bowed, short wet bangs, catching his breath, a small exhausted smile at the rescue line he finally caught, one gloved hand grasping a taut frayed yellow rope trailing upward beyond the frame at right. His orange squid hood remains on his head. Reserve a little space above him. Distant Japanese fishing harbor lights, a dark headland with a small lighthouse, subtle silhouette of a tiny search-and-rescue helicopter up in the middle distance above the sea, a paper-thin apricot sunrise streak above the horizon. Ripples across blue slate water, droplets on his shoulders. Gentle wind. Satisfying, profoundly calm sense of relief. No ancient ruins, no trident. The left half to two-thirds of the frame remains especially quiet, dark and low contrast, enveloped in shadow from a retreating squall, space for a game summary added separately by the developer. Light is all behind the diver on the right. Very limited muted palette. Classic Japanese 1990s anime film still, imperfect line, strong graphic shapes, solid shadows, muted thin bands of highlights, painted gouache background and subtle film grain. Avoid glossy or high contrast digital art. Same style as reference, new composition.",
+  "sha": "6602f89b2ac817cc55876e4531962012a03e24c7",
+  "source": "imagegen"
+ },
  "public/assets/ui/icons/arc.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -4968,7 +5176,7 @@
   "source": "codex-image"
  },
  "public/assets/ui/icons/flare.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -4981,7 +5189,7 @@
   "source": "codex-image"
  },
  "public/assets/ui/icons/od.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -4994,7 +5202,7 @@
   "source": "codex-image"
  },
  "public/assets/ui/icons/roll.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -5006,8 +5214,24 @@
   "sha": "6409030113f1568da1bccb27c169e7571e811f15",
   "source": "codex-image"
  },
+ "public/assets/ui/temple-dusk.webp": {
+  "created": "2026-12-13",
+  "model": "OpenAI ImageGen",
+  "notes": "Original artwork. Encoded from PNG to WebP at quality 93.",
+  "prompt": "Create a widescreen 16:9 full bleed background illustration for an original underwater dungeon game. No type, letters, logos, marks, buttons or UI at all, only the artwork. Two references: use the first only for low-key value, negative space, film mood and restrained hand-painted 1990s Japanese anime cel look. Use the second only for the character design of the central black-haired adult male diver Kai in his distinctive orange squid hood with two round eyes on the cap, long fabric tentacle flaps, black navy diving suit and orange upper arm band. Feature ONLY this character. Discard the other characters and the original bright palette. \nAn atmospheric quiet, tense cinematic establishing shot in the drowned crypt far below an ancient Greek temple. In the RIGHT quarter, face around x=78%, y=35%, fairly large from the hips up, Kai is standing ankle deep on the descending steps, in three-quarter rear view turning his head to watch the black water on his left, showing his sharp profile with one eye in a thin sliver of warm torchlight. Strong classic cel silhouette of his worn dark tangerine squid cap and tentacles, practical dive harness and tank. One hand rests beside a long shaft whose small battered bronze trident head is discernible below shoulder level to the left. A tall dark worn fluted column frames the far right. Mid distance in the center: the enormous, barely discernible weathered *stone relief* of Poseidon's ancient bearded face carved above a rectangular sunken dungeon gate in the cliff wall, the monumental flooded Doric entrance lost in bluish grey fog and black water, broken colonnade, a few quiet thin bubbles and faint dusty shafts from far above. No other person or creature in the scene. One tiny warm amber light and a thin broken reflection at the distant threshold give the room scale. \nCritical composition: LEFT 43% of frame falls into very DARK, low-contrast ink shadow with subtle patina, space for game menu which will be added later. Not a split panel. Much of the frame is near-black petrol blue, desaturated green-grey, blue charcoal. Very limited muted highlights. Let the character's burnt orange squid hat and slim cool rim on the face be the one point of focus. Design the scene in big graphic shapes with deliberate quiet areas. Antique hand-painted gouache backgrounds, very subtle analog film grain, spare imperfect ink line and flat two-tone cel shadows on the character. Understated like a single hand drawn production frame, NOT promotional key art. No digital gloss, shiny gold, sparkles, excessive details, luminous eyes in the stone, magical glowing effects, bright cyan, color gradients on character, overly bright open sky or sunlight. No sci-fi robots, no other characters, no title.",
+  "sha": "e64b988a8bb88235ecd3decd5cee2cc03b948f2d",
+  "source": "imagegen"
+ },
+ "public/assets/ui/temple-dusk@half.webp": {
+  "created": "2026-12-13",
+  "model": "OpenAI ImageGen",
+  "notes": "Kai title illustration resized to half resolution with ffmpeg.",
+  "prompt": "Create a widescreen 16:9 full bleed background illustration for an original underwater dungeon game. No type, letters, logos, marks, buttons or UI at all, only the artwork. Two references: use the first only for low-key value, negative space, film mood and restrained hand-painted 1990s Japanese anime cel look. Use the second only for the character design of the central black-haired adult male diver Kai in his distinctive orange squid hood with two round eyes on the cap, long fabric tentacle flaps, black navy diving suit and orange upper arm band. Feature ONLY this character. Discard the other characters and the original bright palette. \nAn atmospheric quiet, tense cinematic establishing shot in the drowned crypt far below an ancient Greek temple. In the RIGHT quarter, face around x=78%, y=35%, fairly large from the hips up, Kai is standing ankle deep on the descending steps, in three-quarter rear view turning his head to watch the black water on his left, showing his sharp profile with one eye in a thin sliver of warm torchlight. Strong classic cel silhouette of his worn dark tangerine squid cap and tentacles, practical dive harness and tank. One hand rests beside a long shaft whose small battered bronze trident head is discernible below shoulder level to the left. A tall dark worn fluted column frames the far right. Mid distance in the center: the enormous, barely discernible weathered *stone relief* of Poseidon's ancient bearded face carved above a rectangular sunken dungeon gate in the cliff wall, the monumental flooded Doric entrance lost in bluish grey fog and black water, broken colonnade, a few quiet thin bubbles and faint dusty shafts from far above. No other person or creature in the scene. One tiny warm amber light and a thin broken reflection at the distant threshold give the room scale. \nCritical composition: LEFT 43% of frame falls into very DARK, low-contrast ink shadow with subtle patina, space for game menu which will be added later. Not a split panel. Much of the frame is near-black petrol blue, desaturated green-grey, blue charcoal. Very limited muted highlights. Let the character's burnt orange squid hat and slim cool rim on the face be the one point of focus. Design the scene in big graphic shapes with deliberate quiet areas. Antique hand-painted gouache backgrounds, very subtle analog film grain, spare imperfect ink line and flat two-tone cel shadows on the character. Understated like a single hand drawn production frame, NOT promotional key art. No digital gloss, shiny gold, sparkles, excessive details, luminous eyes in the stone, magical glowing effects, bright cyan, color gradients on character, overly bright open sky or sunlight. No sci-fi robots, no other characters, no title.",
+  "sha": "c4a84d0ac79a537cef61a648bef8788b3c6e249e",
+  "source": "imagegen"
+ },
  "public/assets/ui/title.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -5022,7 +5246,7 @@
   "source": "codex-image"
  },
  "public/assets/ui/title@half.webp": {
-  "cost_usd": 0.0,
+  "cost_usd": 0,
   "created": "2026-12-12",
   "model": "gpt-image (Codex built-in image_generation, gpt-6.1-sol agent)",
   "notes": "Codex via ChatGPT plan: no per-image API charge",
@@ -5049,18 +5273,19 @@
   "source": "procedural:tools/ui/favicons.py"
  },
  "public/manifest.webmanifest": {
-  "created": "2026-12-11",
-  "notes": "PWA manifest: landscape, fullscreen (Android); iOS treats it as standalone",
-  "sha": "d712b1bcc8e9b2acb429c7036bd41ba9daa2e409",
+  "created": "2026-12-13",
+  "notes": "HYOKAI mission summary and fullscreen orientation",
+  "sha": "1d32510b7365e9eed93cecc2786c65978c5a959b",
   "source": "hand-written"
  },
  "public/og.jpg": {
-  "created": "2026-12-12",
-  "notes": "title art (Codex GPT Image) with the wordmark set in Chakra Petch / Share Tech Mono (OFL)",
+  "created": "2026-12-13",
+  "model": "OpenAI ImageGen",
+  "notes": "Same original title illustration, encoded as a 1200x675 JPEG for link previews.",
   "refs": [
-   "public/assets/ui/title.webp"
+   "public/assets/ui/temple-dusk.webp"
   ],
-  "sha": "35d2b9806e729a86db1bf5710adc4d66505baf99",
-  "source": "composite:tools/ui/og.py"
+  "sha": "b34bc8eed3ebf1872b46a2bd293e2926752dcc24",
+  "source": "imagegen"
  }
 }

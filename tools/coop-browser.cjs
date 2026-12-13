@@ -38,13 +38,24 @@ const wait = (page, fn, arg) => page.waitForFunction(fn, arg, { timeout: 25000 }
     }
     const [a, b, c] = pages;
     const divers = ['hero', 'reef', 'pearl'];
+    const armed = process.argv.includes('--arms');
+    const arms = armed ? ['glaive','sun','moon'] : ['hornet','hornet','hornet'];
     await each(async (p, i) => {
+      if (armed) await p.addInitScript(slot => {
+        localStorage.setItem('hyokai.diveLog.v1', JSON.stringify({depth:8,score:5000,chain:5}));
+        localStorage.setItem('hyokai.shrine.v1', JSON.stringify({balance:slot+3, ranks:{heart:slot,current:2-slot,spring:slot}}));
+      }, i);
       await p.goto(base + '?debug&seed=71223' + (i === 2 ? '&touch' : ''));
       await p.waitForSelector('#title.on', { timeout: 90000 });
       await p.click('[data-act=coop]');
       await p.fill('#diver', ['KAI', 'MINNOW', 'CORAL'][i]);
       await p.locator('#diver').blur();
       await p.click('#coop [data-diver=' + divers[i] + ']');
+      assert.equal(await p.locator('#coop-arm').inputValue(), 'hornet');
+      assert.equal(await p.locator('#coop-arm option:disabled').count(), armed ? 0 : 3);
+      if (armed) await p.selectOption('#coop-arm', arms[i]);
+      assert.equal(await p.locator('[aria-label=Players]').inputValue(),'3');
+      assert.equal(await p.locator('[aria-label=Visibility]').inputValue(),'PUBLIC');
     });
     if (process.argv.includes('--lobbies')) {
       await a.selectOption('[aria-label=Players]', '2');
@@ -100,8 +111,27 @@ const wait = (page, fn, arg) => page.waitForFunction(fn, arg, { timeout: 25000 }
       for (const picks of await each(p => p.evaluate(() => __hc.game.players.map(v => v.diver)))) {
         if (String(picks) !== String(divers)) throw Error('Diver mismatch ' + picks);
       }
+      if (armed) {
+        for (const party of await each(p=>p.evaluate(()=>__hc.game.players.map(v=>[v.maxHp,v.vows.current,v.vows.spring])))) {
+          assert.deepEqual(party,[[100,2,0],[105,1,1],[110,0,2]]);
+        }
+        console.log('individual Shrine bonuses verified on all three clients');
+      }
     };
     await checkDivers();
+    for (const picks of await each(p=>p.evaluate(()=>__hc.game.players.map(v=>v.gun)))) assert.deepEqual(picks,arms);
+    console.log('starting weapons',arms);
+    // Trigger the guest Pearl's team heal on the authoritative simulation.
+    // Confirm each client sees the resulting HP, then restore the opening health.
+    await a.evaluate(() => {
+      const g = __hc.game;
+      const pearl = g.players.find(v => v.diver === 'pearl');
+      for (const p of g.players) p.hp = 80;
+      g.asPlayer(pearl, () => g.eelGift(3));
+    });
+    await each(p => wait(p, () => __hc.game.players.every(v => v.hp === 83)));
+    await a.evaluate(() => { for (const v of __hc.game.players) v.hp = v.maxHp; });
+    console.log('Pearl healed all three divers on every client');
     console.log('play', await each((p) => p.evaluate(() => [__hc.game.seed, __hc.game.player.slot, __hc.game.players.length])));
     // Put the crew in the same open room for a controlled combat fixture.
     await a.evaluate(() => {
@@ -211,7 +241,7 @@ const wait = (page, fn, arg) => page.waitForFunction(fn, arg, { timeout: 25000 }
     await each((p) => wait(p, () => !__hc.game.players[1].alive && __hc.game.players[1].reviveT > 0));
     await sleep(650);
     await shot(b, 'revive');
-    await each((p) => wait(p, () => __hc.game.players[1].alive && __hc.game.players[1].hp === 30));
+    await each((p) => wait(p, () => __hc.game.players[1].alive && __hc.game.players[1].hp === Math.ceil(.3 * __hc.game.players[1].maxHp)));
     console.log('revived on all pages');
     await a.evaluate(() => {
       const g = __hc.game;
@@ -272,6 +302,13 @@ const wait = (page, fn, arg) => page.waitForFunction(fn, arg, { timeout: 25000 }
       ),
     );
     console.log('individual implants', ids);
+    assert.deepEqual(ids.map(s=>s.slice(8)),['aegis','vortex','bird']);
+    await a.keyboard.press('c');
+    await b.keyboard.press('c');
+    await c.locator('.tpact').tap();
+    await each(p=>wait(p,()=>__hc.game.players.every(v=>v.pactCd>0)));
+    await each(p=>wait(p,()=>__hc.game.casts.some(v=>v.kind==='bird' && v.owner.slot===2)));
+    console.log('keyboard and touch pacts replicated');
     await a.keyboard.press('Escape');
     const clock = await a.evaluate(() => __hc.game.time);
     await wait(a, (time) => __hc.game.time > time + 0.25, clock);

@@ -30,6 +30,8 @@ import { FloorDecals, type FloorDecalAtlas } from './floordecals';
 import { DebrisMesh } from './debris';
 import { Motes } from './motes';
 import { ruins } from './ruins';
+import type { CourtPaint } from './courts';
+import { shrineSites, shrineMaterial, buildShrines } from './shrines';
 import { sealTexture, tideTexture } from './tide';
 import { realmFor } from '../data/themes';
 import { Shadows } from './shadows';
@@ -103,6 +105,7 @@ export class Renderer {
   private propMat: THREE.ShaderMaterial;
   private glowMat: THREE.ShaderMaterial;
   private decalMat: THREE.ShaderMaterial;
+  private readonly shrineMat: THREE.ShaderMaterial;
   private floorObjs: THREE.Object3D[] = [];
   private doorMeshes: { mesh: THREE.Mesh; door: Door }[] = [];
   private doorGeo: THREE.BufferGeometry;
@@ -201,6 +204,7 @@ export class Renderer {
     this.rtAO = aoRT();
     this.rtAO2 = aoRT();
 
+    this.shrineMat = shrineMaterial(this.U.uTime);
     this.worldMat = new THREE.ShaderMaterial({
       vertexShader: WORLD_VERT,
       fragmentShader: WORLD_FRAG,
@@ -216,6 +220,10 @@ export class Renderer {
         uFrozen: { value: 0 },
         uRealm: { value: 0 },
         uSeal: { value: null },
+        uPaving: { value: null },
+        uDepths: { value: null },
+        uFrieze: { value: null },
+        uPaint: { value: new THREE.Vector4() },
         uTide: { value: tideTexture() },
         uWakes: { value: this.wakes },
         uGrime: { value: new THREE.Vector3(1, 1, 1) },
@@ -393,14 +401,16 @@ export class Renderer {
   }
   private mirrorOnly: THREE.Object3D[] = [];
 
-  setFloor(plan: FloorPlan, theme: Theme, lm: Lightmap, zoneTex: THREE.DataArrayTexture, decals: Decals, opts: WorldOpts = {}) {
+  setFloor(plan: FloorPlan, theme: Theme, lm: Lightmap, zoneTex: THREE.DataArrayTexture, decals: Decals, opts: WorldOpts = {}, paint?: CourtPaint) {
+    const oldBuffers = new Set<THREE.BufferGeometry>();
     const oldRuins = this.floorObjs.find(o => o instanceof THREE.InstancedMesh);
     if (oldRuins instanceof THREE.InstancedMesh) oldRuins.material.dispose();
     for (const o of this.floorObjs) {
       this.scene.remove(o);
       if (o instanceof THREE.InstancedMesh) o.dispose();
-      if (o instanceof THREE.Mesh && o.geometry !== this.doorGeo) o.geometry.dispose();
+      if (o instanceof THREE.Mesh && o.geometry !== this.doorGeo) oldBuffers.add(o.geometry);
     }
+    for (const buffer of oldBuffers) buffer.dispose();
     this.floorObjs = [];
     this.doorMeshes = [];
     this.theme = theme;
@@ -410,11 +420,23 @@ export class Renderer {
     const realm = realmFor(plan.depth);
     const frozen = realm === 0 && theme.key === 'servers';
     this.worldMat.uniforms.uRealm.value = realm;
-    this.worldMat.uniforms.uSeal.value?.dispose();
-    this.worldMat.uniforms.uSeal.value = sealTexture(realm);
+    const surface = this.worldMat.uniforms;
+    // The shared illustrated atlases survive a floor change. Only the fallback is local.
+    if (!surface.uPaint.value.y) surface.uSeal.value?.dispose();
+    surface.uSeal.value = paint?.mosaic ?? sealTexture(realm);
+    surface.uDepths.value = paint?.depths ?? null;
+    surface.uPaving.value = paint?.floor ?? null;
+    surface.uFrieze.value = paint?.trim ?? null;
+    surface.uPaint.value.set(+!!paint?.floor, +!!paint?.mosaic, +!!paint?.trim, realm ? realm + 1 : +frozen);
     this.motes.mat.uniforms.uRealm.value = realm;
     this.worldMat.uniforms.uFrozen.value = frozen ? 1 : 0;
-    if (this.wallH) this.floorObjs.push(...ruins(plan, frozen, this.U.uTime, this.ruinsDim));
+    const sites = this.wallH && paint?.guardians ? shrineSites(plan) : [];
+    if (this.wallH) this.floorObjs.push(...ruins(plan, frozen, this.U.uTime, this.ruinsDim, sites));
+    if (this.wallH && paint?.guardians) {
+      this.shrineMat.uniforms.uGuardians.value = paint.guardians;
+      this.shrineMat.uniforms.uStyle.value = surface.uPaint.value.w;
+      if (sites.length) this.floorObjs.push(buildShrines(sites, this.shrineMat));
+    }
     if (this.wallH) this.camera.layers.enable(XRAY);
     else this.camera.layers.disable(XRAY);
     const world = new THREE.Mesh(buildWorld(plan, theme, opts), this.worldMat);
@@ -486,9 +508,9 @@ export class Renderer {
     const wu = this.worldMat.uniforms;
     wu.uMood.value = mood ? 1 : 0;
     wu.uEdge.value = mood ? 0.9 : 0;
-    wu.uPoolLo.value = mood ? 0.34 : 1;
+    wu.uPoolLo.value = mood ? 0.47 : 1;
     wu.uSea.value = mood ? mood.sea : 1;
-    this.ruinsDim.value = mood ? mood.sea * 0.88 : 1;
+    this.ruinsDim.value = mood ? mood.sea * 1.15 : 1;
     this.postMat.uniforms.uVig.value = mood ? 0.6 : 0.42;
     (this.postMat.uniforms.uVigR.value as THREE.Vector3).set(mood ? 0.05 : 0.14, mood ? 0.62 : 0.8, mood ? 0.65 : 0);
     this.applyExposure();
@@ -782,7 +804,7 @@ function doorGeometry(): THREE.BufferGeometry {
   g.setAttribute('layer', new THREE.Float32BufferAttribute(new Array(n).fill(L.door), 1));
   g.setAttribute('ceilH', new THREE.Float32BufferAttribute(new Array(n).fill(DOOR_H), 1));
   g.setAttribute('wet', new THREE.Float32BufferAttribute(new Array(n).fill(0), 1));
-  g.setAttribute('seal', new THREE.Float32BufferAttribute(new Array(n*2).fill(2), 2));
+  g.setAttribute('seal', new THREE.Float32BufferAttribute(new Array(n*4).fill(0), 4));
   g.setAttribute('alt', new THREE.Float32BufferAttribute(new Array(n).fill(-1), 1));
   return g;
 }

@@ -21,7 +21,7 @@ export function connect(room: string, disconnected: () => void): Transport {
   if (!crypto.subtle || !window.RTCPeerConnection) throw Error('WebRTC requires a secure context');
   return joinRoom(
     {
-      appId: 'hyokai-dive-v2',
+      appId: 'hyokai-dive-v4',
       identity: 'none',
       relayConfig: {
         urls: ['wss://nostr.overmind.lol', 'wss://relay.mostro.network',

@@ -3,18 +3,27 @@ import '@fontsource/chakra-petch/600.css';
 import '@fontsource/chakra-petch/700.css';
 import '@fontsource/share-tech-mono/400.css';
 import './ui/style.css';
+import './ui/myths.css';
+import './ui/shrine.css';
+import './ui/story.css';
+import { bank, obols } from './ui/shrine';
+import { DivePurse } from './game/shrine';
 import { Sync } from './net/sync';
 import type { Lobby } from './ui/lobby';
 import type { Command } from './net/session';
 import type * as THREE from 'three';
 import { AudioEngine } from './audio/audio';
 import { Radio, RADIO_LINES } from './audio/radio';
+import { equipBadge } from './ui/mythArt';
+import { BLESSINGS, pactDelay } from './data/myths';
 import { GUN_ORDER, GUNS, IMPLANTS, RELICS, type AmmoKind, type GunId } from './data/defs';
 import { readLog, recordDive, startingGift, logLine } from './game/diveLog';
 import { FLOORS, forceZone, themeFor } from './data/themes';
 import { ARC_CD, FLARE_CD, Game, neutralInput, type GameEvent, type GameInput } from './game/game';
 import { PICK_SECONDS } from './game/team';
 import type { Player } from './game/player';
+import { startingArm } from './ui/armory';
+import { grantArm } from './game/myths';
 import { selected } from './ui/divers';
 import { TD_GUN_Y, TD_WALL_H, TopDown } from './game/topdown';
 import { Input, loadSettings, type Settings } from './input/input';
@@ -41,6 +50,7 @@ import { PROP_TEX } from './world/props';
 import { Hud } from './ui/hud';
 import { Screens } from './ui/screens';
 import { mountRotateHint } from './ui/rotate';
+import { CourtArt, paving } from './render/courts';
 import { qualityFor as presetQuality } from './render/quality';
 
 const params = new URLSearchParams(location.search);
@@ -67,12 +77,13 @@ try {
   throw err;
 }
 const quality = renderer.quality;
+const art = new CourtArt(quality.half);
 renderer.brightness = settings.bright;
 const input = new Input(canvas, settings);
 const audio = new AudioEngine();
 audio.setVolumes(settings.music, settings.sfx, settings.voice);
 const BASE = import.meta.env.BASE_URL + 'assets/';
-const screens = new Screens(settings, `${BASE}ui/title${quality.half ? '@half' : ''}.webp`, TOPDOWN);
+const screens = new Screens(settings, `${BASE}ui/temple-dusk${quality.half ? '@half' : ''}.webp`, TOPDOWN);
 let hud: Hud | null = null;
 const radio = new Radio(
   audio,
@@ -113,6 +124,17 @@ interface Snap {
   implants: Record<string, number>;
 }
 let snap: Snap | null = null;
+let purse = new DivePurse();
+
+function collectObols(g: Game) {
+  if (DEBUG || game !== g) return;
+  const gain = purse.collect(g.depth, g.stats.kills, g.plan.rooms);
+  if (!gain) return;
+  const balance = bank.deposit(gain);
+  hud?.event({ type:'pickup', text:'+'+obols(gain)+'  ·  '+balance+' IN SHRINE' });
+  audio.play('pick_armor',undefined,undefined,.42);
+  screens.earnings(purse.earned);
+}
 const floorSaves = new Map<number, Snap>();
 let floorScore = 0;
 const offers = new Map<number, string[]>();
@@ -173,6 +195,7 @@ async function boot() {
   const first = themeFor(1, nextSeed);
   const zp = loadZoneTextures(first.dir, quality.half, () => tick('SURFACES'));
   zoneCache.set(first.dir, zp);
+  void art.prepare(1, first);
   const [a, d, f, hv] = await Promise.all([
     loadWorldAtlas(quality.half, (pages) => {
       if (!worldCounted) {
@@ -255,7 +278,7 @@ function onCommand(cmd: Command, slot: number) {
   if (!session) return;
   if (cmd.type === 'choices') {
     if (!session.host && game && cmd.ids.length === 3 &&
-        [IMPLANTS, RELICS].some(pool => cmd.ids.every(id => pool.some(i => i.id === id)))) showChoices(cmd.ids);
+        [IMPLANTS, RELICS, BLESSINGS].some(pool => cmd.ids.every(id => pool.some(i => i.id === id)))) showChoices(cmd.ids);
     return;
   }
   if (cmd.type === 'resume') {
@@ -320,11 +343,13 @@ async function enterFloor(depth: number) {
     screens.show('loading');
     screens.loading(0.6, 'DESCENDING');
   }
-  const tex = await zoneTex(theme.dir);
+  const [tex, paint] = await Promise.all([zoneTex(theme.dir), art.prepare(depth, theme)]);
   if (game !== g) return;
   radio.clear();
   hud?.resetFloor();
+  const ascending = g.plan && depth === g.depth + 1;
   g.setupFloor(depth);
+  if (ascending && (!lobby?.session || lobby.session.host)) g.ascend();
   if (!DEBUG) {
     const best = readLog().depth;
     recordDive(depth, g.score, g.stats.chain);
@@ -332,13 +357,18 @@ async function enterFloor(depth: number) {
       hud?.event({type:'pickup', text:depth === 2 ? 'NEW DIVES  +10 ARMOR' : 'NEW DIVES  +25% ABYSS'});
     }
   }
-  renderer.setFloor(g.plan, g.theme, g.lm, tex, decals, topDown ? { wallH: TD_WALL_H } : {});
+  renderer.setFloor(g.plan, g.theme, g.lm, tex, decals, topDown ? { wallH: TD_WALL_H } : {}, paint);
   g.fx.tones = surfaceTones(tex);
   g.fx.shards = renderer.shards;
   g.propHost = { geo: renderer.propGeo, hide: (i) => renderer.hideProp(i) };
   topDown?.snap();
-  const next = depth < FLOORS ? themeFor(depth + 1, g.seed).dir : '';
-  if (next) void zoneTex(next);
+  const nextTheme = depth < FLOORS ? themeFor(depth + 1, g.seed) : undefined;
+  const next = nextTheme?.dir ?? '';
+  art.retain(paint.key, nextTheme && paving(depth + 1, nextTheme));
+  if (nextTheme) {
+    void zoneTex(next);
+    void art.prepare(depth + 1, nextTheme);
+  }
   // this zone's foe variants (wearing the base models until they arrive), then the next zone's
   const cast = renderer.cast;
   if (cast) {
@@ -356,7 +386,7 @@ async function enterFloor(depth: number) {
   // Each floor installs a fresh relay, including on a reused Game.
   g.sound = (n, x, z, v) => audio.play(n, x, z, v ?? 1);
   g.near = (n, v) => audio.near(n, v ?? 1);
-  sync = session?.started ? new Sync(g,session,toTitle) : undefined;
+  sync = session?.started ? new Sync(g,session,toTitle,collectObols) : undefined;
   document.body.classList.toggle('guest',!!session && !session.host);
   document.body.classList.toggle('online',!!session);
   if (session?.host) {
@@ -372,7 +402,7 @@ async function enterFloor(depth: number) {
 
 function newGame(seed: number) {
   const session = lobby?.session;
-  const g = new Game(atlas, seed, session?.seats ?? [{slot:0, name:'', diver:selected}], session?.slot);
+  const g = new Game(atlas, seed, session?.seats ?? [{slot:0, name:'', diver:selected, vows:DEBUG ? undefined : bank.read().ranks}], session?.slot);
   g.td = topDown;
   Object.assign(g.views, views);
   return g;
@@ -381,8 +411,19 @@ function newGame(seed: number) {
 async function startRun(seed: number, depth = 1, from: Snap | null = null, keepStats = false) {
   const old = game;
   if (keepStats) radio.clear();
-  else radio.newRun();
+  else {
+    purse = new DivePurse();
+    screens.earnings(0);
+    radio.newRun();
+  }
   game = newGame(seed);
+  if (!from && !keepStats && depth === 1) {
+    const seats = lobby?.session?.seats;
+    for (const p of game.players) {
+      const start = seats ? seats.find(s=>s.slot===p.slot)?.arm : startingArm();
+      if (start) grantArm(p, start);
+    }
+  }
   if (!DEBUG && !keepStats && depth === 1 && (!lobby?.session || lobby.session.host)) {
     const gift = startingGift(readLog().depth);
     for (const p of game.players) Object.assign(p,gift);
@@ -391,7 +432,15 @@ async function startRun(seed: number, depth = 1, from: Snap | null = null, keepS
     restoreSnap(game.player, from);
     game.score = floorScore;
   }
-  if (keepStats && old) Object.assign(game.stats, old.stats);
+  if (keepStats && old) {
+    Object.assign(game.stats, old.stats);
+    for (const p of game.players) {
+      const prior=old.players.find(other=>other.slot===p.slot);
+      if (!prior) continue;
+      p.vows=prior.vows;
+      p.breathSpent=prior.breathSpent;
+    }
+  }
   if (keepStats && lobby?.session?.host) {
     for (const p of game.players) {
       const saved = floorSaves.get(p.slot);
@@ -425,7 +474,7 @@ function pause() {
   input.unlock();
   screens.get('pause').querySelector('.eyebrow')!.textContent = sync ? 'CO-OP · RUN CONTINUES' : 'RUN HELD';
   screens.get('pause').querySelector('h2')!.textContent = sync ? 'MENU' : 'PAUSED';
-  screens.loadout(game!.local.implants);
+  screens.loadout(game!.local.implants,game!.local.diver,game!.depth,game!.local.gun,game!.local.vows,game!.local.breathSpent,game!.liftOnline);
   screens.show('pause');
   audio.duck(true);
 }
@@ -458,6 +507,15 @@ screens.onAct = (act) => {
       break;
     case 'resume':
       resume();
+      break;
+    case 'shrine':
+      screens.show('shrine',screens.current);
+      break;
+    case 'purchased':
+      lobby?.session?.updateVows(bank.read().ranks);
+      break;
+    case 'armory':
+      screens.show('armory', 'title');
       break;
     case 'settings':
       screens.show('settings', state === 'title' ? 'title' : 'pause');
@@ -597,7 +655,7 @@ function showChoices(ids: string[]) {
   picked = false;
   pickDeadline = performance.now() + PICK_SECONDS * 1000;
   choosingRelic = RELICS.some(r => r.id === ids[0]);
-  const choices = ids.map(id => (choosingRelic ? RELICS : IMPLANTS).find(i => i.id === id)!);
+  const choices = ids.map(id => (choosingRelic ? RELICS : [...IMPLANTS,...BLESSINGS]).find(i => i.id === id)!);
   screens.implant(choices,g.local.implants,choosingRelic ? g.depth : g.depth+1,id => {
     picked = true;
     audio.play('implant',undefined,undefined,0.8);
@@ -644,7 +702,7 @@ function toImplant(relic = false) {
   if (session) {
     if (!session.host) return;
     for (const p of g.players) {
-      const ids = (relic ? g.relicChoices(p) : g.implantChoices(3)).map(i=>i.id);
+      const ids = (relic ? g.relicChoices(p) : g.implantChoices(3,p)).map(i=>i.id);
       offers.set(p.slot,ids);
       if (p === g.local) showChoices(ids);
       else session.sendTo(p.slot,{type:'choices',ids});
@@ -686,6 +744,7 @@ function tick(dt: number, raw: number) {
   if (sync) sync.tick(dt, inp);
   else g.update(dt, inp);
   if (game !== g) return;
+  if (!sync || lobby?.session?.host) collectObols(g);
   for (const e of g.events) onEvent(e);
   g.events.length = 0;
   if (g.relicPending && g.mode === 'play' && state === 'play' && !g.lockInfo()) {
@@ -726,6 +785,12 @@ function tick(dt: number, raw: number) {
   if (hud) hud.device = input.device;
   hud?.update(g, dt, !!g.player.target && g.mode === 'play');
   const sb = input.spellBtns;
+  equipBadge(sb.Pact,p.implants);
+  if (!sb.Pact.hidden) {
+    sb.Pact.classList.toggle('wait',p.pactCd>0);
+    sb.Pact.dataset.cd=p.pactCd > 0 ? String(Math.ceil(p.pactCd)) : '';
+    sb.Pact.style.setProperty('--k', String(Math.max(0,1-p.pactCd/pactDelay(p.implants))));
+  }
   sb.Arc.classList.toggle('wait', g.player.arcCd > 0);
   sb.Flare.classList.toggle('wait', g.player.flareCd > 0);
   sb.Over.classList.toggle('full', g.player.od >= 1);

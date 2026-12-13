@@ -245,7 +245,44 @@ function talos() {
   return root;
 }
 
-export const seaModels = { medusa, manta, poseidon, talos };
+// Short, swept primaries open one beat after the shoulders. All feathers
+// are batched with the body, so the bird costs the same draw calls as a ray.
+function sunbird() {
+  const root = new THREE.Group();
+  const flame = 0xff6331, scarlet = 0xb72928, wine = 0x731936, sun = 0xffd467;
+  oval(root, scarlet, [0, 0, -.025], [.168, .166, .346]);
+  oval(root, flame, [0, .055, .065], [.143, .149, .265], true);
+  oval(root, sun, [0, .11, .269], [.121, .119, .144], true);
+  taper(root, gold, [0, .135, .336], [0, .063, .524], .085, .005);
+  taper(root, light, [0, .212, .298], [0, .29, -.072], .059, 0, true);
+  const train = joint(root, 'train', 0, 0, -.19);
+  taper(train, flame, [0, .014, 0], [0, -.07, -.8], .124, .016, true);
+  taper(train, sun, [0, .1, -.06], [0, -.05, -.98], .055, 0, true);
+  for (const s of [-1, 1]) {
+    oval(root, wine, [s*.093, .15, .317], [.026, .034, .04]);
+    taper(root, flame, [s*.06, .186, .232], [s*.138, .27, -.13], .052, 0, true);
+    taper(train, scarlet, [s*.062, .006, 0], [s*.25, -.105, -.735], .087, .007);
+    taper(train, gold, [s*.086, .067, -.054], [s*.226, -.064, -.63], .045, 0, true);
+    const wing = joint(root, 'wing'+s, s*.114, .054, .079);
+    oval(wing, scarlet, [s*.154, 0, -.053], [.23, .074, .226]);
+    taper(wing, sun, [0, .04, .06], [s*.38, .09, .189], .094, .045, true);
+    for (let j=0; j<3; j++) {
+      taper(wing, flame, [s*(.09+.097*j), .04, .02*j],
+        [s*(.16+.138*j), -.045, -.458+.051*j], .092, .01, true);
+    }
+    const fan = joint(wing, 'fan'+s, s*.328, .053, .106);
+    for (let j=0; j<5; j++) {
+      const x = s*(.598-.067*j), z = .11-.169*j;
+      const point: XYZ = [x, .092-.031*j, z];
+      taper(fan, [sun,gold,flame,scarlet,wine][j], [0, 0, -.037*j], point, .094, .006, j<3);
+      taper(fan, light, [x*.74, .082-.024*j, z*.77], point, .032, .004, true);
+    }
+    oval(wing, sun, [s*.25, .084, .005], [.062, .035, .088], true);
+  }
+  return root;
+}
+
+export const seaModels = { medusa, manta, poseidon, talos, sunbird };
 
 const smooth = (v: number) => {
   const k = THREE.MathUtils.clamp(v, 0, 1);

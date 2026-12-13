@@ -23,6 +23,9 @@ const HOLD: Record<GunId, { r: V3; s: V3; m: V3; port: number; twist: number; pr
   kestrel: { r: [-0.09, 1.1, 0.12], s: [0.0438, -0.0535, 0.1645], m: [0, 0.0925, 0.5687], port: 0.369, twist: -0.55, pr: [-0.6, -0.6, -0.5], pl: [0.6, -0.8, 0] },
   breaker: { r: [-0.1, 1.06, 0.08], s: [0.0816, 0.056, 0.266], m: [0, 0.1, 0.56], port: 0.426, twist: -0.55, pr: [-0.6, -0.6, -0.5], pl: [0.7, -0.7, 0] },
   lance: { r: [-0.1, 1.14, 0.12], s: [0, 0.0064, 0.1812], m: [0, 0.0864, 0.6772], port: 0.4, twist: -0.5, pr: [-0.6, -0.6, -0.5], pl: [0.6, -0.8, 0] },
+  glaive: { r: [-.12,1.07,.19], s: [.02,0,.19], m: [0,0,1.46], port:.34, twist:-.36, pr:[-.7,-.6,-.5], pl:[.6,-.8,-.3] },
+  sun: { r: [-.08,1.12,.21], s: [.045,0,.15], m: [0,.06,.6], port:.28, twist:-.32, pr:[-.65,-.64,-.5], pl:[.65,-.7,-.4] },
+  moon: { r: [-.24,1.1,.21], s: [.43,-.12,.02], m: [0,.04,.33], port:.24, twist:-.13, pr:[-.64,-.78,-.28], pl:[.6,-.8,-.3] },
 };
 
 const openFloor = () => true;
@@ -357,6 +360,8 @@ export class TopDown {
   private gun: GunId = 'hornet';
   private low = 0;
   private kickK = 0;
+  private sweep = 0;
+  private lift = 0;
   private lastX = 0;
   private lastZ = 0;
   private lastT = -1;
@@ -495,10 +500,35 @@ export class TopDown {
         else this.rollTwist += Math.atan2(Math.sin(gap - this.rollTwist), Math.cos(gap - this.rollTwist));
         facing = drive + this.rollTwist * ease((roll - 0.6) / 0.4);
       }
+      // Weight transfers across both hands on a cut. On the finisher,
+      // the feet and torso pivot all the way round the planted centre.
+      this.sweep = this.lift = 0;
+      if (p.alive && roll < 0 && p.gunState === 'ready') {
+        if (p.gun === 'glaive') {
+          const spin = p.swing === 3;
+          const u = Math.min(1,p.fireT/(spin?.4:.31));
+          const cut = ease((u-.07)/.55);
+          const settle = 1-ease((u-.63)/.37);
+          const wind = ease(u/.085);
+          this.sweep = -.36 + (spin ? -.72 : (p.swing===2 ? -1 : 1)*(2.16*cut-1.04))*wind*settle;
+          this.lift = .13 + (.31-.58*cut)*wind*settle;
+          if (spin) facing += TAU*ease((u-.03)/.85);
+        } else if (p.gun === 'sun') {
+          const u = Math.min(1,p.fireT/.62);
+          this.lift = .21 + .78*Math.sin(Math.PI*u)*(1-ease((u-.44)/.24));
+        } else if (p.gun === 'moon') {
+          const u = Math.min(1,p.fireT/.63);
+          this.sweep = -.51+1.66*Math.sin(Math.PI*u)*(1-ease((u-.3)/.58));
+          this.lift = .12 + .24*Math.sin(Math.PI*u*2);
+        }
+      }
       a.group.rotation.set(0, facing + Math.PI, 0);
       a.group.scale.setScalar(this.modelScale);
       a.paint.uniforms.uFlash.value = p.hurtT > 0.8 ? 0.45 : 0;
+      a.paint.uniforms.uMinLight.value = .64;
       for (const k of GUN_ORDER) a.bone[k]?.scale.setScalar(k === p.gun ? 1 : 0);
+      if (p.gun === 'moon' && g.casts.some(c => c.owner===p && c.kind==='moon' && c.age < c.life-.1)) a.bone.moon.scale.setScalar(0);
+      if (p.gun === 'glaive' && roll >= 0) a.bone.glaive.scale.setScalar(1-.64*Math.sin(Math.PI*roll));
       a.group.updateMatrixWorld(true);
       const vp = p.viewPose();
       this.gun = p.gun;
@@ -571,7 +601,7 @@ export class TopDown {
     const swing = -0.13 * k * fwd * Math.cos(2 * Math.PI * ph);
     B.hips.rotation.y = hy + swing;
     runLegs(a, sink, _feet, lerp(0.15, hy, k), lerp(-0.45, hy, k), _tilt, hy);
-    const tw = HOLD[this.gun].twist * (1 - this.low * 0.5);
+    const tw = HOLD[this.gun].twist * (1 - this.low * 0.5) + .37*this.sweep;
     const lean = 0.07 + k * 0.14 * fwd + 0.18 * recovery + 0.016 * breath;
     B.chest.rotation.set(lean, tw - hy - swing, 0.045 * k * Math.sin(ph * Math.PI * 2));
     B.head.rotation.set(0.1 - lean * 0.5, -tw * 0.8, 0);
@@ -583,17 +613,19 @@ export class TopDown {
     const B = a.bone;
     const h = HOLD[this.gun];
     const low = this.low;
-    const pitch = low * 0.9;
+    const pitch = low * 0.9 - this.lift;
     const cp = Math.cos(pitch);
     const sp = Math.sin(pitch);
-    const rx = h.r[0];
-    const ry = h.r[1] - low * 0.2 + this.kickK * 0.012 - bob * 0.9;
+    const rx = h.r[0] + Math.sin(this.sweep)*.17;
+    const ry = h.r[1] + this.lift*.29 - low * 0.2 + this.kickK * 0.012 - bob * 0.9;
     const rz = h.r[2] - low * 0.06 - this.kickK * 0.03;
     const [ox, oy, oz] = h.s;
-    _qp.copy(a.group.quaternion).multiply(_qr.setFromAxisAngle(AX, pitch));
+    const ct = Math.cos(this.sweep), st = Math.sin(this.sweep);
+    const handZ = oy*sp + oz*cp;
+    _qp.copy(a.group.quaternion).multiply(_qr.setFromAxisAngle(AY,this.sweep)).multiply(_qr.setFromAxisAngle(AX,pitch));
     reach(a, 'upperarm_R', 'forearm_R', 'hand_R', at(a, rx, ry, rz), pole(a, h.pr[0], h.pr[1], h.pr[2]));
     setWorldQuat(B.hand_R, _qp);
-    reach(a, 'upperarm_L', 'forearm_L', 'hand_L', at(a, rx + ox, ry + oy * cp - oz * sp, rz + oy * sp + oz * cp), pole(a, h.pl[0], h.pl[1], h.pl[2]));
+    reach(a, 'upperarm_L', 'forearm_L', 'hand_L', at(a, rx + ox*ct + handZ*st, ry + oy*cp - oz*sp, rz + handZ*ct - ox*st), pole(a, h.pl[0], h.pl[1], h.pl[2]));
     setWorldQuat(B.hand_L, _qp);
     this.muzzle = B[this.gun].localToWorld((this.muzzle ?? new THREE.Vector3()).set(h.m[0], h.m[1], h.m[2]));
   }

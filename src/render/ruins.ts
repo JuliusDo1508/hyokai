@@ -1,4 +1,7 @@
 import * as THREE from 'three';
+import { RuinLibrary, ABACUS, BASE_H, type Tpl } from './ruinProps';
+import { ruinMaterial } from './ruinKit';
+import type { Shrine } from './shrines';
 import { Rng, hashSeed } from '../core/rng';
 import { realmFor } from '../data/themes';
 import { C, CELL, type FloorPlan } from '../world/types';
@@ -35,270 +38,131 @@ export function rimHeights(plan: FloorPlan): Float32Array {
   return out;
 }
 
-const vert = `
-attribute float motion;
-varying vec3 vCol;
-uniform float uTime;
-uniform float uDim;
-void main() {
-  vec4 p = instanceMatrix * vec4(position,1.);
-  vec3 N = normalize(mat3(instanceMatrix) * normal);
-  float wave = sin(uTime * 1.7 + p.z * 1.5 + p.x * .73);
-  float h = max(0., p.y - .75);
-  if (motion == 1.) p.x += (wave*.09+.08)*h;
-  if (motion == 2.) {
-    float phase = uTime*.58 + instanceMatrix[3].z;
-    p.x += 2.4*sin(phase);
-    p.z += cos(phase)*.74 + sin(uTime*5. + position.x)*.045;
-  }
-  float shade = .62 + .32*dot(N,vec3(-.4,.84,.36)) + .07*wave;
-  shade *= .68 + .32*smoothstep(0.,1.,h);
-  vCol = instanceColor * shade;
-  // Dungeon mood: stone, weed and fish sink into the dark (more so low down); flames and the glowing
-  // crystals (motion 3..5) keep full strength so they read as the room's warm and cold pools.
-  if (motion < 2.5) vCol *= uDim * mix(.55, 1., smoothstep(.6, 3.6, p.y));
-  if (motion == 3.) vCol += vec3(.07,.16,.19) * (.5 + .5*wave);
-  if (motion == 4.) {
-    float flame = sin(uTime*10.+p.x*4.+p.z);
-    float tip = clamp(position.y+.5,0.,1.);
-    p.x += tip*.11*flame;
-    p.y += tip*(.23*flame+.13*wave);
-    vCol = instanceColor*(1.5+.52*flame)+vec3(.64,.06,0.)*(1.-tip);
-  }
-  if (motion == 5.) {
-    p.y += sin(uTime*1.2+p.z*3.)*.22;
-    vCol = instanceColor*(1.35+.5*wave);
-  }
-  gl_Position = projectionMatrix * viewMatrix * p;
-}`;
-const frag = `
-varying vec3 vCol;
-void main() { gl_FragColor = vec4(vCol,1.); }`;
+type Batch = { shape: Tpl; items: { matrix: THREE.Matrix4; light: number }[] };
 
-type V = [number, number, number];
-type Shape = 'cube' | 'shaft' | 'rod' | 'leaf' | 'shard' | 'fish';
-const tau = Math.PI * 2;
-
-export function ruins(plan: FloorPlan, frozen: boolean, time: THREE.IUniform, dim: THREE.IUniform = { value: 1 }) {
+// All visible detail stays on the solid side of the banks. Place a complete
+// sculpture or cluster, then draw identical parts in spatial batches. Every
+// instance shares its shape's buffers, including animated parts.
+export function ruins(plan: FloorPlan, frozen: boolean, time: THREE.IUniform,
+  dim: THREE.IUniform = { value: 1 }, shrines: Shrine[] = []) {
   const realm = realmFor(plan.depth);
-  const [basalt, marble, pale, gold, water] = [
-    [0x22475c, 0x90babb, 0xc4d9c9, 0xe6a84e, 0x36eadc],
-    [0x281728, 0x9a5037, 0x563747, 0xfbac42, 0xff7621],
-    [0x1c243f, 0x9e88b9, 0xd7b8d5, 0xdaac64, 0x7af9e6],
-  ][realm];
+  const lib = new RuinLibrary(realm, frozen);
   const random = new Rng(hashSeed(plan.seed, plan.depth, 34007));
   const { cell, w, region } = plan;
   const rim = rimHeights(plan);
-  const templates: Record<Shape, THREE.BufferGeometry> = {
-    cube: new THREE.BoxGeometry(),
-    shaft: new THREE.CylinderGeometry(0.92, 1, 1, 16),
-    rod: new THREE.CylinderGeometry(0.78, 1, 1, 6),
-    leaf: new THREE.SphereGeometry(1, 5, 4),
-    shard: new THREE.ConeGeometry(1, 1, 5),
-
-    fish: new THREE.OctahedronGeometry(),
-  };
-  type Instance = { matrix: THREE.Matrix4; color: THREE.Color; motion: number };
-  // Room-sized batches avoid drawing every fluted column and reef on the
-  // entire floor in both the main pass and the water reflection.
-  const batches = new Map<string, { shape: Shape; list: Instance[] }>();
-  const obj = new THREE.Object3D();
-  function add(shape: Shape, tint: number, origin: V, scale: V, yaw = 0, roll = 0, motion = 0) {
-    obj.position.set(...origin);
-    obj.scale.set(...scale);
-    obj.rotation.set(0, yaw, roll, 'YXZ');
-    obj.updateMatrix();
-    const key = [shape, Math.floor(origin[0] / 27), Math.floor(origin[2] / 27)].join(',');
-    if (!batches.has(key)) batches.set(key, { shape, list: [] });
-    batches.get(key)!.list.push({ matrix: obj.matrix.clone(), color: new THREE.Color(tint), motion });
+  const occupied = new Set<number>();
+  const batches = new Map<string, Batch>();
+  const nearShrine = (x: number, z: number) => shrines.some(s =>
+    Math.abs(s.x - x) < s.size * .5 + .86 && z > s.z - s.size && z < s.z + 2.7);
+  function add(name: string, x: number, y: number, z: number, size = 1, turn = 0, height = size, light = 1) {
+    const shape = lib.get(name);
+    const key = [name, Math.floor(x / 24), Math.floor(z / 24)].join(',');
+    let batch = batches.get(key);
+    if (!batch) batches.set(key, batch = { shape, items: [] });
+    const matrix = new THREE.Matrix4().makeRotationY(turn);
+    matrix.scale(scale.set(size, height, size)).setPosition(x, y, z);
+    batch.items.push({ matrix, light });
+    return y + shape.top * height;
   }
-  function column(x: number, z: number, height: number, whole: boolean, base = SEA_LEVEL) {
-    const top = base + height;
-    add('cube', basalt, [x, base + 0.1, z], [1.58, 0.22, 1.58]);
-    add('cube', marble, [x, base + 0.26, z], [1.42, 0.13, 1.42]);
-    add('shaft', pale, [x, base + height / 2 + 0.14, z], [0.5, height - 0.28, 0.5]);
-    for (let j = 0; j < 10; j++) {
-      const a = (tau * j) / 10;
-      add(
-        'rod',
-        marble,
-        [x + 0.46 * Math.cos(a), base + height / 2 + 0.16, z + 0.46 * Math.sin(a)],
-        [0.063, height - 0.42, 0.063],
-      );
-    }
-    for (const y of [base + 0.37, top - 0.09]) add('shaft', gold, [x, y, z], [0.57, 0.11, 0.57]);
-    if (whole) {
-      add('shaft', pale, [x, top + 0.04, z], [0.66, 0.18, 0.66]);
-      // Gold band under a marble abacus: from the top-down camera the cap reads as carved stone
-      // with a gilded rim, not as a flat unshaded gold tile.
-      add('cube', gold, [x, top + 0.165, z], [1.54, 0.07, 1.54]);
-      add('cube', marble, [x, top + 0.28, z], [1.4, 0.16, 1.4]);
-      add('cube', pale, [x, top + 0.365, z], [1.04, 0.02, 1.04]);
-    }
+  const scale = new THREE.Vector3();
+  const gateCap = realm === 2 ? 'capCorinth' : realm === 1 ? 'capDoric' : 'capIonic';
+  function column(x: number, y: number, z: number, h: number, cap: string, k: number, lit = false) {
+    const dull = random.range(.9,1.13);
+    add('colBase', x, y, z, k, 0, k, dull);
+    const sy = y + BASE_H * k;
+    const sh = Math.max(.16, h - (BASE_H + lib.get(cap).top) * k);
+    const neck = add('colShaft', x, sy, z, k, 0, sh, dull);
+    if (!frozen && realm !== 1 && sh > .65 && random.chance(realm === 2 ? .9 : .35))
+      add('ivy', x, sy, z, k, random.range(-1,1), sh);
+    const top = add(cap, x, neck, z, k, 0, k, dull);
+    if (frozen && ABACUS[cap]) add('icicles', x, neck + ABACUS[cap] * k, z, k);
+    if (lit) add(realm === 1 ? 'fireBowl' : realm === 2 ? 'lotus' : 'lantern', x, top, z, k);
   }
 
-  function brazier(x: number, y: number, z: number) {
-    add('shaft', basalt, [x, y + 0.13, z], [0.49, 0.26, 0.49]);
-    add('shaft', gold, [x, y + 0.28, z], [0.56, 0.095, 0.56]);
-    add('shaft', water, [x, y + 0.33, z], [0.48, 0.065, 0.48], 0, 0, 4);
-    for (let j = -1; j <= 1; j++) {
-      const h = j ? 0.72 : 1.13;
-      add('shard', j ? 0xff4f12 : 0xffbf46, [x + j * 0.22, y + 0.3 + h * 0.5, z], [0.245, h, 0.25], 0, -j * 0.26, 4);
+  const stone = ['rubble','drum','amphora','frieze'];
+  const small = frozen ? ['crystalLow','crystalLow','rubble'] :
+    realm === 1 ? ['slag','helm','forge','slag'] :
+    realm === 2 ? ['bush','shrooms','asphodel','weed'] :
+    ['coral','sponge','anemone','urchins','clam','weed'];
+  const tall = frozen ? ['crystal','stele','crystal'] :
+    realm === 1 ? ['organ','tripod','organ','stele'] :
+    realm === 2 ? ['olive','cypress','olive','stele'] :
+    ['fan','kelp','coral','stele','kelp'];
+
+  function bank(x: number, y: number, z: number, high: boolean) {
+    const flip = random.chance(.5) ? 1 : -1;
+    const main = high ? random.pick(tall) : random.chance(.24) ? random.pick(stone) : random.pick(small);
+    const k = random.range(.87,1.23) * (high ? 1 : .87);
+    add(main, x - .26 * flip, y, z, k, random.range(-.6,.6));
+    const count = high ? 2 : random.chance(.62) ? 1 : 0;
+    for (let i=0;i<count;i++) {
+      const little = random.chance(.22) ? random.pick(stone) : random.pick(small);
+      const dx = (i === 0 ? .48 : -.48) * flip;
+      add(little, x + dx, y, z + (i === 0 ? -.22 : .44),
+          random.range(.63,.98),random.range(-1.4,1.4));
     }
+    if (high && random.chance(.62))
+      add(realm === 1 ? 'embers' : realm === 2 ? 'fireflies' : 'bubbles', x+.24, y+.3, z);
   }
 
-  function garden(x: number, z: number, lift: number) {
-    const tall = random.chance(0.32);
-    if (tall) {
-      const h = random.range(1.9, 3.65);
-      add('rod', 0x4e2840, [x, 1.46 + lift, z], [0.14, 1.6, 0.14]);
-      for (let j = 0; j < 3; j++)
-        add(
-          'shard',
-          [0x155451, 0x217463, 0x239b72][j],
-          [x, 1.16 + lift + h * 0.45 + j * 0.28, z],
-          [0.85 - j * 0.18, h - j * 0.19, 0.78 - j * 0.15],
-          0.7 * j,
-          0,
-          1,
-        );
-    }
-    for (let i = 0; i < 6; i++) {
-      const a = (tau * i) / 6;
-      const dx = x + 0.46 * Math.cos(a),
-        dz = z + 0.46 * Math.sin(a);
-      add('leaf', i % 2 ? 0x1c8764 : 0x356968, [dx, 1.08 + lift, dz], [0.48, 0.37, 0.45], a, 0.3);
-      if (i % 2) {
-        for (let j = 0; j < 4; j++)
-          add(
-            'leaf',
-            i === 1 ? 0xf393c4 : 0xcf4d90,
-            [dx + 0.16 * Math.cos(j * 1.57), 1.48 + lift, dz + 0.16 * Math.sin(j * 1.57)],
-            [0.19, 0.12, 0.18],
-            j,
-            0.26,
-          );
-        add('leaf', 0xffcf75, [dx, 1.56 + lift, dz], [0.105, 0.107, 0.1]);
-      }
-    }
-    if (tall) add('fish', 0x85fff2, [x + 0.62, 2.4 + lift, z + 0.4], [0.105, 0.21, 0.105], 0, 0, 5);
-  }
-
-  function reef(x: number, z: number, ice: boolean, base = SEA_LEVEL) {
-    const lift = base - SEA_LEVEL;
-    if (realm === 1) {
-      for (let i = 0; i < 4; i++) {
-        const h = random.range(0.65, 2.45),
-          dx = x + Math.cos(i * 1.57) * 0.53,
-          dz = z + Math.sin(i * 1.57) * 0.53;
-        add('rod', i % 2 ? 0x371e2a : 0x4e2930, [dx, base + h * 0.5, dz], [0.44, h, 0.44], i);
-        add('rod', i % 2 ? 0x863432 : 0xec4a19, [dx, base + h * 0.74, dz], [0.435, 0.06, 0.435], i, 0, 4);
-      }
-      return;
-    }
-    if (realm === 2) return garden(x, z, lift);
-    if (ice) {
-      const h = random.range(1.3, frozen ? 3.8 : 2.35);
-      for (let i = 0; i < 5; i++) {
-        const a = (tau * i) / 5,
-          r = i ? 0.42 : 0;
-        const size = i ? h * random.range(0.37, 0.81) : h;
-        add(
-          'shard',
-          [0x74dffc, 0x349fce, 0xc1f6ff, 0x5db9e9, 0x5198cf][i],
-          [x + Math.cos(a) * r, base + size * 0.45, z + Math.sin(a) * r],
-          [i ? 0.39 : 0.61, size, i ? 0.39 : 0.56],
-          -a,
-          i ? -0.32 : 0.08,
-          3,
-        );
-      }
-      return;
-    }
-    for (let i = 0; i < 6; i++) {
-      const y = random.range(0.32, 0.97);
-      add(
-        'leaf',
-        random.pick([0x089988, 0x1db78b, 0x1e6e70, 0x58b580]),
-        [x + random.range(-0.37, 0.37), base + y * 0.72, z + random.range(-0.37, 0.37)],
-        [0.12, y, 0.065],
-        random.range(0, 6),
-        random.range(-0.52, 0.52),
-        1,
-      );
-    }
-    if (random.chance(0.44)) {
-      const tint = random.pick([0xff6450, 0xfc7c82, 0xf6a645]);
-      for (const s of [-1, 0, 1]) {
-        add('rod', tint, [x + 0.27 * s, 1.32 + lift, z], [0.082, 1.36, 0.082], 0, -s * 0.46);
-        add('rod', tint, [x + 0.41 * s, 1.83 + lift, z + 0.14], [0.065, 0.65, 0.065], 1.2, 0.69);
-        add('leaf', 0xffab71, [x + 0.56 * s, 1.95 + lift, z], [0.1, 0.16, 0.1]);
-      }
-    }
-  }
-  const along = new Set<number>();
+  // Matching lit pairs mark thresholds. South-facing banks stay low, so
+  // capitals and tree crowns cannot lean into the arena from the foreground.
   for (const door of plan.doors) {
-    const lift = (door as { lift?: string }).lift;
-    const acrossX = door.axis === 'x';
-    const dx = acrossX ? 1 : 0,
-      dz = 1 - dx;
-    const x = (door.cx + 0.5) * CELL,
-      z = (door.cz + 0.5) * CELL;
-    for (const side of [-1, 1]) {
-      const q = (door.cz + side * dz) * w + door.cx + side * dx;
-      if (cell[q] !== C.Solid || along.has(q)) continue;
-      along.add(q);
-      const cx = x + dx * side * 2.34,
-        cz = z + dz * side * 2.34;
-      const base = rim[q];
-      column(cx, cz, lift ? 3.45 : 2.42, true, base);
-      if (realm === 1) brazier(cx, base + (lift ? 3.82 : 2.79), cz);
-      else add('leaf', water, [cx, base + (lift ? 4.04 : 3.01), cz], [0.22, 0.32, 0.22], 0, 0, realm === 2 ? 5 : 3);
-      reef(cx + dz * 0.93, cz + dx * 0.93, frozen || (!!lift && side === 1), base);
+    const lift = Math.hypot(plan.exit.x-(door.cx+.5)*CELL,plan.exit.z-(door.cz+.5)*CELL) < 2.9;
+    const dx = door.axis === 'x' ? 1 : 0, dz = 1 - dx;
+    for (const side of [-1,1]) {
+      const q = (door.cz + side*dz)*w + door.cx + side*dx;
+      if (cell[q] !== C.Solid || occupied.has(q)) continue;
+      occupied.add(q);
+      const x = (door.cx+.5)*CELL + dx*side*2.34;
+      const z = (door.cz+.5)*CELL + dz*side*2.34;
+      const h = cell[q-w] === C.Open ? 1.27 : lift ? 3.38 : 2.48;
+      column(x, rim[q], z, h, gateCap, lift ? 1.02 : .92, true);
+      add(random.pick(small),x+dz*.95,rim[q],z+dx*.93,.75);
     }
+  }
+  for (const site of shrines) {
+    for (const side of [-1,1]) {
+      const x = site.x + side * site.size * .36;
+      add(realm === 1 ? 'tripod' : frozen ? 'crystalLow' : realm === 2 ? 'asphodel' : 'coral',
+          x, RIM_H, site.z-.04, .84, side*.36);
+    }
+    add(realm === 1 ? 'embers' : realm === 2 ? 'fireflies' : 'bubbles',site.x-.25,RIM_H,site.z-.1);
   }
   for (let q = 0; q < cell.length; q++) {
-    if (cell[q] !== C.Solid || along.has(q)) continue;
-    const cx = q % w,
-      cz = Math.floor(q / w),
-      x = (cx + 0.5) * CELL,
-      z = (cz + 0.5) * CELL;
-    const near = [q - 1, q + 1, q - w, q + w].filter((o) => cell[o] === C.Open);
-    if (!near.length) continue;
+    if (cell[q] !== C.Solid || occupied.has(q)) continue;
+    const cx = q % w, cz = Math.floor(q / w);
+    const x = (cx+.5)*CELL, z = (cz+.5)*CELL;
+    const near = [q-1,q+1,q-w,q+w].filter(i => cell[i] === C.Open);
+    if (!near.length || nearShrine(x,z)) continue;
     const room = plan.rooms[region[near[0]]];
     const temple = room?.kind === 'boss' || room?.kind === 'start';
-    const pillar = near.length >= 3 || (temple && (cx + cz) % 2 === 0);
+    const high = !near.includes(q-w) && ![q-w-1,q-w+1].some(i => cell[i] === C.Door);
+    const pillar = near.length >= 3 || (temple && (cx + cz) % 3 === 0);
     const base = rim[q];
-    if (pillar || random.chance(0.14)) {
-      const h = near.includes(q - w) ? 1.12 : temple ? 3.35 : random.range(1.55, 3.1);
-      const full = pillar || random.chance(0.6);
-      column(x, z, h, full, base);
-      if (realm === 1 && full && !near.includes(q - w)) brazier(x, base + h + 0.36, z);
+    if (pillar || random.chance(.12)) {
+      const full = high && (pillar || random.chance(.53));
+      const cap = full ? random.pick([gateCap,gateCap,'capDoric']) : 'colBreak';
+      const h = high ? full ? random.range(2.26,3.6) : random.range(1.23,1.86) : 1.01;
+      column(x,base,z,h,cap,full ? .97 : .84, full && realm === 1 && random.chance(.53));
+      if (random.chance(.7)) add(random.pick(small),x+.57,base,z+.86,.78);
+    } else if (temple || random.chance(.57)) {
+      bank(x,base,z,high && random.chance(temple ? .84 : .58));
     }
-    if (temple || random.chance(0.62)) {
-      reef(x + random.range(-0.6, 0.6), z + (pillar ? 0.88 : 0), random.chance(frozen ? 0.93 : 0.05), base);
-    }
-    if (!realm && random.chance(0.1))
-      for (let n = 0; n < 5; n++) {
-        const fx = x + random.range(-1.5, 1.5),
-          fz = z + random.range(-0.7, 0.7),
-          y = random.range(1.26, 1.94) + base - SEA_LEVEL;
-        add('fish', 0x2697b2, [fx, y, fz], [0.33, 0.1, 0.115], 0, 0, 2);
-        add('fish', 0xe6ae5a, [fx - 0.31, y, fz], [0.088, 0.14, 0.03], 0, 0, 2);
-      }
+    if (high && !realm && !frozen && random.chance(.18)) add('fish',x,base+.61,z-.7,random.range(.72,1.02));
   }
-  const material = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, uniforms: { uTime: time, uDim: dim } });
+  const material = ruinMaterial(time, dim, realm, frozen);
   const meshes: THREE.InstancedMesh[] = [];
-  for (const { shape, list } of batches.values()) {
-    const geo = templates[shape].clone();
-    geo.setAttribute('motion', new THREE.InstancedBufferAttribute(new Float32Array(list.map((x) => x.motion)), 1));
-    const mesh = new THREE.InstancedMesh(geo, material, list.length);
-    list.forEach((item, i) => {
-      mesh.setMatrixAt(i, item.matrix);
-      mesh.setColorAt(i, item.color);
-    });
+  const color = new THREE.Color();
+  for (const {shape, items} of batches.values()) {
+    const mesh = new THREE.InstancedMesh(shape.geo, material, items.length);
+    mesh.name = 'temple/' + shape.name;
+    for (let i=0;i<items.length;i++) {
+      mesh.setMatrixAt(i,items[i].matrix);
+      mesh.setColorAt(i,color.setScalar(items[i].light));
+    }
     mesh.computeBoundingSphere();
-    mesh.boundingSphere!.radius += shape === 'fish' ? 2.6 : 0.5;
+    mesh.boundingSphere!.radius += shape.pad;
     meshes.push(mesh);
   }
   return meshes;

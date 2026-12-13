@@ -1,0 +1,269 @@
+.myth-icon {
+  display:inline-block;
+  width:100%;
+  height:100%;
+  background-image:url('/assets/tex/court/myths.webp');
+  background-size:300% 300%;
+  background-repeat:no-repeat;
+  pointer-events:none;
+}
+.skill.pact[hidden], .tbtn.tpact[hidden], .chip[hidden], body.upright .dock .chip[hidden] { display:none; }
+.badge, .badge .myth-icon { position:absolute; inset:0; pointer-events:none; }
+.badge .myth-icon:first-child { filter:grayscale(.6) brightness(.32); }
+.badge .myth-icon:nth-child(2) {
+  mask-image:conic-gradient(#000 calc(var(--k,1) * 1turn),transparent 0);
+}
+.badge .myth-icon:nth-child(3), .badge em {
+  width:43%; height:43%; inset:auto 0 0 auto;
+  box-shadow:0 0 0 1px var(--tint);
+}
+.badge em {
+  position:absolute; background:#0e1722; display:grid; place-items:center;
+  font:700 12px var(--mono); color:var(--tint);
+}
+.skill.pact.ready .ico, .tpact:not(.wait) { border-color:var(--tint); }
+.skill.pact.ready .nm { color:var(--tint); }
+.tpact::after { content:attr(data-cd); font:700 16px var(--mono); color:white; z-index:1; text-shadow:0 1px 4px black; }
+.tpact { right:calc(224px + var(--sr)); bottom:calc(108px + var(--sb)); }
+.tbtn.tpact .badge { padding:0; }
+body.upright .tpact {
+  right:calc(var(--sr) + var(--arc-x) + var(--spell) + 6px);
+  bottom:calc(var(--sb) + var(--arc-y) - 19px);
+}
+.arms .arm-art { position:absolute; left:14px; top:12px; width:calc(4.2 * var(--u)); height:calc(4.2 * var(--u)); }
+.arms .arm-art .myth-icon { box-shadow:inset 0 0 0 1px var(--weapon); clip-path:polygon(0 0,82% 0,100% 18%,100% 100%,18% 100%,0 82%); }
+.hud .arms .gun .name, .hud .arms:not(.empty) .mag { color:var(--weapon); }
+.hud .arms:has(.myth-icon) .gun { padding-left:calc(5.3 * var(--u)); }
+.hud .arms[data-arm=glaive] .mag { font-size:calc(var(--u)*2); letter-spacing:.03em; }
+.arms .reloading { letter-spacing:.12em; }
+.chip { white-space:nowrap; }
+body:not(.touch) .hud .arms { min-width:calc(17.75 * var(--u)); }
+body:not(.touch) .chips { gap:3px; margin-top:4px; }
+body:not(.touch) .chip { padding:4px 5px; font-size:clamp(9px,.78 * var(--u),12px); }
+body:not(.touch) .banner.combat {
+  top:calc(4.7 * var(--u) + var(--st));
+  padding:5px 24px 3px;
+}
+.banner.combat.show,.banner.combat .rule { animation-duration:1.55s; }
+.banner.combat .title { font-size:calc(1.45 * var(--u)); letter-spacing:.18em; }
+.banner.combat .sub { margin-top:2px; font-size:var(--u); letter-spacing:.08em; }
+body.touch .arm-art { display:none; }
+body.touch .hud .arms:has(.myth-icon) .gun { padding-left:0; }
+body.touch:not(.upright) .chip { font-size:10px; padding:8px 4px; }
+body.touch:not(.upright) .chips { gap:3px; margin-top:2px; }
+body.touch:not(.upright) .hud .arms { padding:6px 8px; }
+body.upright .dock .chips { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px; }
+body.upright .dock .chip { width:var(--chip); height:33px; }
+@media (max-width:1100px) {
+  body:not(.touch) .radio { max-width:40vw; }
+  body:not(.touch) .hud .arms { padding:9px; }
+  body:not(.touch) .chip { padding:4px 3px; }
+}
+@media (max-height:460px) and (orientation:landscape) {
+  body.touch .banner { padding:6px 10px 1px; max-width:57%; white-space:normal; top:26%; }
+  body.touch .banner .title { font-size:15px; letter-spacing:.16em; }
+  body.touch .banner .sub { font-size:10px; letter-spacing:.08em; }
+  body.touch .banner.combat { top:12%; }
+  body.touch .banner.combat .rule { margin-top:4px; }
+  body.touch:not(.upright) .arms .chips { max-width:205px; }
+  body.touch:not(.upright) .arms .chip { font-size:9px; width:27px; text-align:center; padding:7px 0; }
+}
+
+/* A single painted crest follows an upgrade from the altar to the pause screen. */
+.myth-icon.treasure { background-size:400% 400%; background-image:url('/assets/tex/court/treasures.webp'); }
+.myth-icon.upgrade { background-image:url('/assets/tex/court/boons.webp'); }
+#title .art { filter:brightness(.94) saturate(1.03); background-position:68% center; }
+#title .shade {
+  background:linear-gradient(90deg,#011018e0,#020f1acd 21%,#02132236 52%,transparent 74%),
+    linear-gradient(0deg,#020e19b5,transparent 43%);
+}
+#title .menu {
+  width:min(90vw,420px); min-width:0;
+  display:grid; grid-template-columns:1fr 1fr; gap:7px;
+}
+#title .btn { padding-inline:14px; font-size:clamp(12px,1.86vmin,16px); letter-spacing:.17em; }
+#title .btn:first-child { grid-column:1/-1; color:#ffe49e; border-color:#ab874d; background:linear-gradient(90deg,#563921eb,#211c1cde); }
+#title .btn:first-child.focus, #title .btn:first-child:hover { color:#fff0cb; border-color:#ffe0a3; background:linear-gradient(90deg,#83582df7,#352117ed); }
+#title .btn[data-act="armory"] i { display:none; }
+#title .btn[data-act="armory"] span { display:flex; justify-content:space-between; align-items:center; width:100%; }
+#title .btn small { font:12px var(--mono); color:#ffc875; letter-spacing:.01em; }
+#title .btn:not(:hover,.focus,:first-child) { background:#051a26e6; }
+#title .hint { max-width:min(86vw,435px); }
+#title .logo .line { color:#f5da99; font-family:var(--mono); font-size:clamp(12px,1.74vmin,17px); letter-spacing:.16em; }
+#title .diver-gift { background:#020f1ce6; }
+.arm-select { display:flex; max-width:420px; align-items:center; gap:12px; margin:10px 0; }
+#armory, #implant.pact-draft {
+  justify-content:safe center; overflow-y:auto;
+  background:radial-gradient(ellipse at 50% 22%,#114653ce,#020d19f9 72%);
+  padding-block:calc(12px + var(--st)) calc(12px + var(--sb));
+}
+#armory .cards {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:clamp(8px,1.4vw,20px); width:min(1120px,94vw);
+}
+#armory .head { color:#ffebc0; margin:.2em auto; }
+.arm-hint, .draft-hint, .draft-after {
+  max-width:min(850px,91vw); font:clamp(13px,1.94vmin,19px)/1.36 var(--mono);
+  text-align:center; color:#d4eeed;
+  margin:4px auto 18px;
+}
+.draft-hint { margin:10px auto 0; }
+.draft-after { margin:16px auto 0; color:#ffe4a9; }
+.draft-hint:empty, .draft-after:empty { display:none; }
+#armory .card, #implant .card {
+  display:flex; flex-direction:column; align-items:flex-start;
+  position:relative; min-width:0; border:1px solid #7799a4a1;
+  box-shadow:inset 0 2px var(--tint,#91c8bd);
+  background:linear-gradient(154deg,#112f40f7,#061625fa 65%);
+}
+#armory .card { width:100%; }
+#implant .card { width:min(285px,29.5vw); }
+#armory .card:not([aria-disabled=true]):is(:hover,.focus), #implant .card:is(:hover,.focus), #armory .card[aria-pressed=true] {
+  border-color:var(--tint,#a1fbde); box-shadow:inset 0 3px var(--tint,#a1fbde),inset 0 0 32px #3db6ca24;
+  background:linear-gradient(154deg,#155067,#0b1f30 68%);
+}
+#armory .card[aria-disabled=true] { cursor:default; box-shadow:none; border-color:#506b79; }
+#armory .card[aria-disabled=true] .myth-icon { filter:grayscale(.53) brightness(.75); }
+#armory .card[aria-disabled=true].focus { border-color:#c4d5db; }
+#armory .card .lv { color:#fff1bd; }
+#armory .card[aria-pressed=true] .lv { color:var(--g); }
+.card .myth-icon {
+  width:clamp(74px,14vmin,124px); aspect-ratio:1; height:auto; flex-shrink:0;
+  display:block; box-shadow:0 0 0 1px #d9b77992; border-radius:14% 3%; margin:2px 0 4px;
+}
+#implant .key { position:absolute; top:16px; right:16px; font-size:16px; color:#d1bb8b; }
+#implant .card .nm, #armory .card .nm { color:var(--tint, #baffe6); font-size:clamp(14px,2.05vmin,18px); letter-spacing:.1em; }
+#implant .card .tx, #armory .card .tx { color:#e3f2fb; font-size:clamp(13px,1.93vmin,17px); margin-bottom:15px; line-height:1.42; }
+#implant .card .lv, #armory .card .lv { font:clamp(12px,1.63vmin,14px) var(--mono); margin-top:auto; }
+#implant.relic .pair { margin-top:auto; margin-bottom:14px; }
+#implant.relic .lv { margin-top:0; }
+.loadout .myth-icon { width:28px; height:28px; margin-left:-3px; }
+.dive-guide {
+  display:flex; flex-direction:column; gap:5px;
+  margin:9px 0; max-width:min(90vw,620px); color:#dcecf1;
+  font:clamp(13px,1.85vmin,16px)/1.35 var(--mono);
+}
+.dive-guide b { color:#ffce74; }
+#pause:has(.dive-guide) .menu { margin-top:14px; }
+#pause .loadout:not(:empty) { max-height:14vh; }
+
+@media (max-aspect-ratio:1/1) {
+  #title { align-items:center; padding:0 0 calc(8vh + var(--sb)); }
+  #title .art { bottom:25%; background-position:76% 28%; }
+  #title .shade { background:linear-gradient(0deg,#010c14 31%,#000e17f0 48%,#041525a6 60%,transparent 78%); }
+  #title .logo .line { max-width:93vw; text-align:center; }
+  #title .btn { padding:11px 9px; }
+  #title .btn small { font-size:10px; }
+  #title .hint { text-align:center; min-height:32px; }
+  #title .credit { bottom:calc(6px + var(--sb)); }
+  #armory .cards { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:700px) and (orientation:portrait) {
+  #implant .cards, #implant.relic .cards { flex-flow:column nowrap; align-items:center; gap:9px; padding:0; margin-top:12px; }
+  #implant .card, #implant.relic .card { display:block; width:94vw; padding:10px 14px; }
+  #implant .card .myth-icon { width:clamp(54px,9vh,82px); float:left; margin:0 14px 6px 0; }
+  #implant .card .nm { margin:0 20px 0 0; }
+  #implant .card .tx { margin:4px 0 5px; }
+  #implant .card .lv { font-size:10px; }
+  #implant .key { top:10px; right:10px; }
+  #implant.relic .pair { clear:both; margin:6px 0 4px; }
+  #implant .head, #armory .head { font-size:clamp(20px,5.4vw,32px); letter-spacing:.1em; }
+  #armory .card { padding:10px; }
+  #armory .card .myth-icon { width:clamp(46px,8vh,80px); }
+  #armory .card .nm { margin-top:4px; }
+  #armory .card .tx { font-size:12px; margin:6px 0 8px; }
+  .arm-hint, .draft-after { margin-block:7px; }
+  body.upright .dock .chip { height:30px; }
+  body.upright .dock .chips { gap:2px; }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  #title .menu { width:min(54vw,385px); }
+  #title .divers,#title .diver-gift { width:min(54vw,385px); }
+  #title .btn { padding-inline:9px; letter-spacing:.11em; }
+  #title .btn small { font-size:10px; }
+  #title .logo .line { font-size:10px; letter-spacing:.11em; }
+  #armory .head,#implant .head { font-size:22px; line-height:1.1; margin-block:4px; }
+  #armory .menu { margin-top:8px; }
+  #armory .arm-hint, #implant .draft-hint, #implant .draft-after { font-size:11px; margin-block:3px; }
+  #implant .cards { gap:7px; margin-top:7px; flex-wrap:nowrap; }
+  #armory .card, #implant .card { padding:8px; }
+  #armory .card .tx, #implant .card .tx { font-size:12px; margin:5px 0; line-height:1.27; }
+  #armory .card .nm, #implant .card .nm { font-size:12px; letter-spacing:.08em; margin-top:3px; }
+  #armory .card .lv,#implant .card .lv { font-size:10px; }
+  #armory .myth-icon,#implant .myth-icon { width:clamp(32px,10.5vh,56px); }
+  #implant.relic .pair { margin-block:0 6px; }
+}
+body:has(#implant.on, #armory.on, #pause.on) .rotate-hint { display:none; }
+@media (orientation:portrait) and (max-height:690px), (orientation:landscape) and (max-height:360px) {
+  #armory { padding-block:calc(6px + var(--st)) calc(6px + var(--sb)); }
+  #armory .eyebrow { display:none; }
+  #armory .menu { margin-top:6px; }
+  #armory .menu .btn { padding-block:11px; }
+  #armory .arm-hint { margin:3px 0 8px; }
+  #armory .card { padding:7px; }
+  #armory .card .tx { margin:4px 0 6px; font-size:12px; line-height:1.25; }
+  #armory .card .myth-icon { width:38px; }
+  #armory .card .nm { font-size:12px; letter-spacing:.07em; }
+  #armory .card .lv { font-size:11px; }
+}
+@media (max-width:720px) and (orientation:landscape) {
+  body.touch .tspell { width:46px; height:46px; }
+  body.touch .tover { bottom:calc(158px + var(--sb)); right:calc(12px + var(--sr)); }
+  body.touch .tpact { bottom:calc(170px + var(--sb)); right:calc(66px + var(--sr)); }
+  body.touch .tflare { bottom:calc(147px + var(--sb)); right:calc(117px + var(--sr)); }
+  body.touch .tarc { bottom:calc(98px + var(--sb)); right:calc(153px + var(--sr)); }
+  body.touch .tdash { width:62px; height:62px; }
+  body.touch .pausebtn { left:44%; }
+  body.touch .banner { top:calc(76px + var(--st)); left:56%; max-width:37%; padding:3px 4px 1px; }
+  body.touch .banner .title { font-size:12px; }
+  body.touch .banner .sub { font-size:9px; }
+  body.touch .banner .rule { margin-top:3px; }
+  body.touch .banner.combat { top:calc(80px + var(--st)); }
+}
+
+/* Keep the join code and starting arm in reach together on landscape phones. */
+.link-panel:not(.waiting) { max-height:calc(100dvh - 14px - var(--st) - var(--sb)); overflow-y:auto; }
+.link-panel .arm-select { margin-inline:auto; }
+.crew > div { white-space:pre-wrap; overflow-wrap:anywhere; }
+@media (min-width:551px) and (max-height:680px) {
+  .link-panel:has(#coop-arm) {
+    display:grid;
+    grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+    column-gap:20px;
+    width:min(95vw,860px);
+    padding:9px 16px;
+  }
+  .link-panel header,.link-panel .link-grid,.link-panel footer { grid-column:1/-1; }
+  .link-panel header { padding-bottom:5px; }
+  .link-panel .divers,.link-panel .diver-gift { width:100%; margin:0; }
+  .link-panel .divers { margin-top:6px; }
+  .link-panel .arm-select {
+    grid-column:2; grid-row:2/4; flex-direction:column; align-items:stretch;
+    justify-content:center; width:100%; gap:4px; margin:6px 0;
+  }
+  .link-panel .arm-select select { flex:none; }
+  .link-panel .link-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; }
+  .link-panel .link-grid .launch { margin-top:6px; }
+  .link-panel .link-grid h3 { margin:5px 0; min-height:20px; }
+  .link-panel .link-grid > div:first-child h3:first-child { display:none; }
+  .link-panel .link-grid > div:first-child { padding-top:5px; }
+  .link-panel footer { margin-top:7px; }
+  .link-panel input { max-width:32vw; }
+  .link-panel .listings { max-height:112px; }
+}
+@media (min-width:551px) and (max-height:365px) {
+  .link-panel:has(#coop-arm) { max-height:99dvh; padding:4px 8px; column-gap:9px; }
+  .link-panel .link-grid { gap:10px; }
+  .link-panel header label { margin:0; }
+  .link-panel header { padding-bottom:1px; }
+  .link-panel .divers { margin-top:3px; gap:4px; }
+  .link-panel .divers button { font-size:12px; }
+  .link-panel .divers svg { width:24px; }
+  .link-panel .diver-gift { font-size:11px; padding:2px; }
+  .link-panel .link-grid > div:first-child h3 { display:none; }
+  .link-panel .link-grid .launch { margin:4px 0; }
+  .link-panel .link-grid .link-row { gap:4px; }
+  .link-panel .link-grid h3 { letter-spacing:.02em; gap:3px; margin:3px 0; }
+  .link-panel footer { font-size:11px; margin-top:4px; }
+  .link-panel .listings { max-height:94px; }
+}

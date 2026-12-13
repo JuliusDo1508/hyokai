@@ -76,7 +76,7 @@ export class Input {
   private stickKnob: HTMLDivElement;
   private fireBtn: HTMLDivElement;
   readonly dashBtn: HTMLDivElement;
-  readonly spellBtns: Record<'Arc' | 'Flare' | 'Over', HTMLDivElement>;
+  readonly spellBtns: Record<'Arc' | 'Flare' | 'Over' | 'Pact', HTMLDivElement>;
   topdown = false;
   private cursor = { x: 0, y: 0, seen: false };
   private aimStick: Stick | null = null;
@@ -181,13 +181,17 @@ export class Input {
       b.innerHTML = abilityIcon(art);
       return b;
     };
-    this.spellBtns = { Arc: spell('tarc', 'EEL', 'arc'), Flare: spell('tflare', 'FLARE', 'flare'), Over: spell('tover', 'ABYSS', 'od') };
+    const pact = document.createElement('div');
+    pact.hidden = true;
+    pact.className = 'tbtn tspell tpact';
+    pact.innerHTML = '<span class="badge"></span>';
+    this.spellBtns = { Pact: pact, Arc: spell('tarc', 'EEL', 'arc'), Flare: spell('tflare', 'FLARE', 'flare'), Over: spell('tover', 'ABYSS', 'od') };
     const aimBase = document.createElement('div');
     aimBase.className = 'stick-base aim';
     const aimKnob = document.createElement('div');
     aimKnob.className = 'stick-knob';
     aimBase.appendChild(aimKnob);
-    layer.append(base, aimBase, fire, dash, this.spellBtns.Arc, this.spellBtns.Flare, this.spellBtns.Over);
+    layer.append(base, aimBase, fire, dash, this.spellBtns.Arc, this.spellBtns.Flare, this.spellBtns.Over, pact);
     document.body.appendChild(layer);
     this.aimBase = aimBase;
     this.aimKnob = aimKnob;
@@ -264,7 +268,7 @@ export class Input {
       setTimeout(() => this.dashBtn.classList.remove('down'), 140);
       return;
     }
-    for (const k of ['Arc', 'Flare', 'Over'] as const) {
+    for (const k of ['Arc', 'Flare', 'Over','Pact'] as const) {
       const b = this.spellBtns[k];
       if (!t.closest('.t' + k.toLowerCase())) continue;
       this.edges.add(k);
@@ -388,11 +392,12 @@ export class Input {
     let dash = this.took('ShiftLeft') || this.took('ShiftRight') || this.took('Space') || this.took('Dash');
     let reload = this.took('KeyR');
     let weapon: GunId | null = null;
-    for (let i = 0; i < 4; i++) if (this.took('Digit' + (i + 1))) weapon = GUN_ORDER[i];
+    for (let i = 0; i < GUN_ORDER.length; i++) if (this.took('Digit' + (i + 1))) weapon = GUN_ORDER[i];
     let cycle = this.wheel !== 0 ? Math.sign(this.wheel) : 0;
     this.wheel = 0;
     let arc = this.took('KeyQ') || this.took('Arc');
     let flare = this.took('KeyE') || this.took('Flare');
+    let pact = this.took('KeyC') || this.took('Pact');
     let over = this.took('KeyF') || this.took('Over');
 
     if (this.stick) {
@@ -462,6 +467,7 @@ export class Input {
       if (edge(4)) arc = true;
       if (edge(5)) flare = true;
       if (edge(1)) over = true;
+      if (edge(13)) pact = true;
       if (edge(9)) this.onPause();
       if (edge(12)) this.onRoute();
       this.padPrev = gp.buttons.map((b) => b.pressed);
@@ -491,6 +497,7 @@ export class Input {
       arc,
       flare,
       over,
+      pact,
       assist,
       autoFire: this.device === 'touch' && s.autoFire && !this.topdown,
       aim,

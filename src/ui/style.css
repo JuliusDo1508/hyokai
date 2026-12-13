@@ -2229,3 +2229,60 @@ body.touch .settings input[type='checkbox'] {
     margin-top: 12px;
   }
 }
+
+/* The diver's EEL bonus is visible before launch and in the pause menu. */
+.diver-gift {
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:min(420px,89vw);
+  min-height:44px;
+  padding:5px 10px;
+  font:14px/1.24 var(--mono);
+  color:#ecfbff;
+  background:#05131ded;
+  border-bottom:1px solid #54818466;
+}
+.diver-gift b { color:var(--accent); letter-spacing:.09em; }
+.link-panel .diver-gift { max-width:100%; margin-inline:auto; }
+.pause-gift .diver-gift { margin-top:6px; }
+@media (max-height:530px), (max-width:500px) {
+  .diver-gift { font-size:12px; min-height:35px; padding:3px 6px; }
+  #title .hint { display:none; }
+}
+@media (max-height:370px) {
+  #title .logo .line { display:none; }
+  #title .btn { padding-block:5px; }
+  #title .wordmark { font-size:25px; }
+  #title .credit { font-size:9px; }
+  #title { padding-bottom:calc(27px + var(--sb)); }
+  #pause .eyebrow { display:none; }
+}
+.eel-lock {
+  position:absolute;
+  top:0;
+  left:0;
+  pointer-events:none;
+  color:#8ffff4;
+  filter:drop-shadow(0 1px 2px #00111c) drop-shadow(0 0 2px #03283c);
+}
+.eel-lock svg { display:block; width:100%; }
+.eel-lock .fang { opacity:0; }
+.eel-lock.bite { color:#ffda83; }
+.eel-lock.bite .fang { opacity:1; }
+
+.grab-notice {
+  position:absolute;
+  z-index:2;
+  top:67%;
+  left:50%;
+  padding:6px 12px;
+  transform:translateX(-50%);
+  white-space:nowrap;
+  font:700 clamp(12px,2.1vmin,19px) var(--mono);
+  background:#1a0c19ed;
+  color:#ffb095;
+  border-inline:3px solid currentColor;
+}
+.grab-notice.escape { color:#88ffcb; background:#02202af5; }

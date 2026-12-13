@@ -57,6 +57,7 @@ export interface Room {
   cx: number;
   cz: number;
   role?: RoomRole;
+  court?: string;
   trial?: 'champion' | 'storm';
   /** where the uplink or generator stands, for the rooms that have one */
   hold?: { x: number; z: number };

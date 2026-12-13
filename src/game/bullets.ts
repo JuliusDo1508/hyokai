@@ -29,7 +29,7 @@ export interface BulletSpec {
   home?: number;
   homeFor?: number;
   wave?: [number, number];
-  burst?: { at: number; n: number; speed: number; color?: number; r?: number; dmg?: number };
+  burst?: { at: number; offset?: number; n: number; speed: number; color?: number; r?: number; dmg?: number };
   lob?: number;
   life?: number;
   lane?: number;
@@ -75,6 +75,7 @@ export interface Bullet {
   wavePh: number;
   burstAt: number;
   burstN: number;
+  burstAngle?: number;
   burstV: number;
   burstColor: number;
   burstR: number;
@@ -143,6 +144,7 @@ export class Bullets {
     const bu = s.burst;
     b.burstAt = bu ? bu.at : -1;
     b.burstN = bu ? bu.n : 0;
+    b.burstAngle = bu?.offset;
     b.burstV = bu ? bu.speed : 0;
     b.burstColor = bu?.color ?? s.color;
     b.burstR = bu?.r ?? 0.18;
@@ -159,7 +161,7 @@ export class Bullets {
 
   private burst(b: Bullet, x: number, z: number) {
     const n = b.burstN;
-    const off = Math.random() * Math.PI * 2;
+    const off = b.burstAngle ?? Math.random() * Math.PI * 2;
     for (let i = 0; i < n; i++) {
       this.spawn(x, b.y, z, off + (i / n) * Math.PI * 2, { speed: b.burstV, dmg: b.burstDmg, color: b.burstColor, r: b.burstR, life: 4, lane: b.lane });
     }

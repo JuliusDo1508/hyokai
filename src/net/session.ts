@@ -1,4 +1,7 @@
 import { connect, signallingOnline } from './transport';
+import { ranks, type Ranks } from '../game/shrine';
+import { unlockedArm } from '../data/myths';
+import type { GunId } from '../data/defs';
 import { diverId, type DiverId } from '../data/divers';
 import { cleanName, validListing, type Listing, type Seat } from './protocol';
 
@@ -62,7 +65,8 @@ export class Directory {
 }
 
 export type Command =
-  | { type: 'hello'; name: string; diver: DiverId }
+  | { type: 'hello'; name: string; diver: DiverId; arm: GunId; vows: Ranks }
+  | { type: 'vows'; vows: Ranks }
   | { type: 'reject'; started: boolean }
   | { type: 'seats'; seats: Seat[]; slot: number; max: number }
   | { type: 'floor'; depth: number; seed: number; retry: boolean }
@@ -97,6 +101,8 @@ export class Session {
     public max: number,
     private fail: Failure,
     private diver: DiverId = 'hero',
+    private arm: GunId = 'hornet',
+    private vows: Ranks = ranks(),
   ) {
     this.room = connect('game-' + code, () => {
       this.rejected = false;
@@ -104,11 +110,11 @@ export class Session {
     });
     this.control = this.room.makeAction<Command>('crew');
     this.data = this.room.makeAction<Uint8Array>('frame');
-    if (host) this.seats.push({ slot: 0, name, diver });
+    if (host) this.seats.push({ slot: 0, name, diver, arm, vows });
     this.room.onPeerJoin(({ peerId }) => {
       if (!host && !this.hostId) {
         this.connecting.add(peerId);
-        if (!this.rejected) this.send({ type: 'hello', name, diver }, peerId);
+        if (!this.rejected) this.send({ type: 'hello', name, diver, arm, vows }, peerId);
       }
     });
     this.room.onPeerLeave(({ peerId }) => this.drop(peerId));
@@ -128,7 +134,7 @@ export class Session {
       if (!host && !this.hostId && now - this.joiningSince > TIMEOUT)
         return this.error(signallingOnline() ? timeoutText : 'Cannot reach the lobby service. Check your network, then retry.');
       // Keep the host code alive while relays reconnect. Retry lost handshakes.
-      if (!host && !this.hostId) for (const id of this.connecting) this.send({ type: 'hello', name, diver }, id);
+      if (!host && !this.hostId) for (const id of this.connecting) this.send({ type: 'hello', name, diver, arm, vows }, id);
       for (const [peer, time] of this.last) if (now - time > TIMEOUT) this.drop(peer);
       if (this.peers.size) this.send({ type: 'beat' });
     }, 2000);
@@ -141,7 +147,14 @@ export class Session {
     this.rejected = false;
     this.joiningSince = performance.now();
     this.onSeats();
-    for (const id of this.connecting) this.send({ type: 'hello', name: this.name, diver: this.diver }, id);
+    for (const id of this.connecting) this.send({ type: 'hello', name: this.name, diver: this.diver, arm: this.arm, vows: this.vows }, id);
+  }
+
+  // Purchases made between dives affect the next launch, never the current simulation.
+  updateVows(vows: Ranks) {
+    this.vows = ranks(vows);
+    if (this.host) this.seats[0].vows = this.vows;
+    else this.send({ type: 'vows', vows:this.vows });
   }
 
   private receive(c: Command, id: string) {
@@ -156,7 +169,7 @@ export class Session {
       const slot = [1, 2].find((i) => i < this.max && !this.seats.some((s) => s.slot === i));
       if (this.started || slot === undefined) return this.send({ type: 'reject', started: this.started }, id);
       this.peers.set(id, slot);
-      this.seats.push({ slot, name, diver: diverId(c.diver) });
+      this.seats.push({ slot, name, diver: diverId(c.diver), arm: unlockedArm(c.arm,9), vows:ranks(c.vows) });
       this.roster();
     } else if (!this.host && (!this.hostId || id === this.hostId)) {
       if (c.type === 'reject' && !this.hostId) {
@@ -180,7 +193,7 @@ export class Session {
         this.peers.set(id, 0);
         this.slot = c.slot;
         this.max = c.max;
-        this.seats = c.seats.map(s => ({ slot:s.slot, name:s.name, diver:diverId(s.diver) }));
+        this.seats = c.seats.map(s => ({ slot:s.slot, name:s.name, diver:diverId(s.diver), arm:unlockedArm(s.arm,9), vows:ranks(s.vows) }));
         this.onSeats();
       }
     }
@@ -188,6 +201,11 @@ export class Session {
     if (slot === undefined) return;
     this.last.set(id, performance.now());
     if (this.host) {
+      if (this.started && c.type === 'vows') {
+        const seat = this.seats.find(s=>s.slot===slot);
+        if (seat) seat.vows=ranks(c.vows);
+        return;
+      }
       if (this.started && c.type === 'pick' && typeof c.id === 'string') this.onCommand(c, slot);
     } else if (c.type === 'floor' && Number.isInteger(c.depth) && c.depth > 0 && c.depth <= 9 && Number.isSafeInteger(c.seed)) {
       this.started = true;

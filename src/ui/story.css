@@ -1,0 +1,73 @@
+#title .premise, .homecoming {
+  max-width:min(90vw,420px);
+  margin-top:11px;
+  color:#d5e2e3;
+  font:500 clamp(14px,1.95vmin,16px)/1.38 var(--sans);
+  text-shadow:0 2px 4px #020910;
+}
+.where .patrol {
+  color:#ffda83;
+  font:clamp(11px,1.6vmin,15px)/1 var(--mono);
+  white-space:nowrap;
+}
+body.touch .hud .where .scoreline { display:flex; margin-top:1px; }
+body.touch .hud .where .scoreline :not(.patrol) { display:none; }
+.field-log {
+  width:min(92vw,700px);
+  text-align:center;
+  text-wrap:balance;
+  font:500 clamp(13px,1.95vmin,16px)/1.42 var(--sans);
+  color:#c0dedc;
+  margin-top:18px;
+}
+.field-log:empty { display:none; }
+#won.on {
+  background:linear-gradient(95deg,#030b14e6,#071321ad 39%,transparent 72%),
+    url('/assets/ui/homecoming.webp') 75% center / cover;
+  align-items:flex-start;
+  padding-left:calc(8vw + var(--sl));
+}
+#won .eyebrow { color:#ffd5a0; }
+#won .head.big { padding-left:0; letter-spacing:.28em; }
+#won .stats span:nth-child(odd) { color:#b3cbc8; }
+#won .homecoming { max-width:min(42vw,390px); }
+#won .btn { background-color:#04101bc9; }
+@media (max-aspect-ratio:1/1) {
+  #title .premise { text-align:center; font-size:13px; max-width: min(90vw,394px); }
+  #won.on {
+    background:linear-gradient(0deg,#030a12 25%,#091623ed 54%,#09162333 80%),url('/assets/ui/homecoming.webp') 85% top / auto 60% no-repeat, #030a12;
+    padding:0 6px calc(4vh + var(--sb));
+    align-items:center;
+    justify-content:safe flex-end;
+  }
+  #won .homecoming { max-width:min(88vw,380px); text-align:center; }
+  #won .stats { font-size:13px; margin-top:13px; gap:3px 20px; }
+  #won .menu { margin-top:12px; gap:6px; }
+}
+@media (max-height:670px) {
+  .field-log { margin-top:8px; font-size:13px; }
+  #title .premise { margin-top:7px; font-size:13px; max-width:min(86vw,410px); }
+  #won .homecoming { font-size:13px; }
+}
+@media (max-height:550px), (max-height:765px) and (orientation:portrait) {
+  #title .premise { display:none; }
+  .field-log { margin-top:4px; font-size:12px; }
+  #won .stats { margin-top:9px; font-size:12px; gap:3px 19px; }
+  :is(#dead,#won) .menu { display:grid; grid-template-columns:repeat(2,1fr); min-width:0; margin-top:9px; gap:5px; }
+  :is(#dead,#won) .menu .btn { padding:8px 11px; font-size:12px; letter-spacing:.1em; }
+  #won .menu .btn:last-child { grid-column:1/-1; }
+}
+@media (max-height:450px) and (orientation:landscape) {
+  #won.on { padding-left:calc(4vw + var(--sl)); }
+  #won .homecoming { margin-top:2px; font-size:12px; max-width:52vw; }
+  #won .eyebrow { margin:0; }
+  #won .head.big { font-size:20px; }
+  #won .stats { grid-template-columns:repeat(2, auto auto); gap:3px 10px; letter-spacing:.03em; }
+  #won .stats span:nth-child(4n+2) { padding-right:5px; }
+  #won .menu { width:min(55vw,310px); }
+  #won .menu .btn { padding:6px; }
+  .field-log { display:none; }
+}
+@media (max-height:340px) {
+  #shrine .vow { min-height:83px; padding-block:5px; }
+}

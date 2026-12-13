@@ -1,3 +1,4 @@
+import { fillTones } from './tones';
 import table from '../data/sounds.json';
 
 type Entry = { n?: number; gain?: number };
@@ -259,6 +260,7 @@ export class AudioEngine {
   private load(): Promise<void> {
     if (this.loading) return this.loading;
     const c = this.ctx!;
+    fillTones(c, this.buffers);
     const jobs: (() => Promise<void>)[] = [];
     for (const [name, e] of Object.entries(SFX)) {
       const n = e.n ?? 1;

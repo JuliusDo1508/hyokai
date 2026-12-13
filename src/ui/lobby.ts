@@ -1,4 +1,7 @@
 import type { Screens } from './screens';
+import { bank } from './shrine';
+import { armOptions, chooseArm, startingArm } from './armory';
+import { GUNS } from '../data/defs';
 import { picker, selected } from './divers';
 import { DIVERS } from '../data/divers';
 import { lan, signallingOnline } from '../net/transport';
@@ -86,6 +89,7 @@ export class Lobby {
         <header><h2>CO-OP</h2><label>DIVER NAME <input id="diver" maxlength="16" autocomplete="off"></label>
         <button value="back">BACK</button></header>
         ${picker()}
+        <label class="arm-select">STARTING WEAPON <select id="coop-arm">${armOptions()}</select></label>
         <div class="link-grid">
         <div><h3>HOST GAME</h3>
         <div class="link-row"><select aria-label="Players"><option value="2">2 PLAYERS</option><option value="3">3 PLAYERS</option></select>
@@ -96,6 +100,8 @@ export class Lobby {
         <div><h3>OPEN LOBBIES <button value="refresh">REFRESH</button></h3><div class="listings"></div></div>
         </div><footer aria-live="polite">${lan ? 'Local network · Everyone must open the same LAN server.' : 'Online · Share your code and wait for your crew before descending.'}</footer>
       </section>`;
+    const arms = this.el.querySelector<HTMLSelectElement>('#coop-arm')!;
+    arms.addEventListener('change', () => chooseArm(arms.value));
     const name = this.el.querySelector<HTMLInputElement>('#diver')!;
     name.value = this.name;
     name.onchange = () => {
@@ -106,7 +112,8 @@ export class Lobby {
         /* optional */
       }
     };
-    const [size, visibility] = Array.from(this.el.querySelectorAll('select'));
+    const size = this.el.querySelector<HTMLSelectElement>('select[aria-label=Players]')!;
+    const visibility = this.el.querySelector<HTMLSelectElement>('select[aria-label=Visibility]')!;
     size.value = String(this.max);
     size.onchange = () => {
       this.max = +size.value;
@@ -169,7 +176,7 @@ export class Lobby {
       this.join(host ? newCode() : code, host);
     };
     try {
-      const s = (this.session = new Session(code, this.name, host, this.max, (reason) => this.error(reason), selected));
+      const s = (this.session = new Session(code, this.name, host, this.max, (reason) => this.error(reason), selected, startingArm(), bank.read().ranks));
       const roster = () => {
         if (s !== this.session) return;
         if (host && this.directory) {
@@ -205,7 +212,7 @@ export class Lobby {
             const character = DIVERS[seat.diver ?? 'hero'];
             const badge = document.createElement('span');
             badge.style.color = character.color;
-            badge.textContent = ' · ' + character.name;
+            badge.textContent = ' · ' + character.name + ' · ' + GUNS[seat.arm ?? 'hornet'].name;
             row.appendChild(badge);
           }
           crew.append(row);

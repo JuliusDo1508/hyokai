@@ -1,6 +1,6 @@
 import type { EnemyKind } from '../world/types';
 
-export type GunId = 'hornet' | 'kestrel' | 'breaker' | 'lance';
+export type GunId = 'hornet' | 'kestrel' | 'breaker' | 'lance' | 'glaive' | 'sun' | 'moon';
 export type AmmoKind = 'bullets' | 'shells' | 'cells' | 'none';
 
 export interface GunDef {
@@ -40,8 +40,20 @@ export const GUNS: Record<GunId, GunDef> = {
     id: 'lance', name: 'COIL LANCE', ammo: 'cells', mag: 4, rate: 1.05, damage: 150, pellets: 1, spread: 0, reload: 1.7, pierce: true,
     auto: true, kick: 2.0, sound: 'lance', reloadSound: 'reload_cell', fireAnim: 0.6, tracer: [0.6, 1.0, 0.98], maxAmmo: 40,
   },
+  glaive: {
+    id: 'glaive', name: 'TIDEGLAIVE', ammo: 'none', mag: 3, rate: .32, damage: 32, pellets: 1, spread: 0, reload: .46,
+    auto: true, kick: .32, sound: 'tide_cut', reloadSound: 'reload_cell', fireAnim: .32, tracer: [.28, 1.5, 1.33], maxAmmo: 0,
+  },
+  sun: {
+    id: 'sun', name: 'SUNFALL', ammo: 'none', mag: 4, rate: .93, damage: 62, pellets: 1, spread: 0, reload: 1.28,
+    auto: true, kick: .9, sound: 'sun_cast', reloadSound: 'reload_cell', fireAnim: .53, tracer: [1.86,.81,.21], maxAmmo: 0,
+  },
+  moon: {
+    id: 'moon', name: 'MOONRING', ammo: 'none', mag: 5, rate: .72, damage: 39, pellets: 1, spread: 0, reload: 1.14,
+    auto: true, kick: .55, sound: 'moon_cast', reloadSound: 'reload_cell', fireAnim: .48, tracer: [1.35,.64,1.86], maxAmmo: 0,
+  },
 };
-export const GUN_ORDER: GunId[] = ['hornet', 'kestrel', 'breaker', 'lance'];
+export const GUN_ORDER: GunId[] = ['hornet', 'kestrel', 'breaker', 'lance', 'glaive', 'sun', 'moon'];
 
 export interface FoeDef {
   hp: number;
@@ -130,8 +142,8 @@ export const TRIALS = {
 export const RELICS: ImplantDef[] = [
   { id: 'riptide', name: 'RIPTIDE', text: 'End each roll with a shock that hits nearby enemies for 24.', pair: 'tempest', synergy: 'A shock hit also cuts 1s off EEL.' },
   { id: 'tempest', name: 'TEMPEST', text: 'EEL jumps to two more enemies and loses less power per jump.', pair: 'riptide', synergy: 'A shock hit also cuts 1s off EEL.' },
-  { id: 'trident', name: 'TRIDENT', text: 'Every fourth shot fires a spread at no extra ammo cost.', pair: 'ice', synergy: 'Each fourth shot also freezes.' },
-  { id: 'ice', name: 'FROSTBITE', text: 'The first shot of a full magazine hits 50% harder and freezes normal foes.', pair: 'trident', synergy: 'Each fourth shot also freezes.' },
+  { id: 'trident', name: 'TRIDENT', text: 'Every fourth attack fires a spread or makes a mythic strike wider and 24% stronger.', pair: 'ice', synergy: 'Each fourth shot also freezes.' },
+  { id: 'ice', name: 'FROSTBITE', text: 'Open a mag or glaive combo with a freezing hit for +50% damage.', pair: 'trident', synergy: 'Each fourth shot also freezes.' },
   { id: 'shell', name: 'NAUTILUS', text: 'Gain 12 armor now and 8 after each lockdown.', pair: 'pearl', synergy: 'Shatter an urn to restore 8 health.' },
   { id: 'pearl', name: 'BLACK PEARL', text: 'Kills charge ABYSS twice as fast.', pair: 'shell', synergy: 'Shatter an urn to restore 8 health.' },
   { id: 'ember', name: 'SUNSPARK', text: 'Every kill takes 1.5s off FLARE. A ready flare adds 20% to gun damage.', pair: 'undertow', synergy: 'Catching a foe adds 12% ABYSS.' },
@@ -143,7 +155,7 @@ export const IMPLANTS: ImplantDef[] = [
   { id: 'frame', name: 'TITANIUM FRAME', text: '+25 maximum health, and heals 25.' },
   { id: 'weave', name: 'WEAVE PLATING', text: 'Armor soaks 80% of damage instead of 60%. +30 armor.' },
   { id: 'target', name: 'TARGETING SUITE', text: 'All guns deal 18% more damage.' },
-  { id: 'cycler', name: 'RAPID CYCLER', text: 'Guns fire 15% faster and reload 20% faster. EEL and FLARE recharge 15% faster.' },
+  { id: 'cycler', name: 'RAPID CYCLER', text: 'Fire 15% faster. Cut reload by 20%, EEL and FLARE by 15%, and pact cooldown by 10%.' },
   { id: 'mags', name: 'EXTENDED MAGS', text: 'Magazines hold 40% more.' },
   { id: 'nanite', name: 'NANITE MESH', text: 'Slowly repairs you back up to half health.' },
   { id: 'leech', name: 'LEECH ROUTINE', text: 'Every kill restores 4 health.' },

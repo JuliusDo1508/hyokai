@@ -236,15 +236,21 @@ test('foes2: kani, mimic, moray, tako, siren', async (t) => {
     });
 
     await t.test('co-op extra morays come in pairs', () => {
-      const plan = generateFloor(71223, 5);
       const seats = [{ slot: 0, name: 'A' }, { slot: 1, name: 'B' }, { slot: 2, name: 'C' }];
       const g = new Game({ anims: {} }, 71223, seats);
       g.setupFloor(5);
-      const n = g.foes.filter((f) => f.kind === 'moray');
-      assert.ok(n.length > 0, 'no morays on this floor: pick another seed');
-      assert.equal(n.length % 2, 0);
-      for (const f of n) assert.ok(f.mate && f.mate.mate === f);
-      void plan;
+      // Exercise the bonus spawn even on seeds with no eels in the first wave.
+      const room = g.plan.rooms.find(r => r.kind === 'hall' || r.kind === 'combat');
+      const base = room.cells.filter(q=>g.plan.cell[q]===1).slice(0,2).map(q=>({
+        kind: 'moray', x: (q%g.plan.w+.5)*3, z: (Math.floor(q/g.plan.w)+.5)*3,
+      }));
+      assert.equal(base.length,2);
+      const i = room.waves.push(base)-1;
+      g.foes.length = 0;
+      g.sendWave(room,i);
+      const n = g.foes.filter(f=>f.kind==='moray');
+      assert.equal(n.length,4,'a third moray must bring its own partner');
+      for (const f of n) assert.ok(f.mate && f.mate !== f && f.mate.mate === f && f.mate.room===f.room);
     });
     // a tako d metres from the diver with a clear line between them (rooms have pillars)
     const takoNear = (g, room, p, d = 6) => {

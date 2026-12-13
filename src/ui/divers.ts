@@ -31,15 +31,21 @@ export function emblem(id: DiverId) {
 }
 
 const ids = Object.keys(DIVERS) as DiverId[];
+export function gift(id: DiverId) {
+  const d = DIVERS[id];
+  return `<div class="diver-gift" style="--accent:${d.color}" aria-live="polite"><b>${d.gift}</b> <span>${d.detail}</span></div>`;
+}
+
 export function picker() {
   return `<div class="divers" role="group" aria-label="Choose your diver">${ids.map(id=>{
     const d = DIVERS[id];
     return `<button type="button" data-diver="${id}" style="--accent:${d.color}" aria-pressed="${id===selected}">${emblem(id)}<span>${d.name}<small>${d.species}</small></span></button>`;
-  }).join('')}</div>`;
+  }).join('')}</div>${gift(selected)}`;
 }
 
 export function chooseDiver(value: string | number) {
   selected = typeof value === 'number' ? ids[(ids.indexOf(selected) + value + ids.length) % ids.length] : diverId(value);
   try { localStorage.setItem(key, selected); } catch { /* optional */ }
+  document.querySelectorAll('.divers + .diver-gift').forEach(el => { el.outerHTML = gift(selected); });
   document.querySelectorAll<HTMLElement>('[data-diver]').forEach(el => el.setAttribute('aria-pressed',String(el.dataset.diver === selected)));
 }

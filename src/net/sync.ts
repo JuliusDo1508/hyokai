@@ -1,5 +1,6 @@
 import { neutralInput, type Game, type GameEvent, type GameInput } from '../game/game';
 import { encodeFrame, readFrame, type MoveReplica } from './frame';
+import { armOf } from '../data/myths';
 import { decodeInput, encodeInput, mergeEdges } from './protocol';
 import type { Session } from './session';
 
@@ -27,6 +28,7 @@ export class Sync {
     private g: Game,
     private session: Session,
     private fail: (message: string) => void,
+    private onSnapshot: (g: Game) => void = () => {},
   ) {
     if (session.host) {
       const { sound, near } = g;
@@ -56,11 +58,12 @@ export class Sync {
           const previous = g.mode;
           const fireT = g.local.fireT;
           for (const event of readFrame(g, bytes, this.move)) this.play(event);
+          this.onSnapshot(g);
           // Asset loads can overlap an event packet. A later authoritative mode
           // change must still trigger the associated screen and audio locally.
           const mode = g.mode;
           if (previous !== mode && mode !== 'play' && !g.events.some((e) => e.type === mode)) g.events.push({ type: mode });
-          if (g.local.fireT < fireT && g.local.fireT < 0.1) g.fx.muzzle(g.local.gun, g.stats.shots * 0.618);
+          if (!armOf(g.local.gun) && g.local.fireT < fireT && g.local.fireT < 0.1) g.fx.muzzle(g.local.gun, g.stats.shots * 0.618);
           this.lastSnapshot = performance.now();
           this.synced = true;
         } catch {
@@ -155,7 +158,7 @@ export class Sync {
     this.events.push(...g.events.slice(before));
     this.untilSend -= dt;
     this.full -= dt;
-    if (this.untilSend <= 0 || g.events.some((e) => e.type === 'won' || e.type === 'dead' || e.type === 'lift')) {
+    if (this.untilSend <= 0 || g.relicPending || g.events.some((e) => e.type === 'won' || e.type === 'dead' || e.type === 'lift')) {
       const bytes = encodeFrame(g, this.acks, this.full <= 0, this.events);
       this.session.frame(bytes);
       this.events.length = 0;

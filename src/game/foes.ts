@@ -7,6 +7,7 @@ import { LANE, type BulletSpec } from './bullets';
 import type { Fx } from './fx';
 import type { FlowField } from './nav';
 import { attack2, die2, damage2, hunt2, isFoes2, tick2, wake2 } from './foes2';
+import { artDash, artFlinch, artTick, clearArt, pounceReady, sightArt, startArt } from './foeArts';
 import type { Player } from './player';
 
 export type FoeState = 'spawn' | 'idle' | 'chase' | 'attack' | 'hit' | 'dead' | 'blink' | 'dig';
@@ -40,6 +41,8 @@ export interface FoeWorld {
   strike(x: number, z: number, dmg: number): void;
   erupt(x: number, z: number, dmg: number): void;
   slam(x: number, z: number, r: number, dmg: number): void;
+  /** the shared warn circles (read only): foe arts stand down when it is nearly full */
+  readonly warns?: readonly unknown[];
   /** the diver this foe is acting on (the nearest one in co-op), and all of them */
   readonly player: Player;
   readonly players: readonly Player[];
@@ -216,6 +219,7 @@ export class Foe {
   }
 
   setState(s: FoeState) {
+    clearArt(this);
     this.state = s;
     this.t = 0;
     this.animT = 0;
@@ -253,6 +257,10 @@ export class Foe {
       this.kbx += kx * push * 3;
       this.kbz += kz * push * 3;
       if (this.painCd <= 0 && this.state !== 'attack' && this.state !== 'blink' && this.state !== 'dig' && Math.random() < this.def.pain * Math.min(1, dmg / 12)) {
+        this.setState('hit');
+        this.painCd = 0.8;
+      } else if (artFlinch(this, dmg)) {
+        // a heavy hit during an art's wind-up breaks it
         this.setState('hit');
         this.painCd = 0.8;
       }
@@ -335,6 +343,7 @@ export class Foe {
       this.bob(w, dt);
       return;
     }
+    if (this.sees && this.state==='chase') sightArt(this,w);
     if (isFoes2(this.kind)) tick2(this, w, dt);
     if (this.stunT > 0) {
       this.stunT -= dt;
@@ -370,7 +379,7 @@ export class Foe {
         this.dig(w, dt, dist);
         break;
     }
-    if (this.under === 0 && !(this.kind === 'ram' && this.state === 'attack' && this.fired === 1)) this.keepOff(w);
+    if (this.under === 0 && !(this.kind === 'ram' && this.state === 'attack' && this.fired === 1) && !artDash(this)) this.keepOff(w);
     this.bob(w, dt);
   }
 
@@ -617,6 +626,7 @@ export class Foe {
         this.setState('attack');
         this.vx *= 0.2;
         this.vz *= 0.2;
+        startArt(this, w, dist);
       }
       return;
     }
@@ -624,6 +634,9 @@ export class Foe {
     else this.steer(w, dt, this.x, this.z, 0);
     if (this.cd <= 0 && this.sees && dist < far) {
       this.setState('attack');
+    } else if (this.cd <= 0 && this.sees && w.inView(this.x, this.z) && pounceReady(this, w, dist)) {
+      this.setState('attack');
+      if (!startArt(this, w, dist)) this.setState('chase');
     }
   }
 
@@ -632,6 +645,7 @@ export class Foe {
     const k = this.kind;
     const depth = w.depth;
     this.turnTo(dx, dz, dt, k === 'sentry' ? 1.8 : k === 'bulwark' ? 3.5 : k === 'lancer' ? 2.4 : k === 'brood' ? 2.5 : k === 'ram' ? 0 : 12);
+    if (artTick(this, w, dt)) return;
     const fireAt = (times: number[], fn: () => void) => {
       while (this.fired < times.length && this.t >= times[this.fired]) {
         this.fired++;

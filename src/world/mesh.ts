@@ -15,7 +15,7 @@ class Builder {
   seal: number[] = [];
   idx: number[] = [];
 
-  quad(p: number[][], n: number[], uv: number[][], layer: number, ceilH: number, wet: number, alt = -1, deep: number[] = [0, 0, 0, 0], seal?: { x:number; z:number; size:number }) {
+  quad(p: number[][], n: number[], uv: number[][], layer: number, ceilH: number, wet: number, alt = -1, deep: number[] = [0, 0, 0, 0], seal?: { x:number; z:number; size:number; pattern:number }) {
     const base = this.pos.length / 3;
     for (let i = 0; i < 4; i++) {
       this.pos.push(p[i][0], p[i][1], p[i][2]);
@@ -26,8 +26,8 @@ class Builder {
       this.wet.push(wet);
       this.alt.push(alt);
       this.deep.push(deep[i]);
-      if (seal) this.seal.push((p[i][0]-seal.x)/seal.size, (p[i][2]-seal.z)/seal.size);
-      else this.seal.push(2,2);
+      if (seal) this.seal.push((p[i][0]-seal.x)/seal.size, (p[i][2]-seal.z)/seal.size, seal.size, seal.pattern);
+      else this.seal.push(2,2,0,0);
     }
     this.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
   }
@@ -42,7 +42,7 @@ class Builder {
     g.setAttribute('wet', new THREE.Float32BufferAttribute(this.wet, 1));
     g.setAttribute('alt', new THREE.Float32BufferAttribute(this.alt, 1));
     g.setAttribute('deep', new THREE.Float32BufferAttribute(this.deep, 1));
-    g.setAttribute('seal', new THREE.Float32BufferAttribute(this.seal, 2));
+    g.setAttribute('seal', new THREE.Float32BufferAttribute(this.seal, 4));
     g.setIndex(this.idx);
     g.computeBoundingSphere();
     return g;
@@ -195,8 +195,13 @@ export function buildWorld(plan: FloorPlan, theme: Theme, opts: WorldOpts = {}):
   const rimAt = (x: number, z: number) => (rim && x >= 0 && z >= 0 && x < w && z < h ? rim[idx(x, z)] : RIM_H);
   const seals = plan.rooms.map(r => {
     if (r.kind === 'corridor' || r.hold) return;
-    if (r.kind === 'start') return { x: plan.start.x - 4 * Math.sin(plan.start.yaw), z: plan.start.z - 4 * Math.cos(plan.start.yaw), size: 6.8 };
-    return { x:r.cx, z:r.cz, size:r.kind === 'boss' ? 12 : 6 };
+    if (r.kind === 'start') return { x: plan.start.x - 4 * Math.sin(plan.start.yaw), z: plan.start.z - 4 * Math.cos(plan.start.yaw), size: 7.2, pattern: 1 };
+    // Reserve the full mural for places of ceremony. Quieter courts have inset
+    // bronze and stone patterns that are interrupted by pillars and cover.
+    const pattern = r.kind === 'boss' || r.kind === 'exit' || r.trial ? 1
+      : r.court ? 3 : r.kind === 'loot' ? 3 : 2 + ((r.id * 7 + plan.depth + r.style) % 4);
+    const size = r.kind === 'boss' ? 13 : r.kind === 'loot' ? 5 : Math.min(10, Math.min(r.w, r.h) * CELL * 0.55);
+    return { x: r.cx, z: r.cz, size, pattern };
   });
   const surf = (q: number): Surf => {
     if (floorTex[q] === 255) return { wall: L.elev, wallUp: L.elev, floor: L.cFloor, ceil: L.ceil, alt: -1 };

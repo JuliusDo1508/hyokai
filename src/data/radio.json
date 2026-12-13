@@ -1,5 +1,76 @@
 {
   "lines": {
+    "lost_drop": {
+      "who": "SGT. MIZUNO",
+      "text": "Control, this is Mizuno. I jumped off the coast of Hokkaido. I'm standing in a Greek temple. How did I get here?",
+      "next": "lost_control"
+    },
+    "lost_control": {
+      "who": "OPERATOR",
+      "text": "We're still over the drop site. Your rescue line's pulling straight down. Follow it, Sergeant. Find a lift."
+    },
+    "lost_ice": {
+      "who": "SGT. MIZUNO",
+      "text": "My line's frozen into the floor. That's my knot in the ice. How long has it been here?",
+      "replay": "zone_servers"
+    },
+    "lost_tides": {
+      "who": "SGT. MIZUNO",
+      "text": "Poseidon's carved into every pillar. He's holding a rope just like mine.",
+      "replay": "zone_hydro"
+    },
+    "lost_kilns": {
+      "who": "SGT. MIZUNO",
+      "text": "Control, I'm looking at a wall of names. Mine's here. The date is tomorrow.",
+      "replay": "temple_5"
+    },
+    "lost_forge": {
+      "who": "OPERATOR",
+      "text": "Two tugs on the line. Sergeant, was that you?",
+      "next": "lost_forge_reply",
+      "replay": "temple_6"
+    },
+    "lost_forge_reply": {
+      "who": "SGT. MIZUNO",
+      "text": "Negative. It came from below."
+    },
+    "lost_grove": {
+      "who": "SGT. MIZUNO",
+      "text": "I can hear the foghorn back in Otaru. Three short blasts. I used to fall asleep to that sound.",
+      "replay": "temple_7"
+    },
+    "lost_orchard": {
+      "who": "SGT. MIZUNO",
+      "text": "Something in the trees is calling me in my mother's voice. She never called me Sergeant.",
+      "replay": "temple_8"
+    },
+    "lost_heart": {
+      "who": "OPERATOR",
+      "text": "The line's gone tight. Break the Heart and give me two tugs. I'll pull you out.",
+      "replay": "temple_9"
+    },
+    "search_orders": {
+      "who": "OPERATOR",
+      "text": "Sergeant Mizuno, the rift's back. Different coordinates this time. Go in, find our three missing soldiers, and bring them home.",
+      "next": "lost_drop",
+      "replay": "intro"
+    },
+    "search_first": {
+      "who": "OPERATOR",
+      "text": "Aki's back on deck. She's asking for her brother. Keep looking, Sergeant.",
+      "once": "run"
+    },
+    "search_second": {
+      "who": "OPERATOR",
+      "text": "Ren's safe. I put his sister on the winch. She's pulling him in herself.",
+      "once": "run"
+    },
+    "search_last": {
+      "who": "OPERATOR",
+      "text": "We've got Sora. All three accounted for. Two tugs, Sergeant. Come on home.",
+      "next": "win_reply",
+      "once": "always"
+    },
     "temple_4": {
       "who": "OPERATOR",
       "text": "The Cinder Quay. That glow below the bridges? That's molten rock. We're under the sea bed now."
