@@ -41,6 +41,9 @@ const wait = (page, fn, arg) => page.waitForFunction(fn, arg, { timeout: 25000 }
     const armed = process.argv.includes('--arms');
     const arms = armed ? ['glaive','sun','moon'] : ['hornet','hornet','hornet'];
     await each(async (p, i) => {
+      if (process.argv.includes('--relay')) await p.addInitScript(() => {
+        Object.defineProperty(window,'RTCPeerConnection',{value:undefined});
+      });
       if (armed) await p.addInitScript(slot => {
         localStorage.setItem('hyokai.diveLog.v1', JSON.stringify({depth:8,score:5000,chain:5}));
         localStorage.setItem('hyokai.shrine.v1', JSON.stringify({balance:slot+3, ranks:{heart:slot,current:2-slot,spring:slot}}));
@@ -57,6 +60,10 @@ const wait = (page, fn, arg) => page.waitForFunction(fn, arg, { timeout: 25000 }
       assert.equal(await p.locator('[aria-label=Players]').inputValue(),'3');
       assert.equal(await p.locator('[aria-label=Visibility]').inputValue(),'PUBLIC');
     });
+    if (process.argv.includes('--relay')) {
+      for (const text of await each(p=>p.locator('#coop footer').innerText())) assert.match(text,/Online relay/);
+      console.log('WebRTC disabled on all clients');
+    }
     if (process.argv.includes('--lobbies')) {
       await a.selectOption('[aria-label=Players]', '2');
       await a.selectOption('[aria-label=Visibility]', 'PRIVATE');
@@ -86,8 +93,8 @@ const wait = (page, fn, arg) => page.waitForFunction(fn, arg, { timeout: 25000 }
       const at = Date.now();
       await c.click('button[value=join]');
       await c.waitForSelector('[value=again]', { timeout: 20000 });
-      assert.match(await c.locator('.waiting p').innerText(), /timed out/);
-      console.log('timeout with Retry (ms)', Date.now() - at);
+      assert.match(await c.locator('.waiting p').innerText(), process.argv.includes('--relay') ? /No host/ : /timed out/);
+      console.log('unknown code with Retry (ms)', Date.now() - at);
       assert.deepEqual(errors, []);
       return;
     }
@@ -222,7 +229,7 @@ const wait = (page, fn, arg) => page.waitForFunction(fn, arg, { timeout: 25000 }
     );
     console.log('enemy down', await each((p) => p.evaluate(() => [__hc.game.score, __hc.game.stats.kills])));
     const end = await net();
-    console.log(
+    if (end.length) console.log(
       'RTC data channel bytes/second per client',
       end.map((n, i) => ({
         tx: ((n.tx - start[i].tx) * 1000) / (n.t - start[i].t),

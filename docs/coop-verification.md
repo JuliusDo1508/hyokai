@@ -4,7 +4,9 @@ The game runs from a static site. Choose **DESCEND** for solo or **CO-OP** to ho
 
 ## Temple update
 
-Current protocol peers must all use the same build. `npm run dev` and the static build use WebRTC.
+The live GitHub Pages game uses the HYŌKAI WebSocket relay for discovery and gameplay. Both devices must show **Online relay**. A host registers a code before displaying it. A public game also advertises its current seat count on the directory socket. Private games never advertise.
+
+Local builds default to direct WebRTC. Use `?direct` on all devices for the same path on Pages. Direct and relayed rooms are independent.
 `npm run dev:lan` serves separate local WebSocket rooms for browsers on the same host and port.
 In either mode, choose CO-OP and have the host wait for the roster before starting.
 
@@ -13,6 +15,14 @@ In either mode, choose CO-OP and have the host wait for the roster before starti
 The combat fixture checks each diver's choice on B1 and verifies that the party resumes on the same floor,
 then checks the separate implant menu before B2. These are real browser connections with scripted combat
 on one computer, including a touch viewport. Separate devices and restrictive networks still need a field test.
+
+## Relay checks
+
+Use Node 24 with Playwright on NODE_PATH. Run `node tools/coop-devices.cjs` to have touch WebKit find a public Chrome room, start a dive and verify guest movement and host health changes with WebRTC disabled. Use `--built` after building to serve local assets in place of the live client during this test. Both modes use the deployed relay.
+
+For an independent network, run `node tools/coop-devices.cjs --host`. Within three minutes run `gh workflow run coop-check.yml -f code=ABCDE` with the test host’s new code. This opens an automated guest on a GitHub runner. Only use this with a disposable test room. The workflow verifies a two-way exchange and leaves.
+
+The Worker in `relay/worker.mjs` routes only HYŌKAI traffic from the configured browser origin. The lobby and room tags share one Durable Object. A snapshot carries a recipient bit mask that the relay replaces with the sender ID. Guests send one 12-byte input at a time to the host. The server holds no saved progress. Deploy changes separately with `npx wrangler deploy --config relay/wrangler.jsonc`. For offline testing, use Wrangler dev with an ORIGIN override matching the Vite origin, and set VITE_COOP_RELAY to the WebSocket URL including /v5/ before building. Run `tools/coop-browser.cjs --relay --arms` and repeat with `--lobbies`.
 
 ## Historical checks on the multiplayer branch
 
@@ -31,7 +41,7 @@ Host-side WebRTC data-channel counters over a 7.19-second floor-one combat sampl
 | 1 | 12.27 | 1.37 | 13.64 |
 | 2 | 12.27 | 1.39 | 13.66 |
 
-Both Nostr and MQTT completed three three-peer connection trials. The online adapter in `src/net/transport.ts` uses Trystero with five public Nostr relays and public STUN only. The next acceptance check is a real device on another network, ideally using mobile data against home Wi-Fi. Some network pairs cannot connect without TURN. Public relay availability can change.
+Both Nostr and MQTT completed three three-peer connection trials. These measurements refer to direct mode, which still uses Trystero with public Nostr signaling and STUN. Some network pairs cannot connect directly. The default WebSocket relay avoids this requirement.
 
 ## Reproduction
 

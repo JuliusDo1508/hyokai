@@ -1,0 +1,26 @@
+name: Check live co-op from another network
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: Five-character private code from the local co-op test host
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  guest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --prefix "$RUNNER_TEMP/crew" --ignore-scripts --no-audit --no-fund playwright-core@1.66.0
+      - name: Join live game and exchange inputs with the test host
+        env:
+          ROOM_CODE: ${{ inputs.code }}
+        run: NODE_PATH="$RUNNER_TEMP/crew/node_modules" node tools/coop-devices.cjs --guest

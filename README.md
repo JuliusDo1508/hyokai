@@ -118,7 +118,9 @@ The host picks two or three seats and creates a room. Friends can enter the five
 or select the room in Open Lobbies. Wait for everyone to appear before the host presses **DESCEND**.
 Stay near a downed diver for three seconds to revive them. All surviving players must board the lift.
 
-- Online play uses WebRTC on HTTPS or localhost. Direct connections may fail on restrictive networks.
+- The live game uses a secure WebSocket relay for public lobbies and games. No direct device connection is required. Both players should see **Online relay**. Keep the host tab active.
+- A private room is hidden from the list. Anyone with the code can request a seat. Use a nickname. The relay forwards names, commands and game frames, with no game database. Obols stay in your browser.
+- For direct WebRTC, open the game with `?direct` on every device. Direct rooms are separate and some networks block them.
 - For a shared Wi-Fi network, run `npm run dev:lan` on one computer. Everyone, including the host,
   opens the same **Network** address printed by Vite. This mode uses the local server and works without
   public signaling. Use it on a trusted network and keep the terminal open.

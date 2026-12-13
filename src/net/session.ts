@@ -1,4 +1,4 @@
-import { connect, signallingOnline } from './transport';
+import { connect, relayed, signallingOnline } from './transport';
 import { ranks, type Ranks } from '../game/shrine';
 import { unlockedArm } from '../data/myths';
 import type { GunId } from '../data/defs';
@@ -10,7 +10,7 @@ const timeoutText = 'Connection timed out. Check the code and that both players 
 type Failure = (reason: string) => void;
 
 export class Directory {
-  private room = connect('open', () => this.unavailable('Local server disconnected.'));
+  private room = connect('open', reason => this.unavailable(reason));
   private adverts = this.room.makeAction<Listing>('list');
   private entries = new Map<string, { item: Listing; time: number }>();
   private timer: number;
@@ -32,8 +32,9 @@ export class Directory {
       this.entries.delete(peerId);
       this.refresh();
     });
-    this.room.ready.catch(() => this.unavailable('Lobby discovery unavailable.'));
+    this.room.ready.then(() => this.refresh(), () => this.unavailable('Lobby unavailable. Check your connection and press Refresh.'));
     this.timer = window.setInterval(() => {
+      if (relayed) return; // The relay sends listing changes and departures immediately.
       if (signallingOnline()) this.offline = performance.now();
       else if (performance.now() - this.offline > TIMEOUT && !this.listing?.started) {
         this.offline = performance.now();
@@ -49,11 +50,14 @@ export class Directory {
   }
 
   private unavailable(message: string) {
-    if (!this.closed && !this.listing) this.fail(message);
+    if (this.closed || this.listing) return;
+    this.entries.clear();
+    this.refresh();
+    this.fail(message);
   }
 
   refresh() {
-    for (const [id, e] of this.entries) if (performance.now() - e.time > 10000) this.entries.delete(id);
+    for (const [id, e] of this.entries) if (!relayed && performance.now() - e.time > 10000) this.entries.delete(id);
     this.display(Array.from(this.entries.values(), (e) => e.item));
   }
 
@@ -78,6 +82,8 @@ export type Command =
 export class Session {
   private room;
   private control;
+  private advert;
+  online = false;
   private data;
   private peers = new Map<string, number>();
   private connecting = new Set<string>();
@@ -104,10 +110,11 @@ export class Session {
     private arm: GunId = 'hornet',
     private vows: Ranks = ranks(),
   ) {
-    this.room = connect('game-' + code, () => {
+    this.room = connect('game-' + code, reason => {
       this.rejected = false;
-      this.error('Local server disconnected.');
-    });
+      this.error(reason);
+    }, host);
+    this.advert = this.room.makeAction<Listing>('list');
     this.control = this.room.makeAction<Command>('crew');
     this.data = this.room.makeAction<Uint8Array>('frame');
     if (host) this.seats.push({ slot: 0, name, diver, arm, vows });
@@ -118,7 +125,10 @@ export class Session {
       }
     });
     this.room.onPeerLeave(({ peerId }) => this.drop(peerId));
-    this.room.ready.catch(() => this.error('Unable to open game room.'));
+    this.room.ready.then(() => {
+      this.online = true;
+      if (!this.closed && relayed) this.onSeats();
+    }, e => this.error(relayed && e instanceof Error ? e.message : 'Unable to open game room.'));
     this.control.onMessage((c, { peerId }) => {
       if (!this.closed && c && typeof c === 'object') this.receive(c, peerId);
     });
@@ -132,12 +142,16 @@ export class Session {
       const now = performance.now();
       if (this.rejected) return;
       if (!host && !this.hostId && now - this.joiningSince > TIMEOUT)
-        return this.error(signallingOnline() ? timeoutText : 'Cannot reach the lobby service. Check your network, then retry.');
+        return this.error(relayed ? 'The host is not responding. Keep the game open on both devices and retry.' : signallingOnline() ? timeoutText : 'Cannot reach the lobby service. Check your network, then retry.');
       // Keep the host code alive while relays reconnect. Retry lost handshakes.
       if (!host && !this.hostId) for (const id of this.connecting) this.send({ type: 'hello', name, diver, arm, vows }, id);
       for (const [peer, time] of this.last) if (now - time > TIMEOUT) this.drop(peer);
       if (this.peers.size) this.send({ type: 'beat' });
     }, 2000);
+  }
+
+  advertise(item: Listing) {
+    if (relayed && this.host && this.online) void this.advert.send(item).catch(() => {});
   }
 
   // A full room may free a seat. Reuse the established data channel on Retry

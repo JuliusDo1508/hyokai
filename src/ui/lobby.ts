@@ -4,7 +4,7 @@ import { armOptions, chooseArm, startingArm } from './armory';
 import { GUNS } from '../data/defs';
 import { picker, selected } from './divers';
 import { DIVERS } from '../data/divers';
-import { lan, signallingOnline } from '../net/transport';
+import { lan, relayed, signallingOnline } from '../net/transport';
 import { Directory, Session, type Command } from '../net/session';
 import { cleanName, newCode, validCode, type Listing } from '../net/protocol';
 
@@ -98,7 +98,7 @@ export class Lobby {
         <h3>JOIN WITH CODE</h3><div class="link-row"><input id="join-code" aria-label="Game code" maxlength="5" placeholder="ABCDE" autocapitalize="characters" autocomplete="off"><button value="join">JOIN</button></div>
         </div>
         <div><h3>OPEN LOBBIES <button value="refresh">REFRESH</button></h3><div class="listings"></div></div>
-        </div><footer aria-live="polite">${lan ? 'Local network · Everyone must open the same LAN server.' : 'Online · Share your code and wait for your crew before descending.'}</footer>
+        </div><footer aria-live="polite">${lan ? 'Local network · Everyone must open the same LAN server.' : relayed ? 'Online relay · Join a public crew or enter a five-character code.' : 'Direct WebRTC · Both players must use direct mode.'}</footer>
       </section>`;
     const arms = this.el.querySelector<HTMLSelectElement>('#coop-arm')!;
     arms.addEventListener('change', () => chooseArm(arms.value));
@@ -138,7 +138,7 @@ export class Lobby {
         },
       );
     } catch {
-      this.error('WebRTC unavailable. Use HTTPS and a supported browser.');
+      this.error(relayed ? 'Lobby relay unavailable. Refresh and retry.' : 'WebRTC unavailable. Use HTTPS and a supported browser.');
     }
   }
 
@@ -146,7 +146,7 @@ export class Lobby {
     if (!this.listing) return;
     const box = this.el.querySelector('.listings')!;
     box.replaceChildren();
-    if (!items.length) box.textContent = 'Listening for public games…';
+    if (!items.length) box.textContent = relayed && signallingOnline() ? 'No public games yet. Host a game or join by code.' : 'Listening for public games…';
     for (const ad of items) {
       const row = document.createElement('div');
       row.className = 'link-row';
@@ -167,7 +167,7 @@ export class Lobby {
       return;
     }
     this.listing = false;
-    if (!host || !this.isPublic) {
+    if (relayed || !host || !this.isPublic) {
       this.directory?.close();
       this.directory = undefined;
     }
@@ -179,15 +179,19 @@ export class Lobby {
       const s = (this.session = new Session(code, this.name, host, this.max, (reason) => this.error(reason), selected, startingArm(), bank.read().ranks));
       const roster = () => {
         if (s !== this.session) return;
-        if (host && this.directory) {
-          this.directory.listing = { code, name: s.name, count: s.seats.length, max: s.max, started: s.started };
-          this.directory.announce();
+        if (host && this.isPublic) {
+          const ad = { code, name:s.name, count:s.seats.length, max:s.max, started:s.started };
+          if (relayed) s.advertise(ad);
+          else if (this.directory) {
+            this.directory.listing = ad;
+            this.directory.announce();
+          }
         }
         this.changed();
         clearInterval(this.monitor);
         if (s.started) return;
         this.el.innerHTML = `<section class="link-panel waiting">
-          <h3>GAME CODE</h3><h2>${code}</h2>
+          <h3>GAME CODE</h3>${relayed && host && !s.online ? '<span>Opening room…</span>' : '<h2>'+code+'</h2>'}
           <div class="crew"></div>
           <footer aria-live="polite"></footer>
           <div class="link-row"><button value="leave">LEAVE</button>
@@ -198,6 +202,7 @@ export class Lobby {
         const update = () => {
           status.textContent = s.seats.length >= 2
             ? (host ? 'Crew connected. Starting locks the room.' : 'Connected. Only the host can start the dive.')
+            : relayed && !s.online ? 'Connecting to the co-op relay…'
             : !signallingOnline() ? 'Connecting to the lobby service…'
             : host ? 'Share this code. At least one friend must join first.' : 'Looking for the host…';
         };
@@ -223,7 +228,7 @@ export class Lobby {
       s.onSeats = roster;
       roster();
     } catch {
-      this.error('Connection failed. Check WebRTC support.');
+      this.error(relayed ? 'Unable to reach the co-op relay.' : 'Connection failed. Check WebRTC support.');
     }
   }
 

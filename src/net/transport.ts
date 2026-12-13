@@ -1,8 +1,13 @@
-// The only signalling-specific import. Trystero's default strategy is Nostr.
+// The public default works even without WebRTC. Both players can opt into
+// the old direct transport with ?direct if the relay itself is unavailable.
+import { relayRoom, relayOnline } from './relay';
 import { getRelaySockets, joinRoom } from 'trystero';
 import { localRoom } from './lan';
 
 export const lan = !!document.querySelector('meta[name="hyokai-lan"]');
+
+export const relayed = !lan && !new URLSearchParams(location.search).has('direct') &&
+  (!!import.meta.env.VITE_COOP_RELAY || location.origin === 'https://juliusdo1508.github.io');
 
 type Peer = { peerId: string };
 interface Transport {
@@ -16,8 +21,9 @@ interface Transport {
   };
 }
 
-export function connect(room: string, disconnected: () => void): Transport {
-  if (lan) return localRoom(room, disconnected);
+export function connect(room: string, disconnected: (reason:string) => void, host = false): Transport {
+  if (lan) return localRoom(room, () => disconnected('Local server disconnected.'));
+  if (relayed) return relayRoom(room, disconnected, host);
   if (!crypto.subtle || !window.RTCPeerConnection) throw Error('WebRTC requires a secure context');
   return joinRoom(
     {
@@ -32,4 +38,4 @@ export function connect(room: string, disconnected: () => void): Transport {
   );
 }
 
-export const signallingOnline = () => lan || Object.values(getRelaySockets()).some((s) => s.readyState === WebSocket.OPEN);
+export const signallingOnline = () => relayed ? relayOnline() : lan || Object.values(getRelaySockets()).some((s) => s.readyState === WebSocket.OPEN);
