@@ -41,8 +41,13 @@ async function play(p,host) {
   await p.waitForFunction(()=>window.__hc?.session?.seats.length===2,null,{timeout:hostOnly?210000:30000});
   if (host) {
     await p.waitForFunction(()=>/\d+ ms/.test(document.querySelector('.crew small')?.textContent));
+    // Give both sides several heartbeats before the initial floor load.
+    if (hostOnly) await p.waitForTimeout(4500);
     console.log('Lobby ping',await p.locator('.crew small').first().innerText());
     await p.click('button[value=start]');
+  } else if (guestOnly) {
+    await p.waitForFunction(()=>/\d+ ms/.test(document.querySelector('.crew small')?.textContent));
+    console.log('Guest lobby ping',await p.locator('.crew small').first().innerText());
   }
   await p.waitForFunction(()=>__hc.state==='play' && __hc.game.time>1);
   const status=await p.evaluate(()=>[__hc.game.players.length,__hc.game.local.slot,__hc.game.seed]);
@@ -62,7 +67,26 @@ async function play(p,host) {
   }
   if(!host) await p.waitForFunction(()=>__hc.game.local.hp===84);
   console.log('Two-way gameplay passed',host?'host':'guest');
-  await p.waitForTimeout(host?3500:800);
+  if (guestOnly) {
+    // A busy browser also delays ping replies. Report both the render cadence
+    // and the late-run reading, separately from the initial load.
+    const sample=await p.evaluate(async()=>{
+      const start=performance.now();
+      let frames=0;
+      await new Promise(resolve=>{
+        function frame(){
+          frames++;
+          if (performance.now()-start>=8500) resolve();
+          else requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      });
+      return {fps:Math.round(10000*frames/(performance.now()-start))/10,
+        ping:__hc.session?.pingMs.get(0),reduced:__hc.renderer.reduced,scale:__hc.renderer.quality.scale};
+    });
+    console.log('Settled guest',sample);
+  }
+  await p.waitForTimeout(hostOnly?17500:host?3500:800);
 }
 
 (async()=>{

@@ -111,6 +111,7 @@ export class Renderer {
   private doorGeo: THREE.BufferGeometry;
   private lmTex: THREE.DataTexture | null = null;
 
+  reduced = false;
   private rtScene: THREE.WebGLRenderTarget;
   private rtRefl: THREE.WebGLRenderTarget;
   private blank = (() => {
@@ -601,6 +602,11 @@ export class Renderer {
     const vh = Math.max(2, Math.round(this.ch * s));
     this.vw = vw;
     this.vh = vh;
+    const samples = this.reduced ? 0 : this.quality.msaa;
+    if (samples !== this.rtScene.samples) {
+      this.rtScene.dispose();
+      this.rtScene.samples = samples;
+    }
     this.rtScene.setSize(vw, vh);
     const rs = this.quality.reflScale;
     this.rtRefl.setSize(Math.max(2, Math.round(vw * rs)), Math.max(2, Math.round(vh * rs)));
@@ -675,6 +681,7 @@ export class Renderer {
     this.updateDoors();
 
     const focus = this.groundFocus();
+    this.U.uShadowOn.value = this.reduced ? 0 : 1;
     if (this.U.uShadowOn.value) {
       this.key.aim(focus.x, focus.z);
       this.key.render(gl, this.scene);
@@ -682,7 +689,7 @@ export class Renderer {
     this.motes.update(focus.x, focus.z, Math.max(1.2, this.vh / 560));
 
     const wu = this.worldMat.uniforms;
-    const reflect = this.quality.reflections && this.wet > 0.01;
+    const reflect = !this.reduced && this.quality.reflections && this.wet > 0.01;
     if (reflect) {
       this.mirror();
       wu.uReflOn.value = 0;
@@ -713,7 +720,7 @@ export class Renderer {
     if (this.view.update(v.pose)) gl.render(this.view.scene, this.view.cam);
 
     const pu0 = this.postMat.uniforms;
-    const fxOn = !this.quality.half;
+    const fxOn = !this.reduced && !this.quality.half;
     pu0.uAOK.value = fxOn ? this.fx.ao : 0;
     pu0.uInkK.value = fxOn ? this.fx.ink : 0;
     pu0.uSharp.value = fxOn ? this.fx.sharp : 0;

@@ -51,7 +51,7 @@ import { Hud } from './ui/hud';
 import { Screens } from './ui/screens';
 import { mountRotateHint } from './ui/rotate';
 import { CourtArt, paving } from './render/courts';
-import { qualityFor as presetQuality } from './render/quality';
+import { CoopLoad, qualityFor as presetQuality } from './render/quality';
 
 const params = new URLSearchParams(location.search);
 const CAST_MODELS = ['hero', 'warden', 'skitter', 'kite', 'doll', 'spindle', 'ox', 'matriarch', 'sentry', 'bulwark', 'mortar', 'gnat', 'lancer', 'tick', 'ram', 'auger', 'brood', 'kani', 'mimic', 'moray', 'tako', 'siren'];
@@ -721,6 +721,7 @@ function toImplant(relic = false) {
 }
 
 let last = performance.now();
+const coopLoad = new CoopLoad();
 let ema = 1 / 60;
 let dynT = 0;
 let paintedPause = false;
@@ -814,12 +815,21 @@ function draw(g: Game) {
 }
 
 function dynamicResolution(raw: number) {
-  if (raw <= 0 || raw > 0.25 || document.hidden) return;
+  if (raw <= 0 || document.hidden) return;
+  const reduced = coopLoad.update(raw, !!sync && settings.quality === 'auto');
+  if (reduced !== renderer.reduced) {
+    renderer.reduced = reduced;
+    quality.scale = reduced ? 0.5 : qualityFor(settings).scale;
+    renderer.applyScale();
+    ema = 1 / 60;
+    dynT = 0;
+  }
+  if (raw > 0.25) return;
   ema += (raw - ema) * 0.05;
   dynT += raw;
   if (dynT < 1.5 || settings.quality !== 'auto') return;
   dynT = 0;
-  const top = qualityFor(settings).scale;
+  const top = reduced ? 0.65 : qualityFor(settings).scale;
   let s = quality.scale;
   if (ema > 1 / 40 && s > 0.5) s = Math.max(0.5, s - 0.08);
   else if (ema < 1 / 56 && s < top) s = Math.min(top, s + 0.04);
