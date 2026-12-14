@@ -155,7 +155,6 @@ body.upright .dock .chip { width:var(--chip); height:33px; }
   #title .btn { padding:11px 9px; }
   #title .btn small { font-size:10px; }
   #title .hint { text-align:center; min-height:32px; }
-  #title .credit { bottom:calc(6px + var(--sb)); }
   #armory .cards { grid-template-columns:1fr 1fr; }
 }
 @media (max-width:700px) and (orientation:portrait) {

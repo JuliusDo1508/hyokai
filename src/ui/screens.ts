@@ -80,7 +80,6 @@ export class Screens {
         ${picker()}
         <div class="menu">${btn('DESCEND', 'start')}${btn('SHRINE','shrine')}${btn('CO-OP', 'coop')}${btn('ARMORY','armory')}${btn('SETTINGS', 'settings')}${btn('HOW TO PLAY', 'howto')}</div>
         <div class="hint">Break the lockdowns, find the lift, dive deeper. Every floor is new.</div>
-        <div class="credit">A reskin of <a href="https://github.com/kevintngo/hollowcore" target="_blank" rel="noopener">Hollowcore</a> by Kevin Ngo · MIT</div>
       </div>`,
     );
     this.add('shrine',
